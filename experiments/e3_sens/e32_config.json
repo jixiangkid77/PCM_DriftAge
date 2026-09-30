@@ -1,0 +1,567 @@
+{
+ "name": "PCM_DriftAge E3.2 pre-registration",
+ "version": "v1",
+ "frozen": "2026-09-28 JST, before E3.2 had produced any number on real features. Already known when this file was written: E1, E2, E2.1, E3 and E3.1 on CIFAR-100 (all parts) and E1.2, E2 and E3 (parts M and F) on miniImageNet. The plain-class-vector numbers in known_before_freezing were computed from the existing E2 result files only (no new simulation, no access to the features). Nothing about TEEN-calibrated class vectors, the dynamic weight-aligning and cosine-normalization policies, or part O on miniImageNet had been computed on real features; the code was tested on synthetic data only.",
+ "purpose": "Three supplementary questions raised when contribution 3 and result R7 were worded (decision 3 of the contribution-3/R7 proposal v1). Part T: do the drift-age bias, its session-wise remedy and the reversal of write-time calibration persist when the class vectors are calibrated with TEEN (training-free prototype calibration for FSCIL, NeurIPS 2023) before they are programmed, and what does the bias do to the standard FSCIL metrics then? Part W: what do the natural hardware adaptations of weight aligning (WA, CVPR 2020) and cosine normalization (LUCIR, CVPR 2019) do when they are re-applied to the weights read from the array at every evaluation (their write-time versions are the identity on unit-norm class vectors)? Part O: the open- versus closed-loop comparison of E3 part O (so far CIFAR-100 only) on miniImageNet.",
+ "depends_on": {
+  "e1_config_sha256": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9",
+  "e2_config_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5",
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+   "e3_sens/e32_simulation.py": "bd1d198a6e2b052138fedb553924ba2ca8b3dfabaf6c6d2e66c8ad6733741613",
+   "e3_sens/e32_selftest.py": "b78ceefe9dc4d2c50378a27448d1fbbfae3bed64a40475474f8dd5ce59aae207"
+  },
+  "code_note": "SHA-256 of every code file used, with CRLF line ends normalized to LF; e32_simulation.py stops if any file differs. A code change therefore needs a new version of this file (see not_allowed)",
+  "teen_source": {
+   "repository": "https://github.com/wangkiw/TEEN",
+   "commit": "2ba51650cbd94629ea2c6ae3afa0f4ea1cb9026a (2024-01-14, the latest commit when read on 2026-09-28)",
+   "function": "models/teen/Network.py, MYNET.soft_calibration (lines 85-100)",
+   "call": "models/teen/fscil_trainer.py: in every incremental session update_fc (class means of the session training features), then soft_calibration(args, session), then test with new_mode avg_cos (cosine between L2-normalized features and L2-normalized prototypes); base prototypes = class means of the base training features",
+   "scripts": {
+    "cifar100": "scripts/cifar.sh: -softmax_t 16 -shift_weight 0.1",
+    "mini_imagenet": "scripts/mini_imagenet.sh passes neither flag, so the train.py defaults apply: softmax_t 16, shift_weight 0.5"
+   },
+   "paper": "Wang, Zhou, Zhang, Zhan, Ye, \"Few-shot class-incremental learning via training-free prototype calibration\", NeurIPS 36 (2023), arXiv 2312.05229: w_{e,n} = softmax over the base prototypes of the temperature-scaled cosine similarity (Eq. 6); c_n(calibrated) = alpha c_n + (1 - alpha) sum_e w_{e,n} c_e (Eq. 7); \"Larger alpha means the calibrated prototype reflects more of the original biased prototype\"; \"We set alpha = 0.5, tau = 16 for miniImageNet and CUB200, alpha = 0.1, tau = 16 for CIFAR100\". Read with a web tool on 2026-09-28; equation numbers and wording to be checked against the PDF before submission; that check cannot change this file"
+  },
+  "wa_source": "Zhao, Xiao, Gan, Zhang, Xia, \"Maintaining discrimination and fairness in class incremental learning\", CVPR 2020: Norm_old / Norm_new = L2 norms of the old / new class weight vectors, gamma = Mean(Norm_old) / Mean(Norm_new) (Eq. 7), W_new <- gamma W_new (Eq. 6), applied after the training of each incremental step (read with a web tool on 2026-09-28)",
+  "cosine_source": "Hou, Pan, Loy, Wang, Lin, \"Learning a unified classifier incrementally via rebalancing\" (LUCIR), CVPR 2019, pp. 831-839: cosine normalization of the classifier (scores = cosine between the normalized feature and the normalized class weight vector)"
+ },
+ "common": {
+  "write_days": [
+   0,
+   7,
+   14,
+   21,
+   28,
+   35,
+   42,
+   49,
+   56
+  ],
+  "eval_offsets_s": [
+   60,
+   600,
+   3600,
+   21600,
+   86400,
+   259200,
+   604799
+  ],
+  "eval_offset_names": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "decision_offset_s": 3600,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "device_params": {
+   "PCMLike": {
+    "g_max": 25.0,
+    "t_0": 20.0,
+    "t_read": 2.5e-07,
+    "prog_noise_scale": 1.0,
+    "read_noise_scale": 1.0,
+    "drift_scale": 1.0
+   },
+   "Hermes": {}
+  },
+  "representations": [
+   "CL2N",
+   "L2"
+  ],
+  "read_models": [
+   "IND",
+   "SAME"
+  ],
+  "primary_read_model": "IND",
+  "evaluation": "every run is evaluated only after its last write (standard split: the 9th write, session 8), at the 7 offsets; the random streams are those of E2/E3 at that session (keyed by seed, purpose, session index and offset index), so the plain-class-vector runs reproduce E2 exactly for the policies E2 simulated",
+  "mapping_periphery_array": "as E1/E2/E3: one differential pair per weight, scale fixed at the base write (largest |w| of the 60 base class vectors; TEEN does not change the base vectors, so the scale is the same for every variant), ideal periphery, all class vectors in one array; weights of later classes beyond the base maximum are clipped (clip count reported)",
+  "must_equal_e2_config": {
+   "common.write_days": "primary.write_days",
+   "common.eval_offsets_s": "primary.eval_offsets_s",
+   "common.eval_offset_names": "primary.eval_offset_names",
+   "common.seeds": "primary.seeds",
+   "common.device_params.PCMLike": "primary.device_params",
+   "common.decision_offset_s": "primary.decision_point.offset_s",
+   "rules.equivalence_margin_pp": "rules.equivalence_margin_pp",
+   "rules.t_quantiles_df9": "rules.t_quantiles_df9",
+   "calibration_delay_s": "calibration.delay_s",
+   "rules.effect_present.min_effect_pp": "rules.precondition.min_effect_pp",
+   "rules.effect_present.se_multiplier": "rules.precondition.se_multiplier"
+  },
+  "must_equal_note": "dotted paths from the root of e32_config.json (keys) and of e2_config.json / e3_config.json (values)",
+  "must_equal_e3_config": {
+   "common.write_days": "common.write_days",
+   "common.eval_offsets_s": "common.eval_offsets_s",
+   "common.eval_offset_names": "common.eval_offset_names",
+   "common.decision_offset_s": "common.decision_offset_s",
+   "common.seeds": "common.seeds",
+   "common.device_params": "common.device_params",
+   "common.representations": "common.representations",
+   "common.read_models": "common.read_models",
+   "common.primary_read_model": "common.primary_read_model",
+   "common.must_equal_e2_config": "common.must_equal_e2_config",
+   "calibration_delay_s": "calibration_delay_s",
+   "rules.equivalence_margin_pp": "rules.equivalence_margin_pp",
+   "rules.t_quantiles_df9": "rules.t_quantiles_df9",
+   "rules.effect_present": "rules.effect_present",
+   "parts.T.removal_threshold": "parts.S.removal_threshold",
+   "parts.O.grid_points": "parts.O.grid_points",
+   "parts.O.true_drift_scale": "parts.O.true_drift_scale",
+   "parts.O.rules": "parts.O.rules",
+   "parts.O.statements_allowed": "parts.O.statements_allowed"
+  }
+ },
+ "calibration_delay_s": 60,
+ "teen": {
+  "what": "TEEN's training-free prototype calibration (soft_calibration), applied to the class vectors of this project before they are programmed. TEEN's backbone and base training are not used: the class vectors come from the frozen CEC backbones of E1.1, so TEEN's reported accuracies are neither reproduced nor compared.",
+  "code_formula": "for every novel session separately: b_e = the 60 base class vectors (normalized; unchanged), c = the class vectors of the session (normalized); w = softmax over e of (softmax_t * c . b_e); delta = normalize(sum_e w_e b_e); c_new = (1 - shift_weight) c + shift_weight delta",
+  "paper_formula": "c_new = alpha c + (1 - alpha) sum_e w_e b_e with the same w (Eq. 7; the weighted sum is not normalized). The paper does not say whether the prototypes in Eq. 7 are normalized; like the official code, the variant uses normalized prototypes. If the check against the PDF finds another formula or other values, teen_paper is reported as \"our reading of the paper\" and no statement rests on it; teen_code is not affected",
+  "final_normalization": "the calibrated vectors are normalized to unit norm before they are programmed (the array stores unit-norm class vectors; TEEN's inference is cosine, so this changes no software prediction)",
+  "variants": {
+   "plain": "no calibration (the class vectors of E1-E3)",
+   "teen_code": "code formula with the hyperparameters of the official scripts (PRIMARY TEEN variant)",
+   "teen_paper": "paper formula with the hyperparameters stated in the paper (SECONDARY TEEN variant)"
+  },
+  "hyperparameters": {
+   "cifar100": {
+    "teen_code": {
+     "formula": "code",
+     "weight": 0.1,
+     "softmax_t": 16.0
+    },
+    "teen_paper": {
+     "formula": "paper",
+     "weight": 0.1,
+     "softmax_t": 16.0
+    }
+   },
+   "mini_imagenet": {
+    "teen_code": {
+     "formula": "code",
+     "weight": 0.5,
+     "softmax_t": 16.0
+    },
+    "teen_paper": {
+     "formula": "paper",
+     "weight": 0.5,
+     "softmax_t": 16.0
+    }
+   }
+  },
+  "weight_meaning": "code formula: weight = shift_weight (share of the base mixture); paper formula: weight = alpha (share of the original vector)",
+  "discrepancy": "CIFAR-100: the official script uses shift_weight 0.1 (90 % original prototype) while the paper states alpha = 0.1 with alpha weighting the original prototype (10 % original). miniImageNet: both mix half and half, but the code normalizes the weighted sum of base prototypes and Eq. 7 does not. The released code is primary because it is what the published scripts run; the paper reading is the secondary variant; nothing is tuned.",
+  "representations": "CL2N (primary representation): TEEN applied to the centered class vectors (an adaptation; the TEEN code works on uncentered features). L2: TEEN's own geometry: class vector = normalized class mean of the raw features, query = raw feature / norm, cosine scores; these are the vectors soft_calibration receives, computed from the CEC features",
+  "precision": "float64 (the official code runs in float32; differences of order 1e-7 do not matter for any rule)"
+ },
+ "policies": {
+  "S0": "staggered, no compensation (also the write-time versions of WA and cosine normalization, which are the identity here)",
+  "S1": "staggered, one global factor measured at the evaluation time",
+  "S2n": "staggered, two factors (newest session; all older columns together) measured at the evaluation time (E2)",
+  "S2": "staggered, one factor per write session measured at the evaluation time (closed loop)",
+  "S2c": "staggered, one factor per column measured at the evaluation time",
+  "S3": "staggered, per session, measured once 60 s after the newest write and held (write-time calibration)",
+  "H, H2n, Hs, Hc": "all columns written at day 0 (same devices and draws): global / newest-older / per session / per column, measured at the evaluation time",
+  "F": "all present columns rewritten at every write, global",
+  "WAd": "staggered, dynamic weight aligning: at the evaluation time the columns are read, the newest session gets the gain gamma = mean L2 norm of the older columns / mean L2 norm of the newest columns, every older column gain 1 (WA re-applied at every evaluation). No reference value (every class vector has unit norm when programmed)",
+  "CNd": "staggered, dynamic cosine normalization: every column gets the gain 1 / (L2 norm of the column read at the evaluation time) (cosine normalization re-applied at every evaluation). No reference value",
+  "HWAd, HCNd": "the same policies on the simultaneous-write control H: base columns use the staggered read (they are the same devices at the same age), novel columns are read at their H age with the same draws (as Hs and Hc in E2)",
+  "reads": "WAd, CNd and their H versions use the read of the calibration-read model: IND = the separate calibration read at the evaluation time (the read S2 and S2c use in IND), SAME = the inference read; no random draw is added",
+  "OL1, OL2, OL2t": "open loop (part O only), definitions of E3 (e3_config.json policies)",
+  "note": "a global factor never changes an argmax, so S1 = S0. WAd and S2n share the newest/older grouping but differ in four ways: L2 norm versus mean |w|; no reference value (programming noise and clipping are absorbed); an unweighted mean over the older columns versus an L1-weighted aggregate; in IND one read versus a reference read plus a calibration read. CNd and S2c differ likewise per column"
+ },
+ "metrics": {
+  "acc_base, acc_novel, acc_all, capture, to_younger, acc_sess": "as E3 (e3_config.json metrics)",
+  "HM": "harmonic mean 2 b n / (b + n) of the base accuracy b and the novel accuracy n (pp), per seed",
+  "newest_session_accuracy": "acc_sess of the newest session (session 8)"
+ },
+ "statistics": {
+  "paired": "every comparison is paired over the 10 device seeds (same devices, same random draws; TEEN variants of a setting differ only in the novel class vectors), in percentage points; SE = sd / sqrt(10); 90 % CI = mean +- t(0.95, 9) SE; 95 % CI = mean +- t(0.975, 9) SE",
+  "q1_tests": "the 28 tests of the E2 Q1 form (4 metrics acc_base, acc_novel, capture, to_younger x 7 offsets), 90 % CIs inside (-1, +1) pp -> EQUIVALENT; a NOT EQUIVALENT contrast is read with the E2 rule (RESIDUAL RECENCY, OVER-CORRECTION, YOUTH BENEFIT); r_max = largest absolute mean of the 28 tests (IND unless stated)",
+  "multiplicity": "no correction; a rule passes only if every one of its tests passes (intersection-union, as E2/E3)",
+  "scope_of_uncertainty": "the SE and CIs cover the 10 device seeds only; the test images and classes are fixed (as the rules of E2/E3). Statements are worded accordingly (e.g. \"over device seeds\"); differences of a few tenths of a percentage point correspond to a few dozen test images"
+ },
+ "rules": {
+  "equivalence_margin_pp": 1.0,
+  "t_quantiles_df9": {
+   "0.95": 1.8331129326536335,
+   "0.975": 2.2621571627409915
+  },
+  "effect_present": {
+   "min_effect_pp": 2.0,
+   "se_multiplier": 2.0
+  }
+ },
+ "parts": {
+  "T": {
+   "question": "does the drift-age bias persist, does session-wise recalibration still remove it and does write-time calibration still reverse it when the class vectors are TEEN-calibrated before programming, and what does the bias do to all-class accuracy and the harmonic mean then?",
+   "settings": {
+    "cifar100": [
+     [
+      "CL2N",
+      "PCMLike",
+      "primary"
+     ],
+     [
+      "L2",
+      "PCMLike",
+      "native"
+     ],
+     [
+      "CL2N",
+      "Hermes",
+      "secondary"
+     ],
+     [
+      "L2",
+      "Hermes",
+      "secondary"
+     ]
+    ],
+    "mini_imagenet": [
+     [
+      "CL2N",
+      "PCMLike",
+      "primary"
+     ],
+     [
+      "L2",
+      "PCMLike",
+      "native"
+     ],
+     [
+      "CL2N",
+      "Hermes",
+      "secondary"
+     ],
+     [
+      "L2",
+      "Hermes",
+      "secondary"
+     ]
+    ]
+   },
+   "roles": {
+    "primary": "the paper's primary setting; decides the main statements",
+    "native": "TEEN's own geometry (uncentered cosine prototypes); decides the 'also in TEEN's own geometry' statements",
+    "secondary": "Hermes device model; same rules; counted only in the 'all settings' statements"
+   },
+   "variants": [
+    "plain",
+    "teen_code",
+    "teen_paper"
+   ],
+   "primary_teen_variant": "teen_code",
+   "policies": [
+    "S0",
+    "S1",
+    "S2n",
+    "S2",
+    "S2c",
+    "S3",
+    "H",
+    "H2n",
+    "Hs",
+    "Hc",
+    "F",
+    "WAd",
+    "HWAd",
+    "CNd",
+    "HCNd"
+   ],
+   "rules": {
+    "T0": "software effect of a TEEN variant without PCM (noise-free class scores after the last session, fixed test set): changes of acc_base, acc_novel, acc_all and HM against plain. HM change >= +1.0 pp -> TEEN RAISES HM; <= -1.0 pp -> TEEN LOWERS HM; otherwise NO MEANINGFUL HM CHANGE (the +-1 pp margin of all equivalence tests). Context only: it fixes a wording (claims_allowed.T), not any other outcome",
+    "T1": "the drift-age bias persists: G0-type effect of the TEEN variant (H - S1 base accuracy at 1 h, read model SAME as in E2/E3; S1 and H do not depend on the read model) >= 2.0 pp and > 2 SE -> PERSISTS, otherwise REDUCED BELOW THE THRESHOLD. Reported with it: the paired change against plain, (H - S1)_TEEN - (H - S1)_plain with its 95 % CI",
+    "T2": "session-wise recalibration still removes the bias: evaluated only if T1 PERSISTS (otherwise NOT EVALUATED; the numbers are still reported). removal = 1 - r_max(S2 - Hs) / r_max(S1 - H) (28 Q1-form tests each, IND) >= removal_threshold -> HOLDS, otherwise DOES NOT HOLD (E3 part S rule SE2). Reported with it: the Q1-form verdict and reading of S2 - Hs and the newest-session accuracy S2 - Hs at 1 h (95 % CI)",
+    "T3": "write-time calibration still reverses: S3 - S2 novel accuracy 7 days after the last write (IND): mean <= -1.0 pp and upper end of the 95 % CI < 0 -> REVERSES, otherwise DOES NOT REVERSE (E2 S3-reversal rule)",
+    "T4": "what the bias does to the standard FSCIL metrics at 1 h: S1 - H of acc_all and of HM (per seed, IND), each classified by its 95 % CI: upper end < 0 -> LOWERS, lower end > 0 -> RAISES, otherwise NO CLEAR CHANGE. Reported with it: the same differences at the 7 offsets and for S2 - Hs"
+   },
+   "removal_threshold": 0.9,
+   "reported": "for every setting and variant: acc_base, acc_novel, acc_all and HM of every policy at the 7 offsets; TEEN - plain for S2, S1 and H at 1 h (acc_all and HM, 95 % CI) next to the software change (T0); the smallest and the mean cosine between calibrated and plain class vectors; capture of base-class queries by the newest session at 1 min; clipping: number of weights beyond the base maximum and the largest relative norm a class vector loses by it (plain vectors: 0 clipped weights in all 8 E2 settings); the calibrated class vectors and softmax weights (npz)"
+  },
+  "W": {
+   "question": "do weight aligning and cosine normalization remove the drift-age bias when they are re-applied to the weights read from the array at every evaluation?",
+   "runs": "the runs of part T (no extra simulation): verdicts on plain class vectors; teen_code reported",
+   "rules": {
+    "W0": "identity (validity): on the programmed class vectors of every setting and variant, every class-vector norm equals 1 and the static WA factor of every write, gamma_k = mean norm of sessions < k / mean norm of session k, equals 1 (|deviation| <= 1e-9; the E1 class vectors are normalized as F / (||F|| + 1e-12), so their norms deviate from 1 by about 1e-12 / ||F||). Static WA and static cosine normalization are therefore the identity, i.e. S0",
+    "W1": "dynamic WA: Q1-form test of WAd - HWAd (28 tests, IND): NOT EQUIVALENT with reading RESIDUAL RECENCY -> RESIDUAL RECENCY; NOT EQUIVALENT with another reading -> OTHER RESIDUAL (<reading>); EQUIVALENT -> AGE EFFECT REMOVED",
+    "C1": "dynamic cosine normalization: Q1-form test of CNd - HCNd (28 tests, IND), classified as W1 (no prediction)"
+   },
+   "reported": "removal for WAd and CNd (1 - r_max(X - HX) / r_max(S1 - H), IND); the directions of the failing tests of W1 and C1 (a W1 reading RESIDUAL RECENCY can come with over-correction directions as well; this is reported as \"mixed\"); WAd - S2n and CNd - S2c (28 tests, IND; no directional prediction, see policies.note); W1 and C1 with read model SAME; the same tests with teen_code class vectors; the dynamic WA factor gamma(t) per seed, offset and read model"
+  },
+  "O": {
+   "question": "E3 part O (R7, open versus closed loop under a drift-parameter mismatch) on miniImageNet",
+   "setting": [
+    "mini_imagenet",
+    "CL2N",
+    "PCMLike"
+   ],
+   "grid_points": [
+    "d0.5",
+    "d0.8",
+    "ref",
+    "d1.25",
+    "d2"
+   ],
+   "true_drift_scale": {
+    "d0.5": 0.5,
+    "d0.8": 0.8,
+    "ref": 1.0,
+    "d1.25": 1.25,
+    "d2": 2.0
+   },
+   "policies": [
+    "S0",
+    "S1",
+    "S2",
+    "S2c",
+    "S3",
+    "H",
+    "Hs",
+    "Hc",
+    "F",
+    "OL1",
+    "OL2",
+    "OL2t"
+   ],
+   "nominal": "as E3: OL1 and OL2 use the nominal PCMLike model (drift_scale 1), mu_nom = conductance-weighted mean exponent of the nominal model on the class vectors of the setting, rounded to 4 decimals (e3_sim.weighted_mean_mu); OL2t uses the true drift_scale of the grid point",
+   "engine": "E3 code unchanged: e3_sim.open_loop_tables, e3_sim.simulate_last, e3_rules.open_loop_point and e3_rules.sensitivity_point, called with e3_config.json",
+   "rules": {
+    "O1": "at ref (no mismatch): OL2 - S2 is EQUIVALENT (28 tests, S2 with read model IND). Reading if not: OL2 worse (mean of OL2 - S2 all-class accuracy over the 7 offsets < 0) -> the model-based factors are worse than measured ones (OL2 models only the expected drift of the active devices; the reset devices, programming noise and the realised device variation are not modelled); otherwise OL2 better -> the calibration read noise costs more than the model error",
+    "O2": "at every mismatched grid point: OL2 - OL2t (the same open loop with the nominal instead of the true drift_scale; both share the model simplifications, so the contrast isolates the mismatch) is NOT EQUIVALENT (28 tests) and its failing tests show the predicted signature and not the opposite one -> MISMATCH-SENSITIVE; EQUIVALENT -> NOT SENSITIVE; otherwise UNEXPECTED DIRECTION. Signatures (direction of a failing test's mean): under-compensation of old sessions (predicted for drift_scale > 1) = acc_base lower, capture higher or to_younger higher; over-compensation (predicted for drift_scale < 1) = acc_base higher, capture lower, to_younger lower or acc_novel lower",
+    "O3": "at every grid point the closed loop is not worse than the open loop that knows the true drift_scale: OL2t - S2 non-inferior (21 tests, upper 90 % bound < +1 pp; S2 with read model IND)",
+    "reported": "OL2 - S2 and OL1 - S2 with the same 28 tests at every grid point; the open-loop model error: largest |OL-implied gain ratio / simulated gain ratio - 1| over sessions 1..K and the 7 offsets (gain = current / programmed mean |w| of the session, evaluation read, mean over the seeds) for OL2 and OL2t; static corrections at every grid point: S0 - H base accuracy at 1 h and S3 - S2 novel accuracy at 7 days (IND)"
+   },
+   "statements_allowed": "the paper may say 'open-loop compensation is sensitive to a drift-parameter mismatch of x' for the mismatch levels whose O2 outcome is MISMATCH-SENSITIVE, 'with the nominal parameters the model-based open loop matches the measured closed loop' if O1 is EQUIVALENT, and 'the closed loop needs no drift model and is not worse than an open loop that knows the true drift_scale' if O3 holds at every grid point",
+   "reported_sensitivity": "G0-type effect and removal (E3 part S rules SE1, SE2) at the 5 drift scales on miniImageNet; descriptive only: the interval and classes-per-session points of E3 part S are not run"
+  }
+ },
+ "datasets": {
+  "cifar100": {
+   "parts": [
+    "T",
+    "W"
+   ],
+   "runs_after": "E2 of CIFAR-100 (result files needed for the regression check)"
+  },
+  "mini_imagenet": {
+   "parts": [
+    "T",
+    "W",
+    "O"
+   ],
+   "runs_after": "E2 on miniImageNet (result files needed for the regression check); the statements for both benchmarks also read results/E32_decision_cifar100.json and results/E3_decision_cifar100.json"
+  }
+ },
+ "known_before_freezing": {
+  "source": "plain class vectors: the E2 result files e2_comp/results/e2_<dataset>_<repr>_<model>.npz, statistics with e2_rules.paired (10 seeds, IND unless stated; G0 with SAME as in E2); software accuracies: acc_nodrift of the same files; CIFAR-100 part O: e3_sens/results/E3_decision_cifar100.json. Computed on 2026-09-28 before this file was frozen",
+  "plain": {
+   "cifar100 | CL2N | PCMLike": {
+    "G0_H_minus_S1_base_1h_pp": "+8.36 (SE 0.24)",
+    "removal_S2_pct": 97.1,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 23.86, to_younger 1 min)",
+    "S2_minus_Hs": "NOT EQUIVALENT, OVER-CORRECTION (r_max 0.69, capture 1 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 3.14, to_younger 6 h)",
+    "S2c_minus_Hc": "NOT EQUIVALENT, OVER-CORRECTION (r_max 1.01, capture 1 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.02 [-2.63, -1.42]",
+    "S1_minus_H_acc_all_1h_95ci": "-2.89 [-3.27, -2.50]",
+    "S1_minus_H_HM_1h_95ci": "+5.22 [+4.40, +6.05]",
+    "S1_minus_H_HM_7_offsets": "+3.331 +4.380 +5.221 +5.766 +5.195 +4.527 +3.899",
+    "S1_minus_H_acc_all_7_offsets": "-5.662 -4.317 -2.886 -1.665 -0.935 -0.450 -0.232",
+    "newest_session_S2_minus_Hs_1h": -2.02
+   },
+   "cifar100 | L2 | PCMLike": {
+    "G0_H_minus_S1_base_1h_pp": "+16.06 (SE 0.36)",
+    "removal_S2_pct": 97.2,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 54.72, capture 1 min)",
+    "S2_minus_Hs": "NOT EQUIVALENT, OVER-CORRECTION (r_max 1.55, to_younger 1 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 7.25, to_younger 6 h)",
+    "S2c_minus_Hc": "NOT EQUIVALENT, OVER-CORRECTION (r_max 1.95, capture 1 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.13 [-2.69, -1.58]",
+    "S1_minus_H_acc_all_1h_95ci": "-7.57 [-8.24, -6.90]",
+    "S1_minus_H_HM_1h_95ci": "+3.53 [+2.49, +4.58]",
+    "S1_minus_H_HM_7_offsets": "-3.838 -0.053 +3.532 +5.393 +6.026 +5.827 +5.152",
+    "S1_minus_H_acc_all_7_offsets": "-17.298 -12.109 -7.571 -4.762 -2.689 -1.722 -1.154",
+    "newest_session_S2_minus_Hs_1h": -3.62
+   },
+   "cifar100 | CL2N | Hermes": {
+    "G0_H_minus_S1_base_1h_pp": "+8.77 (SE 0.26)",
+    "removal_S2_pct": 89.8,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 25.36, to_younger 1 min)",
+    "S2_minus_Hs": "NOT EQUIVALENT, OVER-CORRECTION (r_max 2.59, capture 10 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 2.43, to_younger 1 day)",
+    "S2c_minus_Hc": "NOT EQUIVALENT, OVER-CORRECTION (r_max 1.95, capture 10 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.28 [-2.75, -1.81]",
+    "S1_minus_H_acc_all_1h_95ci": "-2.95 [-3.36, -2.55]",
+    "S1_minus_H_HM_1h_95ci": "+6.79 [+5.72, +7.86]",
+    "S1_minus_H_HM_7_offsets": "+5.187 +5.403 +6.789 +7.088 +6.443 +5.930 +5.143",
+    "S1_minus_H_acc_all_7_offsets": "-4.994 -4.477 -2.952 -1.750 -0.787 -0.206 +0.046",
+    "newest_session_S2_minus_Hs_1h": -8.66
+   },
+   "cifar100 | L2 | Hermes": {
+    "G0_H_minus_S1_base_1h_pp": "+17.38 (SE 0.49)",
+    "removal_S2_pct": 93.1,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 55.97, to_younger 1 min)",
+    "S2_minus_Hs": "NOT EQUIVALENT, OVER-CORRECTION (r_max 3.88, capture 10 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 5.59, to_younger 6 h)",
+    "S2c_minus_Hc": "NOT EQUIVALENT, OVER-CORRECTION (r_max 3.27, capture 10 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.32 [-2.84, -1.80]",
+    "S1_minus_H_acc_all_1h_95ci": "-7.86 [-8.60, -7.11]",
+    "S1_minus_H_HM_1h_95ci": "+6.82 [+5.64, +8.00]",
+    "S1_minus_H_HM_7_offsets": "+2.468 +3.616 +6.822 +8.335 +8.987 +8.540 +7.438",
+    "S1_minus_H_acc_all_7_offsets": "-15.057 -12.663 -7.859 -4.346 -1.983 -1.132 -0.644",
+    "newest_session_S2_minus_Hs_1h": -10.5
+   },
+   "mini_imagenet | CL2N | PCMLike": {
+    "G0_H_minus_S1_base_1h_pp": "+2.85 (SE 0.08)",
+    "removal_S2_pct": 97.3,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 16.11, to_younger 1 min)",
+    "S2_minus_Hs": "EQUIVALENT (r_max 0.43, to_younger 1 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 2.64, to_younger 1 h)",
+    "S2c_minus_Hc": "EQUIVALENT (r_max 0.50, to_younger 1 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.37 [-2.60, -2.14]",
+    "S1_minus_H_acc_all_1h_95ci": "-0.53 [-0.71, -0.35]",
+    "S1_minus_H_HM_1h_95ci": "+3.91 [+3.55, +4.27]",
+    "S1_minus_H_HM_7_offsets": "+2.851 +2.926 +3.910 +3.844 +3.852 +3.438 +2.900",
+    "S1_minus_H_acc_all_7_offsets": "-1.933 -1.178 -0.531 -0.037 +0.087 +0.183 +0.258",
+    "newest_session_S2_minus_Hs_1h": -1.26
+   },
+   "mini_imagenet | L2 | PCMLike": {
+    "G0_H_minus_S1_base_1h_pp": "+4.92 (SE 0.14)",
+    "removal_S2_pct": 97.6,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 32.37, to_younger 1 min)",
+    "S2_minus_Hs": "EQUIVALENT (r_max 0.78, to_younger 1 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 4.75, to_younger 1 h)",
+    "S2c_minus_Hc": "EQUIVALENT (r_max 0.74, to_younger 1 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.38 [-2.68, -2.08]",
+    "S1_minus_H_acc_all_1h_95ci": "-1.15 [-1.44, -0.86]",
+    "S1_minus_H_HM_1h_95ci": "+5.60 [+5.06, +6.14]",
+    "S1_minus_H_HM_7_offsets": "+2.547 +4.228 +5.601 +5.820 +5.585 +4.850 +4.085",
+    "S1_minus_H_acc_all_7_offsets": "-6.087 -2.927 -1.152 -0.105 +0.146 +0.257 +0.286",
+    "newest_session_S2_minus_Hs_1h": -2.1
+   },
+   "mini_imagenet | CL2N | Hermes": {
+    "G0_H_minus_S1_base_1h_pp": "+4.13 (SE 0.07)",
+    "removal_S2_pct": 96.4,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 18.88, to_younger 1 min)",
+    "S2_minus_Hs": "EQUIVALENT (r_max 0.68, acc_novel 1 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 3.33, to_younger 1 h)",
+    "S2c_minus_Hc": "EQUIVALENT (r_max 0.84, acc_novel 10 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.08 [-2.27, -1.89]",
+    "S1_minus_H_acc_all_1h_95ci": "-1.28 [-1.41, -1.15]",
+    "S1_minus_H_HM_1h_95ci": "+3.95 [+3.48, +4.42]",
+    "S1_minus_H_HM_7_offsets": "+3.215 +3.380 +3.951 +4.498 +4.824 +4.257 +3.875",
+    "S1_minus_H_acc_all_7_offsets": "-2.460 -1.918 -1.279 -0.314 +0.024 +0.169 +0.339",
+    "newest_session_S2_minus_Hs_1h": -1.84
+   },
+   "mini_imagenet | L2 | Hermes": {
+    "G0_H_minus_S1_base_1h_pp": "+7.90 (SE 0.21)",
+    "removal_S2_pct": 97.0,
+    "S1_minus_H": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 40.23, to_younger 1 min)",
+    "S2_minus_Hs": "NOT EQUIVALENT, OVER-CORRECTION (r_max 1.20, acc_novel 1 min)",
+    "S2n_minus_H2n": "NOT EQUIVALENT, RESIDUAL RECENCY (r_max 6.12, to_younger 1 h)",
+    "S2c_minus_Hc": "NOT EQUIVALENT, OVER-CORRECTION (r_max 1.22, acc_novel 1 min)",
+    "S3_minus_S2_novel_7days_95ci": "-2.19 [-2.40, -1.97]",
+    "S1_minus_H_acc_all_1h_95ci": "-2.94 [-3.25, -2.63]",
+    "S1_minus_H_HM_1h_95ci": "+5.66 [+5.20, +6.11]",
+    "S1_minus_H_HM_7_offsets": "+2.302 +3.676 +5.657 +6.893 +7.194 +6.316 +5.403",
+    "S1_minus_H_acc_all_7_offsets": "-8.587 -5.969 -2.940 -0.613 +0.130 +0.307 +0.376",
+    "newest_session_S2_minus_Hs_1h": -4.52
+   }
+  },
+  "software_plain_session8_pct": {
+   "cifar100 | CL2N": "base 67.70, novel 16.40, all 47.18, HM 26.40",
+   "cifar100 | L2": "base 67.72, novel 17.60, all 47.67, HM 27.94",
+   "mini_imagenet | CL2N": "base 67.82, novel 12.30, all 45.61, HM 20.82",
+   "mini_imagenet | L2": "base 67.73, novel 12.43, all 45.61, HM 21.00"
+  },
+  "e3_cifar100_part_O": {
+   "d0.5": "O2 MISMATCH-SENSITIVE; O3 HOLDS",
+   "d0.8": "O2 MISMATCH-SENSITIVE; O3 HOLDS",
+   "ref": "O1 NOT EQUIVALENT (OL2 worse); O3 HOLDS",
+   "d1.25": "O2 MISMATCH-SENSITIVE; O3 HOLDS",
+   "d2": "O2 MISMATCH-SENSITIVE; O3 HOLDS"
+  },
+  "observation": "with plain class vectors the bias LOWERS all-class accuracy and RAISES the harmonic mean at 1 h in all 8 settings (the gain goes to the newest session, whose novel accuracy is low); T4 asks whether TEEN changes this"
+ },
+ "predictions": {
+  "T0": "no prediction",
+  "T1": "PERSISTS in all 16 evaluations (4 settings x 2 datasets x 2 TEEN variants). Reason: the bias comes from the column-age dependence of the conductance gain, which TEEN does not touch; TEEN moves novel vectors towards similar base vectors, which narrows base-novel margins, so the effect is expected to stay or grow. Main risk: miniImageNet CL2N + PCMLike (plain +2.85 pp, the smallest effect; the teen_code mix there is half and half)",
+  "T2": "HOLDS in the primary and native settings of both datasets for both TEEN variants (8 evaluations; plain removal 97.1-97.6 %). No prediction for the Hermes settings (plain removal 89.8 % in CIFAR-100 CL2N + Hermes, 93.1 % in CIFAR-100 L2 + Hermes, 96.4-97.0 % on miniImageNet)",
+  "T3": "REVERSES in all 16 evaluations (plain: all 8 settings reverse, -2.02 to -2.38 pp)",
+  "T4": "no prediction (plain: acc_all LOWERS and HM RAISES in all 8 settings)",
+  "W1": "RESIDUAL RECENCY in all 8 settings (plain S2n - H2n: RESIDUAL RECENCY in all 8)",
+  "C1": "no prediction (plain S2c - Hc: OVER-CORRECTION in the 4 CIFAR-100 settings and in miniImageNet L2 + Hermes, EQUIVALENT in the other 3)",
+  "O1": "no prediction (CIFAR-100: NOT EQUIVALENT, OL2 worse)",
+  "O2": "MISMATCH-SENSITIVE at all four mismatched points (CIFAR-100: all four); least certain at d0.8 and d1.25 because the miniImageNet bias is smaller",
+  "O3": "HOLDS at all five points (CIFAR-100: all five)"
+ },
+ "validity": {
+  "invalid_input": "the E1.1 manifest is missing, does not match the features or reports a failed check -> no verdict (INVALID-INPUT)",
+  "config_consistency": "e1_config.json, e2_config.json and e3_config.json must have the SHA-256 in depends_on, and the keys in common.must_equal_e2_config / common.must_equal_e3_config must equal those files -> otherwise stop",
+  "engine_identity": "at the start of every run, on a small synthetic task: simulate_last32 equals e3_sim.simulate_last bit for bit for the E3 policies, and equals e2_sim.simulate for S2n and H2n; with one drift exponent, no read noise, no programming noise and class vectors of equal L1 norm, CNd = S2c, HCNd = Hc, WAd = S2n and HWAd = H2n in their predictions -> otherwise INVALID",
+  "e2_regression": "every plain-class-vector run of part T and the part O run at ref must reproduce the E2 result file of its setting for the policies E2 simulated (S0, S1, S2n, S2, S2c, S3, H, H2n, Hs, Hc, F) at every metric and offset after the last write: EXACT expected, WITHIN TOLERANCE if the largest difference of the means or SEs is <= 0.05 pp; FAILED or SKIPPED (no E2 file) -> INVALID",
+  "teen_checks": "base class vectors bit-identical to plain; every calibrated (novel) vector of unit norm (|deviation| <= 1e-12); the softmax weights of every novel class sum to 1 (<= 1e-12) -> otherwise INVALID",
+  "identities": "S0/S1 prediction mismatches 0 in every run; W0; part O: OL2 and OL2t identical at ref -> otherwise INVALID",
+  "code_provenance": "the SHA-256 of every code file used (pcm_model.py, fscil_sim.py, e1_2_g0_simulation.py, e2_sim.py, e2_rules.py, e3_sim.py, e3_rules.py, e3_simulation.py and the four e32 files) is printed and stored in the decision file; the LF-normalized SHA-256 must equal depends_on.code_sha256_lf, otherwise the run stops",
+  "outputs_of_invalid_runs": "an INVALID or INVALID-INPUT run and a code test (--parts) print and store no rule outcome: in the text and in the json every outcome label, every list or count of failing tests and every failing direction is replaced by \"withheld\" (means, SEs and CIs remain for diagnosis); code tests write *_subset files and never overwrite the decision files of a full run",
+  "combination": "the statements for both benchmarks combine this run with results/E32_decision_<other dataset>.json only if that file is valid and was made with the same configuration and the same code (LF-normalized SHA-256); part O statements for both benchmarks use results/E3_decision_cifar100.json only if it is valid and belongs to the frozen e3_config.json",
+  "clipping": "clip counts are reported for every run; clipping is part of the E1 mapping and does not invalidate a run",
+  "tolerances": {
+   "e2_regression_pp": 0.05,
+   "unit_norm": 1e-12,
+   "softmax_sum": 1e-12,
+   "static_identity": 1e-09
+  }
+ },
+ "not_included": {
+  "teen_backbone": "TEEN's own backbone and base training; only its training-free calibration is applied, to the CEC features",
+  "other_fscil_methods": "methods that train the backbone or extra modules (e.g. CEC fine-tuning, LIMIT, FACT) change the features, not the class-vector stage that meets the memory; not tested",
+  "wa_measured_at_write": "WA factors measured on the array once at each write and then held: this is a write-time calibration, more static than S3 (which already reverses in E2 and E3); not tested",
+  "part_S_on_miniImageNet": "the interval and classes-per-session points of E3 part S are not run on miniImageNet",
+  "temperature": "not modelled (as E3)",
+  "rewriting": "E5"
+ },
+ "claims_allowed": {
+  "T": "the unqualified sentence 'the drift-age bias persists when the class vectors are TEEN-calibrated before programming, on both benchmarks' only if T1 PERSISTS for teen_code in BOTH the primary (CL2N) and the native (L2) setting of both datasets. If it holds only in the primary settings, the sentence must say 'with TEEN's calibration rule applied to our mean-centred (CL2N) class vectors'; if only in the native settings, 'in TEEN's own (uncentred cosine) geometry'. The outcomes of the primary and native settings of both datasets are always reported next to the sentence, whether they agree or not. 'In all tested settings and both TEEN variants' only if all 16 evaluations PERSIST; otherwise the exceptions are named. The same pattern for T2 ('session-wise recalibration still removes >= 90 % of the bias'; the sentence quotes r_max(S2 - Hs) and its Q1-form verdict, because the removal is a ratio of maxima) and T3 ('calibrating only at programming events still reverses the bias'). Every TEEN statement is accompanied by the software change T0 and the smallest cosine between calibrated and plain class vectors of the setting (with the CIFAR-100 script value the novel vectors move little). TEEN is described as \"TEEN's training-free prototype calibration with the official hyperparameters, applied to the class vectors of our frozen CEC backbones (mean-centred in the primary setting)\". A teen_paper result may be added as 'also with the paper's Eq. 7 and hyperparameters' only for a rule whose teen_paper outcome equals the teen_code outcome in the same settings. T4: the headline is the primary setting with teen_code (e.g. 'with TEEN-calibrated class vectors the bias lowers all-class accuracy by x and raises the harmonic mean by y one hour after the latest session, over device seeds'); a general T4 statement needs the same category in all 8 teen_code settings; T4 is a statement about 1 h (the signs can differ at other offsets, which are reported). If the largest relative norm loss by clipping of a setting exceeds 1 %, its TEEN - plain comparisons are reported with that caveat",
+  "W": "'weight aligning re-applied at every evaluation leaves a residual recency bias, like the newest-versus-older recalibration' only if W1 is RESIDUAL RECENCY in the primary setting of both datasets ('in all settings' only if in all 8); the directions of the failing tests are reported with it, and if over-correction directions occur as well the sentence says so; 'static weight aligning and cosine normalization are the identity on unit-norm class vectors, i.e. no compensation' (W0); C1 is reported with its category and failing directions; no statement about WA or cosine normalization beyond the tested adaptations",
+  "O": "the statements of parts.O.statements_allowed for miniImageNet; 'on both benchmarks' for a statement only if it holds in E3 (CIFAR-100) and here"
+ },
+ "not_allowed": [
+  "changing this file or the pinned code after E3.2 has produced any number on real features",
+  "running E3.2 on real features before this configuration is confirmed by KID",
+  "changing the TEEN hyperparameters, the settings, the policies, the rules or the thresholds after seeing results; tuning TEEN on test data",
+  "rerunning with other seeds or a modified pipeline to obtain a different verdict (a rerun after a documented fix of an INVALID or INVALID-INPUT outcome is allowed and needs a new version of this file)",
+  "letting a secondary setting (Hermes) or the secondary TEEN variant (teen_paper) overturn a statement of the primary ones",
+  "writing that the drift-age bias lowers FSCIL performance without naming the metric and the time (plain vectors at 1 h: all-class accuracy falls and the harmonic mean rises in all 8 settings; at other offsets the signs can differ)",
+  "presenting the rise of the harmonic mean as a benefit of drift (it is an uncontrolled, time-dependent reallocation towards the newest session)",
+  "presenting the TEEN arm as a reproduction of TEEN's published accuracies",
+  "combining decision files made with different configurations or code into one statement",
+  "general statements about weight aligning or cosine normalization beyond the dynamic adaptations tested here"
+ ]
+}

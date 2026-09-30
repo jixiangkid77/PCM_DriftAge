@@ -1,0 +1,1147 @@
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+E42_STEP floorplan
+[WARNING IFP-0028] Core area lower left (5.000, 5.000) snapped to (5.060, 5.440).
+[INFO IFP-0001] Added 129 rows of 765 site unithd.
+E42_STEP tracks
+E42_STEP tap cells
+[INFO TAP-0005] Inserted 1637 tapcells.
+E42_STEP placement without I/O
+[INFO GPL-0005] Execute conjugate gradient initial placement.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.060  5.440 ) ( 356.960 356.320 ) um
+[INFO GPL-0006] Number of instances:              7232
+[INFO GPL-0007] Movable instances:                5595
+[INFO GPL-0008] Fixed instances:                  1637
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   5669
+[INFO GPL-0011] Number of pins:                  20526
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 362.165 362.165 ) um
+[INFO GPL-0013] Core BBox: (  5.060  5.440 ) ( 356.960 356.320 ) um
+[INFO GPL-0016] Core area:                  123474.672 um^2
+[INFO GPL-0017] Fixed instances area:         2048.214 um^2
+[INFO GPL-0018] Movable instances area:      49608.829 um^2
+[INFO GPL-0019] Utilization:                    40.855 %
+[INFO GPL-0020] Standard cells area:         49608.829 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00002409 HPWL: 43162740
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00002715 HPWL: 46308380
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00002575 HPWL: 46382763
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00002644 HPWL: 46592238
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00002468 HPWL: 46550765
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00002634 HPWL: 46679884
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00002576 HPWL: 46616597
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00002523 HPWL: 46721290
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00002413 HPWL: 46655459
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00002662 HPWL: 46739938
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00002353 HPWL: 46664015
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00010718 HPWL: 46754942
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00002474 HPWL: 46679088
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00002592 HPWL: 46757878
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00002545 HPWL: 46681927
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00002416 HPWL: 46769089
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00002696 HPWL: 46693705
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00008014 HPWL: 46769969
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00002487 HPWL: 46697291
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00002558 HPWL: 46778743
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:      8.867 um^2
+[INFO GPL-0025] Ideal bin area:                 14.778 um^2
+[INFO GPL-0026] Ideal bin count:                  8355
+[INFO GPL-0027] Total bin area:             123474.672 um^2
+[INFO GPL-0028] Bin count (X, Y):          64 ,     64
+[INFO GPL-0029] Bin size (W * H):       5.498 *  5.482 um
+[INFO GPL-0030] Number of bins:                   4096
+[INFO GPL-0007] Execute nesterov global placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9962 |  1.441780e+04 |   +0.00% |  1.04e-15 |      
+       10 |   0.9965 |  1.072257e+04 |  -25.63% |  1.70e-15 |      
+       20 |   0.9965 |  1.071495e+04 |   -0.07% |  2.77e-15 |      
+       30 |   0.9966 |  1.071363e+04 |   -0.01% |  4.51e-15 |      
+       40 |   0.9966 |  1.071279e+04 |   -0.01% |  7.35e-15 |      
+       50 |   0.9966 |  1.071292e+04 |   +0.00% |  1.20e-14 |      
+       60 |   0.9966 |  1.071317e+04 |   +0.00% |  1.95e-14 |      
+       70 |   0.9966 |  1.071451e+04 |   +0.01% |  3.17e-14 |      
+       80 |   0.9965 |  1.071811e+04 |   +0.03% |  5.17e-14 |      
+       90 |   0.9964 |  1.072726e+04 |   +0.09% |  8.42e-14 |      
+      100 |   0.9961 |  1.075112e+04 |   +0.22% |  1.37e-13 |      
+      110 |   0.9961 |  1.080784e+04 |   +0.53% |  2.23e-13 |      
+      120 |   0.9959 |  1.094618e+04 |   +1.28% |  3.64e-13 |      
+      130 |   0.9944 |  1.128145e+04 |   +3.06% |  5.93e-13 |      
+      140 |   0.9933 |  1.199605e+04 |   +6.33% |  9.66e-13 |      
+      150 |   0.9913 |  1.327914e+04 |  +10.70% |  1.57e-12 |      
+      160 |   0.9855 |  1.550418e+04 |  +16.76% |  2.56e-12 |      
+      170 |   0.9785 |  1.966040e+04 |  +26.81% |  4.17e-12 |      
+      180 |   0.9611 |  2.503157e+04 |  +27.32% |  6.79e-12 |      
+      190 |   0.9447 |  2.985253e+04 |  +19.26% |  1.11e-11 |      
+      200 |   0.9342 |  3.403071e+04 |  +14.00% |  1.80e-11 |      
+      210 |   0.9152 |  3.970859e+04 |  +16.68% |  2.93e-11 |      
+      220 |   0.8880 |  4.643849e+04 |  +16.95% |  4.77e-11 |      
+      230 |   0.8597 |  5.320788e+04 |  +14.58% |  7.76e-11 |      
+      240 |   0.8303 |  6.054275e+04 |  +13.79% |  1.26e-10 |      
+      250 |   0.7975 |  6.683997e+04 |  +10.40% |  2.06e-10 |      
+      260 |   0.7611 |  7.360213e+04 |  +10.12% |  3.35e-10 |      
+      270 |   0.7200 |  8.007542e+04 |   +8.79% |  5.45e-10 |      
+      280 |   0.6779 |  8.679086e+04 |   +8.39% |  8.87e-10 |      
+      290 |   0.6354 |  9.227061e+04 |   +6.31% |  1.44e-09 |      
+      300 |   0.5877 |  9.709524e+04 |   +5.23% |  2.35e-09 |      
+      310 |   0.5361 |  1.013811e+05 |   +4.41% |  3.83e-09 |      
+      320 |   0.4806 |  1.051153e+05 |   +3.68% |  6.23e-09 |      
+      330 |   0.4274 |  1.079048e+05 |   +2.65% |  1.01e-08 |      
+      340 |   0.3718 |  1.098838e+05 |   +1.83% |  1.65e-08 |      
+      350 |   0.3249 |  1.111542e+05 |   +1.16% |  2.58e-08 |      
+      360 |   0.2920 |  1.116397e+05 |   +0.44% |  3.81e-08 |      
+      370 |   0.2567 |  1.130843e+05 |   +1.29% |  5.61e-08 |      
+      380 |   0.2268 |  1.140358e+05 |   +0.84% |  8.26e-08 |      
+      390 |   0.2000 |  1.150069e+05 |   +0.85% |  1.22e-07 |      
+      400 |   0.1747 |  1.157706e+05 |   +0.66% |  1.79e-07 |      
+      410 |   0.1462 |  1.162620e+05 |   +0.42% |  2.64e-07 |      
+      420 |   0.1247 |  1.167077e+05 |   +0.38% |  3.89e-07 |      
+      430 |   0.1048 |  1.171303e+05 |   +0.36% |  5.73e-07 |      
+      433 |   0.0993 |  1.172598e+05 |          |  6.69e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 433
+[INFO GPL-1002] Placed Cell Area            49608.8288
+[INFO GPL-1003] Available Free Area         121426.4576
+[INFO GPL-1004] Minimum Feasible Density        0.4100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4539
+[INFO GPL-1008]     - For 80% usage of free space: 0.5107
+[INFO GPL-1009]     - For 50% usage of free space: 0.8171
+[INFO GPL-1014] Final placement area: 49608.83 (+0.00%)
+E42_STEP I/O pins
+[INFO PPL-0001] Number of available slots 1308
+[INFO PPL-0002] Number of I/O             109
+[INFO PPL-0003] Number of I/O w/sink      109
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 12756.00 um.
+E42_STEP global placement (timing- and routability-driven)
+[INFO GPL-0005] Execute conjugate gradient initial placement.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.060  5.440 ) ( 356.960 356.320 ) um
+[INFO GPL-0006] Number of instances:              7232
+[INFO GPL-0007] Movable instances:                5595
+[INFO GPL-0008] Fixed instances:                  1637
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   5669
+[INFO GPL-0011] Number of pins:                  20635
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 362.165 362.165 ) um
+[INFO GPL-0013] Core BBox: (  5.060  5.440 ) ( 356.960 356.320 ) um
+[INFO GPL-0016] Core area:                  123474.672 um^2
+[INFO GPL-0017] Fixed instances area:         2048.214 um^2
+[INFO GPL-0018] Movable instances area:      49608.829 um^2
+[INFO GPL-0019] Utilization:                    40.855 %
+[INFO GPL-0020] Standard cells area:         49608.829 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00018759 HPWL: 163940205
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000346 HPWL: 69374515
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000101 HPWL: 67938381
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000513 HPWL: 67898506
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000132 HPWL: 67767156
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:      8.867 um^2
+[INFO GPL-0025] Ideal bin area:                 14.778 um^2
+[INFO GPL-0026] Ideal bin count:                  8355
+[INFO GPL-0027] Total bin area:             123474.672 um^2
+[INFO GPL-0028] Bin count (X, Y):          64 ,     64
+[INFO GPL-0029] Bin size (W * H):       5.498 *  5.482 um
+[INFO GPL-0030] Number of bins:                   4096
+[INFO GPL-0007] Execute nesterov global placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9753 |  3.762549e+04 |   +0.00% |  1.46e-15 |      
+       10 |   0.9147 |  5.186431e+04 |  +37.84% |  2.38e-15 |      
+       20 |   0.8939 |  5.425567e+04 |   +4.61% |  3.88e-15 |      
+       30 |   0.8860 |  5.506963e+04 |   +1.50% |  6.31e-15 |      
+       40 |   0.8818 |  5.614886e+04 |   +1.96% |  1.03e-14 |      
+       50 |   0.8803 |  5.693729e+04 |   +1.40% |  1.67e-14 |      
+       60 |   0.8803 |  5.725554e+04 |   +0.56% |  2.73e-14 |      
+       70 |   0.8808 |  5.723081e+04 |   -0.04% |  4.44e-14 |      
+       80 |   0.8809 |  5.691794e+04 |   -0.55% |  7.24e-14 |      
+       90 |   0.8828 |  5.647857e+04 |   -0.77% |  1.18e-13 |      
+      100 |   0.8827 |  5.613723e+04 |   -0.60% |  1.92e-13 |      
+      110 |   0.8835 |  5.603278e+04 |   -0.19% |  3.13e-13 |      
+      120 |   0.8841 |  5.613207e+04 |   +0.18% |  5.09e-13 |      
+      130 |   0.8836 |  5.635736e+04 |   +0.40% |  8.30e-13 |      
+      140 |   0.8820 |  5.669071e+04 |   +0.59% |  1.35e-12 |      
+      150 |   0.8802 |  5.717746e+04 |   +0.86% |  2.20e-12 |      
+      160 |   0.8780 |  5.789036e+04 |   +1.25% |  3.59e-12 |      
+      170 |   0.8741 |  5.892326e+04 |   +1.78% |  5.84e-12 |      
+      180 |   0.8680 |  6.042996e+04 |   +2.56% |  9.51e-12 |      
+      190 |   0.8599 |  6.271827e+04 |   +3.79% |  1.55e-11 |      
+      200 |   0.8486 |  6.584865e+04 |   +4.99% |  2.52e-11 |      
+      210 |   0.8348 |  6.958943e+04 |   +5.68% |  4.11e-11 |      
+      220 |   0.8163 |  7.362205e+04 |   +5.79% |  6.69e-11 |      
+      230 |   0.7944 |  7.851280e+04 |   +6.64% |  1.09e-10 |      
+      240 |   0.7668 |  8.400721e+04 |   +7.00% |  1.77e-10 |      
+      250 |   0.7380 |  8.867836e+04 |   +5.56% |  2.89e-10 |      
+      260 |   0.7065 |  9.393138e+04 |   +5.92% |  4.70e-10 |      
+      270 |   0.6709 |  9.753229e+04 |   +3.83% |  7.65e-10 |      
+      280 |   0.6322 |  1.022580e+05 |   +4.85% |  1.25e-09 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 288
+      290 |   0.5889 |  1.064574e+05 |   +4.11% |  2.03e-09 |      
+      300 |   0.5405 |  1.098762e+05 |   +3.21% |  3.30e-09 |      
+      310 |   0.4883 |  1.124674e+05 |   +2.36% |  5.38e-09 |      
+      320 |   0.4343 |  1.145246e+05 |   +1.83% |  8.75e-09 |      
+      330 |   0.3818 |  1.162776e+05 |   +1.53% |  1.43e-08 |      
+      340 |   0.3334 |  1.177320e+05 |   +1.25% |  2.28e-08 |      
+      350 |   0.2978 |  1.188629e+05 |   +0.96% |  3.35e-08 |      
+[INFO GPL-0040] Routability iteration: 1
+[INFO GPL-0041] Total routing overflow: 3.6234
+[INFO GPL-0042] Number of overflowed tiles: 8 (0.30%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.2323
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0639
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9680
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.8776
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1481
+[INFO GPL-0048] Routing congestion (1.1481) lower than previous minimum (1e+30). Updating minimum.
+[INFO GPL-0051] Inflated area:                3555.206 um^2 (+7.17%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 2818, After: 2387 (-15.29%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 23247.051, After: 19685.684 (-15.32%)
+[INFO GPL-0078] Removed fillers count: 431, area removed: 3554.474 um^2. Remaining area to be compensated by modifying density: 0.731 um^2
+[INFO GPL-0058] White space area:           121426.458 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:      72855.880 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:           19685.684 um^2 (-15.32%)
+[INFO GPL-0061] Total non-inflated area:     72849.719 um^2 (-0.01%)
+[INFO GPL-0062] Total inflated area:         76404.925 um^2 (-0.01%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      360 |   0.5656 |  1.153725e+05 |   -2.94% |  2.73e-09 |      
+      370 |   0.5262 |  1.177393e+05 |   +2.05% |  4.03e-09 |      
+      380 |   0.4840 |  1.182769e+05 |   +0.46% |  5.93e-09 |      
+      390 |   0.4414 |  1.202827e+05 |   +1.70% |  8.74e-09 |      
+      400 |   0.3961 |  1.214078e+05 |   +0.94% |  1.29e-08 |      
+      410 |   0.3511 |  1.229101e+05 |   +1.24% |  1.90e-08 |      
+      420 |   0.3131 |  1.245152e+05 |   +1.31% |  2.79e-08 |      
+[INFO GPL-0040] Routability iteration: 2
+[INFO GPL-0041] Total routing overflow: 0.0000
+[INFO GPL-0042] Number of overflowed tiles: 0 (0.00%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 0.9162
+[INFO GPL-0044] Average top 1.0% routing congestion: 0.8917
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.8643
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.8193
+[INFO GPL-0047] Routability iteration weighted routing congestion: 0.9040
+[INFO GPL-0050] Weighted routing congestion is lower than target routing congestion(1.0100), end routability optimization.
+[INFO GPL-0090] Routability finished. Target routing congestion achieved succesfully.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      430 |   0.2738 |  1.257205e+05 |   +0.97% |  4.11e-08 |      
+      440 |   0.2439 |  1.267543e+05 |   +0.82% |  6.06e-08 |      
+      450 |   0.2107 |  1.275928e+05 |   +0.66% |  8.92e-08 |      
+      460 |   0.1848 |  1.282957e+05 |   +0.55% |  1.31e-07 |      
+      470 |   0.1597 |  1.288529e+05 |   +0.43% |  1.94e-07 |      
+      480 |   0.1379 |  1.293012e+05 |   +0.35% |  2.85e-07 |      
+      490 |   0.1153 |  1.296849e+05 |   +0.30% |  4.20e-07 |      
+      499 |   0.0997 |  1.300092e+05 |          |  6.19e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 499
+[INFO GPL-1003] Routability mode iteration count: 134
+[INFO GPL-1005] Routability final weighted congestion: 0.8434
+[INFO GPL-1002] Placed Cell Area            53164.0345
+[INFO GPL-1003] Available Free Area         121426.4576
+[INFO GPL-1004] Minimum Feasible Density        0.4100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4865
+[INFO GPL-1008]     - For 80% usage of free space: 0.5473
+[INFO GPL-1009]     - For 50% usage of free space: 0.8757
+[INFO GPL-1011] Original area (um^2): 49608.83
+[INFO GPL-1012] Total routability artificial inflation: 3555.21 (+7.17%)
+[INFO GPL-1013] Total timing-driven delta area: 0.00 (+0.00%)
+[INFO GPL-1014] Final placement area: 53164.03 (+7.17%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      5669
+    final |     +0.4% |       0 |       7 |             1 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1 slew violations.
+[INFO RSZ-0038] Inserted 7 buffers in 1 nets.
+E42_STEP detailed placement
+E42_STEP clock tree synthesis
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 947 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 2 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 947.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 20 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 144.
+[INFO CTS-0024]  Normalized sink region: [(2.71691, 1.01492), (25.4016, 25.3333)].
+[INFO CTS-0025]     Width:  22.6847.
+[INFO CTS-0026]     Height: 24.3184.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 72
+    Sub-region size: 22.6847 X 12.1592
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 36
+    Sub-region size: 11.3424 X 12.1592
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 18
+    Sub-region size: 11.3424 X 6.0796
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 9
+    Sub-region size: 5.6712 X 6.0796
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 144.
+[INFO CTS-0018]     Created 161 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 161 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 4:1, 5:12, 6:50, 7:72, 8:13, 9:7, 10:1, 11:2, 12:2..
+[INFO CTS-0017]     Max level of the clock tree: 4.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1046
+[INFO CTS-0100]  Leaf buffers 144
+[INFO CTS-0101]  Average sink wire length 531.95 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Leaf load cells 99
+[INFO RSZ-0058] Using max wire length 1912um.
+E42_STEP detailed placement after clock tree
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 53 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 53 out of 53 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   TNS      |  Viol  | Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpt
+--------------------------------------------------------------------------------------------------------------
+        0 |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -3.262 |     -151.3 |     53 | _9680_/D
+    final |       2 |      59 |        0 |      0 |     0 |    +0.1% |    0.022 |        0.0 |      0 | _9689_/D
+--------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 2 buffers.
+[INFO RSZ-0051] Resized 59 instances: 59 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0046] Found 970 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -1.056 | -432.711 | _9030_/RESET_B
+    final |       2 |      98 |            0 |    +1.9% |   0.021 |   0.000 | _9088_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 98 hold buffers.
+E42_STEP detailed placement after repair
+E42_STEP global routing
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 50%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 13923
+[INFO GRT-0019] Found 162 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 148
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal      54600         17592          67.78%
+met2       Vertical        40924         18768          54.14%
+met3       Horizontal      27300         13362          51.05%
+met4       Vertical        16484          8058          51.12%
+met5       Horizontal       5460          2652          51.43%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 38280
+[INFO GRT-0198] Via related Steiner nodes: 1049
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 50651
+[INFO GRT-0112] Final usage 3D: 181098
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1             17592          8518           48.42%             0 /  0 /  0
+met2             18768         10777           57.42%             0 /  0 /  0
+met3             13362          5851           43.79%             0 /  0 /  0
+met4              8058          3283           40.74%             0 /  0 /  0
+met5              2652           716           27.00%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            60432         29145           48.23%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 313322 um
+[INFO GRT-0014] Routed nets: 5933
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      6032
+    final |     +0.0% |       5 |       0 |             5 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 5 slew violations.
+[INFO RSZ-0039] Resized 5 instances.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 67 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 67 out of 67 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   TNS      |  Viol  | Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpt
+--------------------------------------------------------------------------------------------------------------
+        0 |       2 |      59 |        0 |      0 |     0 |    +0.0% |   -1.295 |      -54.6 |     67 | _9685_/D
+    final |       3 |     123 |        1 |      0 |     2 |    +0.3% |    0.024 |        0.0 |      0 | _9839_/D
+--------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 3 buffers.
+[INFO RSZ-0040] Inserted 1 buffers.
+[INFO RSZ-0051] Resized 123 instances: 123 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 2 instances.
+[INFO RSZ-0033] No hold violations found.
+E42_STEP detailed placement after routing repair
+E42_STEP global routing after repair
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 50%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 13938
+[INFO GRT-0019] Found 162 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 148
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal      54600         17585          67.79%
+met2       Vertical        40924         18768          54.14%
+met3       Horizontal      27300         13362          51.05%
+met4       Vertical        16484          8058          51.12%
+met5       Horizontal       5460          2652          51.43%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 38424
+[INFO GRT-0198] Via related Steiner nodes: 1035
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 50697
+[INFO GRT-0112] Final usage 3D: 181107
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1             17585          8475           48.19%             0 /  0 /  0
+met2             18768         10819           57.65%             0 /  0 /  0
+met3             13362          5785           43.29%             0 /  0 /  0
+met4              8058          3243           40.25%             0 /  0 /  0
+met5              2652           694           26.17%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            60425         29016           48.02%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 312038 um
+[INFO GRT-0014] Routed nets: 5933
+E42_STEP detailed routing
+[INFO ORD-0030] Using 2 thread(s).
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     441
+Number of vias:       25
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+[WARNING DRT-0120] Large net net1 has 133 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net2 has 144 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net3 has 148 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net4 has 145 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net5 has 121 pins which may impact routing performance. Consider optimization.
+[WARNING DRT-0120] Large net net7 has 134 pins which may impact routing performance. Consider optimization.
+
+Design:                   swr_unit
+Die area:                 ( 0 0 ) ( 362165 362165 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     7595
+Number of terminals:      109
+Number of snets:          0
+Number of nets:           5933
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 180.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 174260.
+[INFO DRT-0033] mcon shape region query size = 98833.
+[INFO DRT-0033] met1 shape region query size = 29041.
+[INFO DRT-0033] via shape region query size = 0.
+[INFO DRT-0033] met2 shape region query size = 53.
+[INFO DRT-0033] via2 shape region query size = 0.
+[INFO DRT-0033] met3 shape region query size = 56.
+[INFO DRT-0033] via3 shape region query size = 0.
+[INFO DRT-0033] met4 shape region query size = 0.
+[INFO DRT-0033] via4 shape region query size = 0.
+[INFO DRT-0033] met5 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0078]   Complete 1453 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 180 unique inst patterns.
+[INFO DRT-0084]   Complete 3614 groups.
+#scanned instances     = 7595
+#unique  instances     = 180
+#stdCellGenAp          = 6154
+#stdCellValidPlanarAp  = 71
+#stdCellValidViaAp     = 4472
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 21153
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:02:56, elapsed time = 00:01:31, memory = 345.78 (MB), peak = 345.60 (MB)
+
+[INFO DRT-0157] Number of guides:     53636
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 52 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 52 STEP 6900 ;
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 16422.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 14569.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 8559.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 2648.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 998.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 117.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 362.12 (MB), peak = 361.98 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0185] Post process initialize RPin region query.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 25979 vertical wires in 2 frboxes and 17334 horizontal wires in 2 frboxes.
+[INFO DRT-0186] Done with 2556 vertical wires in 2 frboxes and 4372 horizontal wires in 2 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:03, elapsed time = 00:00:02, memory = 414.48 (MB), peak = 414.23 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 414.48 (MB), peak = 414.23 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:02, memory = 492.52 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:18, memory = 568.89 (MB).
+    Completing 30% with 475 violations.
+    elapsed time = 00:00:24, memory = 637.58 (MB).
+    Completing 40% with 475 violations.
+    elapsed time = 00:00:39, memory = 612.35 (MB).
+    Completing 50% with 475 violations.
+    elapsed time = 00:00:52, memory = 621.69 (MB).
+    Completing 60% with 900 violations.
+    elapsed time = 00:01:09, memory = 687.86 (MB).
+    Completing 70% with 900 violations.
+    elapsed time = 00:01:18, memory = 713.16 (MB).
+    Completing 80% with 1524 violations.
+    elapsed time = 00:01:40, memory = 666.41 (MB).
+    Completing 90% with 1524 violations.
+    elapsed time = 00:01:47, memory = 666.41 (MB).
+    Completing 100% with 2047 violations.
+    elapsed time = 00:02:00, memory = 666.41 (MB).
+[INFO DRT-0199]   Number of violations = 2916.
+Viol/Layer         li1   mcon   met1    via   met2   met3   met4
+Cut Spacing          0      5      0      0      0      0      0
+Metal Spacing        7      0    549      0    213     11     10
+Min Hole             0      0      7      0      0      0      0
+Recheck             47      0    538      0    228     30     26
+Short               11     12   1135     22     55      8      2
+[INFO DRT-0267] cpu time = 00:03:40, elapsed time = 00:02:00, memory = 792.57 (MB), peak = 792.34 (MB)
+Total wire length = 205382 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 66555 um.
+Total wire length on LAYER met2 = 77514 um.
+Total wire length on LAYER met3 = 37919 um.
+Total wire length on LAYER met4 = 19425 um.
+Total wire length on LAYER met5 = 3966 um.
+Total number of vias = 46524.
+Up-via summary (total 46524):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    20473
+           met1    21120
+           met2     3434
+           met3     1339
+           met4      158
+------------------------
+               46524
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 2916 violations.
+    elapsed time = 00:00:00, memory = 792.57 (MB).
+    Completing 20% with 2916 violations.
+    elapsed time = 00:00:19, memory = 831.20 (MB).
+    Completing 30% with 2475 violations.
+    elapsed time = 00:00:25, memory = 835.11 (MB).
+    Completing 40% with 2475 violations.
+    elapsed time = 00:00:37, memory = 842.90 (MB).
+    Completing 50% with 2475 violations.
+    elapsed time = 00:00:50, memory = 795.43 (MB).
+    Completing 60% with 2057 violations.
+    elapsed time = 00:00:58, memory = 839.27 (MB).
+    Completing 70% with 2057 violations.
+    elapsed time = 00:01:09, memory = 795.43 (MB).
+    Completing 80% with 1572 violations.
+    elapsed time = 00:01:23, memory = 838.32 (MB).
+    Completing 90% with 1572 violations.
+    elapsed time = 00:01:34, memory = 795.43 (MB).
+    Completing 100% with 1001 violations.
+    elapsed time = 00:01:42, memory = 795.43 (MB).
+[INFO DRT-0199]   Number of violations = 1001.
+Viol/Layer        mcon   met1    via   met2   met3   met4
+Cut Spacing          3      0      0      0      0      0
+Metal Spacing        0    268      0     30      1      4
+Short                0    673      1     21      0      0
+[INFO DRT-0267] cpu time = 00:03:14, elapsed time = 00:01:42, memory = 795.43 (MB), peak = 849.35 (MB)
+Total wire length = 203628 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 66053 um.
+Total wire length on LAYER met2 = 77361 um.
+Total wire length on LAYER met3 = 37593 um.
+Total wire length on LAYER met4 = 18935 um.
+Total wire length on LAYER met5 = 3684 um.
+Total number of vias = 45854.
+Up-via summary (total 45854):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    20446
+           met1    20723
+           met2     3356
+           met3     1204
+           met4      125
+------------------------
+               45854
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 1001 violations.
+    elapsed time = 00:00:02, memory = 795.43 (MB).
+    Completing 20% with 1001 violations.
+    elapsed time = 00:00:17, memory = 795.43 (MB).
+    Completing 30% with 1001 violations.
+    elapsed time = 00:00:28, memory = 795.43 (MB).
+    Completing 40% with 972 violations.
+    elapsed time = 00:00:37, memory = 795.43 (MB).
+    Completing 50% with 972 violations.
+    elapsed time = 00:00:48, memory = 837.88 (MB).
+    Completing 60% with 894 violations.
+    elapsed time = 00:00:57, memory = 836.14 (MB).
+    Completing 70% with 894 violations.
+    elapsed time = 00:01:11, memory = 795.43 (MB).
+    Completing 80% with 894 violations.
+    elapsed time = 00:01:21, memory = 795.43 (MB).
+    Completing 90% with 849 violations.
+    elapsed time = 00:01:31, memory = 795.43 (MB).
+    Completing 100% with 808 violations.
+    elapsed time = 00:01:48, memory = 795.43 (MB).
+[INFO DRT-0199]   Number of violations = 808.
+Viol/Layer        mcon   met1   met2   met4
+Cut Spacing          2      0      0      0
+Metal Spacing        0    232      7      1
+Short                0    554     11      1
+[INFO DRT-0267] cpu time = 00:03:17, elapsed time = 00:01:49, memory = 795.43 (MB), peak = 852.47 (MB)
+Total wire length = 202663 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 65509 um.
+Total wire length on LAYER met2 = 77576 um.
+Total wire length on LAYER met3 = 37415 um.
+Total wire length on LAYER met4 = 18747 um.
+Total wire length on LAYER met5 = 3415 um.
+Total number of vias = 45629.
+Up-via summary (total 45629):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    20457
+           met1    20572
+           met2     3326
+           met3     1164
+           met4      110
+------------------------
+               45629
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 808 violations.
+    elapsed time = 00:00:01, memory = 795.43 (MB).
+    Completing 20% with 808 violations.
+    elapsed time = 00:00:09, memory = 795.43 (MB).
+    Completing 30% with 677 violations.
+    elapsed time = 00:00:15, memory = 833.85 (MB).
+    Completing 40% with 677 violations.
+    elapsed time = 00:00:20, memory = 835.74 (MB).
+    Completing 50% with 677 violations.
+    elapsed time = 00:00:26, memory = 795.43 (MB).
+    Completing 60% with 492 violations.
+    elapsed time = 00:00:40, memory = 844.24 (MB).
+    Completing 70% with 492 violations.
+    elapsed time = 00:00:42, memory = 837.92 (MB).
+    Completing 80% with 365 violations.
+    elapsed time = 00:00:49, memory = 795.43 (MB).
+    Completing 90% with 365 violations.
+    elapsed time = 00:00:52, memory = 795.43 (MB).
+    Completing 100% with 150 violations.
+    elapsed time = 00:01:00, memory = 822.03 (MB).
+[INFO DRT-0199]   Number of violations = 150.
+Viol/Layer        mcon   met1   met2
+Cut Spacing          1      0      0
+Metal Spacing        0     55      7
+Short                0     85      2
+[INFO DRT-0267] cpu time = 00:01:46, elapsed time = 00:01:00, memory = 822.03 (MB), peak = 870.82 (MB)
+Total wire length = 202575 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 64423 um.
+Total wire length on LAYER met2 = 77987 um.
+Total wire length on LAYER met3 = 38232 um.
+Total wire length on LAYER met4 = 18524 um.
+Total wire length on LAYER met5 = 3407 um.
+Total number of vias = 45961.
+Up-via summary (total 45961):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    20455
+           met1    20799
+           met2     3456
+           met3     1143
+           met4      108
+------------------------
+               45961
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 150 violations.
+    elapsed time = 00:00:00, memory = 822.03 (MB).
+    Completing 20% with 150 violations.
+    elapsed time = 00:00:02, memory = 879.73 (MB).
+    Completing 30% with 101 violations.
+    elapsed time = 00:00:03, memory = 822.03 (MB).
+    Completing 40% with 101 violations.
+    elapsed time = 00:00:05, memory = 865.21 (MB).
+    Completing 50% with 101 violations.
+    elapsed time = 00:00:06, memory = 822.03 (MB).
+    Completing 60% with 78 violations.
+    elapsed time = 00:00:09, memory = 843.27 (MB).
+    Completing 70% with 78 violations.
+    elapsed time = 00:00:09, memory = 843.27 (MB).
+    Completing 80% with 36 violations.
+    elapsed time = 00:00:13, memory = 843.27 (MB).
+    Completing 90% with 36 violations.
+    elapsed time = 00:00:14, memory = 843.27 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:15, memory = 843.27 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:27, elapsed time = 00:00:15, memory = 843.27 (MB), peak = 879.55 (MB)
+Total wire length = 202539 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 64215 um.
+Total wire length on LAYER met2 = 78077 um.
+Total wire length on LAYER met3 = 38373 um.
+Total wire length on LAYER met4 = 18460 um.
+Total wire length on LAYER met5 = 3412 um.
+Total number of vias = 46007.
+Up-via summary (total 46007):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    20461
+           met1    20829
+           met2     3471
+           met3     1138
+           met4      108
+------------------------
+               46007
+
+
+[WARNING DRT-0290] Warning: no DRC report specified, skipped writing DRC report
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 202539 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 64215 um.
+Total wire length on LAYER met2 = 78077 um.
+Total wire length on LAYER met3 = 38373 um.
+Total wire length on LAYER met4 = 18460 um.
+Total wire length on LAYER met5 = 3412 um.
+Total number of vias = 46007.
+Up-via summary (total 46007):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1    20461
+           met1    20829
+           met2     3471
+           met3     1138
+           met4      108
+------------------------
+               46007
+
+
+[INFO DRT-0267] cpu time = 00:12:26, elapsed time = 00:06:48, memory = 843.27 (MB), peak = 879.55 (MB)
+
+[INFO DRT-0180] Post processing.
+E42_DRT_DONE
+E42_STEP extraction
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/claude/e21/e4_hw/pdk_extra/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation swr_unit (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 24863 rc segments
+[INFO RCX-0439] Coupling Cap extraction swr_unit ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 49% of 47058 wires extracted
+[INFO RCX-0442] 100% of 47058 wires extracted
+[INFO RCX-0045] Extract 5931 nets, 30796 rsegs, 30796 caps, 72888 ccs
+[INFO RCX-0443] 5933 nets finished
+E42_STEP reports
+E42_REPORT_BEGIN
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _9743_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   0.000    0.000 ^ input external delay
+   0.000    0.000 ^ rst_n (in)
+   0.532    0.532 ^ hold11/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.661    1.192 ^ hold9/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.184    1.376 ^ hold8/X (sky130_fd_sc_hd__buf_16)
+   0.484    1.860 ^ load_slew7/X (sky130_fd_sc_hd__buf_16)
+   0.577    2.437 ^ load_slew4/X (sky130_fd_sc_hd__buf_16)
+   0.184    2.621 ^ _9743_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+            2.621   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.696   10.696   clock network delay (propagated)
+   0.000   10.696   clock reconvergence pessimism
+           10.696 ^ _9743_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.048   10.745   library recovery time
+           10.745   data required time
+-----------------------------------------------------------
+           10.745   data required time
+           -2.621   data arrival time
+-----------------------------------------------------------
+            8.124   slack (MET)
+
+
+Startpoint: _9733_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _9679_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.706    0.706   clock network delay (propagated)
+   0.000    0.706 ^ _9733_/CLK (sky130_fd_sc_hd__dfrtp_2)
+   0.570    1.276 ^ _9733_/Q (sky130_fd_sc_hd__dfrtp_2)
+   0.352    1.628 ^ _5499_/X (sky130_fd_sc_hd__clkbuf_4)
+   0.353    1.981 ^ _5500_/X (sky130_fd_sc_hd__clkbuf_4)
+   0.377    2.358 ^ _5501_/X (sky130_fd_sc_hd__clkbuf_4)
+   0.373    2.731 ^ _5509_/X (sky130_fd_sc_hd__buf_4)
+   0.366    3.097 ^ _5519_/X (sky130_fd_sc_hd__buf_2)
+   0.169    3.266 v _5523_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.353    3.619 ^ _5524_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.278    3.897 v _5880_/Y (sky130_fd_sc_hd__a21oi_4)
+   0.739    4.636 ^ _5921_/Y (sky130_fd_sc_hd__nor2_1)
+   0.412    5.049 v _6107_/Y (sky130_fd_sc_hd__nand2_1)
+   0.363    5.411 ^ _6115_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.142    5.553 v _6116_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.308    5.861 ^ _6120_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.147    6.008 v _6125_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.180    6.188 v _6127_/X (sky130_fd_sc_hd__o21a_1)
+   0.145    6.334 ^ _6140_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.132    6.465 ^ _6168_/X (sky130_fd_sc_hd__a21o_1)
+   0.062    6.527 v _6195_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.149    6.677 ^ _6210_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.102    6.779 v _6211_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.207    6.985 v _6222_/X (sky130_fd_sc_hd__o211a_1)
+   0.161    7.147 ^ _6235_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.075    7.221 v _6236_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.279    7.500 ^ _6239_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.198    7.699 v _6240_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.184    7.883 ^ _6248_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.100    7.983 v _6263_/Y (sky130_fd_sc_hd__o22ai_1)
+   0.186    8.168 ^ _6280_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.092    8.260 v _6307_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.280    8.540 v _6333_/X (sky130_fd_sc_hd__o211a_1)
+   0.402    8.942 v _6342_/Y (sky130_fd_sc_hd__nand2b_2)
+   0.326    9.268 ^ _7669_/Y (sky130_fd_sc_hd__nand3_4)
+   0.314    9.583 ^ _7697_/X (sky130_fd_sc_hd__clkbuf_2)
+   0.100    9.682 v _7731_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.000    9.682 v _9679_/D (sky130_fd_sc_hd__dfrtp_1)
+            9.682   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.710   10.710   clock network delay (propagated)
+   0.000   10.710   clock reconvergence pessimism
+           10.710 ^ _9679_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.194   10.516   library setup time
+           10.516   data required time
+-----------------------------------------------------------
+           10.516   data required time
+           -9.682   data arrival time
+-----------------------------------------------------------
+            0.834   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _9056_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   0.000    0.000 ^ input external delay
+   0.000    0.000 ^ rst_n (in)
+   0.532    0.532 ^ hold11/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.661    1.192 ^ hold9/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.184    1.376 ^ hold8/X (sky130_fd_sc_hd__buf_16)
+   0.262    1.639 ^ hold10/X (sky130_fd_sc_hd__buf_16)
+   0.024    1.662 ^ _9056_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+            1.662   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.721    0.721   clock network delay (propagated)
+   0.000    0.721   clock reconvergence pessimism
+            0.721 ^ _9056_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.381    1.103   library removal time
+            1.103   data required time
+-----------------------------------------------------------
+            1.103   data required time
+           -1.662   data arrival time
+-----------------------------------------------------------
+            0.560   slack (MET)
+
+
+Startpoint: cal_samples[6] (input port clocked by clk)
+Endpoint: _9088_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   0.000    0.000 ^ input external delay
+   0.000    0.000 ^ cal_samples[6] (in)
+   0.100    0.100 v _4587_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.162    0.262 v _4588_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.272    0.534 v _4731_/X (sky130_fd_sc_hd__xor2_1)
+   0.195    0.729 ^ _4994_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.000    0.729 ^ _9088_/D (sky130_fd_sc_hd__dfrtp_1)
+            0.729   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.711    0.711   clock network delay (propagated)
+   0.000    0.711   clock reconvergence pessimism
+            0.711 ^ _9088_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.036    0.675   library hold time
+            0.675   data required time
+-----------------------------------------------------------
+            0.675   data required time
+           -0.729   data arrival time
+-----------------------------------------------------------
+            0.054   slack (MET)
+
+
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_4739_/X                                1.49    2.05   -0.56 (VIOLATED)
+_5277_/A2                               1.50    2.05   -0.55 (VIOLATED)
+_5152_/A1                               1.50    2.05   -0.55 (VIOLATED)
+_5076_/A3                               1.50    2.05   -0.55 (VIOLATED)
+_4909_/B                                1.50    2.05   -0.55 (VIOLATED)
+_4829_/A1                               1.50    2.05   -0.55 (VIOLATED)
+_4998_/A1                               1.50    2.05   -0.55 (VIOLATED)
+_4741_/A3                               1.50    2.05   -0.55 (VIOLATED)
+_7731_/A2                               1.50    2.05   -0.55 (VIOLATED)
+_8685_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8755_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8682_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8737_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8584_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8602_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8519_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8537_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8479_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8649_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_8478_/X                                1.51    1.54   -0.03 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_4739_/X                                0.08    0.11   -0.03 (VIOLATED)
+_8478_/X                                0.13    0.13   -0.00 (VIOLATED)
+
+Clock clk
+rise -> rise
+    min     max
+  0.000   0.000 source latency
+  0.672         network latency _8940_/CLK
+          0.728 network latency _9177_/CLK
+---------------
+  0.672   0.728 latency
+          0.056 skew
+
+fall -> fall
+    min     max
+  0.000   0.000 source latency
+  0.616         network latency _8940_/CLK
+          0.657 network latency _9177_/CLK
+---------------
+  0.616   0.657 latency
+          0.040 skew
+
+
+Design area 54238 u^2 44% utilization.
+E42_REPORT_END
+SCENARIO active
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           4.489043e-03 5.076480e-04 1.202454e-08 4.996703e-03  32.2%
+Combinational        2.215474e-03 4.813831e-03 9.683506e-09 7.029314e-03  45.3%
+Clock                1.921313e-03 1.554506e-03 1.695616e-09 3.475820e-03  22.4%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                8.625833e-03 6.875986e-03 2.340401e-08 1.550184e-02 100.0%
+                            55.6%        44.4%         0.0%
+SCENARIO clock_only
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.838635e-03 0.000000e+00 1.204338e-08 3.838647e-03  52.5%
+Combinational        0.000000e+00 0.000000e+00 9.674717e-09 9.674717e-09   0.0%
+Clock                1.921313e-03 1.554506e-03 1.695616e-09 3.475820e-03  47.5%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                5.759954e-03 1.554506e-03 2.341389e-08 7.314483e-03 100.0%
+                            78.7%        21.3%         0.0%
+SCENARIO idle_scan
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.846107e-03 1.579202e-05 9.917490e-09 3.861909e-03  40.5%
+Combinational        6.783615e-04 1.522489e-03 1.131071e-08 2.200862e-03  23.1%
+Clock                1.921313e-03 1.554506e-03 1.695616e-09 3.475820e-03  36.4%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                6.445789e-03 3.092787e-03 2.292374e-08 9.538599e-03 100.0%
+                            67.6%        32.4%         0.0%
+E42_STEP write DEF
+PNR_JSON {"params": {"site": "unithd", "aspect_ratio": 1.0, "core_margin_um": 5.0, "io_horizontal_layer": "met3", "io_vertical_layer": "met2", "tap_master": "sky130_fd_sc_hd__tapvpwrvgnd_1", "tap_distance_um": 14.0, "target_density": 0.6, "threads": 1, "cts_buffers": ["sky130_fd_sc_hd__clkbuf_4", "sky130_fd_sc_hd__clkbuf_8"], "cts_root_buffer": "sky130_fd_sc_hd__clkbuf_16", "hold_margin_ns": 0.02, "signal_layers": ["met1", "met5"], "clock_layers": ["met3", "met5"], "routing_adjustment": 0.5, "congestion_iterations": 30, "route_threads": 2, "utilization_percent": 40, "async_pins": ["RESET_B", "SET_B"]}, "stages": [{"tag": "netlist", "cell_area_um2": 49608.82904470054, "n_instances": 5595, "seconds": 0.5, "worst_setup_slack_ns": 1.4476961851528358, "tns_ns": 0.0, "worst_hold_slack_ns": -0.29559105163556865, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "classes": {"reg2reg_max": 1.447696, "reg2reg_min": 0.427869, "in2reg_max": 2.621728, "in2reg_min": 0.03143, "reg2out_max": 8.62905, "reg2out_min": 0.272128, "in2out_max": 8.757833, "in2out_min": 0.190397, "async_max": 10.129212, "async_min": -0.295591}}, {"tag": "floorplan", "cell_area_um2": 49608.82904470054, "n_instances": 7232, "seconds": 1.7, "worst_setup_slack_ns": 1.4476961851528358, "worst_hold_slack_ns": -0.29559105163556865}, {"tag": "global_placement", "cell_area_um2": 49608.82904470054, "n_instances": 7232, "seconds": 6.1, "worst_setup_slack_ns": -3.207333953980651, "worst_hold_slack_ns": 0.0315162201891539}, {"tag": "repair_design", "cell_area_um2": 49801.514023783966, "n_instances": 7239, "seconds": 6.9, "worst_setup_slack_ns": -3.207333953980651, "worst_hold_slack_ns": -0.2738395898926882}, {"tag": "detailed_placement", "cell_area_um2": 49801.514023783966, "n_instances": 7239, "seconds": 7.2, "worst_setup_slack_ns": -3.207333953980651, "worst_hold_slack_ns": -0.2738395898926882}, {"tag": "clock_tree", "cell_area_um2": 52980.81262594678, "n_instances": 7499, "seconds": 10.0, "worst_setup_slack_ns": -3.261619418992723, "worst_hold_slack_ns": -1.0556563401209473}, {"tag": "repair_after_clock_tree", "cell_area_um2": 54050.588005338795, "n_instances": 7595, "seconds": 12.7, "worst_setup_slack_ns": 0.015066170533373224, "worst_hold_slack_ns": 0.008880673973976627}, {"tag": "global_route", "cell_area_um2": 54050.588005338795, "n_instances": 7595, "seconds": 14.9, "worst_setup_slack_ns": -1.2970726714911507, "worst_hold_slack_ns": 0.05479461329116475}, {"tag": "global_route_after_repair", "cell_area_um2": 54238.26721084879, "n_instances": 7595, "seconds": 19.4, "worst_setup_slack_ns": -0.05936762192959577, "tns_ns": -0.7936282742093681, "worst_hold_slack_ns": 0.047276738079915503, "drv_violations": {"max_slew": 33, "max_capacitance": 4, "max_fanout": 0}, "classes": {"reg2reg_max": -0.059368, "reg2reg_min": 0.49375, "in2reg_max": 0.192824, "in2reg_min": 0.047277, "reg2out_max": 6.543885, "reg2out_min": 1.086166, "in2out_max": 6.108016, "in2out_min": 0.84975, "async_max": 7.913555, "async_min": 0.590324}}, {"tag": "extracted", "cell_area_um2": 54238.26721084879, "n_instances": 7595, "seconds": 527.1, "worst_setup_slack_ns": 0.8337313062156682, "tns_ns": 0.0, "worst_hold_slack_ns": 0.0537849209614194, "drv_violations": {"max_slew": 20, "max_capacitance": 2, "max_fanout": 0}, "classes": {"reg2reg_max": 0.833731, "reg2reg_min": 0.466572, "in2reg_max": 1.155033, "in2reg_min": 0.053785, "reg2out_max": 6.767582, "reg2out_min": 1.014723, "in2out_max": 6.351717, "in2out_min": 0.772478, "async_max": 8.124019, "async_min": 0.559908}}], "regs_after_cts": {"all": 947, "rise": 947, "fall": 0}, "regs_final": {"all": 947, "rise": 947, "fall": 0}, "origin": {"load_slew4": "repair_design", "load_slew5": "repair_design", "load_slew6": "repair_design", "load_slew3": "repair_design", "load_slew2": "repair_design", "load_slew7": "repair_design", "load_slew1": "repair_design", "clkbuf_leaf_107_clk": "clock_tree", "clkbuf_0_clk": "clock_tree", "clkload73": "clock_tree", "clkload90": "clock_tree", "clkload87": "clock_tree", "clkload72": "clock_tree", "clkbuf_leaf_111_clk": "clock_tree", "clkload64": "clock_tree", "clkload45": "clock_tree", "clkbuf_leaf_134_clk": "clock_tree", "clkbuf_leaf_77_clk": "clock_tree", "clkbuf_leaf_119_clk": "clock_tree", "clkload19": "clock_tree", "clkload26": "clock_tree", "clkbuf_leaf_37_clk": "clock_tree", "clkload24": "clock_tree", "clkbuf_leaf_65_clk": "clock_tree", "clkbuf_leaf_61_clk": "clock_tree", "clkload42": "clock_tree", "clkbuf_leaf_56_clk": "clock_tree", "clkload96": "clock_tree", "clkbuf_4_15_0_clk": "clock_tree", "clkload16": "clock_tree", "clkbuf_leaf_133_clk": "clock_tree", "clkbuf_leaf_109_clk": "clock_tree", "clkbuf_leaf_29_clk": "clock_tree", "clkload74": "clock_tree", "clkload3": "clock_tree", "clkbuf_leaf_51_clk": "clock_tree", "clkload51": "clock_tree", "clkload62": "clock_tree", "clkbuf_leaf_120_clk": "clock_tree", "clkbuf_leaf_138_clk": "clock_tree", "clkload86": "clock_tree", "clkbuf_leaf_0_clk": "clock_tree", "clkbuf_leaf_88_clk": "clock_tree", "clkbuf_leaf_78_clk": "clock_tree", "clkload47": "clock_tree", "clkload58": "clock_tree", "clkbuf_leaf_83_clk": "clock_tree", "clkload59": "clock_tree", "clkload49": "clock_tree", "clkload31": "clock_tree", "clkload63": "clock_tree", "clkload84": "clock_tree", "clkbuf_leaf_32_clk": "clock_tree", "clkload11": "clock_tree", "clkbuf_leaf_113_clk": "clock_tree", "clkbuf_leaf_97_clk": "clock_tree", "clkload98": "clock_tree", "clkbuf_leaf_106_clk": "clock_tree", "clkbuf_leaf_137_clk": "clock_tree", "clkload35": "clock_tree", "clkload41": "clock_tree", "clkbuf_leaf_60_clk": "clock_tree", "clkbuf_leaf_124_clk": "clock_tree", "clkbuf_leaf_49_clk": "clock_tree", "clkbuf_4_4_0_clk": "clock_tree", "clkbuf_leaf_72_clk": "clock_tree", "clkbuf_leaf_95_clk": "clock_tree", "clkbuf_4_0_0_clk": "clock_tree", "clkload44": "clock_tree", "clkbuf_leaf_7_clk": "clock_tree", "clkbuf_4_9_0_clk": "clock_tree", "clkbuf_4_11_0_clk": "clock_tree", "clkbuf_leaf_30_clk": "clock_tree", "clkload80": "clock_tree", "clkbuf_leaf_16_clk": "clock_tree", "clkload89": "clock_tree", "clkbuf_leaf_110_clk": "clock_tree", "clkbuf_leaf_82_clk": "clock_tree", "clkbuf_leaf_117_clk": "clock_tree", "clkload38": "clock_tree", "clkbuf_leaf_5_clk": "clock_tree", "clkload61": "clock_tree", "clkload21": "clock_tree", "clkbuf_leaf_42_clk": "clock_tree", "clkbuf_leaf_81_clk": "clock_tree", "clkbuf_leaf_21_clk": "clock_tree", "clkload91": "clock_tree", "clkload6": "clock_tree", "clkload39": "clock_tree", "clkbuf_leaf_127_clk": "clock_tree", "clkload33": "clock_tree", "clkbuf_4_2_0_clk": "clock_tree", "clkload12": "clock_tree", "clkbuf_leaf_89_clk": "clock_tree", "clkbuf_4_7_0_clk": "clock_tree", "clkbuf_leaf_75_clk": "clock_tree", "clkbuf_leaf_3_clk": "clock_tree", "clkbuf_leaf_122_clk": "clock_tree", "clkbuf_leaf_73_clk": "clock_tree", "clkload14": "clock_tree", "clkload66": "clock_tree", "clkbuf_leaf_2_clk": "clock_tree", "clkload8": "clock_tree", "clkbuf_4_5_0_clk": "clock_tree", "clkload60": "clock_tree", "clkbuf_leaf_115_clk": "clock_tree", "clkload13": "clock_tree", "clkbuf_leaf_99_clk": "clock_tree", "clkbuf_leaf_8_clk": "clock_tree", "clkbuf_leaf_31_clk": "clock_tree", "clkbuf_leaf_57_clk": "clock_tree", "clkbuf_leaf_91_clk": "clock_tree", "clkbuf_leaf_101_clk": "clock_tree", "clkbuf_leaf_136_clk": "clock_tree", "clkload34": "clock_tree", "clkbuf_leaf_6_clk": "clock_tree", "clkload23": "clock_tree", "clkbuf_leaf_39_clk": "clock_tree", "clkbuf_leaf_28_clk": "clock_tree", "clkload94": "clock_tree", "clkload97": "clock_tree", "clkload9": "clock_tree", "clkbuf_leaf_9_clk": "clock_tree", "clkbuf_leaf_33_clk": "clock_tree", "clkload53": "clock_tree", "clkload71": "clock_tree", "clkbuf_leaf_25_clk": "clock_tree", "clkbuf_leaf_50_clk": "clock_tree", "clkbuf_leaf_92_clk": "clock_tree", "clkload78": "clock_tree", "clkbuf_leaf_48_clk": "clock_tree", "clkbuf_leaf_80_clk": "clock_tree", "clkload1": "clock_tree", "clkload50": "clock_tree", "clkbuf_leaf_100_clk": "clock_tree", "clkbuf_leaf_79_clk": "clock_tree", "clkbuf_leaf_41_clk": "clock_tree", "clkbuf_leaf_35_clk": "clock_tree", "clkload69": "clock_tree", "clkbuf_leaf_26_clk": "clock_tree", "clkbuf_leaf_125_clk": "clock_tree", "clkload40": "clock_tree", "clkbuf_leaf_128_clk": "clock_tree", "clkbuf_leaf_10_clk": "clock_tree", "clkload75": "clock_tree", "clkbuf_leaf_54_clk": "clock_tree", "clkload2": "clock_tree", "clkload46": "clock_tree", "clkbuf_4_6_0_clk": "clock_tree", "clkload7": "clock_tree", "clkload27": "clock_tree", "clkload32": "clock_tree", "clkbuf_leaf_45_clk": "clock_tree", "clkload15": "clock_tree", "clkload17": "clock_tree", "clkload76": "clock_tree", "clkload4": "clock_tree", "clkbuf_leaf_1_clk": "clock_tree", "clkbuf_leaf_44_clk": "clock_tree", "clkload28": "clock_tree", "clkbuf_leaf_70_clk": "clock_tree", "clkbuf_leaf_103_clk": "clock_tree", "clkbuf_leaf_38_clk": "clock_tree", "clkload70": "clock_tree", "clkload20": "clock_tree", "clkbuf_leaf_58_clk": "clock_tree", "clkbuf_leaf_63_clk": "clock_tree", "clkload5": "clock_tree", "clkbuf_leaf_121_clk": "clock_tree", "clkbuf_leaf_27_clk": "clock_tree", "clkbuf_leaf_116_clk": "clock_tree", "clkbuf_leaf_142_clk": "clock_tree", "clkbuf_leaf_40_clk": "clock_tree", "clkload79": "clock_tree", "clkbuf_leaf_52_clk": "clock_tree", "clkbuf_leaf_84_clk": "clock_tree", "clkload92": "clock_tree", "clkload10": "clock_tree", "clkbuf_leaf_123_clk": "clock_tree", "clkbuf_leaf_93_clk": "clock_tree", "clkload56": "clock_tree", "clkbuf_leaf_34_clk": "clock_tree", "clkload85": "clock_tree", "clkload52": "clock_tree", "clkload22": "clock_tree", "clkbuf_leaf_46_clk": "clock_tree", "clkbuf_leaf_47_clk": "clock_tree", "clkbuf_leaf_22_clk": "clock_tree", "clkbuf_leaf_132_clk": "clock_tree", "clkbuf_leaf_143_clk": "clock_tree", "clkload93": "clock_tree", "clkbuf_leaf_68_clk": "clock_tree", "clkbuf_4_8_0_clk": "clock_tree", "clkload68": "clock_tree", "clkload18": "clock_tree", "clkbuf_leaf_19_clk": "clock_tree", "clkbuf_leaf_11_clk": "clock_tree", "clkbuf_leaf_90_clk": "clock_tree", "clkbuf_leaf_139_clk": "clock_tree", "clkbuf_leaf_74_clk": "clock_tree", "clkbuf_leaf_53_clk": "clock_tree", "clkbuf_leaf_112_clk": "clock_tree", "clkbuf_leaf_43_clk": "clock_tree", "clkbuf_4_14_0_clk": "clock_tree", "clkbuf_leaf_62_clk": "clock_tree", "clkload36": "clock_tree", "clkbuf_leaf_12_clk": "clock_tree", "clkbuf_leaf_64_clk": "clock_tree", "clkload37": "clock_tree", "clkload83": "clock_tree", "clkbuf_leaf_135_clk": "clock_tree", "clkbuf_leaf_114_clk": "clock_tree", "clkbuf_leaf_129_clk": "clock_tree", "clkload54": "clock_tree", "clkbuf_4_3_0_clk": "clock_tree", "clkload81": "clock_tree", "clkload65": "clock_tree", "clkbuf_leaf_4_clk": "clock_tree", "clkbuf_leaf_131_clk": "clock_tree", "clkbuf_leaf_67_clk": "clock_tree", "clkbuf_leaf_14_clk": "clock_tree", "clkbuf_leaf_102_clk": "clock_tree", "clkbuf_leaf_55_clk": "clock_tree", "clkbuf_leaf_118_clk": "clock_tree", "clkbuf_leaf_96_clk": "clock_tree", "clkbuf_leaf_104_clk": "clock_tree", "clkbuf_leaf_140_clk": "clock_tree", "clkbuf_leaf_76_clk": "clock_tree", "clkbuf_4_13_0_clk": "clock_tree", "clkbuf_leaf_15_clk": "clock_tree", "clkload57": "clock_tree", "clkbuf_leaf_105_clk": "clock_tree", "clkbuf_4_1_0_clk": "clock_tree", "clkbuf_leaf_87_clk": "clock_tree", "clkbuf_leaf_69_clk": "clock_tree", "clkbuf_leaf_141_clk": "clock_tree", "clkbuf_leaf_94_clk": "clock_tree", "clkbuf_leaf_130_clk": "clock_tree", "clkbuf_leaf_18_clk": "clock_tree", "clkbuf_leaf_24_clk": "clock_tree", "clkbuf_leaf_66_clk": "clock_tree", "clkload43": "clock_tree", "clkload82": "clock_tree", "clkbuf_leaf_71_clk": "clock_tree", "clkload30": "clock_tree", "clkbuf_leaf_20_clk": "clock_tree", "clkbuf_leaf_86_clk": "clock_tree", "clkload48": "clock_tree", "clkload55": "clock_tree", "clkbuf_leaf_108_clk": "clock_tree", "clkload0": "clock_tree", "clkbuf_4_10_0_clk": "clock_tree", "clkload25": "clock_tree", "clkbuf_leaf_59_clk": "clock_tree", "clkbuf_leaf_23_clk": "clock_tree", "clkload29": "clock_tree", "clkbuf_leaf_98_clk": "clock_tree", "clkload67": "clock_tree", "clkbuf_leaf_126_clk": "clock_tree", "clkbuf_leaf_36_clk": "clock_tree", "clkload95": "clock_tree", "clkload88": "clock_tree", "clkbuf_leaf_85_clk": "clock_tree", "clkbuf_leaf_13_clk": "clock_tree", "clkbuf_leaf_17_clk": "clock_tree", "clkload77": "clock_tree", "clkbuf_4_12_0_clk": "clock_tree", "hold16": "repair_hold", "hold66": "repair_hold", "hold30": "repair_hold", "hold15": "repair_hold", "hold95": "repair_hold", "hold55": "repair_hold", "hold84": "repair_hold", "hold89": "repair_hold", "hold27": "repair_hold", "hold29": "repair_hold", "hold71": "repair_hold", "hold21": "repair_hold", "hold13": "repair_hold", "hold58": "repair_hold", "hold65": "repair_hold", "hold88": "repair_hold", "hold18": "repair_hold", "hold22": "repair_hold", "hold45": "repair_hold", "hold64": "repair_hold", "hold67": "repair_hold", "hold102": "repair_hold", "hold33": "repair_hold", "hold70": "repair_hold", "hold43": "repair_hold", "hold50": "repair_hold", "hold83": "repair_hold", "hold47": "repair_hold", "hold68": "repair_hold", "hold41": "repair_hold", "hold48": "repair_hold", "hold82": "repair_hold", "hold17": "repair_hold", "hold76": "repair_hold", "hold37": "repair_hold", "hold26": "repair_hold", "hold23": "repair_hold", "hold92": "repair_hold", "hold19": "repair_hold", "hold80": "repair_hold", "hold56": "repair_hold", "hold93": "repair_hold", "hold44": "repair_hold", "hold74": "repair_hold", "hold73": "repair_hold", "hold39": "repair_hold", "hold101": "repair_hold", "hold77": "repair_hold", "hold87": "repair_hold", "hold69": "repair_hold", "hold100": "repair_hold", "hold103": "repair_hold", "hold34": "repair_hold", "hold28": "repair_hold", "hold63": "repair_hold", "hold46": "repair_hold", "hold104": "repair_hold", "hold79": "repair_hold", "hold97": "repair_hold", "hold99": "repair_hold", "hold24": "repair_hold", "hold38": "repair_hold", "hold40": "repair_hold", "hold85": "repair_hold", "hold25": "repair_hold", "hold53": "repair_hold", "hold8": "repair_hold", "hold105": "repair_hold", "hold94": "repair_hold", "hold31": "repair_hold", "hold32": "repair_hold", "hold57": "repair_hold", "hold78": "repair_hold", "hold20": "repair_hold", "hold62": "repair_hold", "hold86": "repair_hold", "hold81": "repair_hold", "hold54": "repair_hold", "hold36": "repair_hold", "hold51": "repair_hold", "hold35": "repair_hold", "hold98": "repair_hold", "hold9": "repair_hold", "hold12": "repair_hold", "hold61": "repair_hold", "hold10": "repair_hold", "hold42": "repair_hold", "hold91": "repair_hold", "hold11": "repair_hold", "hold59": "repair_hold", "hold49": "repair_hold", "hold75": "repair_hold", "hold60": "repair_hold", "hold90": "repair_hold", "hold72": "repair_hold", "hold52": "repair_hold", "hold96": "repair_hold", "hold14": "repair_hold", "rebuffer106": "route_repair_setup"}, "n_tap_cells": 1637, "tap_area_um2": 2048.2144, "core_area_um2": 123474.67199999999, "die_area_um2": 131163.48722500002, "core_um": [5.06, 5.44, 356.96, 356.32], "die_um": [0.0, 0.0, 362.165, 362.165], "power_raw": {"active": [0.008625833317637444, 0.0068759857676923275, 2.3404009397154368e-08, 0.015501842834055424, 0.004489042796194553, 0.000507648044731468, 1.2024541362620766e-08, 0.004996703006327152, 0.0022154736798256636, 0.004813830833882093, 9.683505552970928e-09, 0.007029314059764147, 0.0019213126506656408, 0.0015545058995485306, 1.6956157589120835e-09, 0.003475820180028677, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "clock_only": [0.005759953986853361, 0.0015545058995485306, 2.3413887717538273e-08, 0.007314483169466257, 0.0038386352825909853, 0.0, 1.2043377850545767e-08, 0.0038386473897844553, 0.0, 0.0, 9.674717027507995e-09, 9.674717027507995e-09, 0.0019213126506656408, 0.0015545058995485306, 1.6956157589120835e-09, 0.003475820180028677, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "idle_scan": [0.006445789244025946, 0.0030927867628633976, 2.29237393511994e-08, 0.009538599289953709, 0.0038461070507764816, 1.5792018530191854e-05, 9.917489940391988e-09, 0.003861909033730626, 0.0006783615099266171, 0.001522488659247756, 1.1310710590350936e-08, 0.002200861694291234, 0.0019213126506656408, 0.0015545058995485306, 1.6956157589120835e-09, 0.003475820180028677, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}, "seconds": 534.5}

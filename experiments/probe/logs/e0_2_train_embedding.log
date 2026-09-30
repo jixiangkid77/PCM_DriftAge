@@ -1,0 +1,10 @@
+# runstamp: 2026-09-25 13:22:13 JST
+# env: python 3.11.15 | numpy 2.4.4 | scikit-learn 1.8.0 | Pillow 12.2.0
+# script: e0_2_train_embedding.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+trained in 102 s, final train loss 0.176, train acc 0.950
+saved embed_mlp.npz
+100-way 5-shot cosine NCM accuracy on evaluation classes (5 draws): [0.548 0.562 0.547 0.548 0.509] mean 0.543
+
+# exit status: 0 | wall time: 103 s

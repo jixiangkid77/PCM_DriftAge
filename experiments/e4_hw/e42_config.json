@@ -1,0 +1,256 @@
+{
+ "name": "PCM_DriftAge E4.2 frozen plan",
+ "version": "v1",
+ "status": "frozen plan after four independent reviews (15, 10, 10 and 5 findings, all addressed, see review_resolution), 2026-09-30 JST; awaiting KID's confirmation; no E4.2 number exists on a real design configuration (B1-B6)",
+ "purpose": "Post-layout area, timing and power of the E4.1 recalibration unit: floorplan, placement, clock tree synthesis, global and detailed routing in OpenROAD, parasitic extraction with OpenRCX, then area, timing (tt, ss) and power (tt). Answers the request of the Paper 2 reviewer for post-layout estimates. The abstract ([A], E4.1, pre-layout) is not changed.",
+ "kid_decisions": {
+  "2026-09-30 09:32": "KID asked to apply the lessons of the Paper 2 reviews; the paper-writing plan v1 listed E4.2 as optional",
+  "2026-09-30 11:21": "KID: \"E4.2 做\""
+ },
+ "why": "E4 and E4.1 are pre-layout (ideal clock, no wires). The Paper 2 reviewer asked for post-layout or silicon estimates. B1 meets 10 ns at tt before layout with 0.029 ns of slack (E4.1), so wires and the clock tree may change the timing statement; E4.2 measures this instead of assuming it.",
+ "configs": "B1-B6 of e4_config.json part_b.configs, unchanged; B1 and B2 decide the per-lane figures (lanes_B2)",
+ "lanes_B2": 8,
+ "inputs": "synth/work_e41/<id>/netlist.v of E4.1 (buffered and sized; equivalence with the E4.1 ABC netlist proven in E4.1), unchanged and pinned; the E4 tool versions; the four E4 PDK files; the E4 dont_use list; the wire RC of e41_config.json flow.wire_rc",
+ "flow": {
+  "clock_period_ns": 10.0,
+  "io": "zero input and output delays, no input drivers or output loads, as in E4 and E4.1",
+  "tool": "openroadpy (openroad==0.0.1, the E4 and E4.1 build). The floorplan, tap-cell, placement, I/O, clock-tree and global-routing steps use its Python API, because the Tcl floorplan and track commands crash in this build (seen 2026-09-30 on the toy netlist); timing, repair, parasitic estimation, detailed routing (detailed_route), extraction (define_process_corner, extract_parasitics, write_spef, read_spef) and power use Tcl commands inside a Tcl catch, as in E4.1",
+  "pnr": {
+   "core_utilization_percent_ladder": [
+    50,
+    40,
+    30
+   ],
+   "ladder_rule": "a configuration uses the first utilization of the ladder whose session completes without a failure. Only these named routability failures move down the ladder: GPL-0301 or GPL-0302 (utilization), DPL-0036 (legalization), GRT-0116 or GRT-0232 (congestion in the full global route or in the incremental global route of a repair), and detailed-routing violations > 0 at the end of detailed_route. Any other failure (crash, signal, timeout, Tcl or API error, missing output, unparsable log) is a tool failure: the ladder stops, the configuration is not valid, and validity.tool_failure applies. The utilization used and every attempt with its failure class are reported",
+   "session": {
+    "site": "unithd",
+    "aspect_ratio": 1.0,
+    "core_margin_um": 5.0,
+    "io_horizontal_layer": "met3",
+    "io_vertical_layer": "met2",
+    "tap_master": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+    "tap_distance_um": 14.0,
+    "target_density": 0.6,
+    "threads": 1,
+    "cts_buffers": [
+     "sky130_fd_sc_hd__clkbuf_4",
+     "sky130_fd_sc_hd__clkbuf_8"
+    ],
+    "cts_root_buffer": "sky130_fd_sc_hd__clkbuf_16",
+    "hold_margin_ns": 0.02,
+    "signal_layers": [
+     "met1",
+     "met5"
+    ],
+    "clock_layers": [
+     "met3",
+     "met5"
+    ],
+    "routing_adjustment": 0.5,
+    "congestion_iterations": 30,
+    "route_threads": 2
+   },
+   "sources": "site, I/O layers, tap cell, target density (PLACE_DENSITY 0.60), routing layers (met1-met5, clock from met3), timing- and routability-driven global placement (GPL_TIMING_DRIVEN, GPL_ROUTABILITY_DRIVEN) and the order placement without I/O -> I/O pins -> global placement (ORFS 3_1_place_gp_skip_io, 3_2_place_iop, 3_3_place_gp) follow OpenROAD-flow-scripts (flow/platforms/sky130hd/config.mk read for E4; flow/Makefile and flow/scripts/variables.yaml read by the reviewer on 2026-09-30); the tap distance 14 um, the clock buffers, the 20 ps hold margin and the 50 % routing-resource reduction are choices of this plan; one placement thread, two detailed-routing threads (repeatability checked in the toy self-test)",
+   "steps": [
+    "read the tech LEF, the cell LEF and the tt liberty (Python API), the E4.1 netlist, link swr_unit",
+    "the E4.1 clock (10 ns) and delays (zero input and output delays at the clock port); the wire RC (set_layer_rc per layer, set_wire_rc -signal met1, -clock met3); set_dont_use with the E4 list",
+    "timing of the netlist before any physical step (ideal clock, no parasitics): must reproduce the E4.1 area (0.5 um2) and worst slack (1 ps) of the same configuration",
+    "floorplan: initFloorplan(utilization, aspect ratio 1, 5 um margins, site unithd); tracks from the tech LEF (makeTracks without arguments); tap cells sky130_fd_sc_hd__tapvpwrvgnd_1 every 14 um",
+    "global placement without I/O pins (skip-I/O mode, target density 0.60, not timing- or routability-driven, one thread); I/O pins on met3 and met2 by Hungarian matching; global placement again (timing- and routability-driven, target density 0.60, one thread)",
+    "estimate_parasitics -placement; repair_design; detailed placement (default displacement limits); check_placement",
+    "clock tree synthesis (buffers clkbuf_4 and clkbuf_8, root clkbuf_16); set_propagated_clock; estimate_parasitics -placement; repair_clock_nets; detailed placement; check_placement; register counts of the timing graph",
+    "repair_timing -setup; repair_timing -hold -hold_margin 0.02; detailed placement; check_placement; estimate_parasitics -placement",
+    "global routing (signals met1-met5, clock met3-met5, 50 % resource reduction, 30 congestion iterations, congestion not allowed, guides saved); estimate_parasitics -global_routing",
+    "repair with the global-route parasitics: repair_design; repair_timing -setup; repair_timing -hold -hold_margin 0.02; detailed placement; check_placement; the global route is cleared and routed again with the same settings; estimate_parasitics -global_routing (these numbers are kept as the global-route estimate)",
+    "detailed routing (detailed_route, two threads); the number of violations at its end must be 0",
+    "extraction: define_process_corner -ext_model_index 0 X; extract_parasitics -ext_model_file pdk_extra/rcx_patterns.rules; write_spef design.spef; read_spef design.spef; all reported post-layout numbers use these parasitics",
+    "tt timing in the same session: worst setup slack, total negative slack, worst hold slack, max slew / capacitance / fanout violations, worst setup and hold slack per path class (reg2reg, in2reg, reg2out, in2out, async; definitions.path_classes), register counts; report_checks (max, min), report_check_types, report_clock_latency -digits 3 (latency and skew), report_design_area",
+    "power (tt) in the same session, the three E4.1 scenarios unchanged (active, clock_only, idle_scan; the idle_scan pins are those of the E4.1 netlist, whose instance names the flow keeps)",
+    "write the post-layout netlist without tap cells (netlist_pnr.v) and the DEF (design.def)",
+    "tt timing again in a new session from netlist_pnr.v and design.spef: worst setup and hold slack must equal the session values within 1 ps (SPEF round trip)",
+    "ss timing in a new session: netlist_pnr.v, the ss liberty, design.spef (the same extracted parasitics), propagated clock (report only)",
+    "formal equivalence: the E4.1 Yosys script unchanged, netlist_e41.v as gold and netlist_pnr.v as gate; the clock network is checked by the register counts (all flip-flops on the rising edge of clk), because the Yosys check does not model the clock network"
+   ],
+   "bookkeeping": "the layout session records, after each step that can add instances (tap cells, repair_design, clock tree synthesis, repair_clock_nets, repair_timing -setup and -hold, the repairs with the global-route parasitics, detailed routing, extraction), the names of the new instances (definitions.new_instances); this does not change the flow"
+  },
+  "timeouts_s": {
+   "pnr": 14400,
+   "sta": 3600,
+   "equivalence": 7200
+  },
+  "extraction": {
+   "rules_file": "pdk_extra/rcx_patterns.rules",
+   "rules_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/flow/platforms/sky130hs/rcx_patterns.rules",
+   "rules_note": "flow/platforms/sky130hd/rcx_patterns.rules of OpenROAD-flow-scripts is a link to ../sky130hs/rcx_patterns.rules; downloaded 2026-09-30; one process corner (index 0); not distributed",
+   "rules_bytes": 44745,
+   "rules_sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476"
+  },
+  "timeouts_rule": "each limit = max(draft value, 4 x the measured time rounded up to a whole hour); draft values: pnr 14400 s, sta 1800 s, equivalence 7200 s. Measured times: the layout session of the capacity check (synth/e42_capacity.py, logs/e42_capacity_x13.log: 13 copies of the toy netlist, 15691 instances, the size of B2 and B6, clock 3.73 ns so that every copy needs setup repair); the timing sessions of the capacity check (it predates the session timers, so their time is the total minus the layout and equivalence times, for both sessions together); the equivalence run: the largest E4.1 equivalence time of the real netlists (results/E41_results.json), because the capacity equivalence checks in effect only copy 0 (the outputs of the other copies are internal and opt_clean removes their logic). In a v2 rerun caused by a timeout, all three limits are doubled (no other change)"
+ },
+ "qualifiers": "sky130_fd_sc_hd; E4.1 netlists placed, clock-tree-synthesized, globally and detailed routed with OpenROAD (openroadpy 0.0.1); parasitics extracted with OpenRCX (the OpenROAD-flow-scripts sky130 rules, one nominal RC corner used for both tt and ss); no power grid, no fillers, no DRC/LVS sign-off; tt (25 C, 1.80 V) with ss (100 C, 1.60 V) reported, hold only at tt; zero input and output delays at the clock port; no clock uncertainty, jitter, on-chip variation derates or crosstalk; power vectorless at tt with the three E4.1 scenarios",
+ "definitions": {
+  "cell_area": "rsz::design_area: the sum of the standard-cell areas of all instances except the tap cells (buffers of the clock tree and of the repairs included); checked against the liberty-area sum of netlist_pnr.v (0.5 um2); compared with the E4.1 area",
+  "core_area": "area of the core rectangle; set by the chosen initial utilization and the E4.1 cell area (by construction, not a layout outcome)",
+  "utilization_final": "(cell area + tap-cell area) / core area (a layout outcome)",
+  "path_classes": "the register data pins are split into the asynchronous set and reset pins (the pins in the clear and preset expressions of the liberty ff groups: RESET_B, SET_B) and the other data pins. reg2reg: from register clock pins to the other data pins; in2reg: from input ports (not clk) to the other data pins; reg2out: from register clock pins to output ports; in2out: from input to output ports; async: to the asynchronous pins from any start point (recovery = max, removal = min). For each class and each of max and min, find_timing_paths -group_path_count 1 -sort_by_slack, and the minimum slack over the returned paths",
+  "f_max": "all paths: 1 / (10 ns - worst setup slack), the E4 definition; register-to-register: 1 / (10 ns - worst reg2reg setup slack)",
+  "timing_met": "worst setup slack >= 0 and worst hold slack >= 0 over all paths, and no max-slew, max-capacitance or max-fanout violation, at tt after extraction",
+  "reg2reg_met": "worst reg2reg setup slack >= 0 and worst reg2reg hold slack >= 0 and no max-slew, max-capacitance or max-fanout violation, at tt after extraction",
+  "io_convention": "input and output delays are 0 relative to the ideal clock edge at the clk port; after clock tree synthesis the flip-flops see the insertion delay, so in2reg setup gains and reg2out setup loses about the insertion delay, and in2reg hold is tighter; the insertion delay is reported (report_clock_latency) and the path classes are reported separately",
+  "new_instances": "instances of netlist_pnr.v not in the E4.1 netlist, grouped by the flow step that created them, recorded in the layout session from the instance names before and after each step (bookkeeping only; the flow is not changed): clock tree (cts_buffer, including the root and leaf buffers; cts_dummy_load for the clkload* cells), repair_clock_nets (clock_net_buffer), hold repair (hold_buffer), the other repairs (repair_buffer or repair_other by cell function); a new instance without a recorded step is reported as unrecorded (report only). hold buffers on input-port nets: driven by an input port, or by another such hold buffer",
+  "class_coverage": "the minimum of the class max values equals the all-path worst setup slack, and the minimum of the class min values equals the all-path worst hold slack, within 1e-4 ns (checked at every stage with classes, in the tt SPEF session and at ss)"
+ },
+ "validity": {
+  "stop": "the run stops before running (no results file) if --kid_confirmed is missing, if --config_sha is not the canonical SHA-256 of e42_config.json, or if the E4.2 code, e41_config.json, e4_config.json, the E4 and E4.1 pinned code, the E4.1 netlists or results that E4.2 reads, the PDK files or the OpenRCX rules file differ from the pinned ones (pins keyed e4_hw/... are resolved in the running tree, which must be the e4_hw folder of the project, and the running script itself must equal its pin); also if the Yosys version, the openroadpy binaries or the yowasp-yosys pip version differ from the frozen versions and from the E4.1 record, or if results/E42_results.json or synth/work_e42/ already exists",
+  "global": "the Yosys version, the openroadpy binaries and the yowasp-yosys pip version (composed as E4.1 recorded them: the openroadpy .so SHA-256, then ' | yowasp-yosys pip ' and the version) equal the frozen versions (e4_config.json part_b.tools) and the E4.1 record; the Yosys version also equals the E4.1 record; the OpenSTA / OpenROAD version strings reported by every session that ran (of any configuration) (the layout session, the tt SPEF session and the ss session) equal the E4 frozen versions; a valid configuration without all three version records, or a run in which no session reported versions, fails the global check",
+  "implementation_per_configuration": "a utilization of the ladder is accepted (the session completed: no [ERROR], Tcl or API error; check_placement passed after every detailed placement; neither global route congested; 0 detailed-routing violations; all output files written); consistency: the netlist stage reproduces the E4.1 area (0.5 um2) and worst slack (1 ps); every cell of netlist_pnr.v is in the liberty, none is a dont_use or latch cell, and the liberty-area sum equals the design area (0.5 um2); every E4.1 instance other than a buffer is still present (E4.1 buffers removed by repair_timing are counted with their area and reported; a buffer is a liberty cell with one input, one output and the function of the input); the register counts after clock tree synthesis and at the end give all flip-flops of the E4.1 netlist on the rising edge of clk and none on the falling edge; a reg2reg path exists at tt and at ss; the class coverage (definitions.class_coverage) holds at every stage with classes, in the tt SPEF session and at ss; design.spef is self-consistent (every *D_NET total equals the sum of its listed ground and coupling capacitances within 0.1 %, every net with two or more connections has a *RES section, every *D_NET section is parsed); the extracted wire capacitance per routed micrometre (sum of the *D_NET totals / detailed wire length) is between 0.02 and 1.0 fF/um (plausibility); the area accounting holds: post-layout minus E4.1 liberty area = new instances + area change of resized E4.1 instances - removed E4.1 buffers, within 0.5 um2; before layout, the scan pointer ptr of the idle_scan scenario is found in the E4.1 netlist as one flip-flop per bit (as in E4.1); the tt SPEF round trip is within 1 ps (setup and hold); the ss session ran without error; equivalence proven",
+  "power_per_configuration": "only decides whether the power of that configuration is reported: the E4.1 power checks (6 groups x 4 values; internal + switching + leakage = total; groups sum to the design; clock_only not above idle_scan or active by more than 1 %; equal leakage in active and clock_only within 1 %) and a clock-pin capacitance for every flip-flop cell. Unlike E4.1, warnings do not invalidate the power result (they are counted with the whole session, validity.warnings)",
+  "warnings": "OpenROAD warnings are counted by code for every attempt (the whole session, including the power commands) and reported; they do not decide validity",
+  "results": "results/E42_results.json and .txt are written at the end, and results/E42_results.json also after every configuration (partial: true), also when a configuration fails (exceptions are recorded as problems); exit status 0 only if everything is valid; nothing is overwritten: a rerun under the tool-failure rule (v2) writes results/E42_v2_results.json and .txt, synth/work_e42_v2/ and logs/run_pnr_e42_e42_v2.log, and all runs are reported",
+  "tool_failure": "a tool failure is a failure outside the named routability failures of the ladder rule (crash, signal, timeout, Tcl or OpenROAD or API error, missing output, a log that cannot be parsed), or an error in the checking code. This includes a tt SPEF or ss timing session that exits with an error, times out or leaves no parsable record, and an equivalence run that times out, crashes or leaves no parsable status (a parsed status with unproven cells is a result). Then only the code may be fixed (not the flow commands, options, constraints, parameters, ladder, thresholds or rules; the one exception is the doubling of all limits after a timeout, flow.timeouts_rule); the plan is frozen again as v2 with the code difference published, and every configuration is rerun; all runs, including the failed one, are reported. A run that completes but misses a criterion (timing, equivalence, consistency, power checks) is a result, not a tool failure",
+  "no_further_flow": "after E4.2 no other layout flow or parameter search replaces its results (no search for settings that meet 100 MHz)",
+  "memory_and_time": "every layout and timing session log is written while the session runs (a killed session keeps its partial log); the time of every session (layout, tt SPEF, ss, equivalence: session_seconds) and the peak resident memory of the layout and timing sessions are recorded (report only)"
+ },
+ "reporting_rule": {
+  "abstract": "unchanged: [A] stays the E4.1 pre-layout statement confirmed by KID on 2026-09-30 09:32",
+  "timing": "if the global checks pass and B1 and B2 are implementation-valid: (a) both meet timing_met -> \"timing met at 100 MHz at the typical corner after detailed routing and parasitic extraction\", with the qualifiers; (b) otherwise, if both meet reg2reg_met -> \"register-to-register timing met at 100 MHz ...\" and the worst failing check over all path classes (setup, hold, recovery or removal, the class, the configuration and the slack), stated as depending on the I/O convention; (c) otherwise, if reg2reg setup slack >= 0 in both -> \"register-to-register setup met at 100 MHz ..., but\" followed by each failure: register-to-register hold violated (configuration, worst value) and max-slew/capacitance/fanout violations (configuration, counts), and the worst failing check over all path classes if one is negative; (d) otherwise the register-to-register and all-path tt f_max after layout of B1 and B2. If B1 or B2 is not valid, or the global checks fail, E4.2 is not used for the timing sentence and the body keeps the E4.1 pre-layout statement, reporting the E4.2 attempts. In every case \"timing met at 100 MHz\" without \"after detailed routing\" keeps the qualifier \"pre-layout\"",
+  "other_configurations": "the body lists the configurations that meet timing_met and those that meet reg2reg_met after layout, and gives the all-path and reg2reg f_max of each valid configuration (reporting.f_max_mhz); invalid configurations are named with their failure class (reporting.not_valid_class)",
+  "area": "the body gives, after layout, the cell area of B1 and (B2 - B1) / (P of B2 - P of B1) per additional lane (P from e4_config.json part_b), the final utilization, and the new cells by group (definitions.new_instances: clock-tree buffers, clock-tree dummy loads, clock-net repair buffers, hold buffers with the number on input-port nets, repair buffers, other repair cells) the E4.1 instances resized by the repairs (number and area change) and the E4.1 buffers removed by the repairs (these three add up to the change of the cell area), next to the E4.1 values; the core area is given only as \"at a chosen initial utilization of X %\" and no per-lane core area is given",
+  "power": "the body gives, for each configuration and scenario, the ratio of the post-layout (extracted) to the E4.1 energy per cycle, both as computed and without the switching energy of the flip-flop clock pins (C_clock_pins x VDD^2 per cycle, computed from the liberty), because E4.1 did not count nets driven by input ports, which include the clock net",
+  "e5": "E5 is not rerun and [B] (a count) does not change. The body adds, report only, one sentence per E5 working mode: M1 (always clocked) is driven by the idle_scan energy per cycle, M2 (clock-gated) by the leakage and the idle_scan scan cycles, and the calibration energy by the active, clock_only and idle_scan energies; for each, the post-layout / E4.1 ratio of those energies for B1 (and for B2, the lanes unit of E5), and that the E5 thresholds were computed from the E4.1 (pre-layout) energies",
+  "table": "the hardware table of the paper adds the post-layout columns for B1-B6 (cell area, final utilization, tt all-path and reg2reg f_max, ss f_max, worst hold slack, energy per cycle of the three scenarios); every \"post-layout\" header carries the qualifier \"detailed routing, OpenRCX extraction\""
+ },
+ "predictions": {
+  "validity": "all six implementation-valid at 50 % utilization (no congestion, 0 routing violations), equivalence proven, power-valid",
+  "area": "cell area after layout 3 % to 20 % above E4.1 in every configuration (clock-tree, hold and repair buffers); the per-lane cost changes by less than 20 %",
+  "timing_tt": "reg2reg setup slack of B1 and B2 below their E4.1 all-path slack (0.029 and 0.054 ns); B1 and B2 do not meet reg2reg_met at 100 MHz; reg2reg tt f_max after layout between 80 and 100 MHz for B1-B5 and lower than the E4.1 f_max in all six; hold met in all six",
+  "timing_ss": "ss f_max after layout below the E4.1 ss f_max in all six",
+  "power": "energy per cycle after layout above E4.1 in all three scenarios; clock_only 1.2 to 2.5 times the E4.1 value, active 1.1 to 1.8 times (as computed)"
+ },
+ "claims_allowed": [
+  "post-layout: placement, clock tree synthesis, global and detailed routing in OpenROAD with parasitics extracted by OpenRCX (sky130, tt; ss reported), with the qualifiers",
+  "the timing sentence of reporting_rule.timing, with its qualifiers",
+  "cell area and final utilization after layout, and the new cells by group, next to the E4.1 values",
+  "the ratio of post-layout to pre-layout energy per cycle per scenario, as computed and without the flip-flop clock-pin term (vectorless, tt)"
+ ],
+ "not_allowed": [
+  "sign-off timing or power; DRC or LVS clean; tape-out ready; measured values",
+  "changing [A] in the abstract",
+  "saying that E5 was recomputed with post-layout power",
+  "energy-efficient, or any power or energy number without its qualifiers",
+  "timing met at 100 MHz without the qualifier pre-layout, unless reporting_rule.timing (a) allows the post-layout sentence",
+  "a per-lane core area; a post-layout column or header without the qualifier",
+  "changing the flow, the parameters, the ladder or the rules after any E4.2 number exists on B1-B6 (except the doubling of all limits after a timeout, flow.timeouts_rule)"
+ ],
+ "not_included": [
+  "power grid, endcaps and fillers; DRC and LVS sign-off",
+  "more than one extraction corner (the same nominal RC for tt and ss); crosstalk; clock uncertainty, jitter and on-chip variation derates",
+  "optimization at the ss corner and hold checks at a fast corner (the flow repairs at tt only, as E4.1; no ff liberty is pinned)",
+  "I/O timing budgets, input drivers and output loads (zero I/O delays at the clock port, see definitions.io_convention); IR drop; clock gating cells",
+  "the SRAM or flip-flop copies of E5, the analog read circuits and the PCM array itself"
+ ],
+ "toy_selftest": {
+  "params": {
+   "N_G": 2
+  },
+  "netlist": "synth/work_e41_toy/toy_10ns/netlist.v (written by the E4.1 code self-test; not a result)",
+  "tight_period_ns": 2.0,
+  "ladder_test": [
+   99,
+   50
+  ],
+  "congestion_adjustment": 0.95,
+  "checks": "(1) the full flow at 10 ns: the netlist stage reproduces the E4.1 record of the toy netlist (its liberty-area sum and the tt slack of its E4.1 STA session); class coverage; detailed routing; extraction; SPEF self-consistent and round trip <= 1 ps; equivalence; clock network; every new instance has a recorded step: valid, power valid; (2) the same run again gives identical numbers (tt, ss, global-route estimate, groups, removed buffers, power) and identical netlist_pnr.v, design.def and design.spef (without its *DATE line); (3) 2 ns clock: negative setup slack, not met, critical path = period - slack, the run stays valid when repair_timing removes E4.1 buffers; constructed: one E4.1 buffer and one E4.1 gate cut out of the toy netlist, only the gate counts as a missing instance; (4) one gate changed (nand2_1 -> nor2_1): the post-layout netlist of the mutant is NOT equivalent to the original toy netlist, a result and not a tool failure; (5) ladder [99, 50]: the first attempt fails as a utilization failure and the second is used; (6) routing adjustment 0.95: classified as congestion, not a tool failure; constructed logs with the incremental-route error GRT-0232 (exit 5 and -6) are classified as congestion; (7) tool failures: an unknown tap cell (the ladder does not move down); the timing sessions of a full run replaced by a stub that hangs, limited to short_timeout_s (tool failure through run_config); a layout session replaced by a stub that hangs (timeout, a tool failure, its partial log kept); the equivalence run limited to short_timeout_s (tool failure), while proven and unproven statuses are results; (8) one flip-flop clocked through an added inverter: the register counts catch it (the Yosys check alone does not); (9) the reporting rule on constructed records whose flags are derived from the class slacks by the code (all met; reg2reg met with an input hold failure; reg2reg met with a recovery failure; reg2reg hold violated; a design-rule violation; setup not met; B1 invalid; different utilizations of B1 and B2); (10) a clock tree with more than 200 sinks (the toy netlist plus extra_flipflops flip-flops): leaf buffers are created and every clkbuf_* instance is recorded as a clock-tree buffer; (11) the global checks pass on the E4.1 record and the toy sessions and catch a changed binary string and a missing version record; compare() runs on an E4.1 record (code path only). Guard runs (after freezing): without --kid_confirmed (in the real tree; it stops first); with a wrong --config_sha, with a changed PDK file, and with one byte of run_pnr_e42.py changed, each in a copy of the project (the pinned E1 and E2 files, and e4_hw without work folders) that also holds an empty synth/work_e42/ as a second stop reason, so that no guard can start a run; each guard passes only if its log names its own reason",
+  "extra_flipflops": 12,
+  "short_timeout_s": 1
+ },
+ "files": {
+  "place": "D:\\Project\\PCM_DriftAge\\e4_hw\\ (new files only; E4 and E4.1 files unchanged); docs\\ not uploaded to GitHub",
+  "new": [
+   "e42_config.json",
+   "synth/run_pnr_e42.py",
+   "synth/e42_freeze.py",
+   "README_E42.md",
+   "synth/e42_capacity.py",
+   "pdk_extra/rcx_patterns.rules (not distributed; URL and SHA-256 in flow.extraction)",
+   "logs/run_pnr_e42_toy.log",
+   "logs/run_pnr_e42_guard_noconfirm.log",
+   "logs/run_pnr_e42_guard_sha.log",
+   "logs/run_pnr_e42_guard_pdk.log",
+   "logs/run_pnr_e42_guard_code.log",
+   "logs/e42_capacity_x13.log"
+  ],
+  "after_the_run": [
+   "results/E42_results.json",
+   "results/E42_results.txt",
+   "logs/run_pnr_e42_e42.log",
+   "synth/work_e42/<id>/ (session logs, netlist_pnr.v, design.spef, design.def; no library copy)"
+  ]
+ },
+ "review_resolution": {
+  "round1": "review_e42_round1.txt (independent reviewer, 2026-09-30): 15 findings (high 4, medium 7, low 4); verdict NEEDS ANOTHER ROUND",
+  "F1": "ss timing no longer uses an estimated-parasitics SPEF: all post-layout numbers use the OpenRCX SPEF, read back in the session; a new-session tt round trip must match within 1 ps",
+  "F2": "path classes (reg2reg, in2reg, reg2out, in2out) reported at the netlist stage, after the global route and after extraction; clock latency reported; timing sentence needs timing_met (all paths) or states reg2reg_met with the I/O convention; hold buffers on input-port nets counted",
+  "F3": "detailed routing and OpenRCX extraction added (rules file downloaded from the ORFS repository and pinned); the global-route estimate kept as a secondary record",
+  "F4": "ladder moves only on named routability failures (GPL-0301, GPL-0302, DPL-0036, GRT-0116, routing violations); anything else is a tool failure that stops the configuration; toy tests (6) congestion and (7) crash added",
+  "F5": "--config_sha required and compared with the canonical SHA-256; a guard log added",
+  "F6": "register counts (all, rising, falling) after clock tree synthesis and at the end; toy test (8) clock mutant",
+  "F7": "reporting branches for hold/design-rule failures, reg2reg-only, invalid B1/B2, other configurations; lane count from part_b; no per-lane core area; toy test (9)",
+  "F8": "energy ratio also without the flip-flop clock-pin switching term (computed from the liberty)",
+  "F9": "core area defined as by construction; final utilization reported as the outcome; per-lane core area dropped",
+  "F10": "qualifiers and not_included extended; placement order and timing/routability-driven mode aligned with ORFS",
+  "F11": "reporting_rule.e5 added (report-only sentences per E5 mode; [B] unchanged)",
+  "F12": "new instances counted against the E4.1 netlist by group, with areas",
+  "F13": "consistency checks added (netlist stage vs E4.1, liberty membership and area sum, dont_use and latch cells, instance survival, reg2reg path at tt and ss); power-log warnings explicitly do not invalidate",
+  "F14": "versions from all three sessions; openroadpy binary SHA-256 compared with E4.1; missing version records fail the global check",
+  "F15": "status updated; guard logs and extended toy tests",
+  "selftest_1": "code self-test round 2, test (3): under the 2 ns clock repair_timing removed two E4.1 buffers (clkbuf_1), a function-preserving move (equivalence proven), and the instance-survival check marked the run not valid; fixed in the checking code before freezing: buffers may be removed and are counted, any other missing E4.1 instance stays a problem (constructed case added to test (3))",
+  "selftest_2": "code self-test round 2, test (1): the root buffer of the clock tree (clkbuf_0_clk) was counted as a repair buffer because the name pattern required two level indices; fixed in the checking code before freezing (the pattern allows one or more indices; other new cells are grouped by cell function)",
+  "R2-F1": "the openroadpy binary string is composed exactly as E4.1 recorded it (.so SHA-256 | yowasp-yosys pip version) and compared as a whole, also with the frozen pip version; the check is a stop condition before the run and part of the global check; toy test (11) runs it on the E4.1 record",
+  "R2-F2": "path classes rewritten: -sort_by_slack and the minimum over the returned paths; the asynchronous set/reset pins (from the liberty clear/preset expressions) form a fifth class async (recovery/removal) and are excluded from reg2reg and in2reg; class coverage is a validity criterion at every stage with classes and in both timing sessions; the reporting rule uses all five classes and names the check (setup, hold, recovery, removal); a latent tool failure was also removed (a Tcl return inside catch, reached when a class has no path)",
+  "R2-F3": "new instances are grouped by the step that created them, recorded in the layout session (definitions.new_instances), so leaf buffers (clkbuf_leaf_*) and any other clock-tree names count as clock-tree buffers; toy test (10) builds a clock tree with more than 200 sinks",
+  "R2-F4": "a failed, timed-out or unparsable tt SPEF or ss session, and an equivalence run that times out, crashes or leaves no parsable status, are tool failures (validity.tool_failure); toy test (7) covers both with short limits",
+  "R2-F5": "branch (c) now says \"register-to-register setup met\" and names every failure (register-to-register hold, design rules) with the worst all-path check; toy test (9) derives the flags from the slacks with corner()",
+  "R2-F6": "session logs are written while the session runs; peak memory and time are recorded per session; the run refuses to start if results/E42_results.json or synth/work_e42/ exists, and a v2 rerun writes to versioned paths (validity.results); the pnr limit is set from a capacity check on a synthetic netlist of the size of B2 and B6 (13 copies of the toy netlist; not a result)",
+  "R2-F7": "toy test (2) also compares ss, the global-route estimate, the groups and the SHA-256 of netlist_pnr.v, design.def and design.spef (without *DATE)",
+  "R2-F8": "binary_checks and session_checks are functions; toy test (11) runs them and compare() before the freeze",
+  "R2-F9": "(i) the misleading extracted_direct record is removed; (ii) hold buffers on input-port nets include chains; (iii) report_clock_latency -digits 3, skew recorded; (iv) the text now says warnings of the whole session are counted; (v) SPEF self-consistency is a validity criterion",
+  "R2-F10": "status and file list updated; the three guard runs and a fourth (one byte of the code changed in a copy) are made after the freeze",
+  "R3-F1": "pins keyed e4_hw/... are resolved in the running tree; the run stops if the running tree is not the project's e4_hw or if the running script differs from its pin; an unreadable E4 pin is a stop reason, not a crash; the guards run in a copy of the project with a second stop reason (empty synth/work_e42/) and pass only if the log names their own reason",
+  "R3-F2": "GRT-0232 (congestion in the incremental global route of a repair) is a named congestion failure; toy test (6) checks constructed logs (exit 5 and -6)",
+  "R3-F3": "toy test (7) uses stubs for the openroad python: timing sessions that hang inside a full run (tool failure through run_config) and a layout session that hangs (timeout, partial log kept); the self-test is rerun to PASS after the freeze",
+  "R3-F4": "flow.timeouts_rule states how the capacity check sets the limits and that a timeout-caused v2 may double them; the capacity check runs at 3.73 ns so that every copy needs setup repair",
+  "R3-F5": "reporting gives f_max_mhz of every valid configuration, not_valid_class of every invalid one, and the E5 energy ratios of B1 and B2",
+  "R3-F6": "(a) tt SPEF session warnings recorded; (b) the text now says that the equivalence run's time (not its memory) is recorded; (c) the global text now covers every session that ran; (d) the scan-pointer requirement is in the validity text; (e) the Yosys version is also compared with the E4.1 record",
+  "R3-F7": "results are written after every configuration (partial) and at the end; fmt_run, the global checks and the reporting rule are wrapped so that an exception is recorded; README forbids reusing the tag e42",
+  "R3-F8": "resized E4.1 instances (number, area change) are reported, and the area accounting (new + resized - removed = post-layout minus E4.1) is a validity criterion within 0.5 um2",
+  "R3-F9": "the extracted wire capacitance per routed micrometre is reported and must lie in 0.02-1.0 fF/um",
+  "R3-F10": "files.new lists the capacity script and log; a skew of 0.000 prints as 0.000; the branch (c) text names the violation counts in words",
+  "R4-F1": "flow.timeouts_rule now names the basis of each limit: the capacity layout time; the capacity timing sessions derived from the total; the largest E4.1 equivalence time of the real netlists, because the capacity equivalence checks in effect only copy 0. The timing and equivalence session times are now recorded per configuration (session_seconds). Resulting limits: pnr 14400 s, sta 3600 s, equivalence 7200 s",
+  "R4-F2": "one rule: after a timeout, a v2 doubles all three limits and changes nothing else; validity.tool_failure and not_allowed name this exception",
+  "R4-F3": "failure_class names the first problem that starts with 'tool failure' or 'exception'",
+  "R4-F4": "validity.results now says that the JSON is written after every configuration and both files at the end",
+  "R4-F5": "README capacity command with --period_ns 3.73"
+ },
+ "depends_on": {
+  "e4_config_sha256": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+  "e41_config_sha256": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd",
+  "e41_outputs_sha256": {
+   "results/E41_results.json": "11184027d8e5c17ab49ed0fa6cdb0b9295cf6419115e224f2673074678f3d97b",
+   "synth/work_e41/B1/netlist.v": "6ae2db6897eb3db6bfb7b564960fa216a6b7013dbb951b00bb4a40e954377bfa",
+   "synth/work_e41/B2/netlist.v": "034b3243c56ce41e759c883967a9e41b5511414d00f7edf17c4ce60644a2346c",
+   "synth/work_e41/B3/netlist.v": "1be565d22d430d640423d50825c27cba34d027dd81bd3775a8120ccbfeb5ac82",
+   "synth/work_e41/B4/netlist.v": "d09b42fd53238c34d2c4d78e75015f38779ec0ea51580250ee4343140f5cb167",
+   "synth/work_e41/B5/netlist.v": "04fac3aebcb90be65d6342367a733e58cad2037fb11cbd0af637c404a709b914",
+   "synth/work_e41/B6/netlist.v": "e406c38126505f16cc380e9f3ccb2a0253c3ad4b4a0b8ad6ea855807c672ef51"
+  },
+  "e41_code_sha256_lf": {
+   "e4_hw/synth/run_synth_e41.py": "edd0f70310c47d2d7ccf0fbf892c32a6dae55916c182cc9e36d063e623ba656c"
+  },
+  "e42_code_sha256_lf": {
+   "e4_hw/synth/run_pnr_e42.py": "3959fc97af8f9385d31083b863fee115a84f47ff762e0a64d21d35f880419970",
+   "e4_hw/synth/e42_freeze.py": "cf07fa298dc5976c236a71dc49bb01df076a8c93bca291db33c2aafaa5d23fef",
+   "e4_hw/synth/e42_capacity.py": "43f4858cafe48edf4dc932e4708e74eb5f2162112601c1761eaf27e52a96c8d6"
+  }
+ }
+}

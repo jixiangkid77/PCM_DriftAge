@@ -1,0 +1,2692 @@
+{
+ "config_sha256": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd",
+ "e4_config_sha256": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+ "kid_confirmed": "2026-09-30 01:48",
+ "pdk_files": {
+  "sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "sky130_fd_sc_hd.tlef": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+  "sky130_fd_sc_hd_merged.lef": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+  "sky130_fd_sc_hd__ss_100C_1v60.lib": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361"
+ },
+ "yosys": "Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+ "openroadpy_binaries": "_openroadpy.so:315b2a6dd24792ce9cd7d28c71ae40186e7a72bfc99bf1ab9ff59882bfcac6ed | yowasp-yosys pip 0.69.0.0.post1233",
+ "F_star": 8,
+ "qualifiers": "sky130_fd_sc_hd; the E4 ABC mapping followed by ABC buffering and gate sizing (abc -constr, delay target 10 ns) and OpenROAD resizer sizing before placement; netlist mapped and resized with the tt library; timing at the tt corner (25 C, 1.80 V; the timing statement) and the ss corner (100 C, 1.60 V; report only); pre-layout (no placement, routing or clock tree); ideal clock; no wire parasitics; ideal input drivers; zero input and output delays; area = sum of standard-cell areas (lower bound); \"timing met\" = worst slack >= 0 and no max-slew, max-capacitance or max-fanout violation; power: tt, vectorless, no clock tree, no wires, no output load, nets driven by input ports not counted, report only; the input activity 0.1 of \"active\" is an assumption, not a measurement",
+ "runs": [
+  {
+   "id": "B1",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 83095.9456,
+    "area_um2_cells": 83095.94559999998,
+    "n_cells": 8533,
+    "n_flipflops": 1670,
+    "n_buffers": 727
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": -0.5665867774951039,
+     "tns_ns": -18.52023601145447,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 83095.9479003468
+    },
+    "after_repair_design": {
+     "worst_slack_ns": -0.5665867774951039,
+     "tns_ns": -18.52023601145447,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 83095.9479003468
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.028991031797431788,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 83095.9479003468
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "Found 53 endpoints with setup violations.",
+     "Repairing 53 out of 53 (100.00%) violating endpoints...",
+     "Removed 1 buffers.",
+     "Resized 7 instances: 7 up, 0 up match, 0 down, 0 VT"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 83095.94559999998,
+   "seq_area_um2": 41811.350399999996,
+   "comb_area_um2": 41284.59519999998,
+   "n_flipflops": 1670,
+   "n_cells": 8532,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 7702,
+    "n_proven": 7702,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 209.5,
+    "note": ""
+   },
+   "worst_slack_ns": 0.028991031797431788,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.971008968202568,
+   "f_max_mhz": 100.29075324162163,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -10.804095396110824,
+    "tns_ns": -1117.5804957019864,
+    "timing_met": false,
+    "critical_path_ns": 20.804095396110824,
+    "f_max_mhz": 48.06745888056939,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 14.5,
+    "resizer": 1.8,
+    "equivalence": 209.5,
+    "sta": 2.1,
+    "power": 17.2
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.011252329684793949,
+       "switching": 0.003882249817252159,
+       "leakage": 3.484606025949688e-08,
+       "total": 0.015134613960981369
+      },
+      "sequential": {
+       "internal": 0.008038745261728764,
+       "switching": 0.0004975940100848675,
+       "leakage": 2.1697083241178916e-08,
+       "total": 0.00853636022657156
+      },
+      "combinational": {
+       "internal": 0.003213600954040885,
+       "switching": 0.00338465697132051,
+       "leakage": 1.3148809152596641e-08,
+       "total": 0.0065982709638774395
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 15.134613960981369,
+     "leakage_nw": 34.84606025949688,
+     "energy_per_cycle_pj": 151.34579114921112,
+     "sequential_share": 0.5640289371489221
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006886767223477364,
+       "switching": 0.0,
+       "leakage": 3.489454059035779e-08,
+       "total": 0.006886802148073912
+      },
+      "sequential": {
+       "internal": 0.006886767223477364,
+       "switching": 0.0,
+       "leakage": 2.1766419777691226e-08,
+       "total": 0.006886789109557867
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.3127571030224772e-08,
+       "total": 1.3127571030224772e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 6.886802148073912,
+     "leakage_nw": 34.89454059035779,
+     "energy_per_cycle_pj": 68.86767253533321,
+     "sequential_share": 0.9999981067386917
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007776092737913132,
+       "switching": 0.0008307163370773196,
+       "leakage": 3.296456796419989e-08,
+       "total": 0.008606841787695885
+      },
+      "sequential": {
+       "internal": 0.006893616169691086,
+       "switching": 1.0851165370695526e-06,
+       "leakage": 1.7485461967226e-08,
+       "total": 0.0068947188556194305
+      },
+      "combinational": {
+       "internal": 0.0008825001423247159,
+       "switching": 0.0008296312298625708,
+       "leakage": 1.5478672565905072e-08,
+       "total": 0.0017121467972174287
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.606841787695885,
+     "leakage_nw": 32.96456796419989,
+     "energy_per_cycle_pj": 86.0680882312792,
+     "sequential_share": 0.8010741948894587
+    },
+    "scan_pins": [
+     {
+      "instance": "_13793_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_13794_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_13795_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_13796_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1666
+   },
+   "power_e4_netlist": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.011224866844713688,
+       "switching": 0.0037688491865992546,
+       "leakage": 3.339754428566266e-08,
+       "total": 0.014993749558925629
+      },
+      "sequential": {
+       "internal": 0.0080410186201334,
+       "switching": 0.000889027607627213,
+       "leakage": 2.1697083241178916e-08,
+       "total": 0.008930067531764507
+      },
+      "combinational": {
+       "internal": 0.003183897351846099,
+       "switching": 0.0028798240236938,
+       "leakage": 1.1700254098911955e-08,
+       "total": 0.006063732784241438
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 14.993749558925629,
+     "leakage_nw": 33.39754428566266,
+     "energy_per_cycle_pj": 149.93716161381343,
+     "sequential_share": 0.5955860138032336
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006886767223477364,
+       "switching": 0.0,
+       "leakage": 3.343840049296887e-08,
+       "total": 0.00688680075109005
+      },
+      "sequential": {
+       "internal": 0.006886767223477364,
+       "switching": 0.0,
+       "leakage": 2.1766419777691226e-08,
+       "total": 0.006886789109557867
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.167168672822072e-08,
+       "total": 1.167168672822072e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 6.88680075109005,
+     "leakage_nw": 33.43840049296887,
+     "energy_per_cycle_pj": 68.86767312689557,
+     "sequential_share": 0.9999983095877747
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007904533296823502,
+       "switching": 0.0008088740287348628,
+       "leakage": 3.130925563255005e-08,
+       "total": 0.008713439106941223
+      },
+      "sequential": {
+       "internal": 0.0068930997513234615,
+       "switching": 0.00017150634084828198,
+       "leakage": 1.7485461967226e-08,
+       "total": 0.007064623758196831
+      },
+      "combinational": {
+       "internal": 0.0010114540345966816,
+       "switching": 0.0006373677169904113,
+       "leakage": 1.382357783796806e-08,
+       "total": 0.0016488356050103903
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.713439106941223,
+     "leakage_nw": 31.309255632550048,
+     "energy_per_cycle_pj": 87.13407797685592,
+     "sequential_share": 0.8107732976029032
+    },
+    "scan_pins": [
+     {
+      "instance": "_12339_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_12340_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_12341_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_12342_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1666
+   },
+   "power_valid": true,
+   "power_problems": [],
+   "role": "primary: 16 groups, 1024 columns, 1 lane, 8-bit column outputs"
+  },
+  {
+   "id": "B2",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 8,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 131831.4368,
+    "area_um2_cells": 131831.4368,
+    "n_cells": 15977,
+    "n_flipflops": 1747,
+    "n_buffers": 1623
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 0.05444622530603738,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 131831.44176309725
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 0.05444622530603738,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 131831.44176309725
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.05444622530603738,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 131831.44176309725
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 131831.4368,
+   "seq_area_um2": 43738.1984,
+   "comb_area_um2": 88093.2384,
+   "n_flipflops": 1747,
+   "n_cells": 15977,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 14554,
+    "n_proven": 14554,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 949.5,
+    "note": ""
+   },
+   "worst_slack_ns": 0.05444622530603738,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.945553774693963,
+   "f_max_mhz": 100.54744287286017,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -9.867505035288104,
+    "tns_ns": -2141.833419955219,
+    "timing_met": false,
+    "critical_path_ns": 19.867505035288104,
+    "f_max_mhz": 50.33344641029802,
+    "drv_violations": {
+     "max_slew": 21,
+     "max_capacitance": 2,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 24.7,
+    "resizer": 2.5,
+    "equivalence": 949.5,
+    "sta": 3.2,
+    "power": 35.3
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.017643911764025688,
+       "switching": 0.009959427639842033,
+       "leakage": 5.049551887736925e-08,
+       "total": 0.02760338969528675
+      },
+      "sequential": {
+       "internal": 0.00857654307037592,
+       "switching": 0.0006140879122540355,
+       "leakage": 2.2316028136515342e-08,
+       "total": 0.009190653450787067
+      },
+      "combinational": {
+       "internal": 0.009067264385521412,
+       "switching": 0.009345377795398235,
+       "leakage": 2.817995259363215e-08,
+       "total": 0.018412670120596886
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 27.60338969528675,
+     "leakage_nw": 50.49551887736925,
+     "energy_per_cycle_pj": 276.03339199767873,
+     "sequential_share": 0.3329537985096215
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007204343099147081,
+       "switching": 0.0,
+       "leakage": 5.0512181104522824e-08,
+       "total": 0.007204393390566111
+      },
+      "sequential": {
+       "internal": 0.007204343099147081,
+       "switching": 0.0,
+       "leakage": 2.2359554208151167e-08,
+       "total": 0.007204365450888872
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 2.8152934206104874e-08,
+       "total": 2.8152934206104874e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.204393390566111,
+     "leakage_nw": 50.512181104522824,
+     "energy_per_cycle_pj": 72.04342878385006,
+     "sequential_share": 0.9999961218556894
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.008016782812774181,
+       "switching": 0.0008449198212474585,
+       "leakage": 5.001092873158086e-08,
+       "total": 0.008861753158271313
+      },
+      "sequential": {
+       "internal": 0.007210894022136927,
+       "switching": 3.728227056853939e-06,
+       "leakage": 1.8289942005367266e-08,
+       "total": 0.007214640267193317
+      },
+      "combinational": {
+       "internal": 0.0008058998500928283,
+       "switching": 0.00084119156235829,
+       "leakage": 3.172123186345743e-08,
+       "total": 0.001647123135626316
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.861753158271313,
+     "leakage_nw": 50.01092873158086,
+     "energy_per_cycle_pj": 88.61703147342581,
+     "sequential_share": 0.814132388742895
+    },
+    "scan_pins": [
+     {
+      "instance": "_29344_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_29345_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_29346_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_29347_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1743
+   },
+   "power_e4_netlist": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.01732260175049305,
+       "switching": 0.009745744988322258,
+       "leakage": 4.7338815534203604e-08,
+       "total": 0.02706839330494404
+      },
+      "sequential": {
+       "internal": 0.00858637411147356,
+       "switching": 0.0014263897901400924,
+       "leakage": 2.2316028136515342e-08,
+       "total": 0.010012785904109478
+      },
+      "combinational": {
+       "internal": 0.008736172690987587,
+       "switching": 0.008319379761815071,
+       "leakage": 2.5023076943853084e-08,
+       "total": 0.017055576667189598
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 27.06839330494404,
+     "leakage_nw": 47.338815534203604,
+     "energy_per_cycle_pj": 270.68345966128504,
+     "sequential_share": 0.3699069165764133
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007204343099147081,
+       "switching": 0.0,
+       "leakage": 4.7348859055773573e-08,
+       "total": 0.007204390596598387
+      },
+      "sequential": {
+       "internal": 0.007204343099147081,
+       "switching": 0.0,
+       "leakage": 2.2359554208151167e-08,
+       "total": 0.007204365450888872
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 2.49892639914151e-08,
+       "total": 2.49892639914151e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.204390596598387,
+     "leakage_nw": 47.34885905577357,
+     "energy_per_cycle_pj": 72.04343247739331,
+     "sequential_share": 0.999996509668767
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.008065572939813137,
+       "switching": 0.0008190891239792109,
+       "leakage": 4.669071174134842e-08,
+       "total": 0.008884708397090435
+      },
+      "sequential": {
+       "internal": 0.0072104851715266705,
+       "switching": 0.00013416366709861904,
+       "leakage": 1.8289942005367266e-08,
+       "total": 0.0073446668684482574
+      },
+      "combinational": {
+       "internal": 0.000855111749842763,
+       "switching": 0.000684925471432507,
+       "leakage": 2.840097224066085e-08,
+       "total": 0.0015400656266137958
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.884708397090435,
+     "leakage_nw": 46.69071174134842,
+     "energy_per_cycle_pj": 88.84661706378695,
+     "sequential_share": 0.8266638070928124
+    },
+    "scan_pins": [
+     {
+      "instance": "_26096_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_26097_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_26098_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_26099_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1743
+   },
+   "power_valid": true,
+   "power_problems": [],
+   "role": "8 lanes (cost per lane)"
+  },
+  {
+   "id": "B3",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 6,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 82910.768,
+    "area_um2_cells": 82910.768,
+    "n_cells": 8563,
+    "n_flipflops": 1668,
+    "n_buffers": 795
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 0.025784707702314336,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 82910.766252553
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 0.025784707702314336,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 82910.766252553
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.025784707702314336,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 82910.766252553
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 82910.768,
+   "seq_area_um2": 41761.3024,
+   "comb_area_um2": 41149.465599999996,
+   "n_flipflops": 1668,
+   "n_cells": 8563,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 7673,
+    "n_proven": 7673,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 209.0,
+    "note": ""
+   },
+   "worst_slack_ns": 0.025784707702314336,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.974215292297686,
+   "f_max_mhz": 100.2585136469054,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -9.374832465880445,
+    "tns_ns": -919.8824955092277,
+    "timing_met": false,
+    "critical_path_ns": 19.374832465880445,
+    "f_max_mhz": 51.613349522429395,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 14.4,
+    "resizer": 1.7,
+    "equivalence": 209.0,
+    "sta": 2.1,
+    "power": 18.2
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.011434112675487995,
+       "switching": 0.004064933862537146,
+       "leakage": 3.453033770028924e-08,
+       "total": 0.015499080531299114
+      },
+      "sequential": {
+       "internal": 0.007982347160577774,
+       "switching": 0.0004805461794603616,
+       "leakage": 2.1612528655623464e-08,
+       "total": 0.008462915197014809
+      },
+      "combinational": {
+       "internal": 0.00345179857686162,
+       "switching": 0.003584397491067648,
+       "leakage": 1.2917618974483958e-08,
+       "total": 0.0070362091064453125
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 15.499080531299114,
+     "leakage_nw": 34.53033770028924,
+     "energy_per_cycle_pj": 154.99046000961414,
+     "sequential_share": 0.5460269194630385
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006878518499433994,
+       "switching": 0.0,
+       "leakage": 3.457630270986556e-08,
+       "total": 0.006878552958369255
+      },
+      "sequential": {
+       "internal": 0.006878518499433994,
+       "switching": 0.0,
+       "leakage": 2.165614354510126e-08,
+       "total": 0.006878540385514498
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.2919674219347144e-08,
+       "total": 1.2919674219347144e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 6.878552958369255,
+     "leakage_nw": 34.57630270986556,
+     "energy_per_cycle_pj": 68.78518382066547,
+     "sequential_share": 0.9999981721657399
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007757264189422131,
+       "switching": 0.0008770313579589128,
+       "leakage": 3.2472229349878035e-08,
+       "total": 0.008634327910840511
+      },
+      "sequential": {
+       "internal": 0.006885618437081575,
+       "switching": 1.907914565890678e-06,
+       "leakage": 1.7464808266254295e-08,
+       "total": 0.006887543946504593
+      },
+      "combinational": {
+       "internal": 0.0008716685697436333,
+       "switching": 0.0008751234854571521,
+       "leakage": 1.5006877518430883e-08,
+       "total": 0.001746807130984962
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.634327910840511,
+     "leakage_nw": 32.472229349878035,
+     "energy_per_cycle_pj": 86.34295438611161,
+     "sequential_share": 0.7976931172439249
+    },
+    "scan_pins": [
+     {
+      "instance": "_13857_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_13858_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_13859_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_13860_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1664
+   },
+   "power_e4_netlist": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.011400425806641579,
+       "switching": 0.003955435939133167,
+       "leakage": 3.296944584008088e-08,
+       "total": 0.015355894342064857
+      },
+      "sequential": {
+       "internal": 0.007984396070241928,
+       "switching": 0.0008915257058106363,
+       "leakage": 2.1612528655623464e-08,
+       "total": 0.008875942789018154
+      },
+      "combinational": {
+       "internal": 0.0034160050563514233,
+       "switching": 0.003063917625695467,
+       "leakage": 1.1356683593533035e-08,
+       "total": 0.006479933857917786
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 15.355894342064857,
+     "leakage_nw": 32.96944584008088,
+     "energy_per_cycle_pj": 153.55861372619017,
+     "sequential_share": 0.578015359529013
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006878518499433994,
+       "switching": 0.0,
+       "leakage": 3.3005267852104225e-08,
+       "total": 0.006878551561385393
+      },
+      "sequential": {
+       "internal": 0.006878518499433994,
+       "switching": 0.0,
+       "leakage": 2.165614354510126e-08,
+       "total": 0.006878540385514498
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.1348927131393793e-08,
+       "total": 1.1348927131393793e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 6.878551561385393,
+     "leakage_nw": 33.005267852104225,
+     "energy_per_cycle_pj": 68.78518556117541,
+     "sequential_share": 0.9999983752581055
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007870267145335674,
+       "switching": 0.0008533050422556698,
+       "leakage": 3.069119713927648e-08,
+       "total": 0.008723602630198002
+      },
+      "sequential": {
+       "internal": 0.006884989328682423,
+       "switching": 0.00017120709526352584,
+       "leakage": 1.7464808266254295e-08,
+       "total": 0.007056213915348053
+      },
+      "combinational": {
+       "internal": 0.000985297723673284,
+       "switching": 0.0006820979178883135,
+       "leakage": 1.3226030937119049e-08,
+       "total": 0.0016674089711159468
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.723602630198002,
+     "leakage_nw": 30.691197139276483,
+     "energy_per_cycle_pj": 87.23571939000863,
+     "sequential_share": 0.8088646645735509
+    },
+    "scan_pins": [
+     {
+      "instance": "_12267_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_12268_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_12269_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_12270_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1664
+   },
+   "power_valid": true,
+   "power_problems": [],
+   "role": "6-bit column outputs"
+  },
+  {
+   "id": "B4",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 10,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 84996.5184,
+    "area_um2_cells": 84996.5184,
+    "n_cells": 9053,
+    "n_flipflops": 1672,
+    "n_buffers": 755
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": -0.22159785117992215,
+     "tns_ns": -4.779704632085213,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 84996.52182081263
+    },
+    "after_repair_design": {
+     "worst_slack_ns": -0.22159785117992215,
+     "tns_ns": -4.779704632085213,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 84996.52182081263
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.135560007663571,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 84995.26416017034
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "Found 25 endpoints with setup violations.",
+     "Repairing 25 out of 25 (100.00%) violating endpoints...",
+     "Removed 1 buffers.",
+     "Resized 3 instances: 3 up, 0 up match, 0 down, 0 VT"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 84995.2672,
+   "seq_area_um2": 41861.3984,
+   "comb_area_um2": 43133.868800000004,
+   "n_flipflops": 1672,
+   "n_cells": 9052,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 8194,
+    "n_proven": 8194,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 238.5,
+    "note": ""
+   },
+   "worst_slack_ns": 0.135560007663571,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.864439992336429,
+   "f_max_mhz": 101.37422912774457,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -9.987809690414906,
+    "tns_ns": -1367.557842968381,
+    "timing_met": false,
+    "critical_path_ns": 19.987809690414906,
+    "f_max_mhz": 50.03049436074764,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 13.9,
+    "resizer": 1.9,
+    "equivalence": 238.5,
+    "sta": 1.9,
+    "power": 16.5
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.011945385485887527,
+       "switching": 0.004537979606539011,
+       "leakage": 3.5817912191760115e-08,
+       "total": 0.016483400017023087
+      },
+      "sequential": {
+       "internal": 0.00802022684365511,
+       "switching": 0.0005095163360238075,
+       "leakage": 2.1681604067680382e-08,
+       "total": 0.008529764600098133
+      },
+      "combinational": {
+       "internal": 0.003925146069377661,
+       "switching": 0.004028459545224905,
+       "leakage": 1.4136218418059343e-08,
+       "total": 0.007953619584441185
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 16.483400017023087,
+     "leakage_nw": 35.817912191760115,
+     "energy_per_cycle_pj": 164.83364199110895,
+     "sequential_share": 0.5174760420355687
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006895015947520733,
+       "switching": 0.0,
+       "leakage": 3.586786689879773e-08,
+       "total": 0.006895051803439856
+      },
+      "sequential": {
+       "internal": 0.006895015947520733,
+       "switching": 0.0,
+       "leakage": 2.1744801514955725e-08,
+       "total": 0.006895037833601236
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.4122242042446942e-08,
+       "total": 1.4122242042446942e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 6.895051803439856,
+     "leakage_nw": 35.86786689879773,
+     "energy_per_cycle_pj": 68.95015935572958,
+     "sequential_share": 0.9999979739327539
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.0077859521843492985,
+       "switching": 0.0008692410192452371,
+       "leakage": 3.416489846586046e-08,
+       "total": 0.008655227720737457
+      },
+      "sequential": {
+       "internal": 0.006901750806719065,
+       "switching": 7.675357664993498e-07,
+       "leakage": 1.7506538441125485e-08,
+       "total": 0.0069025359116494656
+      },
+      "combinational": {
+       "internal": 0.0008842260576784611,
+       "switching": 0.0008684734930284321,
+       "leakage": 1.665784488125155e-08,
+       "total": 0.0017527161398902535
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.655227720737457,
+     "leakage_nw": 34.16489846586046,
+     "energy_per_cycle_pj": 86.55193555838991,
+     "sequential_share": 0.7974990530995923
+    },
+    "scan_pins": [
+     {
+      "instance": "_14829_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_14830_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_14831_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_14832_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1668
+   },
+   "power_e4_netlist": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.011919652111828327,
+       "switching": 0.004416551906615496,
+       "leakage": 3.4325058351214466e-08,
+       "total": 0.016336238011717796
+      },
+      "sequential": {
+       "internal": 0.008021784946322441,
+       "switching": 0.000895604956895113,
+       "leakage": 2.1681604067680382e-08,
+       "total": 0.008917410857975483
+      },
+      "combinational": {
+       "internal": 0.0038978378288447857,
+       "switching": 0.003520942060276866,
+       "leakage": 1.2643306845916413e-08,
+       "total": 0.007418792229145765
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 16.336238011717796,
+     "leakage_nw": 34.325058351214466,
+     "energy_per_cycle_pj": 163.36203686659445,
+     "sequential_share": 0.5458668545095343
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006895015947520733,
+       "switching": 0.0,
+       "leakage": 3.436675655166255e-08,
+       "total": 0.006895050406455994
+      },
+      "sequential": {
+       "internal": 0.006895015947520733,
+       "switching": 0.0,
+       "leakage": 2.1744801514955725e-08,
+       "total": 0.006895037833601236
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.2621351963559846e-08,
+       "total": 1.2621351963559846e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 6.895050406455994,
+     "leakage_nw": 34.36675655166255,
+     "energy_per_cycle_pj": 68.95016039699442,
+     "sequential_share": 0.999998176539109
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007895526476204395,
+       "switching": 0.0008444776176474988,
+       "leakage": 3.247162183583896e-08,
+       "total": 0.008740036748349667
+      },
+      "sequential": {
+       "internal": 0.00690123625099659,
+       "switching": 0.00017051164468284696,
+       "leakage": 1.7506538441125485e-08,
+       "total": 0.0070717656053602695
+      },
+      "combinational": {
+       "internal": 0.000994312111288309,
+       "switching": 0.0006739659584127367,
+       "leakage": 1.496477253226658e-08,
+       "total": 0.0016682931454852223
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.740036748349667,
+     "leakage_nw": 32.47162183583896,
+     "energy_per_cycle_pj": 87.40004276727831,
+     "sequential_share": 0.8091230974166777
+    },
+    "scan_pins": [
+     {
+      "instance": "_13319_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_13320_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_13321_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_13322_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1668
+   },
+   "power_valid": true,
+   "power_problems": [],
+   "role": "10-bit column outputs"
+  },
+  {
+   "id": "B5",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 8,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 49608.8288,
+    "area_um2_cells": 49608.82880000001,
+    "n_cells": 5595,
+    "n_flipflops": 947,
+    "n_buffers": 396
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 1.4476961851528358,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 49608.82904470054
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 1.4476961851528358,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 49608.82904470054
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 1.4476961851528358,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 49608.82904470054
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 49608.82880000001,
+   "seq_area_um2": 23708.988800000003,
+   "comb_area_um2": 25899.840000000007,
+   "n_flipflops": 947,
+   "n_cells": 5595,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 5096,
+    "n_proven": 5096,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 115.2,
+    "note": ""
+   },
+   "worst_slack_ns": 1.4476961851528358,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 8.552303814847164,
+   "f_max_mhz": 116.92755795975785,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -6.609780278665767,
+    "tns_ns": -609.8525204834004,
+    "timing_met": false,
+    "critical_path_ns": 16.609780278665767,
+    "f_max_mhz": 60.20549237995869,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 8.3,
+    "resizer": 1.1,
+    "equivalence": 115.2,
+    "sta": 1.6,
+    "power": 8.5
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006685968022793531,
+       "switching": 0.002670935122296214,
+       "leakage": 2.1065750033244512e-08,
+       "total": 0.009356924332678318
+      },
+      "sequential": {
+       "internal": 0.004549635108560324,
+       "switching": 0.00030849012546241283,
+       "leakage": 1.2025838103113529e-08,
+       "total": 0.004858137108385563
+      },
+      "combinational": {
+       "internal": 0.0021363545674830675,
+       "switching": 0.002362458501011133,
+       "leakage": 9.039705872737613e-09,
+       "total": 0.004498822148889303
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 9.356924332678318,
+     "leakage_nw": 21.065750033244512,
+     "energy_per_cycle_pj": 93.56903266928285,
+     "sequential_share": 0.5192023506505127
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.0039053079672157764,
+       "switching": 0.0,
+       "leakage": 2.107509189386292e-08,
+       "total": 0.003905329154804349
+      },
+      "sequential": {
+       "internal": 0.0039053079672157764,
+       "switching": 0.0,
+       "leakage": 1.2044674591038529e-08,
+       "total": 0.0039053200744092464
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 9.030379999330762e-09,
+       "total": 9.030379999330762e-09
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 3.905329154804349,
+     "leakage_nw": 21.07509189386292,
+     "energy_per_cycle_pj": 39.05308079712455,
+     "sequential_share": 0.9999976748707362
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.004556738771498203,
+       "switching": 0.0007101265364326537,
+       "leakage": 2.0568160508105393e-08,
+       "total": 0.005266885738819838
+      },
+      "sequential": {
+       "internal": 0.003911780193448067,
+       "switching": 7.513964987992949e-07,
+       "leakage": 9.918795562668947e-09,
+       "total": 0.003912541549652815
+      },
+      "combinational": {
+       "internal": 0.000644969753921032,
+       "switching": 0.0007093751337379217,
+       "leakage": 1.0649583437327692e-08,
+       "total": 0.00135435548145324
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 5.266885738819838,
+     "leakage_nw": 20.568160508105393,
+     "energy_per_cycle_pj": 52.6686517065933,
+     "sequential_share": 0.7428567361572394
+    },
+    "scan_pins": [
+     {
+      "instance": "_9733_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_9734_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_9735_",
+      "pin": "Q",
+      "activity": 0.25
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 944
+   },
+   "power_e4_netlist": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006582015659660101,
+       "switching": 0.0025992344599217176,
+       "leakage": 2.0160072722319455e-08,
+       "total": 0.009181270375847816
+      },
+      "sequential": {
+       "internal": 0.004551965277642012,
+       "switching": 0.0005203307373449206,
+       "leakage": 1.2025838103113529e-08,
+       "total": 0.005072308238595724
+      },
+      "combinational": {
+       "internal": 0.0020300664473325014,
+       "switching": 0.002078916411846876,
+       "leakage": 8.134049878094629e-09,
+       "total": 0.0041089910082519054
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 9.181270375847816,
+     "leakage_nw": 20.160072722319455,
+     "energy_per_cycle_pj": 91.81250215775094,
+     "sequential_share": 0.5524625711861075
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.0039053079672157764,
+       "switching": 0.0,
+       "leakage": 2.016796507575691e-08,
+       "total": 0.0039053282234817743
+      },
+      "sequential": {
+       "internal": 0.0039053079672157764,
+       "switching": 0.0,
+       "leakage": 1.2044674591038529e-08,
+       "total": 0.0039053200744092464
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 8.123252293046335e-09,
+       "total": 8.123252293046335e-09
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 3.9053282234817743,
+     "leakage_nw": 20.16796507575691,
+     "energy_per_cycle_pj": 39.05308055516699,
+     "sequential_share": 0.9999979133450349
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.004560946021229029,
+       "switching": 0.0006933037657290697,
+       "leakage": 1.9561815278734684e-08,
+       "total": 0.005254269577562809
+      },
+      "sequential": {
+       "internal": 0.003911745268851519,
+       "switching": 8.94357799552381e-05,
+       "leakage": 9.918795562668947e-09,
+       "total": 0.004001190885901451
+      },
+      "combinational": {
+       "internal": 0.0006492145475931466,
+       "switching": 0.0006038680439814925,
+       "leakage": 9.643184917251801e-09,
+       "total": 0.0012530923122540116
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 5.254269577562809,
+     "leakage_nw": 19.561815278734684,
+     "energy_per_cycle_pj": 52.54250015747531,
+     "sequential_share": 0.7615122952555856
+    },
+    "scan_pins": [
+     {
+      "instance": "_8941_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_8942_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_8943_",
+      "pin": "Q",
+      "activity": 0.25
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 944
+   },
+   "power_valid": true,
+   "power_problems": [],
+   "role": "8 groups (sessions)"
+  },
+  {
+   "id": "B6",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 32,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 151002.3232,
+    "area_um2_cells": 151002.32319999993,
+    "n_cells": 15104,
+    "n_flipflops": 3113,
+    "n_buffers": 1503
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": -1.5124843599778615,
+     "tns_ns": -114.15367850986513,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 151002.32531040092
+    },
+    "after_repair_design": {
+     "worst_slack_ns": -1.5124843599778615,
+     "tns_ns": -114.15367850986513,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 151002.32531040092
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": -1.1676677402761015,
+     "tns_ns": -26.545254883103553,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 151079.9023662912
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "Found 106 endpoints with setup violations.",
+     "Repairing 106 out of 106 (100.00%) violating endpoints...",
+     "Removed 6 buffers.",
+     "Resized 49 instances: 48 up, 1 up match, 0 down, 0 VT",
+     "Swapped pins on 46 instances.",
+     "Cloned 3 instances."
+    ],
+    "warnings": {
+     "EST-0027": 2,
+     "RSZ-0075": 1001,
+     "RSZ-0062": 1
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 151079.89759999994,
+   "seq_area_um2": 77941.0016,
+   "comb_area_um2": 73138.89599999994,
+   "n_flipflops": 3113,
+   "n_cells": 15101,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 13498,
+    "n_proven": 13498,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 550.9,
+    "note": ""
+   },
+   "worst_slack_ns": -1.1676677402761015,
+   "tns_ns": -26.545254883103553,
+   "timing_met": false,
+   "timing_met_strict": false,
+   "critical_path_ns": 11.167667740276102,
+   "f_max_mhz": 89.54421131222486,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -13.297196232997521,
+    "tns_ns": -1508.478817413561,
+    "timing_met": false,
+    "critical_path_ns": 23.29719623299752,
+    "f_max_mhz": 42.92362007852374,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 25.7,
+    "resizer": 4.5,
+    "equivalence": 550.9,
+    "sta": 2.9,
+    "power": 37.1
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.02135937102138996,
+       "switching": 0.00821803230792284,
+       "leakage": 6.320424716932393e-08,
+       "total": 0.02957746759057045
+      },
+      "sequential": {
+       "internal": 0.01492155622690916,
+       "switching": 0.0008417856879532337,
+       "leakage": 4.0696644276749794e-08,
+       "total": 0.015763383358716965
+      },
+      "combinational": {
+       "internal": 0.006437585223466158,
+       "switching": 0.007376282475888729,
+       "leakage": 2.250725295027678e-08,
+       "total": 0.013813890516757965
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 29.57746759057045,
+     "leakage_nw": 63.204247169323935,
+     "energy_per_cycle_pj": 295.7740438632328,
+     "sequential_share": 0.5329524344992425
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.012837868183851242,
+       "switching": 0.0,
+       "leakage": 6.323161727550541e-08,
+       "total": 0.012837931513786316
+      },
+      "sequential": {
+       "internal": 0.012837868183851242,
+       "switching": 0.0,
+       "leakage": 4.077249826650586e-08,
+       "total": 0.012837909162044525
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 2.246024877194941e-08,
+       "total": 2.246024877194941e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 12.837931513786316,
+     "leakage_nw": 63.231617275505414,
+     "energy_per_cycle_pj": 128.3786828216904,
+     "sequential_share": 0.9999982589296595
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.01394442468881607,
+       "switching": 0.0011094118235632777,
+       "leakage": 5.9016365128172765e-08,
+       "total": 0.015053895302116871
+      },
+      "sequential": {
+       "internal": 0.012844408862292767,
+       "switching": 6.906262228767446e-07,
+       "leakage": 3.2591234599976815e-08,
+       "total": 0.012845132499933243
+      },
+      "combinational": {
+       "internal": 0.001099944580346346,
+       "switching": 0.0011087212478742003,
+       "leakage": 2.642536856001243e-08,
+       "total": 0.002208692254498601
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 15.05389530211687,
+     "leakage_nw": 59.016365128172765,
+     "energy_per_cycle_pj": 150.53836285751743,
+     "sequential_share": 0.8532763276310927
+    },
+    "scan_pins": [
+     {
+      "instance": "_24061_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_24062_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_24063_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_24064_",
+      "pin": "Q",
+      "activity": 0.125
+     },
+     {
+      "instance": "_24065_",
+      "pin": "Q",
+      "activity": 0.0625
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 3108
+   },
+   "power_e4_netlist": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.021678287535905838,
+       "switching": 0.007864660583436489,
+       "leakage": 6.016212239501328e-08,
+       "total": 0.029543008655309677
+      },
+      "sequential": {
+       "internal": 0.01492716558277607,
+       "switching": 0.0015876439865678549,
+       "leakage": 4.0696644276749794e-08,
+       "total": 0.01651485078036785
+      },
+      "combinational": {
+       "internal": 0.006750800181180239,
+       "switching": 0.006276980042457581,
+       "leakage": 1.9465590028744373e-08,
+       "total": 0.013027799315750599
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 29.543008655309677,
+     "leakage_nw": 60.162122395013284,
+     "energy_per_cycle_pj": 295.4294849318729,
+     "sequential_share": 0.5590104573658474
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.012837868183851242,
+       "switching": 0.0,
+       "leakage": 6.018932197093818e-08,
+       "total": 0.012837928719818592
+      },
+      "sequential": {
+       "internal": 0.012837868183851242,
+       "switching": 0.0,
+       "leakage": 4.077249826650586e-08,
+       "total": 0.012837909162044525
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.9417461416537662e-08,
+       "total": 1.9417461416537662e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 12.837928719818592,
+     "leakage_nw": 60.18932197093818,
+     "energy_per_cycle_pj": 128.3786853049662,
+     "sequential_share": 0.9999984765631206
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.014543884433805943,
+       "switching": 0.0010685333982110023,
+       "leakage": 5.558845117548117e-08,
+       "total": 0.015612473711371422
+      },
+      "sequential": {
+       "internal": 0.012843197211623192,
+       "switching": 0.0003218026540707797,
+       "leakage": 3.2591234599976815e-08,
+       "total": 0.013165032491087914
+      },
+      "combinational": {
+       "internal": 0.0017005561385303736,
+       "switching": 0.0007467307732440531,
+       "leakage": 2.2998019488795762e-08,
+       "total": 0.0024473099038004875
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 15.612473711371422,
+     "leakage_nw": 55.58845117548117,
+     "energy_per_cycle_pj": 156.12418122920246,
+     "sequential_share": 0.8432380886251931
+    },
+    "scan_pins": [
+     {
+      "instance": "_21055_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_21056_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_21057_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_21058_",
+      "pin": "Q",
+      "activity": 0.125
+     },
+     {
+      "instance": "_21059_",
+      "pin": "Q",
+      "activity": 0.0625
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 3108
+   },
+   "power_valid": true,
+   "power_problems": [],
+   "role": "32 groups (sessions)"
+  }
+ ],
+ "global_valid": true,
+ "global_problems": [],
+ "implementation_valid": {
+  "B1": true,
+  "B2": true,
+  "B3": true,
+  "B4": true,
+  "B5": true,
+  "B6": true
+ },
+ "power_valid": {
+  "B1": true,
+  "B2": true,
+  "B3": true,
+  "B4": true,
+  "B5": true,
+  "B6": true
+ },
+ "valid": true,
+ "A": {
+  "uses": "E4.1",
+  "X_um2_one_lane": 83095.94559999998,
+  "Y_um2_per_additional_lane": 6962.213028571431,
+  "timing": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+  "all_six_met_tt_e41": false,
+  "met_tt_e41": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5"
+  ],
+  "rule": "[A] uses E4.1 only if the global checks passed and B1 and B2 are implementation-valid and meet timing at tt (worst slack at 10 ns >= 0 and no max-slew, max-capacitance or max-fanout violation): then [A] = \"X um2 for one lane plus Y um2 per additional lane\" with X = E4.1 B1 area and Y = (E4.1 B2 - E4.1 B1) / 7, and \"timing met at 100 MHz at the typical corner, pre-layout\"; the E4 areas are reported in the body as the netlist without buffering and sizing, with their f_max. Otherwise [A] keeps the E4 areas with the tt f_max of E4 B1, and E4.1 is reported in the body (report only). Applied by synth/run_synth_e41.py (results/E41_results.json, key A)"
+ }
+}

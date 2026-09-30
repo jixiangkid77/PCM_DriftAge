@@ -1,0 +1,67 @@
+# started: 2026-09-29 11:39:10 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e34_simulation.py --dataset cub200
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e34_config.json: PCM_DriftAge E3.4 frozen plan v1 | SHA-256 (canonical) b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef
+e33/e32/e3/e2/e1_config.json: e33 ff9b6c475ce94959..., e32 8e5e7c9237dee797..., e3 696945a70a89821e..., e2 9366857abc08896a..., e1 5da30b7fb6aea8dc...
+code SHA-256: e1_fscil/pcm_model.py 594b6008b58d, e1_fscil/fscil_sim.py 2700f1dfd64e, e1_fscil/e1_2_g0_simulation.py 6b1a3758943b, e1_fscil/e1_1_extract_features_cub200.py 7fa18c14d6e8, e2_comp/e2_sim.py 071bf52b1b9f, e2_comp/e2_rules.py 53af99278f92, e3_sens/e3_sim.py e86bcaf7ebbc, e3_sens/e3_rules.py 5effef4f956e, e3_sens/e3_simulation.py 0dd054a3c9b5, e3_sens/e32_sim.py 0f3e225c617b, e3_sens/e32_rules.py 1d2ab7774465, e3_sens/e32_simulation.py bd1d198a6e2b, e3_sens/e32_selftest.py b78ceefe9dc4, e3_sens/e33_sim.py 073d79411031, e3_sens/e33_rules.py e559f8d4b2a1, e3_sens/e33_simulation.py f0780a925772, e3_sens/e33_selftest.py 55e1f531629c, e1_fscil/e1_1_extract_features_imagenet.py 53e482474fdb, e3_sens/e34_data.py 3acc7af12dee, e3_sens/e34_rules.py 95a1f0ba67dc, e3_sens/e34_simulation.py 8a9f1470d94f, e3_sens/e34_selftest.py dfe14724f21f, e3_sens/e34_scale.py f9ca375e24ff
+features: features_cub200_cec.npz | SHA-256 of arrays 525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058
+CUB-200 manifest: checkpoint session0_max_acc7552_cos.pth (SHA-256 5fa428674b56d02c...), counts {'n_images': 11788, 'n_train': 5994, 'n_test': 5794, 'n_classes': 200}, fc shape [200, 512]; LIMITATION (reported, not a gate in E3.4): CEC-style accuracy minus CEC Table 2 [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44] (sessions over 1 pp: [7, 9]) | all other input checks passed
+engine identity checks on a synthetic task: 3 of 3 passed
+class vectors: structure {'CL2N': {'n_classes': 200, 'class_counts_per_session': [100, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 1.5902834604730742e-12, 'test_classes_present': 200, 'n_test': 5794, 'ok': True, 'test_images_per_class_min_max': [11, 30]}, 'L2': {'n_classes': 200, 'class_counts_per_session': [100, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 1.6842083283563625e-13, 'test_classes_present': 200, 'n_test': 5794, 'ok': True, 'test_images_per_class_min_max': [11, 30]}} | problems: none
+E3.3 regression (CIFAR-100, plain, seeds 10-19, 17 policies): EXACT (146680 values; 34 s)
+
+--- cub200 | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: primary
+  done (17 s)
+
+--- cub200 | L2 | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: native
+  done (17 s)
+
+--- cub200 | CL2N | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: secondary
+  done (19 s)
+
+--- cub200 | L2 | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: secondary
+  done (17 s)
+
+E3.4 DECISION (frozen rules of e34_config.json, E3.3 rules reused) | dataset cub200 | device seeds 10-19 | plain class vectors
+  validity       : valid: input checks passed; problems: none
+  inputs         : CUB-200 manifest: checkpoint session0_max_acc7552_cos.pth (SHA-256 5fa428674b56d02c...), counts {'n_images': 11788, 'n_train': 5994, 'n_test': 5794, 'n_classes': 200}, fc shape [200, 512]; LIMITATION (reported, not a gate in E3.4): CEC-style accuracy minus CEC Table 2 [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44] (sessions over 1 pp: [7, 9]) | all other input checks passed
+  LIMITATION     : these CUB-200 features did not reproduce CEC Table 2 (Decoupled-Cosine) within the 1 pp of E3.3 in sessions [7, 9] (CEC-style accuracy minus Table 2: [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44]); E3.4 reports this and does not use it as a gate (frozen plan); CUB-200 results are supporting evidence
+  E3.3 regression: EXACT (4 CIFAR-100 runs, seeds 10-19, 146680 values; largest difference 0 pp)
+  PART R  R1 H - S1 base 1 h (SAME) >= 2 pp and > 2 SE | R2 removal 1 - r_max(S2 - Hs) / r_max(S1 - H) >= 90 % | R3 S3 - S2 novel 7 days <= -1 pp, 95 % CI < 0 | R4 S1 - H at 1 h | R5 WAd - HWAd (28 tests)
+    CL2N PCMLike (primary): R1 PRESENT +5.76 [+5.64, +5.89] | R2 HOLDS 98.1 % (S2 - Hs EQUIVALENT, r_max 0.67; S1 - H r_max 35.04) | R3 REVERSES -2.23 [-2.44, -2.03] | R4 all LOWERS -6.82 [-6.92, -6.71], HM LOWERS -9.56 [-9.82, -9.30] | R5 RESIDUAL RECENCY (r_max 4.41; removal 87.4 %; failing directions: acc_base -, acc_novel +, to_younger +)
+    L2   PCMLike (native): R1 PRESENT +24.29 [+23.72, +24.87] | R2 HOLDS 98.5 % (S2 - Hs NOT EQUIVALENT (OVER-CORRECTION), r_max 1.18; S1 - H r_max 80.74) | R3 REVERSES -2.85 [-3.15, -2.55] | R4 all LOWERS -20.35 [-20.90, -19.80], HM LOWERS -21.90 [-22.61, -21.20] | R5 RESIDUAL RECENCY (r_max 9.12; removal 88.7 %; failing directions: acc_base -, acc_novel +, to_younger +)
+    CL2N Hermes  (secondary): R1 PRESENT +8.41 [+8.27, +8.55] | R2 HOLDS 97.9 % (S2 - Hs EQUIVALENT, r_max 0.81; S1 - H r_max 39.17) | R3 REVERSES -2.26 [-2.45, -2.07] | R4 all LOWERS -8.84 [-9.01, -8.66], HM LOWERS -12.02 [-12.36, -11.67] | R5 RESIDUAL RECENCY (r_max 4.96; removal 87.3 %; failing directions: acc_base -, acc_novel +, capture -, to_younger +)
+    L2   Hermes  (secondary): R1 PRESENT +37.86 [+37.08, +38.63] | R2 HOLDS 98.3 % (S2 - Hs NOT EQUIVALENT (OVER-CORRECTION), r_max 1.48; S1 - H r_max 89.01) | R3 REVERSES -3.14 [-3.43, -2.86] | R4 all LOWERS -27.08 [-27.65, -26.52], HM LOWERS -23.88 [-24.54, -23.23] | R5 RESIDUAL RECENCY (r_max 10.99; removal 87.6 %; failing directions: acc_base -, acc_novel +, to_younger +)
+  PART C  CNd vs S2, IND: CA1 all-class 1 h (95 % CI > 0) | CA2 base (90 % lower end > -1 pp at every offset) | CB1 CNd - HCNd (28 tests) | CB2 newest session CNd - HCNd (+-1 pp) | S2 comparators | D pattern of this benchmark (E3.3 rule; E3.3 decision D unchanged)
+    CL2N PCMLike (primary): CA1 SUPERIOR +0.15 [+0.01, +0.29] (every offset: no) | CA2 NON-INFERIOR (1 h -0.64 [-0.78, -0.49]; lowest lower end -0.78 at 1 min) | CB1 RESIDUAL RECENCY (r_max 1.69) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 4.47 at 1 min)
+                     S2 - Hs EQUIVALENT (r_max 0.67), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 2.23) | age no, newest no | D pattern S2 KEPT (failed: age, newest) | software base/novel/all 66.38/24.95/45.43 | clipped 0
+    L2   PCMLike (native): CA1 SUPERIOR +0.46 [+0.23, +0.70] (every offset: yes) | CA2 NON-INFERIORITY NOT SHOWN (1 h -0.82 [-1.05, -0.59]; lowest lower end -1.22 at 1 min) | CB1 RESIDUAL RECENCY (r_max 1.72) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 5.83 at 1 min)
+                     S2 - Hs NOT EQUIVALENT (OVER-CORRECTION) (r_max 1.18), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 6.40) | age no, newest yes | D pattern S2 KEPT (failed: CA2, age) | software base/novel/all 71.44/28.60/49.78 | clipped 0
+    CL2N Hermes  (secondary): CA1 SUPERIOR +0.37 [+0.16, +0.58] (every offset: yes) | CA2 NON-INFERIORITY NOT SHOWN (1 h -1.63 [-1.79, -1.48]; lowest lower end -1.79 at 1 h) | CB1 AGE EFFECT REMOVED (r_max 0.80) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 3.03 at 1 min)
+                     S2 - Hs EQUIVALENT (r_max 0.81), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 3.67) | age yes, newest yes | D pattern CNd AS AN ALTERNATIVE (failed: CA2) | software base/novel/all 66.38/24.95/45.43 | clipped 0
+    L2   Hermes  (secondary): CA1 SUPERIOR +1.52 [+1.23, +1.82] (every offset: yes) | CA2 NON-INFERIORITY NOT SHOWN (1 h -2.51 [-2.78, -2.24]; lowest lower end -2.78 at 1 h) | CB1 RESIDUAL RECENCY (r_max 1.11) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 3.43 at 1 min)
+                     S2 - Hs NOT EQUIVALENT (OVER-CORRECTION) (r_max 1.48), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 9.30) | age yes, newest yes | D pattern CNd AS AN ALTERNATIVE (failed: CA2) | software base/novel/all 71.44/28.60/49.78 | clipped 0
+  PART N / M  N1 CNs - HCNs | N2 CNs - S2 | N3 CNd - CNs all 1 h | M1 HCNd - Hs all 1 h | M2 (CNd - S2) - 2 (HCNd - Hs)
+    CL2N PCMLike (primary): N1 RESIDUAL RECENCY (r_max 1.50) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 2.70) | N3 NO CLEAR DIFFERENCE +0.07 [-0.05, +0.20] | M1 NOT SHOWN WITHOUT AGE DIFFERENCES +0.19 [-0.00, +0.39] | M2 NOT DETERMINED -0.24 [-0.53, +0.06]
+    L2   PCMLike (native): N1 RESIDUAL RECENCY (r_max 1.53) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 3.44) | N3 SUPERIOR +0.34 [+0.22, +0.46] | M1 PRESENT WITHOUT AGE DIFFERENCES +0.37 [+0.18, +0.56] | M2 MOSTLY STATIC -0.28 [-0.50, -0.06]
+    CL2N Hermes  (secondary): N1 RESIDUAL RECENCY (r_max 1.04) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 3.74) | N3 SUPERIOR +0.31 [+0.14, +0.48] | M1 PRESENT WITHOUT AGE DIFFERENCES +0.37 [+0.17, +0.58] | M2 MOSTLY STATIC -0.38 [-0.61, -0.16]
+    L2   Hermes  (secondary): N1 RESIDUAL RECENCY (r_max 0.90) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 6.35) | N3 SUPERIOR +0.73 [+0.47, +0.99] | M1 PRESENT WITHOUT AGE DIFFERENCES +1.24 [+0.92, +1.56] | M2 MOSTLY STATIC -0.95 [-1.35, -0.56]
+  CLAIMS (cub200; primary / native / all 4 settings; three FSCIL benchmarks with the recorded CIFAR-100 and miniImageNet outcomes)
+    R1          PRESENT: primary YES; native YES; all 4 YES | three benchmarks: primary YES, native YES, all 12 YES
+    R2          HOLDS: primary YES; native YES; all 4 YES | three benchmarks: primary YES, native YES, all 12 NO (exceptions: cifar100 CL2N Hermes: DOES NOT HOLD)
+    R3          REVERSES: primary YES; native YES; all 4 YES | three benchmarks: primary YES, native YES, all 12 YES
+    R4_acc_all  LOWERS: primary YES; native YES; all 4 YES | three benchmarks: primary YES, native YES, all 12 YES
+    R4_HM       RAISES: primary NO; native NO; all 4 NO | three benchmarks: primary NO, native NO, all 12 NO (exceptions: cub200 CL2N PCMLike: LOWERS; cub200 L2 PCMLike: LOWERS; cub200 CL2N Hermes: LOWERS; cub200 L2 Hermes: LOWERS)
+    R5          RESIDUAL RECENCY: primary YES; native YES; all 4 YES | three benchmarks: primary YES, native YES, all 12 YES
+    D pattern (primary): S2 KEPT (failed: age, newest); r_new CNd 4.47 / S2 2.23; r_max CNd 1.69 / S2 0.67
+    E3.3 patterns (seeds 10-19, each benchmark alone): cifar100 CNd RECOMMENDED; mini_imagenet CNd AS AN ALTERNATIVE (failed: CA2, newest)
+    E3.3 decision D stays S2 KEPT; E3.4 reports patterns only.
+  config SHA-256 : b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef
+
+
+E3.4 finished (106 s).
+
+# finished: 2026-09-29 11:40:57 JST
+# exit status: 0 | wall time: 106 s

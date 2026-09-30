@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Working documents and archives stay local
+docs/
+*.docx
+*.zip
+
+# Notes written for running each step; the README at the top is the documentation
+experiments/**/README*.md
+
+# Data that belongs to others or is rebuilt by the scripts (see README, "Data")
+experiments/probe/data/
+experiments/e1_fscil/data/
+experiments/e1_fscil/results_pc/
+*.pth
+*.tar
+*.tar.gz
+*.tgz
+
+# Larger than the 100 MiB file limit: attached to the release data-v1
+experiments/e1_fscil/features/features_imagenet_val_r18.npz
+
+# Third-party EDA files (sources and SHA-256 in the plans)
+*.lib
+*.lef
+*.tlef
+*.rules
+experiments/e4_hw/pdk_extra/
+experiments/e5_cost/sram_macros/
+
+# Diagnostic figures of each step stay local; paper_figs/figures/ holds the figures
+*.png
+
+# Simulation and layout intermediates
+*.vvp
+*.vcd
+*.odb
+*.def
+*.spef
+*.gds
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

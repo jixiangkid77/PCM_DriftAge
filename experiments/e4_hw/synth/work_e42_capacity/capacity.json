@@ -1,0 +1,76 @@
+{
+ "copies": 13,
+ "period_ns": 3.73,
+ "instances": 15691,
+ "wall_s": 1148.4,
+ "attempts": [
+  {
+   "utilization_percent": 50,
+   "accepted": true,
+   "failure": null,
+   "warnings": {
+    "IFP-0028": 1,
+    "RSZ-0062": 2,
+    "RSZ-0064": 1,
+    "RSZ-0073": 1001,
+    "RSZ-0075": 1001,
+    "DRT-0349": 10,
+    "DRT-0120": 15,
+    "DRT-0290": 1
+   },
+   "seconds": 1111.1,
+   "peak_rss_mb": 1702.4
+  }
+ ],
+ "peak_rss_mb": {
+  "pnr": 1702.4,
+  "tt_spef": 251.2,
+  "ss": 250.4
+ },
+ "stages_s": [
+  [
+   "netlist",
+   0.7
+  ],
+  [
+   "floorplan",
+   4.0
+  ],
+  [
+   "global_placement",
+   21.1
+  ],
+  [
+   "repair_design",
+   23.1
+  ],
+  [
+   "detailed_placement",
+   24.1
+  ],
+  [
+   "clock_tree",
+   29.2
+  ],
+  [
+   "repair_after_clock_tree",
+   73.9
+  ],
+  [
+   "global_route",
+   81.3
+  ],
+  [
+   "global_route_after_repair",
+   118.3
+  ],
+  [
+   "extracted",
+   1090.1
+  ]
+ ],
+ "equivalence_s": 18.7,
+ "impl_valid": true,
+ "tool_failure": false,
+ "problems": []
+}

@@ -1,0 +1,83 @@
+# started: 2026-09-27 19:59:22 JST
+# env: python 3.10.20 | Windows AMD64 | numpy 2.0.1 | matplotlib 3.10.8 | torch 2.5.1 | torchvision 0.20.1 | BLAS mkl-sdl 2023.1
+# script: e3_simulation.py --dataset mini_imagenet
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e3_config.json: PCM_DriftAge E3 pre-registration v1 | SHA-256 (canonical) 696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141
+e2_config.json: SHA-256 (canonical) 9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5 | e1_config.json: SHA-256 (canonical) 5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9
+code SHA-256: e1_fscil/pcm_model.py 594b6008b58d, e1_fscil/fscil_sim.py 2700f1dfd64e, e1_fscil/e1_2_g0_simulation.py 6b1a3758943b, e2_comp/e2_sim.py 071bf52b1b9f, e2_comp/e2_rules.py 53af99278f92, e3_sens/e3_sim.py e86bcaf7ebbc, e3_sens/e3_rules.py 5effef4f956e, e3_sens/e3_simulation.py 0dd054a3c9b5, e3_sens/e3_figures.py 34c82b4d7895
+features: features_mini_imagenet_cec.npz | SHA-256 of arrays 4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c | base train (30000, 512), sessions (8, 25, 512), test (10000, 512)
+E1.1 manifest: checkpoint session0_max_acc70367_cos.pth (SHA-256 24dbc2cb612fa622...), software accuracy per session (L2, no PCM): [70.07, 65.42, 61.37, 57.97, 54.79, 51.86, 49.07, 47.25, 45.61], base-test accuracy with the checkpoint classifier: 70.05 | all input checks passed
+parts: M (mechanism), F (floor mapping)
+
+--- part M | mini_imagenet | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: primary confirmation | mu_const 0.0664
+  variant 1 (device model as is): S2 - Hs r_max 0.432 (to_younger 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.432 | session-8 accuracy 1 h -1.26 | R2 max error 1.03 % (mu_eff 0.0581) | gains consistent True | 6 + 41 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.347 (acc_novel 1 h, 0 of 28 tests outside +-1 pp) | SAME r_max 0.340 | session-8 accuracy 1 h +1.20 | R2 max error 2.89 % (mu_eff 0.0572) | gains consistent True | 6 + 40 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 0.620 (acc_novel 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.742 | session-8 accuracy 1 h -2.26 | R2 max error 1.28 % (mu_eff 0.0648) | gains consistent True | 6 + 40 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.040 (acc_novel 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.055 | session-8 accuracy 1 h +0.10 | R2 max error 1.54 % (mu_eff 0.0639) | gains consistent True | 6 + 40 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 0.487 (acc_novel 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.492 | session-8 accuracy 1 h -1.12 | R2 max error 1.27 % (mu_eff 0.0599) | gains consistent True | 6 + 39 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0664) | gains consistent True | 6 + 40 s
+  ratios of r_max to variant 1: 2 0.81, 3 1.44, 4 0.09, 5 1.13, 6 0.00 | R2 error ratio 4/1 1.50
+
+--- part M | mini_imagenet | L2 | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: confirmation | mu_const 0.0641
+  variant 1 (device model as is): S2 - Hs r_max 0.779 (to_younger 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.796 | session-8 accuracy 1 h -2.10 | R2 max error 0.74 % (mu_eff 0.0572) | gains consistent True | 6 + 40 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.552 (to_younger 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.636 | session-8 accuracy 1 h +1.80 | R2 max error 2.22 % (mu_eff 0.0560) | gains consistent True | 6 + 40 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 1.173 (acc_novel 1 min, 4 of 28 tests outside +-1 pp) | SAME r_max 1.275 | session-8 accuracy 1 h -3.98 | R2 max error 1.38 % (mu_eff 0.0631) | gains consistent True | 6 + 40 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.086 (to_younger 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.103 | session-8 accuracy 1 h +0.24 | R2 max error 1.42 % (mu_eff 0.0616) | gains consistent True | 6 + 40 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 0.832 (acc_novel 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.777 | session-8 accuracy 1 h -2.72 | R2 max error 1.56 % (mu_eff 0.0586) | gains consistent True | 6 + 40 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0641) | gains consistent True | 6 + 40 s
+  ratios of r_max to variant 1: 2 0.71, 3 1.51, 4 0.11, 5 1.07, 6 0.00 | R2 error ratio 4/1 1.90
+
+--- part M | mini_imagenet | CL2N | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: confirmation | mu_const 0.0905
+  variant 1 (device model as is): S2 - Hs r_max 0.680 (acc_novel 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.682 | session-8 accuracy 1 h -1.84 | R2 max error 4.66 % (mu_eff 0.0884) | gains consistent True | 6 + 52 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.145 (acc_novel 1 h, 0 of 28 tests outside +-1 pp) | SAME r_max 0.195 | session-8 accuracy 1 h +0.56 | R2 max error 1.29 % (mu_eff 0.0857) | gains consistent True | 6 + 51 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 0.739 (to_younger 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.720 | session-8 accuracy 1 h -3.04 | R2 max error 5.30 % (mu_eff 0.0923) | gains consistent True | 6 + 51 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.023 (acc_novel 1 h, 0 of 28 tests outside +-1 pp) | SAME r_max 0.020 | session-8 accuracy 1 h +0.08 | R2 max error 0.10 % (mu_eff 0.0904) | gains consistent True | 6 + 52 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 0.682 (to_younger 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.693 | session-8 accuracy 1 h -2.20 | R2 max error 4.73 % (mu_eff 0.0885) | gains consistent True | 6 + 52 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0905) | gains consistent True | 6 + 51 s
+  ratios of r_max to variant 1: 2 0.21, 3 1.09, 4 0.03, 5 1.00, 6 0.00 | R2 error ratio 4/1 0.02
+
+--- part M | mini_imagenet | L2 | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: confirmation | mu_const 0.0866
+  variant 1 (device model as is): S2 - Hs r_max 1.203 (acc_novel 1 min, 6 of 28 tests outside +-1 pp) | SAME r_max 1.153 | session-8 accuracy 1 h -4.52 | R2 max error 1.92 % (mu_eff 0.0819) | gains consistent True | 6 + 52 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.325 (to_younger 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.337 | session-8 accuracy 1 h +1.14 | R2 max error 1.07 % (mu_eff 0.0822) | gains consistent True | 6 + 52 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 1.282 (acc_novel 10 min, 9 of 28 tests outside +-1 pp) | SAME r_max 1.318 | session-8 accuracy 1 h -4.82 | R2 max error 2.24 % (mu_eff 0.0854) | gains consistent True | 6 + 52 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.018 (acc_novel 1 day, 0 of 28 tests outside +-1 pp) | SAME r_max 0.030 | session-8 accuracy 1 h -0.04 | R2 max error 0.11 % (mu_eff 0.0864) | gains consistent True | 6 + 52 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 1.225 (acc_novel 1 min, 7 of 28 tests outside +-1 pp) | SAME r_max 1.232 | session-8 accuracy 1 h -3.98 | R2 max error 2.00 % (mu_eff 0.0820) | gains consistent True | 6 + 52 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0866) | gains consistent True | 6 + 52 s
+  ratios of r_max to variant 1: 2 0.27, 3 1.07, 4 0.01, 5 1.02, 6 0.00 | R2 error ratio 4/1 0.06
+
+--- part F
+  F CL2N PCMLike (replication): S2 - Hs r_max default 0.432 -> floor 4.698 | largest upper bound of S2 default - floor +5.32 (acc_base 1 min) | all-class accuracy 1 h S2 44.9 -> 44.2 | 19 s | E2 regression EXACT
+  F L2 PCMLike (replication): S2 - Hs r_max default 0.779 -> floor 9.333 | largest upper bound of S2 default - floor +8.13 (acc_base 1 min) | all-class accuracy 1 h S2 44.8 -> 43.2 | 19 s | E2 regression EXACT
+
+E3 DECISION (pre-registered rules in e3_config.json) | dataset mini_imagenet
+  validity       : valid: input checks passed; problems: none
+  PART M  mechanism: S2 - Hs, r_max = largest |mean| of the 28 Q1-form tests (IND); variants 1 as is, 2 mean exponent independent of conductance, 3 spread 0, 4 one exponent, 5 no read noise, 6 one exponent without read noise
+    CL2N PCMLike (primary confirmation): NOT EVALUATED | precondition NOT met | mu_const 0.0664
+        r_max: 1 0.432, 2 0.347, 3 0.620, 4 0.040, 5 0.487, 6 0.000 | ratio to 1: 2 0.81, 3 1.44, 4 0.09, 5 1.13, 6 0.00
+        R2 max error: 1 1.03 %, 2 2.89 %, 3 1.28 %, 4 1.54 %, 5 1.27 %, 6 0.00 % | predictions: P1 NOT EVALUATED, P2 NOT EVALUATED, P3 NOT EVALUATED, P4 NOT EVALUATED, P5 NOT EVALUATED
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.084) | variant 6 identity ok | E2 regression EXACT
+    L2   PCMLike (confirmation): PARTIALLY CONFIRMED | precondition met | mu_const 0.0641
+        r_max: 1 0.779, 2 0.552, 3 1.173, 4 0.086, 5 0.832, 6 0.000 | ratio to 1: 2 0.71, 3 1.51, 4 0.11, 5 1.07, 6 0.00
+        R2 max error: 1 0.74 %, 2 2.22 %, 3 1.38 %, 4 1.42 %, 5 1.56 %, 6 0.00 % | predictions: P1 HOLDS, P2 DOES NOT HOLD, P3 HOLDS, P4 HOLDS, P5 NOT EVALUATED
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.107) | variant 6 identity ok | E2 regression EXACT
+    CL2N Hermes  (confirmation): CONFIRMED | precondition met | mu_const 0.0905
+        r_max: 1 0.680, 2 0.145, 3 0.739, 4 0.023, 5 0.682, 6 0.000 | ratio to 1: 2 0.21, 3 1.09, 4 0.03, 5 1.00, 6 0.00
+        R2 max error: 1 4.66 %, 2 1.29 %, 3 5.30 %, 4 0.10 %, 5 4.73 %, 6 0.00 % | predictions: P1 HOLDS, P2 HOLDS, P3 HOLDS, P4 HOLDS, P5 HOLDS
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.045) | variant 6 identity ok | E2 regression EXACT
+    L2   Hermes  (confirmation): CONFIRMED | precondition met | mu_const 0.0866
+        r_max: 1 1.203, 2 0.325, 3 1.282, 4 0.018, 5 1.225, 6 0.000 | ratio to 1: 2 0.27, 3 1.07, 4 0.01, 5 1.02, 6 0.00
+        R2 max error: 1 1.92 %, 2 1.07 %, 3 2.24 %, 4 0.11 %, 5 2.00 %, 6 0.00 % | predictions: P1 HOLDS, P2 HOLDS, P3 HOLDS, P4 HOLDS, P5 HOLDS
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.045) | variant 6 identity ok | E2 regression EXACT
+  PART F  floor mapping (both devices >= 0.2046 g_max, PCMLike)
+    CL2N PCMLike (replication): NOT EVALUATED | S2 - Hs r_max 0.432 -> 4.698 (F1 fails) | largest upper bound S2 default - floor +5.32 (acc_base 1 min; F2 fails) | all-class accuracy 1 h S0/S2/H: default 44.6/44.9/45.1, floor 43.8/44.2/44.2
+    L2   PCMLike (replication): NOT SUPPORTED | S2 - Hs r_max 0.779 -> 9.333 (F1 fails) | largest upper bound S2 default - floor +8.13 (acc_base 1 min; F2 fails) | all-class accuracy 1 h S0/S2/H: default 44.0/44.8/45.1, floor 42.0/43.2/43.4
+  CLAIMS (claims_allowed.M): independent-data confirmation: NO (NOT EVALUATED); confirmed in all evaluated confirmation settings (cifar100, mini_imagenet): NO (5 of 6 evaluated, 1 not evaluated)
+  config SHA-256 : 696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141
+
+figures: e3_mini_imagenet_E3-A_mechanism.png, e3_mini_imagenet_E3-D_floor.png
+
+E3 finished (1280 s).
+
+# finished: 2026-09-27 20:20:42 JST
+# exit status: 0 | wall time: 1280 s

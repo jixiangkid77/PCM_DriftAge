@@ -1,0 +1,17 @@
+# started: 2026-09-30 18:43:27 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: synth/e43_capacity.py --copies 13 --period_ns 3.73 --util 20 --density 0.30 --yosys /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/yowasp-yosys --openroad_python /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/python --pdk /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e43_config.json SHA-256 (canonical) 1db8dd92f8e56e61110d1b4263789023bf2871d4f137015e554d02cd4b047953; capacity check, not a result; level 20 %/0.30 (the lowest level of the plan: {'utilization_percent': 20, 'target_density': 0.3})
+synthetic netlist: 13 copies of the toy netlist, 15691 instances, 145577 um2, 2535 flip-flops
+clock period 3.73 ns (the plan: 10.0 ns)
+attempts (utilization, target density, logged density, raised by routability, accepted, failure, s, peak MB): [(20, 0.3, [0.3], None, True, None, 1377.5, 1499.2)]
+layout session, cumulative s at the end of each stage: [('netlist', 0.7), ('floorplan', 3.6), ('global_placement', 21.6), ('repair_design', 23.9), ('detailed_placement', 25.2), ('clock_tree', 31.9), ('repair_after_clock_tree', 82.0), ('global_route', 87.9), ('global_route_after_repair', 130.3), ('extracted', 1350.5)]
+session seconds: {'pnr': 1377.5, 'tt_spef': 8.0, 'ss': 8.3, 'equivalence': 24.1} | peak memory MB per session: {'pnr': 1499.2, 'tt_spef': 249.0, 'ss': 248.3} | total s: 1423
+valid True, tool failure False, problems []
+x13_u20: utilization 20 % at target density 0.30 (final utilization 26.3 %), cells 178880.3 um2 + 9607 tap cells 12020.3 um2, core 726074 um2; new: cts_buffer 533 (7347 um2), cts_dummy_load 361 (3501 um2), hold_buffer 281 (4312 um2), repair_buffer 888 (8127 um2), repair_other 2 (18 um2); hold buffers on input nets 152; E4.1 buffers removed 19 (71 um2); routed wire 614572 um; clock latency 0.918-1.157 ns, skew 0.240 ns; layout 1377 s, peak memory 1499 MB | tt: setup -0.734 ns (reg2reg -0.734), hold -0.537 ns, f_max 224.0 MHz (reg2reg 224.0), violations {'max_slew': 0, 'max_capacitance': 0, 'max_fanout': 0} (NOT met) | ss: f_max 114.2 MHz | equivalence proven | ladder: 20 %/0.30 accepted | energy per cycle (pJ) active 477.20, clock_only 217.30, idle_scan 219.78
+capacity check (not a result): done
+
+# finished: 2026-09-30 19:07:12 JST
+# exit status: 0 | wall time: 1425 s

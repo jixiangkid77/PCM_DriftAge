@@ -1,0 +1,10 @@
+# started: 2026-09-29 19:22:27 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: sim/e4_timing_fake.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+fake task d=64: 2 seeds in 11.3 s -> 10 seeds x 4 settings ~ 3.8 min
+fake task d=512: 2 seeds in 18.5 s -> 10 seeds x 4 settings ~ 6.2 min
+
+# finished: 2026-09-29 19:22:57 JST
+# exit status: 0 | wall time: 30 s

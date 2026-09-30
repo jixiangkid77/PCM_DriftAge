@@ -1,0 +1,39 @@
+{
+  "note": "Published accuracies used only for the input check sentence of Section V-A. Values transcribed from the CEC paper (Zhang et al., CVPR 2021; arXiv 2104.03047, supplementary Table 3), row Decoupled-Cosine, sessions 1-9 (%). Session 1 of each row is the training-time accuracy of the released checkpoint, so the check uses sessions 2-9 (as in the E1 results record). CUB-200 values are in e1_fscil/features/e1_1_manifest_cub200.json (cec_table2_decoupled_cosine).",
+  "cec_decoupled_cosine": {
+    "cifar100": {
+      "table": "Table 3(a)",
+      "sessions_pct": [
+        74.55,
+        67.43,
+        63.63,
+        59.55,
+        56.11,
+        53.8,
+        51.68,
+        49.67,
+        47.68
+      ]
+    },
+    "mini_imagenet": {
+      "table": "Table 3(b)",
+      "sessions_pct": [
+        70.37,
+        65.45,
+        61.41,
+        58.0,
+        54.81,
+        51.89,
+        49.1,
+        47.27,
+        45.63
+      ]
+    }
+  },
+  "literature": {
+    "note": "Values stated in cited papers, used verbatim in the text.",
+    "zheng2025_confined_cycles": 110000000000.0,
+    "zheng2025_confined_cycles_tex": "$1.1\\times10^{11}$",
+    "zheng2025_source": "Zheng et al., Nat. Commun. 16, 5788 (2025): endurance beyond 1.1e11 cycles (abstract); 1e6-1e9 is the range its Introduction gives for mushroom-type cells"
+  }
+}

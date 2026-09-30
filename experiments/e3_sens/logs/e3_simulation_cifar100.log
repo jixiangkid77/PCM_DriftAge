@@ -1,0 +1,120 @@
+# started: 2026-09-27 02:56:31 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e3_simulation.py --dataset cifar100
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e3_config.json: PCM_DriftAge E3 pre-registration v1 | SHA-256 (canonical) 696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141
+e2_config.json: SHA-256 (canonical) 9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5 | e1_config.json: SHA-256 (canonical) 5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9
+code SHA-256: e1_fscil/pcm_model.py 594b6008b58d, e1_fscil/fscil_sim.py 2700f1dfd64e, e1_fscil/e1_2_g0_simulation.py 6b1a3758943b, e2_comp/e2_sim.py 071bf52b1b9f, e2_comp/e2_rules.py 53af99278f92, e3_sens/e3_sim.py e86bcaf7ebbc, e3_sens/e3_rules.py 5effef4f956e, e3_sens/e3_simulation.py 0dd054a3c9b5, e3_sens/e3_figures.py 34c82b4d7895
+features: features_cifar100_cec.npz | SHA-256 of arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35 | base train (30000, 64), sessions (8, 25, 64), test (10000, 64)
+E1.1 manifest: checkpoint session0_max_acc7455_cos.pth (SHA-256 7329a7b568fe1983...), software accuracy per session (L2, no PCM): [71.82, 67.43, 63.63, 59.55, 56.11, 53.8, 51.67, 49.66, 47.67], base-test accuracy with the checkpoint classifier: 74.55 | all input checks passed
+parts: M (mechanism), S (sensitivity), O (open vs closed loop), F (floor mapping)
+
+--- part M | cifar100 | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: derivation | mu_const 0.0573
+  variant 1 (device model as is): S2 - Hs r_max 0.687 (capture 1 min, 1 of 28 tests outside +-1 pp) | SAME r_max 0.723 | session-8 accuracy 1 h -2.02 | R2 max error 2.90 % (mu_eff 0.0557) | gains consistent True | 2 + 6 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.203 (acc_novel 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.225 | session-8 accuracy 1 h +0.68 | R2 max error 1.08 % (mu_eff 0.0537) | gains consistent True | 2 + 6 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 0.673 (acc_novel 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.732 | session-8 accuracy 1 h -3.14 | R2 max error 3.51 % (mu_eff 0.0590) | gains consistent True | 2 + 6 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.065 (to_younger 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.080 | session-8 accuracy 1 h -0.16 | R2 max error 0.37 % (mu_eff 0.0570) | gains consistent True | 3 + 6 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 0.667 (to_younger 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.643 | session-8 accuracy 1 h -2.24 | R2 max error 2.98 % (mu_eff 0.0558) | gains consistent True | 2 + 6 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0573) | gains consistent True | 2 + 6 s
+  E2.1 regression: EXACT
+  ratios of r_max to variant 1: 2 0.29, 3 0.98, 4 0.10, 5 0.97, 6 0.00 | R2 error ratio 4/1 0.13
+
+--- part M | cifar100 | L2 | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: confirmation | mu_const 0.0574
+  variant 1 (device model as is): S2 - Hs r_max 1.547 (to_younger 1 min, 11 of 28 tests outside +-1 pp) | SAME r_max 1.645 | session-8 accuracy 1 h -3.62 | R2 max error 1.32 % (mu_eff 0.0542) | gains consistent True | 2 + 6 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.478 (acc_novel 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.477 | session-8 accuracy 1 h +1.68 | R2 max error 1.06 % (mu_eff 0.0538) | gains consistent True | 2 + 6 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 1.494 (to_younger 10 min, 9 of 28 tests outside +-1 pp) | SAME r_max 1.375 | session-8 accuracy 1 h -5.20 | R2 max error 1.97 % (mu_eff 0.0575) | gains consistent True | 2 + 6 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.068 (to_younger 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.075 | session-8 accuracy 1 h +0.40 | R2 max error 0.46 % (mu_eff 0.0570) | gains consistent True | 2 + 6 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 1.528 (to_younger 1 min, 10 of 28 tests outside +-1 pp) | SAME r_max 1.482 | session-8 accuracy 1 h -4.88 | R2 max error 1.62 % (mu_eff 0.0545) | gains consistent True | 2 + 6 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0574) | gains consistent True | 2 + 6 s
+  ratios of r_max to variant 1: 2 0.31, 3 0.97, 4 0.04, 5 0.99, 6 0.00 | R2 error ratio 4/1 0.35
+
+--- part M | cifar100 | CL2N | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: confirmation | mu_const 0.073
+  variant 1 (device model as is): S2 - Hs r_max 2.592 (capture 10 min, 24 of 28 tests outside +-1 pp) | SAME r_max 2.505 | session-8 accuracy 1 h -8.66 | R2 max error 1.29 % (mu_eff 0.0679) | gains consistent True | 2 + 8 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.130 (acc_novel 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.170 | session-8 accuracy 1 h +0.54 | R2 max error 0.64 % (mu_eff 0.0707) | gains consistent True | 2 + 8 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 2.570 (capture 10 min, 23 of 28 tests outside +-1 pp) | SAME r_max 2.480 | session-8 accuracy 1 h -9.62 | R2 max error 0.83 % (mu_eff 0.0699) | gains consistent True | 2 + 8 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.057 (capture 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.078 | session-8 accuracy 1 h -0.04 | R2 max error 0.15 % (mu_eff 0.0730) | gains consistent True | 2 + 8 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 2.437 (capture 1 min, 22 of 28 tests outside +-1 pp) | SAME r_max 2.433 | session-8 accuracy 1 h -10.14 | R2 max error 1.22 % (mu_eff 0.0679) | gains consistent True | 2 + 8 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0730) | gains consistent True | 2 + 8 s
+  ratios of r_max to variant 1: 2 0.05, 3 0.99, 4 0.02, 5 0.94, 6 0.00 | R2 error ratio 4/1 0.12
+
+--- part M | cifar100 | L2 | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: confirmation | mu_const 0.0739
+  variant 1 (device model as is): S2 - Hs r_max 3.877 (capture 10 min, 27 of 28 tests outside +-1 pp) | SAME r_max 3.715 | session-8 accuracy 1 h -10.50 | R2 max error 1.28 % (mu_eff 0.0683) | gains consistent True | 2 + 8 s | E2 regression EXACT
+  variant 2 (mean drift exponent independent of conductance (mu_const), spread as is): S2 - Hs r_max 0.247 (acc_novel 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.290 | session-8 accuracy 1 h +0.86 | R2 max error 0.57 % (mu_eff 0.0716) | gains consistent True | 2 + 8 s
+  variant 3 (mean drift exponent as is, device-to-device spread 0): S2 - Hs r_max 4.015 (capture 10 min, 27 of 28 tests outside +-1 pp) | SAME r_max 3.920 | session-8 accuracy 1 h -12.68 | R2 max error 0.94 % (mu_eff 0.0703) | gains consistent True | 2 + 8 s
+  variant 4 (one exponent for all devices (mu_const, spread 0)): S2 - Hs r_max 0.137 (capture 10 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.102 | session-8 accuracy 1 h -0.04 | R2 max error 0.15 % (mu_eff 0.0739) | gains consistent True | 2 + 8 s
+  variant 5 (device model as is, no read noise): S2 - Hs r_max 3.602 (capture 1 min, 26 of 28 tests outside +-1 pp) | SAME r_max 3.603 | session-8 accuracy 1 h -12.70 | R2 max error 1.20 % (mu_eff 0.0684) | gains consistent True | 2 + 8 s
+  variant 6 (one exponent for all devices, no read noise): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 tests outside +-1 pp) | SAME r_max 0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0739) | gains consistent True | 3 + 8 s
+  ratios of r_max to variant 1: 2 0.06, 3 1.04, 4 0.04, 5 0.93, 6 0.00 | R2 error ratio 4/1 0.11
+
+--- part S
+  S ref    (E2 primary setting (weekly writes, 5 classes per session, drift_scale 1)): H - S1 base 1 h +8.36 [+7.93, +8.79] | r_max S1 - H 23.86, S2 - Hs 0.687 (capture 1 min) -> share removed 97.1 % | open-loop model error OL2 2.00 %, OL2t 2.00 % | 5 s | E2 regression EXACT
+  S d0.5   (drift_scale 0.5): H - S1 base 1 h +4.07 [+3.68, +4.47] | r_max S1 - H 13.02, S2 - Hs 0.429 (to_younger 10 min) -> share removed 96.7 % | open-loop model error OL2 36.46 %, OL2t 1.40 % | 5 s
+  S d0.8   (drift_scale 0.8): H - S1 base 1 h +6.77 [+6.33, +7.20] | r_max S1 - H 19.71, S2 - Hs 0.600 (capture 1 min) -> share removed 97.0 % | open-loop model error OL2 14.37 %, OL2t 1.78 % | 6 s
+  S d1.25  (drift_scale 1.25): H - S1 base 1 h +10.03 [+9.59, +10.47] | r_max S1 - H 29.43, S2 - Hs 0.872 (to_younger 1 min) -> share removed 97.0 % | open-loop model error OL2 11.28 %, OL2t 2.25 % | 5 s
+  S d2     (drift_scale 2): H - S1 base 1 h +14.68 [+14.15, +15.20] | r_max S1 - H 45.81, S2 - Hs 1.317 (to_younger 1 min) -> share removed 97.1 % | open-loop model error OL2 40.26 %, OL2t 2.91 % | 5 s
+  S i1     (session interval 1 day (writes at days 0-8)): H - S1 base 1 h +6.41 [+5.95, +6.87] | r_max S1 - H 20.24, S2 - Hs 0.618 (capture 1 min) -> share removed 96.9 % | open-loop model error OL2 1.79 %, OL2t 1.79 % | 6 s
+  S i30    (session interval 30 days (writes at days 0, 30, ..., 240)): H - S1 base 1 h +9.62 [+9.19, +10.05] | r_max S1 - H 26.72, S2 - Hs 0.755 (capture 1 min) -> share removed 97.2 % | open-loop model error OL2 2.15 %, OL2t 2.15 % | 5 s
+  S c1     (1 class per session: 40 sessions, weekly (last write day 280)): H - S1 base 1 h +3.53 [+3.10, +3.97] | r_max S1 - H 12.83, S2 - Hs 0.309 (to_younger 3 days) -> share removed 97.6 % | open-loop model error OL2 4.36 %, OL2t 4.36 % | 6 s
+  S c10    (10 classes per session: 4 sessions, weekly (last write day 28)): H - S1 base 1 h +9.90 [+9.39, +10.42] | r_max S1 - H 35.17, S2 - Hs 0.934 (to_younger 1 min) -> share removed 97.3 % | open-loop model error OL2 1.52 %, OL2t 1.52 % | 5 s
+
+--- part O (runs of part S)
+  O d0.5   drift_scale 0.5 : r_max OL2 - S2 3.86 (acc_novel 1 min), OL2 - OL2t 3.44, OL1 - S2 2.38 | largest upper bound OL2t - S2 +0.56 (acc_base 3 days) | static: S0 - H base 1 h -4.07 [-4.47, -3.68], S3 - S2 novel 7 days -1.84 [-2.23, -1.45]
+  O d0.8   drift_scale 0.8 : r_max OL2 - S2 2.22 (acc_novel 1 min), OL2 - OL2t 1.68, OL1 - S2 1.05 | largest upper bound OL2t - S2 +0.62 (acc_base 3 days) | static: S0 - H base 1 h -6.77 [-7.20, -6.33], S3 - S2 novel 7 days -1.98 [-2.45, -1.51]
+  O ref    drift_scale 1   : r_max OL2 - S2 0.80 (to_younger 3 days), OL2 - OL2t 0.00, OL1 - S2 1.19 | largest upper bound OL2t - S2 +0.62 (acc_base 3 days) | static: S0 - H base 1 h -8.36 [-8.79, -7.93], S3 - S2 novel 7 days -2.02 [-2.51, -1.53]
+  O d1.25  drift_scale 1.25: r_max OL2 - S2 2.86 (capture 1 min), OL2 - OL2t 3.48, OL1 - S2 3.58 | largest upper bound OL2t - S2 +0.69 (acc_base 3 days) | static: S0 - H base 1 h -10.03 [-10.47, -9.59], S3 - S2 novel 7 days -2.07 [-2.56, -1.58]
+  O d2     drift_scale 2   : r_max OL2 - S2 21.20 (capture 1 min), OL2 - OL2t 21.87, OL1 - S2 20.70 | largest upper bound OL2t - S2 +0.95 (acc_base 3 days) | static: S0 - H base 1 h -14.68 [-15.20, -14.15], S3 - S2 novel 7 days -2.20 [-2.70, -1.70]
+
+--- part F
+  F CL2N PCMLike (primary): S2 - Hs r_max default 0.687 -> floor 2.857 | largest upper bound of S2 default - floor +11.11 (acc_base 10 min) | all-class accuracy 1 h S2 45.0 -> 40.9 | 9 s | E2 regression EXACT
+  F L2 PCMLike (secondary): S2 - Hs r_max default 1.547 -> floor 6.858 | largest upper bound of S2 default - floor +19.60 (acc_base 10 min) | all-class accuracy 1 h S2 43.9 -> 35.5 | 9 s | E2 regression EXACT
+
+E3 DECISION (pre-registered rules in e3_config.json) | dataset cifar100
+  validity       : valid: input checks passed; problems: none
+  PART M  mechanism: S2 - Hs, r_max = largest |mean| of the 28 Q1-form tests (IND); variants 1 as is, 2 mean exponent independent of conductance, 3 spread 0, 4 one exponent, 5 no read noise, 6 one exponent without read noise
+    CL2N PCMLike (derivation): CONFIRMED | precondition met | mu_const 0.0573
+        r_max: 1 0.687, 2 0.203, 3 0.673, 4 0.065, 5 0.667, 6 0.000 | ratio to 1: 2 0.29, 3 0.98, 4 0.10, 5 0.97, 6 0.00
+        R2 max error: 1 2.90 %, 2 1.08 %, 3 3.51 %, 4 0.37 %, 5 2.98 %, 6 0.00 % | predictions: P1 HOLDS, P2 HOLDS, P3 HOLDS, P4 HOLDS, P5 HOLDS
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.149) | variant 6 identity ok | E2 regression EXACT | E2.1 regression EXACT
+    L2   PCMLike (confirmation): CONFIRMED | precondition met | mu_const 0.0574
+        r_max: 1 1.547, 2 0.478, 3 1.494, 4 0.068, 5 1.528, 6 0.000 | ratio to 1: 2 0.31, 3 0.97, 4 0.04, 5 0.99, 6 0.00
+        R2 max error: 1 1.32 %, 2 1.06 %, 3 1.97 %, 4 0.46 %, 5 1.62 %, 6 0.00 % | predictions: P1 HOLDS, P2 HOLDS, P3 HOLDS, P4 HOLDS, P5 DOES NOT HOLD
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.177) | variant 6 identity ok | E2 regression EXACT
+    CL2N Hermes  (confirmation): CONFIRMED | precondition met | mu_const 0.073
+        r_max: 1 2.592, 2 0.130, 3 2.570, 4 0.057, 5 2.437, 6 0.000 | ratio to 1: 2 0.05, 3 0.99, 4 0.02, 5 0.94, 6 0.00
+        R2 max error: 1 1.29 %, 2 0.64 %, 3 0.83 %, 4 0.15 %, 5 1.22 %, 6 0.00 % | predictions: P1 HOLDS, P2 HOLDS, P3 HOLDS, P4 HOLDS, P5 HOLDS
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.124) | variant 6 identity ok | E2 regression EXACT
+    L2   Hermes  (confirmation): CONFIRMED | precondition met | mu_const 0.0739
+        r_max: 1 3.877, 2 0.247, 3 4.015, 4 0.137, 5 3.602, 6 0.000 | ratio to 1: 2 0.06, 3 1.04, 4 0.04, 5 0.93, 6 0.00
+        R2 max error: 1 1.28 %, 2 0.57 %, 3 0.94 %, 4 0.15 %, 5 1.20 %, 6 0.00 % | predictions: P1 HOLDS, P2 HOLDS, P3 HOLDS, P4 HOLDS, P5 HOLDS
+        variant 4: 0 of 28 tests outside +-1 pp (largest |90 % bound| 0.261) | variant 6 identity ok | E2 regression EXACT
+  PART S  sensitivity (CIFAR-100, CL2N + PCMLike): SE1 G0-type effect present; SE2 S2 removes >= 90 % of the bias
+    ref    E2 primary setting (weekly writes, 5 classes per session, drift_scale 1): G0 +8.36 [+7.93, +8.79] SE1 yes | r_max S1-H 23.86, S2-Hs 0.687 -> removal  97.1 % SE2 yes | S2 - Hs: 1 of 28 tests outside +-1 pp
+    d0.5   drift_scale 0.5                                               : G0 +4.07 [+3.68, +4.47] SE1 yes | r_max S1-H 13.02, S2-Hs 0.429 -> removal  96.7 % SE2 yes | S2 - Hs: 0 of 28 tests outside +-1 pp
+    d0.8   drift_scale 0.8                                               : G0 +6.77 [+6.33, +7.20] SE1 yes | r_max S1-H 19.71, S2-Hs 0.600 -> removal  97.0 % SE2 yes | S2 - Hs: 0 of 28 tests outside +-1 pp
+    d1.25  drift_scale 1.25                                              : G0 +10.03 [+9.59, +10.47] SE1 yes | r_max S1-H 29.43, S2-Hs 0.872 -> removal  97.0 % SE2 yes | S2 - Hs: 4 of 28 tests outside +-1 pp
+    d2     drift_scale 2                                                 : G0 +14.68 [+14.15, +15.20] SE1 yes | r_max S1-H 45.81, S2-Hs 1.317 -> removal  97.1 % SE2 yes | S2 - Hs: 7 of 28 tests outside +-1 pp
+    i1     session interval 1 day (writes at days 0-8)                   : G0 +6.41 [+5.95, +6.87] SE1 yes | r_max S1-H 20.24, S2-Hs 0.618 -> removal  96.9 % SE2 yes | S2 - Hs: 0 of 28 tests outside +-1 pp
+    i30    session interval 30 days (writes at days 0, 30, ..., 240)     : G0 +9.62 [+9.19, +10.05] SE1 yes | r_max S1-H 26.72, S2-Hs 0.755 -> removal  97.2 % SE2 yes | S2 - Hs: 3 of 28 tests outside +-1 pp
+    c1     1 class per session: 40 sessions, weekly (last write day 280) : G0 +3.53 [+3.10, +3.97] SE1 yes | r_max S1-H 12.83, S2-Hs 0.309 -> removal  97.6 % SE2 yes | S2 - Hs: 0 of 28 tests outside +-1 pp
+    c10    10 classes per session: 4 sessions, weekly (last write day 28): G0 +9.90 [+9.39, +10.42] SE1 yes | r_max S1-H 35.17, S2-Hs 0.934 -> removal  97.3 % SE2 yes | S2 - Hs: 1 of 28 tests outside +-1 pp
+    statements: effect present in all tested conditions: yes; S2 removes >= 90 % in all tested conditions: yes
+  PART O  open vs closed loop (OL1/OL2 nominal model, OL2t true drift_scale; S2 read model IND; O1 OL2 - S2, O2 OL2 - OL2t, O3 OL2t - S2)
+    drift_scale 0.5 : O2 MISMATCH-SENSITIVE | r_max OL2 - S2 3.86, OL2 - OL2t 3.44, OL1 - S2 2.38 | O3 HOLDS (largest upper bound OL2t - S2 +0.56, acc_base 3 days) | model error OL2 36.46 %, OL2t 1.40 %
+    drift_scale 0.8 : O2 MISMATCH-SENSITIVE | r_max OL2 - S2 2.22, OL2 - OL2t 1.68, OL1 - S2 1.05 | O3 HOLDS (largest upper bound OL2t - S2 +0.62, acc_base 3 days) | model error OL2 14.37 %, OL2t 1.78 %
+    drift_scale 1   : O1 NOT EQUIVALENT (OL2 worse) | r_max OL2 - S2 0.80, OL2 - OL2t 0.00, OL1 - S2 1.19 | O3 HOLDS (largest upper bound OL2t - S2 +0.62, acc_base 3 days) | model error OL2 2.00 %, OL2t 2.00 %
+    drift_scale 1.25: O2 MISMATCH-SENSITIVE | r_max OL2 - S2 2.86, OL2 - OL2t 3.48, OL1 - S2 3.58 | O3 HOLDS (largest upper bound OL2t - S2 +0.69, acc_base 3 days) | model error OL2 11.28 %, OL2t 2.25 %
+    drift_scale 2   : O2 MISMATCH-SENSITIVE | r_max OL2 - S2 21.20, OL2 - OL2t 21.87, OL1 - S2 20.70 | O3 HOLDS (largest upper bound OL2t - S2 +0.95, acc_base 3 days) | model error OL2 40.26 %, OL2t 2.91 %
+    statements: open loop mismatch-sensitive at drift_scale 0.5, 0.8, 1.25, 2; nominal open loop matches the closed loop (O1): no; closed loop needs no model (O3 at every point): yes
+  PART F  floor mapping (both devices >= 0.2046 g_max, PCMLike)
+    CL2N PCMLike (primary): NOT SUPPORTED | S2 - Hs r_max 0.687 -> 2.857 (F1 fails) | largest upper bound S2 default - floor +11.11 (acc_base 10 min; F2 fails) | all-class accuracy 1 h S0/S2/H: default 42.2/45.0/45.1, floor 39.5/40.9/41.4
+    L2   PCMLike (secondary): NOT SUPPORTED | S2 - Hs r_max 1.547 -> 6.858 (F1 fails) | largest upper bound S2 default - floor +19.60 (acc_base 10 min; F2 fails) | all-class accuracy 1 h S0/S2/H: default 36.1/43.9/43.7, floor 32.3/35.5/37.3
+  CLAIMS (claims_allowed.M): confirmed in all evaluated confirmation settings (cifar100): YES (3 of 3 evaluated, 0 not evaluated)
+  config SHA-256 : 696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141
+
+figures: e3_cifar100_E3-A_mechanism.png, e3_cifar100_E3-B_sensitivity.png, e3_cifar100_E3-C_open_loop.png, e3_cifar100_E3-D_floor.png
+
+E3 finished (287 s).
+
+# finished: 2026-09-27 03:01:19 JST
+# exit status: 0 | wall time: 289 s

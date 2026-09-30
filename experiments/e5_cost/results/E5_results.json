@@ -1,0 +1,2940 @@
+{
+ "config_sha256": "ece66d1c87abd85b5f5657e6ec553953b1c2f9b3f6a3e8dc35c9863abb1204ab",
+ "kid_confirmed": "2026-09-30 07:26",
+ "pins": {
+  "configs_canonical_sha256": {
+   "e4_hw/e4_config.json": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+   "e4_hw/e41_config.json": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd",
+   "e2_comp/e2_config.json": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5"
+  },
+  "files_sha256": {
+   "e4_hw/results/E4_partC_cost.json": "227836bcae985dfd31aa160f47f99390a8c0698cad145b6d6c6d7eabe52b0839",
+   "e4_hw/results/E41_results.json": "11184027d8e5c17ab49ed0fa6cdb0b9295cf6419115e224f2673074678f3d97b",
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e2_comp/results/e2_cifar100_CL2N_PCMLike.npz": "023a6dafe3052727005803b6b789032b6db835555d44cd35ad27a7f7ed3336a5",
+   "e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz": "5213432f642fdd1eeb867c87b6c46543ea8596661acb0c70f4b231d3a00d9c46"
+  },
+  "sram_sha256": {
+   "sky130_sram_1kbyte_1rw1r_32x256_8.lef": "f5389fa908c5876ef034c487b4363e755b3e13bf88ba924815c6fcea17965b92",
+   "sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib": "f36f91f35700d936c1c82aeaffed0084b938aceed60551588ae9a02cbd706f56",
+   "sky130_sram_1kbyte_1rw1r_8x1024_8.lef": "21335003e08e9bde67b8a9f43ac192361a62b10ac0aa46d0d62cba1815a35843",
+   "sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib": "7cd70c91074a336d3ca9182237be49e1f3339fba293381fd8153f7e2e95b2a89",
+   "sky130_sram_2kbyte_1rw1r_32x512_8.lef": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+   "sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba"
+  },
+  "pdk_sha256": {
+   "sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9"
+  },
+  "code_sha256_lf": {
+   "e5_cost/e5_cost.py": "debea9de89198ef3f09f6129c256c019adf770cdef6ad9d1ebcddb2a91e0e241",
+   "e5_cost/e5_freeze.py": "85e6785f0eaa1d36f31ceb2fbc8478496657fcf4079c7f0bbe49127d674c2b81"
+  }
+ },
+ "valid": true,
+ "checks": [
+  {
+   "check": "E4 Part C was made with the E4 configuration",
+   "ok": true,
+   "detail": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22"
+  },
+  {
+   "check": "E4.1 results were made with the E4.1 configuration",
+   "ok": true,
+   "detail": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd"
+  },
+  {
+   "check": "E4.1 used the same E4 configuration",
+   "ok": true,
+   "detail": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22"
+  },
+  {
+   "check": "E4.1 results valid (global checks)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E4.1 B1 and B2 implementation- and power-valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "[A] of the abstract uses E4.1",
+   "ok": true,
+   "detail": "E4.1"
+  },
+  {
+   "check": "clock period of the unit",
+   "ok": true,
+   "detail": "10.0"
+  },
+  {
+   "check": "horizon of E4 Part C",
+   "ok": true,
+   "detail": "7 days (604799 s) after the last write, as the evaluation offsets of E2-E3.4"
+  },
+  {
+   "check": "flip-flop liberty is the one pinned by E4.1",
+   "ok": true,
+   "detail": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9"
+  },
+  {
+   "check": "flip-flop liberty at the typical corner (1.8 V, 25 C)",
+   "ok": true,
+   "detail": "{'cell': 'sky130_fd_sc_hd__dfxtp_1', 'area_um2': 20.0192, 'leakage_w': 8.438635000000001e-12, 'nom_voltage': 1.8, 'nom_temperature': 25.0}"
+  },
+  {
+   "check": "unit width W_A as in E4 Part C",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "SRAM sky130_sram_1kbyte_1rw1r_32x256_8: LEF size equals liberty area",
+   "ok": true,
+   "detail": "190712.5500 vs 190712.5500"
+  },
+  {
+   "check": "SRAM sky130_sram_1kbyte_1rw1r_8x1024_8: LEF size equals liberty area",
+   "ok": true,
+   "detail": "203273.2380 vs 203273.2380"
+  },
+  {
+   "check": "SRAM sky130_sram_2kbyte_1rw1r_32x512_8: LEF size equals liberty area",
+   "ok": true,
+   "detail": "284538.4740 vs 284538.4740"
+  },
+  {
+   "check": "cifar100: split consistent (n_base + (N_S - 1) way = C, N_S >= 2, increasing write days)",
+   "ok": true,
+   "detail": "{'C': 100, 'N_S': 9, 'd': 64, 'write_days': [0, 7, 14, 21, 28, 35, 42, 49, 56], 'n_base': 60, 'way': 5}"
+  },
+  {
+   "check": "cifar100: Part C has N_S calibration counts and d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cifar100: N_S <= N_G and C <= C_MAX of the unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cifar100: constant session interval",
+   "ok": true,
+   "detail": "[0, 7, 14, 21, 28, 35, 42, 49, 56]"
+  },
+  {
+   "check": "mini_imagenet: split consistent (n_base + (N_S - 1) way = C, N_S >= 2, increasing write days)",
+   "ok": true,
+   "detail": "{'C': 100, 'N_S': 9, 'd': 512, 'write_days': [0, 7, 14, 21, 28, 35, 42, 49, 56], 'n_base': 60, 'way': 5}"
+  },
+  {
+   "check": "mini_imagenet: Part C has N_S calibration counts and d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "mini_imagenet: N_S <= N_G and C <= C_MAX of the unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "mini_imagenet: constant session interval",
+   "ok": true,
+   "detail": "[0, 7, 14, 21, 28, 35, 42, 49, 56]"
+  },
+  {
+   "check": "cub200: split consistent (n_base + (N_S - 1) way = C, N_S >= 2, increasing write days)",
+   "ok": true,
+   "detail": "{'C': 200, 'N_S': 11, 'd': 512, 'write_days': [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70], 'n_base': 100, 'way': 10}"
+  },
+  {
+   "check": "cub200: Part C has N_S calibration counts and d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cub200: N_S <= N_G and C <= C_MAX of the unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cub200: constant session interval",
+   "ok": true,
+   "detail": "[0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70]"
+  },
+  {
+   "check": "imagenet: split consistent (n_base + (N_S - 1) way = C, N_S >= 2, increasing write days)",
+   "ok": true,
+   "detail": "{'C': 1000, 'N_S': 9, 'd': 512, 'write_days': [0, 7, 14, 21, 28, 35, 42, 49, 56], 'n_base': 600, 'way': 50}"
+  },
+  {
+   "check": "imagenet: Part C has N_S calibration counts and d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "imagenet: N_S <= N_G and C <= C_MAX of the unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "imagenet: constant session interval",
+   "ok": true,
+   "detail": "[0, 7, 14, 21, 28, 35, 42, 49, 56]"
+  },
+  {
+   "check": "rule_B datasets are E5 datasets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E2 cifar100: primary setting, E2 configuration, decision point, clock counts equal Part C",
+   "ok": true,
+   "detail": "('9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5', 8, '1 h')"
+  },
+  {
+   "check": "E2 mini_imagenet: primary setting, E2 configuration, decision point, clock counts equal Part C",
+   "ok": true,
+   "detail": "('9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5', 8, '1 h')"
+  }
+ ],
+ "unit": {
+  "id": "B1",
+  "lanes_id": "B2",
+  "N_G": 16,
+  "P": 1,
+  "W_A": 32,
+  "F_G": 8,
+  "e_active_j": 1.513457911492111e-10,
+  "e_idle_scan_j": 8.606808823127921e-11,
+  "e_clock_only_j": 6.886767253533321e-11,
+  "p_idle_scan_w": 0.008606841787695885,
+  "leakage_w": {
+   "active": 3.484606025949688e-08,
+   "clock_only": 3.489454059035779e-08,
+   "idle_scan": 3.296456796419989e-08
+  },
+  "leakage_used_w": 3.489454059035779e-08,
+  "e_active_lanes_j": 2.7603339199767875e-10,
+  "lanes": 8,
+  "A_um2_one_lane": 83095.94559999998,
+  "row_read_cycles": 100
+ },
+ "weight_programming": {
+  "q_min_C": 7.05e-10,
+  "q_max_C": 2.2705e-08,
+  "t_min_s": 6.100000000000001e-06,
+  "t_max_s": 6.110000000000001e-05,
+  "pulses_min": 8,
+  "pulses_max": 63,
+  "device_pulses_min": 7,
+  "device_pulses_max": 62,
+  "verify_reads_min": 5,
+  "verify_reads_max": 275
+ },
+ "q_min_14nm_C": 1.5625e-11,
+ "read_energy_j": {
+  "4phase_2ops": 5.3718032786885245e-08,
+  "1phase_2ops": 1.3429508196721311e-08,
+  "1phase_1op": 6.714754098360656e-09
+ },
+ "flipflop": {
+  "cell": "sky130_fd_sc_hd__dfxtp_1",
+  "area_um2": 20.0192,
+  "leakage_w": 8.438635000000001e-12,
+  "nom_voltage": 1.8,
+  "nom_temperature": 25.0
+ },
+ "sram": {
+  "sky130_sram_1kbyte_1rw1r_32x256_8": {
+   "lef_w_um": 479.78,
+   "lef_h_um": 397.5,
+   "lef_area_um2": 190712.55,
+   "bits": 8192,
+   "address_width": 8,
+   "word_width": 32,
+   "area_um2": 190712.55,
+   "leakage_w_file": 9.516e-06,
+   "nom_voltage": 1.8,
+   "nom_temperature": 25.0,
+   "area_per_bit_um2": 23.280340576171874
+  },
+  "sky130_sram_1kbyte_1rw1r_8x1024_8": {
+   "lef_w_um": 455.3,
+   "lef_h_um": 446.46,
+   "lef_area_um2": 203273.23799999998,
+   "bits": 8192,
+   "address_width": 10,
+   "word_width": 8,
+   "area_um2": 203273.238,
+   "leakage_w_file": 9.516999999999999e-06,
+   "nom_voltage": 1.8,
+   "nom_temperature": 25.0,
+   "area_per_bit_um2": 24.813627685546876
+  },
+  "sky130_sram_2kbyte_1rw1r_32x512_8": {
+   "lef_w_um": 683.1,
+   "lef_h_um": 416.54,
+   "lef_area_um2": 284538.47400000005,
+   "bits": 16384,
+   "address_width": 9,
+   "word_width": 32,
+   "area_um2": 284538.474,
+   "leakage_w_file": 1.7726e-05,
+   "nom_voltage": 1.8,
+   "nom_temperature": 25.0,
+   "area_per_bit_um2": 17.36685021972656
+  }
+ },
+ "quantization": {
+  "PCMLike": {
+   "g_max_uS": 25.0,
+   "quant_sigma_uS": 0.05660296756761037,
+   "pair_sigma_min_uS": 0.21754101604959905,
+   "at_target_uS": 0.0,
+   "pair_sigma_at_zero_uS": 0.21754101604959905,
+   "ratio": 0.2601944616950073,
+   "ratio_at_zero": 0.2601944616950073
+  },
+  "Hermes2": {
+   "g_max_uS": 20.7,
+   "quant_sigma_uS": 0.04686725714598139,
+   "pair_sigma_min_uS": 0.13708371730594568,
+   "at_target_uS": 0.0,
+   "pair_sigma_at_zero_uS": 0.13708371730594568,
+   "ratio": 0.3418878482947926,
+   "ratio_at_zero": 0.3418878482947926
+  }
+ },
+ "datasets": {
+  "cifar100": {
+   "C": 100,
+   "N_S": 9,
+   "d": 64,
+   "n_base": 60,
+   "way": 5,
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "W": {
+    "sizes": [
+     60,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "present_columns": [
+     60,
+     65,
+     70,
+     75,
+     80,
+     85,
+     90,
+     95,
+     100
+    ],
+    "weight_programmings_incremental": 6400,
+    "weight_programmings_F": 46080,
+    "ratio": 7.2,
+    "ratio_fraction": "36/5",
+    "extra_weight_programmings": 39680,
+    "iterative_device_programmings_F": 46080,
+    "reset_only_pulses_F": 46080,
+    "iterative_device_programmings_incremental": 6400,
+    "reset_only_pulses_incremental": 6400,
+    "max_programmings_per_device_F": 9,
+    "max_programmings_per_device_incremental": 1,
+    "F_read_then_write_row_reads": 512,
+    "refresh_ratio": {
+     "2": 4.2,
+     "4": 2.7,
+     "8": 1.95
+    }
+   },
+   "D": {
+    "copy_bits": {
+     "primary": 51200,
+     "as_simulated": 409600
+    },
+    "rule_state_bits_implemented": 810,
+    "rule_state_bits_minimal": 693,
+    "copy_over_state_implemented": 63.20987654320987,
+    "copy_over_state_minimal": 73.88167388167388,
+    "ff_area_um2": 1024983.04,
+    "ff_area_over_A": 12.334934425488989,
+    "ff_leakage_w": 4.3205811200000005e-07,
+    "ff_leakage_over_unit": 12.3818254858867,
+    "sram_macro": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "sram_macros": 4,
+    "sram_area_um2": 1138153.896,
+    "sram_area_over_A": 13.696864363018937,
+    "A_um2_one_lane": 83095.94559999998,
+    "unit_leakage_w": 3.489454059035779e-08
+   },
+   "R": {
+    "calibrations": 530,
+    "row_reads": 33920,
+    "core_row_reads": 33920,
+    "unit_cycles": 3823253,
+    "row_read_cycles": 100,
+    "per_session": [
+     {
+      "session": 0,
+      "columns": 60,
+      "first_column": 0,
+      "cores_touched": 1,
+      "calibrations": 63,
+      "unit_cycles": 649865,
+      "unit_energy_j": 6.496344279570014e-05,
+      "core_row_reads": 4032
+     },
+     {
+      "session": 1,
+      "columns": 5,
+      "first_column": 60,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 421309,
+      "unit_energy_j": 3.0902468277126145e-05,
+      "core_row_reads": 3968
+     },
+     {
+      "session": 2,
+      "columns": 5,
+      "first_column": 65,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 421309,
+      "unit_energy_j": 3.0902468277126145e-05,
+      "core_row_reads": 3968
+     },
+     {
+      "session": 3,
+      "columns": 5,
+      "first_column": 70,
+      "cores_touched": 1,
+      "calibrations": 61,
+      "unit_cycles": 414513,
+      "unit_energy_j": 3.0403936403801217e-05,
+      "core_row_reads": 3904
+     },
+     {
+      "session": 4,
+      "columns": 5,
+      "first_column": 75,
+      "cores_touched": 1,
+      "calibrations": 60,
+      "unit_cycles": 407717,
+      "unit_energy_j": 2.990540453047629e-05,
+      "core_row_reads": 3840
+     },
+     {
+      "session": 5,
+      "columns": 5,
+      "first_column": 80,
+      "cores_touched": 1,
+      "calibrations": 59,
+      "unit_cycles": 400921,
+      "unit_energy_j": 2.9406872657151357e-05,
+      "core_row_reads": 3776
+     },
+     {
+      "session": 6,
+      "columns": 5,
+      "first_column": 85,
+      "cores_touched": 1,
+      "calibrations": 57,
+      "unit_cycles": 387329,
+      "unit_energy_j": 2.84098089105015e-05,
+      "core_row_reads": 3648
+     },
+     {
+      "session": 7,
+      "columns": 5,
+      "first_column": 90,
+      "cores_touched": 1,
+      "calibrations": 55,
+      "unit_cycles": 373737,
+      "unit_energy_j": 2.7412745163851645e-05,
+      "core_row_reads": 3520
+     },
+     {
+      "session": 8,
+      "columns": 5,
+      "first_column": 95,
+      "cores_touched": 1,
+      "calibrations": 51,
+      "unit_cycles": 346553,
+      "unit_energy_j": 2.5418617670551933e-05,
+      "core_row_reads": 3264
+     }
+    ],
+    "energy_unit_j": 0.00029772576468628634,
+    "energy_reads_j": {
+     "4phase_2ops": 0.0018221156721311476,
+     "1phase_2ops": 0.0004555289180327869,
+     "1phase_1op": 0.00022776445901639345
+    },
+    "energy_calibrations_j": {
+     "4phase_2ops": 0.002119841436817434,
+     "1phase_2ops": 0.0007532546827190733,
+     "1phase_1op": 0.0005254902237026798
+    }
+   },
+   "E": {
+    "horizon_s": 5443199,
+    "horizon_days": 62.99998842592593,
+    "ticks": 5443199,
+    "standby_j": {
+     "M1": 46848.75261194445,
+     "M2": 0.19790218588736594,
+     "M3": 0.0
+    },
+    "rule_energy_j": {
+     "M1": {
+      "4phase_2ops": 46848.75473178589,
+      "1phase_2ops": 46848.75336519913,
+      "1phase_1op": 46848.75313743467
+     },
+     "M2": {
+      "4phase_2ops": 0.20002202732418337,
+      "1phase_2ops": 0.19865544057008502,
+      "1phase_1op": 0.19842767611106862
+     },
+     "M3": {
+      "4phase_2ops": 0.002119841436817434,
+      "1phase_2ops": 0.0007532546827190733,
+      "1phase_1op": 0.0005254902237026798
+     }
+    },
+    "copy_bits_per_session": [
+     30720,
+     33280,
+     35840,
+     38400,
+     40960,
+     43520,
+     46080,
+     48640,
+     51200
+    ],
+    "session_durations_s": [
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604799
+    ],
+    "energy_per_query_j": {
+     "one_lane": 1.513457911492111e-08,
+     "lanes": 3.5884340959698237e-09
+    },
+    "mvm_energy_per_query_j": {
+     "4phase_2ops": 5.3718032786885245e-08,
+     "1phase_2ops": 1.3429508196721311e-08,
+     "1phase_1op": 6.714754098360656e-09
+    },
+    "energy_per_evaluation_j": {
+     "4phase_2ops": 4.905891087116484e-06,
+     "1phase_2ops": 2.3274255133459923e-06,
+     "1phase_1op": 1.8976812510509104e-06
+    },
+    "evaluations_equal_log_clock": {
+     "4phase_2ops": 432.1012022432411,
+     "1phase_2ops": 323.64287424011553,
+     "1phase_1op": 276.9117434298676
+    },
+    "evaluations_equal_log_clock_per_day": {
+     "4phase_2ops": 6.858750502014722,
+     "1phase_2ops": 5.137189423782959,
+     "1phase_1op": 4.395425306394376
+    },
+    "F_standby_j": {
+     "S_on": 1.8814225401326083,
+     "S_nv": 0.0
+    },
+    "extra_weight_programmings": 39680,
+    "break_even": {
+     "M1": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 46848.75473178589,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": 1.1806167668660725,
+        "standby_share": 0.9999999547513813,
+        "supply_v_rule_wins": 1674633711.8667696,
+        "supply_v_rule_wins_14nm": 75559473079.42863,
+        "supply_v_all_rounds": 51998095.87606573,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_2ops": {
+        "E_rule_j": 46848.75336519913,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": 1.180616732425882,
+        "standby_share": 0.9999999839215641,
+        "supply_v_rule_wins": 1674633663.0154355,
+        "supply_v_rule_wins_14nm": 75559470875.25644,
+        "supply_v_all_rounds": 51998094.359210834,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_1op": {
+        "E_rule_j": 46848.75313743467,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": 1.1806167266858505,
+        "standby_share": 0.9999999887832614,
+        "supply_v_rule_wins": 1674633654.8735466,
+        "supply_v_rule_wins_14nm": 75559470507.89442,
+        "supply_v_all_rounds": 51998094.1064017,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 46848.75473178589,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.1806641817486363,
+        "standby_share": 0.9999999547513813,
+        "supply_v_rule_wins": 1674700967.0193422,
+        "supply_v_rule_wins_14nm": 75562507631.91272,
+        "supply_v_all_rounds": 52000184.17743388,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_2ops": {
+        "E_rule_j": 46848.75336519913,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.1806641473084458,
+        "standby_share": 0.9999999839215641,
+        "supply_v_rule_wins": 1674700918.168008,
+        "supply_v_rule_wins_14nm": 75562505427.74052,
+        "supply_v_all_rounds": 52000182.66057898,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_1op": {
+        "E_rule_j": 46848.75313743467,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.180664141568414,
+        "standby_share": 0.9999999887832614,
+        "supply_v_rule_wins": 1674700910.026119,
+        "supply_v_rule_wins_14nm": 75562505060.3785,
+        "supply_v_all_rounds": 52000182.40776983,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       }
+      }
+     },
+     "M2": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.20002202732418337,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": -4.2374004859083294e-05,
+        "standby_share": 0.9894019600482215,
+        "margin_j": 1.681400512808425,
+        "headroom_w": 3.0889932791515156e-07,
+        "queries_max": 111096615.24387819,
+        "queries_max_per_day": 1763438.661175363
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.19865544057008502,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": -4.240844504945875e-05,
+        "standby_share": 0.9962082353216329,
+        "margin_j": 1.6827670995625232,
+        "headroom_w": 3.0915039107747543e-07,
+        "queries_max": 111186910.90018427,
+        "queries_max_per_day": 1764871.9258244869
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.19842767611106862,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": -4.2414185081187996e-05,
+        "standby_share": 0.9973517291841459,
+        "margin_j": 1.6829948640215397,
+        "headroom_w": 3.0919223493786276e-07,
+        "queries_max": 111201960.1762353,
+        "queries_max_per_day": 1765110.8032660077
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.20002202732418337,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 5.040877704742524e-06,
+        "standby_share": 0.9894019600482215,
+        "supply_v_rule_wins": 7150.181141478757,
+        "supply_v_rule_wins_14nm": 322616.1731035215,
+        "supply_v_all_rounds": 222.0161948796531,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.19865544057008502,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 5.006437514367062e-06,
+        "standby_share": 0.9962082353216329,
+        "supply_v_rule_wins": 7101.329807612854,
+        "supply_v_rule_wins_14nm": 320412.000919492,
+        "supply_v_all_rounds": 220.49933998533635,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.19842767611106862,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 5.000697482637818e-06,
+        "standby_share": 0.9973517291841459,
+        "supply_v_rule_wins": 7093.187918635202,
+        "supply_v_rule_wins_14nm": 320044.6388888203,
+        "supply_v_all_rounds": 220.24653083628354,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       }
+      }
+     },
+     "M3": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.002119841436817434,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": -4.736145914051892e-05,
+        "standby_share": 0.0,
+        "margin_j": 1.8793026986957908,
+        "headroom_w": 3.4525702600544104e-07,
+        "queries_max": 124172775.76242574,
+        "queries_max_per_day": 1970996.8027760116
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.0007532546827190733,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": -4.7395899330894385e-05,
+        "standby_share": 0.0,
+        "margin_j": 1.8806692854498892,
+        "headroom_w": 3.4550808916776496e-07,
+        "queries_max": 124263071.41873184,
+        "queries_max_per_day": 1972430.0674251355
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.0005254902237026798,
+        "E_F_standby_j": 1.8814225401326083,
+        "E_star_w_j": -4.740163936262363e-05,
+        "standby_share": 0.0,
+        "margin_j": 1.8808970499089057,
+        "headroom_w": 3.4554993302815235e-07,
+        "queries_max": 124278120.69478287,
+        "queries_max_per_day": 1972668.9448666566
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.002119841436817434,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 5.342342330689098e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 75.77790539984537,
+        "supply_v_rule_wins_14nm": 3419.099091641023,
+        "supply_v_all_rounds": 2.352936503276414,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.0007532546827190733,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.898323293142826e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 26.92657153394079,
+        "supply_v_rule_wins_14nm": 1214.9269076114085,
+        "supply_v_all_rounds": 0.8360816089596238,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.0005254902237026798,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.3243201202184473e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 18.78468255629003,
+        "supply_v_rule_wins_14nm": 847.5648769398061,
+        "supply_v_all_rounds": 0.5832724599068255,
+        "slope_j_per_w": 137.1773941532258,
+        "per_query_j": 3.8141580430748766e-13
+       }
+      }
+     }
+    }
+   },
+   "L": {
+    "session_interval_days": 7,
+    "sessions_per_year": 52.17857142857143,
+    "F_programmed_device_programmings": 9,
+    "F_programmed_device_pulses_max": 558,
+    "F_reset_device_pulses": 9,
+    "F_programmings_per_year": 52.17857142857143,
+    "F_pulses_per_year_max": 3235.071428571429,
+    "incremental_programmings_per_device": 1,
+    "limits": {
+     "1e+06": {
+      "years_programming_counted": 19164.955509924708,
+      "years_pulse_counted": 309.1121856439469,
+      "min_interval_s_programming_counted": 315.576,
+      "min_interval_s_pulse_counted": 19565.712,
+      "scenario_fraction_pulse_counted": 0.000558
+     },
+     "1e+09": {
+      "years_programming_counted": 19164955.50992471,
+      "years_pulse_counted": 309112.18564394687,
+      "min_interval_s_programming_counted": 0.315576,
+      "min_interval_s_pulse_counted": 19.565712,
+      "scenario_fraction_pulse_counted": 5.58e-07
+     }
+    }
+   },
+   "T": {
+    "per_weight_s": [
+     6.100000000000001e-06,
+     6.110000000000001e-05
+    ],
+    "verify_reads_per_weight": [
+     5,
+     275
+    ],
+    "F_last_session_weights": 6400,
+    "F_last_session_s": [
+     0.039040000000000005,
+     0.39104000000000005
+    ],
+    "rule_session_weights": 320,
+    "rule_session_s": [
+     0.0019520000000000002,
+     0.019552000000000003
+    ],
+    "F_over_rule_columns_last_session": 20.0,
+    "F_scenario_s": [
+     0.28108800000000006,
+     2.815488
+    ],
+    "incremental_scenario_s": [
+     0.039040000000000005,
+     0.39104000000000005
+    ]
+   }
+  },
+  "mini_imagenet": {
+   "C": 100,
+   "N_S": 9,
+   "d": 512,
+   "n_base": 60,
+   "way": 5,
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "W": {
+    "sizes": [
+     60,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "present_columns": [
+     60,
+     65,
+     70,
+     75,
+     80,
+     85,
+     90,
+     95,
+     100
+    ],
+    "weight_programmings_incremental": 51200,
+    "weight_programmings_F": 368640,
+    "ratio": 7.2,
+    "ratio_fraction": "36/5",
+    "extra_weight_programmings": 317440,
+    "iterative_device_programmings_F": 368640,
+    "reset_only_pulses_F": 368640,
+    "iterative_device_programmings_incremental": 51200,
+    "reset_only_pulses_incremental": 51200,
+    "max_programmings_per_device_F": 9,
+    "max_programmings_per_device_incremental": 1,
+    "F_read_then_write_row_reads": 4096,
+    "refresh_ratio": {
+     "2": 4.2,
+     "4": 2.7,
+     "8": 1.95
+    }
+   },
+   "D": {
+    "copy_bits": {
+     "primary": 409600,
+     "as_simulated": 3276800
+    },
+    "rule_state_bits_implemented": 810,
+    "rule_state_bits_minimal": 720,
+    "copy_over_state_implemented": 505.679012345679,
+    "copy_over_state_minimal": 568.8888888888889,
+    "ff_area_um2": 8199864.32,
+    "ff_area_over_A": 98.67947540391191,
+    "ff_leakage_w": 3.4564648960000004e-06,
+    "ff_leakage_over_unit": 99.0546038870936,
+    "sram_macro": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "sram_macros": 25,
+    "sram_area_um2": 7113461.85,
+    "sram_area_over_A": 85.60540226886836,
+    "A_um2_one_lane": 83095.94559999998,
+    "unit_leakage_w": 3.489454059035779e-08
+   },
+   "R": {
+    "calibrations": 530,
+    "row_reads": 271360,
+    "core_row_reads": 271360,
+    "unit_cycles": 30306773,
+    "row_read_cycles": 100,
+    "per_session": [
+     {
+      "session": 0,
+      "columns": 60,
+      "first_column": 0,
+      "cores_touched": 1,
+      "calibrations": 63,
+      "unit_cycles": 5165705,
+      "unit_energy_j": 0.0005156305783231448,
+      "core_row_reads": 32256
+     },
+     {
+      "session": 1,
+      "columns": 5,
+      "first_column": 60,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 3337789,
+      "unit_energy_j": 0.00024320821898607007,
+      "core_row_reads": 31744
+     },
+     {
+      "session": 2,
+      "columns": 5,
+      "first_column": 65,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 3337789,
+      "unit_energy_j": 0.00024320821898607007,
+      "core_row_reads": 31744
+     },
+     {
+      "session": 3,
+      "columns": 5,
+      "first_column": 70,
+      "cores_touched": 1,
+      "calibrations": 61,
+      "unit_cycles": 3283953,
+      "unit_energy_j": 0.00023928540081098802,
+      "core_row_reads": 31232
+     },
+     {
+      "session": 4,
+      "columns": 5,
+      "first_column": 75,
+      "cores_touched": 1,
+      "calibrations": 60,
+      "unit_cycles": 3230117,
+      "unit_energy_j": 0.0002353625826359059,
+      "core_row_reads": 30720
+     },
+     {
+      "session": 5,
+      "columns": 5,
+      "first_column": 80,
+      "cores_touched": 1,
+      "calibrations": 59,
+      "unit_cycles": 3176281,
+      "unit_energy_j": 0.0002314397644608238,
+      "core_row_reads": 30208
+     },
+     {
+      "session": 6,
+      "columns": 5,
+      "first_column": 85,
+      "cores_touched": 1,
+      "calibrations": 57,
+      "unit_cycles": 3068609,
+      "unit_energy_j": 0.00022359412811065964,
+      "core_row_reads": 29184
+     },
+     {
+      "session": 7,
+      "columns": 5,
+      "first_column": 90,
+      "cores_touched": 1,
+      "calibrations": 55,
+      "unit_cycles": 2960937,
+      "unit_energy_j": 0.00021574849176049548,
+      "core_row_reads": 28160
+     },
+     {
+      "session": 8,
+      "columns": 5,
+      "first_column": 95,
+      "cores_touched": 1,
+      "calibrations": 51,
+      "unit_cycles": 2745593,
+      "unit_energy_j": 0.0002000572190601671,
+      "core_row_reads": 26112
+     }
+    ],
+    "energy_unit_j": 0.002347534603134325,
+    "energy_reads_j": {
+     "4phase_2ops": 0.014576925377049181,
+     "1phase_2ops": 0.0036442313442622953,
+     "1phase_1op": 0.0018221156721311476
+    },
+    "energy_calibrations_j": {
+     "4phase_2ops": 0.016924459980183503,
+     "1phase_2ops": 0.00599176594739662,
+     "1phase_1op": 0.004169650275265472
+    }
+   },
+   "E": {
+    "horizon_s": 5443199,
+    "horizon_days": 62.99998842592593,
+    "ticks": 5443199,
+    "standby_j": {
+     "M1": 46848.75261194445,
+     "M2": 0.19790218588736594,
+     "M3": 0.0
+    },
+    "rule_energy_j": {
+     "M1": {
+      "4phase_2ops": 46848.769536404434,
+      "1phase_2ops": 46848.7586037104,
+      "1phase_1op": 46848.756781594726
+     },
+     "M2": {
+      "4phase_2ops": 0.21482664586754943,
+      "1phase_2ops": 0.20389395183476255,
+      "1phase_1op": 0.2020718361626314
+     },
+     "M3": {
+      "4phase_2ops": 0.016924459980183503,
+      "1phase_2ops": 0.00599176594739662,
+      "1phase_1op": 0.004169650275265472
+     }
+    },
+    "copy_bits_per_session": [
+     245760,
+     266240,
+     286720,
+     307200,
+     327680,
+     348160,
+     368640,
+     389120,
+     409600
+    ],
+    "session_durations_s": [
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604799
+    ],
+    "energy_per_query_j": {
+     "one_lane": 1.513457911492111e-08,
+     "lanes": 3.5884340959698237e-09
+    },
+    "mvm_energy_per_query_j": {
+     "4phase_2ops": 1.0743606557377049e-07,
+     "1phase_2ops": 2.6859016393442623e-08,
+     "1phase_1op": 1.3429508196721311e-08
+    },
+    "energy_per_evaluation_j": {
+     "4phase_2ops": 3.8837132948708663e-05,
+     "1phase_2ops": 1.8209408358544727e-05,
+     "1phase_1op": 1.477145426018407e-05
+    },
+    "evaluations_equal_log_clock": {
+     "4phase_2ops": 435.78036521221225,
+     "1phase_2ops": 329.04781030872954,
+     "1phase_1op": 282.27757415223607
+    },
+    "evaluations_equal_log_clock_per_day": {
+     "4phase_2ops": 6.91714992494949,
+     "1phase_2ops": 5.2229820755541425,
+     "1phase_1op": 4.480597238269848
+    },
+    "F_standby_j": {
+     "S_on": 15.051380321060867,
+     "S_nv": 0.0
+    },
+    "extra_weight_programmings": 317440,
+    "break_even": {
+     "M1": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 46848.769536404434,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": 0.1475356544735489,
+        "standby_share": 0.9999996387427001,
+        "supply_v_rule_wins": 209270431.87737432,
+        "supply_v_rule_wins_14nm": 9442281886.307129,
+        "supply_v_all_rounds": 6497936.77487553,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 46848.7586037104,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": 0.14753562003335854,
+        "standby_share": 0.9999998721040616,
+        "supply_v_rule_wins": 209270383.02604046,
+        "supply_v_rule_wins_14nm": 9442279682.134947,
+        "supply_v_all_rounds": 6497935.258020636,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 46848.756781594726,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": 0.14753561429332682,
+        "standby_share": 0.9999999109976324,
+        "supply_v_rule_wins": 209270374.8841515,
+        "supply_v_rule_wins_14nm": 9442279314.772915,
+        "supply_v_all_rounds": 6497935.005211487,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 46848.769536404434,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.14758306935611276,
+        "standby_share": 0.9999996387427001,
+        "supply_v_rule_wins": 209337687.02994716,
+        "supply_v_rule_wins_14nm": 9445316438.791216,
+        "supply_v_all_rounds": 6500025.07624368,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 46848.7586037104,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.14758303491592237,
+        "standby_share": 0.9999998721040616,
+        "supply_v_rule_wins": 209337638.17861328,
+        "supply_v_rule_wins_14nm": 9445314234.61903,
+        "supply_v_all_rounds": 6500023.559388785,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 46848.756781594726,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.14758302917589064,
+        "standby_share": 0.9999999109976324,
+        "supply_v_rule_wins": 209337630.0367243,
+        "supply_v_rule_wins_14nm": 9445313867.257,
+        "supply_v_all_rounds": 6500023.306579636,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       }
+      }
+     },
+     "M2": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.21482664586754943,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": -4.673813531751927e-05,
+        "standby_share": 0.9212180597437704,
+        "margin_j": 14.836553675193317,
+        "headroom_w": 2.725704806161472e-06,
+        "queries_max": 980308310.0319604,
+        "queries_max_per_day": 15560452.224282334
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.20389395183476255,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": -4.677257550789473e-05,
+        "standby_share": 0.9706133218102889,
+        "margin_j": 14.847486369226104,
+        "headroom_w": 2.7277133114600633e-06,
+        "queries_max": 981030675.2824092,
+        "queries_max_per_day": 15571918.341475327
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.2020718361626314,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": -4.677831553962398e-05,
+        "standby_share": 0.9793655050874598,
+        "margin_j": 14.849308484898236,
+        "headroom_w": 2.728048062343162e-06,
+        "queries_max": 981151069.4908174,
+        "queries_max_per_day": 15573829.361007493
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.21482664586754943,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 6.767472463065443e-07,
+        "standby_share": 0.9212180597437704,
+        "supply_v_rule_wins": 959.9251720660202,
+        "supply_v_rule_wins_14nm": 43311.82376361883,
+        "supply_v_all_rounds": 29.806088804516374,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.20389395183476255,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 6.423070559310816e-07,
+        "standby_share": 0.9706133218102889,
+        "supply_v_rule_wins": 911.0738382001157,
+        "supply_v_rule_wins_14nm": 41107.65157958922,
+        "supply_v_all_rounds": 28.289233910199588,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.2020718361626314,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 6.365670242018379e-07,
+        "standby_share": 0.9793655050874598,
+        "supply_v_rule_wins": 902.931949222465,
+        "supply_v_rule_wins_14nm": 40740.28954891762,
+        "supply_v_all_rounds": 28.03642476114679,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       }
+      }
+     },
+     "M3": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.016924459980183503,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": -4.736156710269873e-05,
+        "standby_share": 0.0,
+        "margin_j": 15.034455861080684,
+        "headroom_w": 2.7620625042517616e-06,
+        "queries_max": 993384470.550508,
+        "queries_max_per_day": 15768010.365882983
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.00599176594739662,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": -4.739600729307419e-05,
+        "standby_share": 0.0,
+        "margin_j": 15.04538855511347,
+        "headroom_w": 2.764071009550353e-06,
+        "queries_max": 994106835.8009568,
+        "queries_max_per_day": 15779476.483075976
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.004169650275265472,
+        "E_F_standby_j": 15.051380321060867,
+        "E_star_w_j": -4.740174732480343e-05,
+        "standby_share": 0.0,
+        "margin_j": 15.047210670785601,
+        "headroom_w": 2.764405760433451e-06,
+        "queries_max": 994227230.009365,
+        "queries_max_per_day": 15781387.50260814
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.016924459980183503,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 5.331546112709017e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 75.62476755615626,
+        "supply_v_rule_wins_14nm": 3412.1895121337707,
+        "supply_v_all_rounds": 2.3481815074692873,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.00599176594739662,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.8875270751627456e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 26.77343369025171,
+        "supply_v_rule_wins_14nm": 1208.017328104157,
+        "supply_v_all_rounds": 0.8313266131524975,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.004169650275265472,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.3135239022383671e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 18.631544712600952,
+        "supply_v_rule_wins_14nm": 840.6552974325549,
+        "supply_v_all_rounds": 0.5785174640996992,
+        "slope_j_per_w": 17.147174269153226,
+        "per_query_j": 4.767697553843596e-14
+       }
+      }
+     }
+    }
+   },
+   "L": {
+    "session_interval_days": 7,
+    "sessions_per_year": 52.17857142857143,
+    "F_programmed_device_programmings": 9,
+    "F_programmed_device_pulses_max": 558,
+    "F_reset_device_pulses": 9,
+    "F_programmings_per_year": 52.17857142857143,
+    "F_pulses_per_year_max": 3235.071428571429,
+    "incremental_programmings_per_device": 1,
+    "limits": {
+     "1e+06": {
+      "years_programming_counted": 19164.955509924708,
+      "years_pulse_counted": 309.1121856439469,
+      "min_interval_s_programming_counted": 315.576,
+      "min_interval_s_pulse_counted": 19565.712,
+      "scenario_fraction_pulse_counted": 0.000558
+     },
+     "1e+09": {
+      "years_programming_counted": 19164955.50992471,
+      "years_pulse_counted": 309112.18564394687,
+      "min_interval_s_programming_counted": 0.315576,
+      "min_interval_s_pulse_counted": 19.565712,
+      "scenario_fraction_pulse_counted": 5.58e-07
+     }
+    }
+   },
+   "T": {
+    "per_weight_s": [
+     6.100000000000001e-06,
+     6.110000000000001e-05
+    ],
+    "verify_reads_per_weight": [
+     5,
+     275
+    ],
+    "F_last_session_weights": 51200,
+    "F_last_session_s": [
+     0.31232000000000004,
+     3.1283200000000004
+    ],
+    "rule_session_weights": 2560,
+    "rule_session_s": [
+     0.015616000000000001,
+     0.15641600000000003
+    ],
+    "F_over_rule_columns_last_session": 20.0,
+    "F_scenario_s": [
+     2.2487040000000005,
+     22.523904
+    ],
+    "incremental_scenario_s": [
+     0.31232000000000004,
+     3.1283200000000004
+    ]
+   }
+  },
+  "cub200": {
+   "C": 200,
+   "N_S": 11,
+   "d": 512,
+   "n_base": 100,
+   "way": 10,
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56,
+    63,
+    70
+   ],
+   "W": {
+    "sizes": [
+     100,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "present_columns": [
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180,
+     190,
+     200
+    ],
+    "weight_programmings_incremental": 102400,
+    "weight_programmings_F": 844800,
+    "ratio": 8.25,
+    "ratio_fraction": "33/4",
+    "extra_weight_programmings": 742400,
+    "iterative_device_programmings_F": 844800,
+    "reset_only_pulses_F": 844800,
+    "iterative_device_programmings_incremental": 102400,
+    "reset_only_pulses_incremental": 102400,
+    "max_programmings_per_device_F": 11,
+    "max_programmings_per_device_incremental": 1,
+    "F_read_then_write_row_reads": 5120,
+    "refresh_ratio": {
+     "2": 4.75,
+     "4": 2.5,
+     "8": 1.85
+    }
+   },
+   "D": {
+    "copy_bits": {
+     "primary": 819200,
+     "as_simulated": 6553600
+    },
+    "rule_state_bits_implemented": 990,
+    "rule_state_bits_minimal": 891,
+    "copy_over_state_implemented": 827.4747474747475,
+    "copy_over_state_minimal": 919.4163860830528,
+    "ff_area_um2": 16399728.64,
+    "ff_area_over_A": 197.35895080782382,
+    "ff_leakage_w": 6.912929792000001e-06,
+    "ff_leakage_over_unit": 198.1092077741872,
+    "sram_macro": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "sram_macros": 50,
+    "sram_area_um2": 14226923.7,
+    "sram_area_over_A": 171.21080453773672,
+    "A_um2_one_lane": 83095.94559999998,
+    "unit_leakage_w": 3.489454059035779e-08
+   },
+   "R": {
+    "calibrations": 658,
+    "row_reads": 336896,
+    "core_row_reads": 336896,
+    "unit_cycles": 40057215,
+    "row_read_cycles": 100,
+    "per_session": [
+     {
+      "session": 0,
+      "columns": 100,
+      "first_column": 0,
+      "cores_touched": 1,
+      "calibrations": 64,
+      "unit_cycles": 6558421,
+      "unit_energy_j": 0.0007221872493520826,
+      "core_row_reads": 32768
+     },
+     {
+      "session": 1,
+      "columns": 10,
+      "first_column": 100,
+      "cores_touched": 1,
+      "calibrations": 64,
+      "unit_cycles": 3609301,
+      "unit_energy_j": 0.00027585034975812097,
+      "core_row_reads": 32768
+     },
+     {
+      "session": 2,
+      "columns": 10,
+      "first_column": 110,
+      "cores_touched": 1,
+      "calibrations": 63,
+      "unit_cycles": 3552905,
+      "unit_energy_j": 0.0002715400863576969,
+      "core_row_reads": 32256
+     },
+     {
+      "session": 3,
+      "columns": 10,
+      "first_column": 120,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 3496509,
+      "unit_energy_j": 0.0002672298229572728,
+      "core_row_reads": 31744
+     },
+     {
+      "session": 4,
+      "columns": 10,
+      "first_column": 130,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 3496509,
+      "unit_energy_j": 0.0002672298229572728,
+      "core_row_reads": 31744
+     },
+     {
+      "session": 5,
+      "columns": 10,
+      "first_column": 140,
+      "cores_touched": 1,
+      "calibrations": 61,
+      "unit_cycles": 3440113,
+      "unit_energy_j": 0.00026291955955684874,
+      "core_row_reads": 31232
+     },
+     {
+      "session": 6,
+      "columns": 10,
+      "first_column": 150,
+      "cores_touched": 1,
+      "calibrations": 60,
+      "unit_cycles": 3383717,
+      "unit_energy_j": 0.0002586092961564247,
+      "core_row_reads": 30720
+     },
+     {
+      "session": 7,
+      "columns": 10,
+      "first_column": 160,
+      "cores_touched": 1,
+      "calibrations": 59,
+      "unit_cycles": 3327321,
+      "unit_energy_j": 0.00025429903275600064,
+      "core_row_reads": 30208
+     },
+     {
+      "session": 8,
+      "columns": 10,
+      "first_column": 170,
+      "cores_touched": 1,
+      "calibrations": 57,
+      "unit_cycles": 3214529,
+      "unit_energy_j": 0.0002456785059551525,
+      "core_row_reads": 29184
+     },
+     {
+      "session": 9,
+      "columns": 10,
+      "first_column": 180,
+      "cores_touched": 1,
+      "calibrations": 55,
+      "unit_cycles": 3101737,
+      "unit_energy_j": 0.00023705797915430437,
+      "core_row_reads": 28160
+     },
+     {
+      "session": 10,
+      "columns": 10,
+      "first_column": 190,
+      "cores_touched": 1,
+      "calibrations": 51,
+      "unit_cycles": 2876153,
+      "unit_energy_j": 0.00021981692555260812,
+      "core_row_reads": 26112
+     }
+    ],
+    "energy_unit_j": 0.0032824186305137845,
+    "energy_reads_j": {
+     "4phase_2ops": 0.01809739037377049,
+     "1phase_2ops": 0.004524347593442623,
+     "1phase_1op": 0.0022621737967213115
+    },
+    "energy_calibrations_j": {
+     "4phase_2ops": 0.02137980900428428,
+     "1phase_2ops": 0.007806766223956408,
+     "1phase_1op": 0.005544592427235097
+    }
+   },
+   "E": {
+    "horizon_s": 6652799,
+    "horizon_days": 76.99998842592592,
+    "ticks": 6652799,
+    "standby_j": {
+     "M1": 57259.588438341394,
+     "M2": 0.24188045749738016,
+     "M3": 0.0
+    },
+    "rule_energy_j": {
+     "M1": {
+      "4phase_2ops": 57259.6098181504,
+      "1phase_2ops": 57259.59624510762,
+      "1phase_1op": 57259.593982933824
+     },
+     "M2": {
+      "4phase_2ops": 0.26326026650166445,
+      "1phase_2ops": 0.24968722372133656,
+      "1phase_1op": 0.24742504992461525
+     },
+     "M3": {
+      "4phase_2ops": 0.02137980900428428,
+      "1phase_2ops": 0.007806766223956408,
+      "1phase_1op": 0.005544592427235097
+     }
+    },
+    "copy_bits_per_session": [
+     409600,
+     450560,
+     491520,
+     532480,
+     573440,
+     614400,
+     655360,
+     696320,
+     737280,
+     778240,
+     819200
+    ],
+    "session_durations_s": [
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604799
+    ],
+    "energy_per_query_j": {
+     "one_lane": 3.026915822984222e-08,
+     "lanes": 6.900834799941969e-09
+    },
+    "mvm_energy_per_query_j": {
+     "4phase_2ops": 1.0743606557377049e-07,
+     "1phase_2ops": 2.6859016393442623e-08,
+     "1phase_1op": 1.3429508196721311e-08
+    },
+    "energy_per_evaluation_j": {
+     "4phase_2ops": 4.65990531935871e-05,
+     "1phase_2ops": 2.5971328603423164e-05,
+     "1phase_1op": 2.253337450506251e-05
+    },
+    "evaluations_equal_log_clock": {
+     "4phase_2ops": 458.80350648898036,
+     "1phase_2ops": 300.5917157017309,
+     "1phase_1op": 246.0613445176358
+    },
+    "evaluations_equal_log_clock_per_day": {
+     "4phase_2ops": 5.958487992895607,
+     "1phase_2ops": 3.9037891023957814,
+     "1phase_1op": 3.195602357191873
+    },
+    "F_standby_j": {
+     "S_on": 34.492747577233416,
+     "S_nv": 0.0
+    },
+    "extra_weight_programmings": 742400,
+    "break_even": {
+     "M1": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 57259.6098181504,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": 0.07708124605411255,
+        "standby_share": 0.9999996266162297,
+        "supply_v_rule_wins": 109335100.78597525,
+        "supply_v_rule_wins_14nm": 4933199747.463203,
+        "supply_v_all_rounds": 3394901.8301745234,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 57259.59624510762,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": 0.07708122777145796,
+        "standby_share": 0.9999998636601245,
+        "supply_v_rule_wins": 109335074.85313185,
+        "supply_v_rule_wins_14nm": 4933198577.373309,
+        "supply_v_all_rounds": 3394901.0249485997,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 57259.593982933824,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": 0.07708122472434885,
+        "standby_share": 0.9999999031674511,
+        "supply_v_rule_wins": 109335070.53099127,
+        "supply_v_rule_wins_14nm": 4933198382.358326,
+        "supply_v_all_rounds": 3394900.8907442787,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 57259.6098181504,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.07712770719039655,
+        "standby_share": 0.9999996266162297,
+        "supply_v_rule_wins": 109401003.10694546,
+        "supply_v_rule_wins_14nm": 4936173260.185379,
+        "supply_v_all_rounds": 3396948.1255404777,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 57259.59624510762,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.07712768890774195,
+        "standby_share": 0.9999998636601245,
+        "supply_v_rule_wins": 109400977.17410205,
+        "supply_v_rule_wins_14nm": 4936172090.095485,
+        "supply_v_all_rounds": 3396947.320314554,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 57259.593982933824,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.07712768586063284,
+        "standby_share": 0.9999999031674511,
+        "supply_v_rule_wins": 109400972.85196148,
+        "supply_v_rule_wins_14nm": 4936171895.080502,
+        "supply_v_all_rounds": 3396947.186110233,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       }
+      }
+     },
+     "M2": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.26326026650166445,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": -4.6106529243981345e-05,
+        "standby_share": 0.9187883181598575,
+        "margin_j": 34.22948731073175,
+        "headroom_w": 5.145125729896807e-06,
+        "queries_max": 1130837106.5629787,
+        "queries_max_per_day": 14686198.396651
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.24968722372133656,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": -4.612481189858847e-05,
+        "standby_share": 0.968733817823738,
+        "margin_j": 34.24306035351208,
+        "headroom_w": 5.1471659302365936e-06,
+        "queries_max": 1131285518.199578,
+        "queries_max_per_day": 14692021.925274393
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.24742504992461525,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": -4.6127859007689654e-05,
+        "standby_share": 0.9775908202143461,
+        "margin_j": 34.2453225273088,
+        "headroom_w": 5.147505963626558e-06,
+        "queries_max": 1131360253.4723446,
+        "queries_max_per_day": 14692992.513378292
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.26326026650166445,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 3.546070400076299e-07,
+        "standby_share": 0.9187883181598575,
+        "supply_v_rule_wins": 502.9887092306807,
+        "supply_v_rule_wins_14nm": 22694.85056048831,
+        "supply_v_all_rounds": 15.61801541544285,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.24968722372133656,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 3.363243854005072e-07,
+        "standby_share": 0.968733817823738,
+        "supply_v_rule_wins": 477.05586581632224,
+        "supply_v_rule_wins_14nm": 21524.76066563246,
+        "supply_v_all_rounds": 14.812789491323814,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.24742504992461525,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 3.332772762993201e-07,
+        "standby_share": 0.9775908202143461,
+        "supply_v_rule_wins": 472.73372524726256,
+        "supply_v_rule_wins_14nm": 21329.745683156485,
+        "supply_v_all_rounds": 14.678585170637309,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       }
+      }
+     },
+     "M3": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.02137980900428428,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": -4.64323380498776e-05,
+        "standby_share": 0.0,
+        "margin_j": 34.47136776822913,
+        "headroom_w": 5.181483427987097e-06,
+        "queries_max": 1138828093.813457,
+        "queries_max_per_day": 14789977.467451323
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.007806766223956408,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": -4.645062070448472e-05,
+        "standby_share": 0.0,
+        "margin_j": 34.48494081100946,
+        "headroom_w": 5.183523628326883e-06,
+        "queries_max": 1139276505.4500563,
+        "queries_max_per_day": 14795800.996074716
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.005544592427235097,
+        "E_F_standby_j": 34.492747577233416,
+        "E_star_w_j": -4.6453667813585915e-05,
+        "standby_share": 0.0,
+        "margin_j": 34.48720298480618,
+        "headroom_w": 5.183863661716847e-06,
+        "queries_max": 1139351240.722823,
+        "queries_max_per_day": 14796771.584178615
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.02137980900428428,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 2.87982341113743e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 40.84855902322595,
+        "supply_v_rule_wins_14nm": 1843.0869831279551,
+        "supply_v_all_rounds": 1.2683652988933847,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.007806766223956408,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 1.0515579504251627e-08,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 14.915715608867554,
+        "supply_v_rule_wins_14nm": 672.9970882721041,
+        "supply_v_all_rounds": 0.46313937477435047,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.005544592427235097,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 7.468470403064516e-09,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 10.593575039807824,
+        "supply_v_rule_wins_14nm": 477.982105796129,
+        "supply_v_all_rounds": 0.3289350540878448,
+        "slope_j_per_w": 8.961205549568966,
+        "per_query_j": 4.077203425355902e-14
+       }
+      }
+     }
+    }
+   },
+   "L": {
+    "session_interval_days": 7,
+    "sessions_per_year": 52.17857142857143,
+    "F_programmed_device_programmings": 11,
+    "F_programmed_device_pulses_max": 682,
+    "F_reset_device_pulses": 11,
+    "F_programmings_per_year": 52.17857142857143,
+    "F_pulses_per_year_max": 3235.071428571429,
+    "incremental_programmings_per_device": 1,
+    "limits": {
+     "1e+06": {
+      "years_programming_counted": 19164.955509924708,
+      "years_pulse_counted": 309.1121856439469,
+      "min_interval_s_programming_counted": 315.576,
+      "min_interval_s_pulse_counted": 19565.712,
+      "scenario_fraction_pulse_counted": 0.000682
+     },
+     "1e+09": {
+      "years_programming_counted": 19164955.50992471,
+      "years_pulse_counted": 309112.18564394687,
+      "min_interval_s_programming_counted": 0.315576,
+      "min_interval_s_pulse_counted": 19.565712,
+      "scenario_fraction_pulse_counted": 6.82e-07
+     }
+    }
+   },
+   "T": {
+    "per_weight_s": [
+     6.100000000000001e-06,
+     6.110000000000001e-05
+    ],
+    "verify_reads_per_weight": [
+     5,
+     275
+    ],
+    "F_last_session_weights": 102400,
+    "F_last_session_s": [
+     0.6246400000000001,
+     6.256640000000001
+    ],
+    "rule_session_weights": 5120,
+    "rule_session_s": [
+     0.031232000000000003,
+     0.31283200000000005
+    ],
+    "F_over_rule_columns_last_session": 20.0,
+    "F_scenario_s": [
+     5.1532800000000005,
+     51.61728000000001
+    ],
+    "incremental_scenario_s": [
+     0.6246400000000001,
+     6.256640000000001
+    ]
+   }
+  },
+  "imagenet": {
+   "C": 1000,
+   "N_S": 9,
+   "d": 512,
+   "n_base": 600,
+   "way": 50,
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "W": {
+    "sizes": [
+     600,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "present_columns": [
+     600,
+     650,
+     700,
+     750,
+     800,
+     850,
+     900,
+     950,
+     1000
+    ],
+    "weight_programmings_incremental": 512000,
+    "weight_programmings_F": 3686400,
+    "ratio": 7.2,
+    "ratio_fraction": "36/5",
+    "extra_weight_programmings": 3174400,
+    "iterative_device_programmings_F": 3686400,
+    "reset_only_pulses_F": 3686400,
+    "iterative_device_programmings_incremental": 512000,
+    "reset_only_pulses_incremental": 512000,
+    "max_programmings_per_device_F": 9,
+    "max_programmings_per_device_incremental": 1,
+    "F_read_then_write_row_reads": 4096,
+    "refresh_ratio": {
+     "2": 4.2,
+     "4": 2.7,
+     "8": 1.95
+    }
+   },
+   "D": {
+    "copy_bits": {
+     "primary": 4096000,
+     "as_simulated": 32768000
+    },
+    "rule_state_bits_implemented": 810,
+    "rule_state_bits_minimal": 756,
+    "copy_over_state_implemented": 5056.79012345679,
+    "copy_over_state_minimal": 5417.989417989418,
+    "ff_area_um2": 81998643.2,
+    "ff_area_over_A": 986.7947540391192,
+    "ff_leakage_w": 3.4564648960000006e-05,
+    "ff_leakage_over_unit": 990.5460388709361,
+    "sram_macro": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "sram_macros": 250,
+    "sram_area_um2": 71134618.5,
+    "sram_area_over_A": 856.0540226886836,
+    "A_um2_one_lane": 83095.94559999998,
+    "unit_leakage_w": 3.489454059035779e-08
+   },
+   "R": {
+    "calibrations": 530,
+    "row_reads": 271360,
+    "core_row_reads": 366592,
+    "unit_cycles": 58484693,
+    "row_read_cycles": 100,
+    "per_session": [
+     {
+      "session": 0,
+      "columns": 600,
+      "first_column": 0,
+      "cores_touched": 3,
+      "calibrations": 63,
+      "unit_cycles": 22583945,
+      "unit_energy_j": 0.0031518078915499796,
+      "core_row_reads": 96768
+     },
+     {
+      "session": 1,
+      "columns": 50,
+      "first_column": 600,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 4766269,
+      "unit_energy_j": 0.0004594026547268951,
+      "core_row_reads": 31744
+     },
+     {
+      "session": 2,
+      "columns": 50,
+      "first_column": 650,
+      "cores_touched": 1,
+      "calibrations": 62,
+      "unit_cycles": 4766269,
+      "unit_energy_j": 0.0004594026547268951,
+      "core_row_reads": 31744
+     },
+     {
+      "session": 3,
+      "columns": 50,
+      "first_column": 700,
+      "cores_touched": 1,
+      "calibrations": 61,
+      "unit_cycles": 4689393,
+      "unit_energy_j": 0.0004519928295237352,
+      "core_row_reads": 31232
+     },
+     {
+      "session": 4,
+      "columns": 50,
+      "first_column": 750,
+      "cores_touched": 2,
+      "calibrations": 60,
+      "unit_cycles": 4612517,
+      "unit_energy_j": 0.0004445830043205753,
+      "core_row_reads": 61440
+     },
+     {
+      "session": 5,
+      "columns": 50,
+      "first_column": 800,
+      "cores_touched": 1,
+      "calibrations": 59,
+      "unit_cycles": 4535641,
+      "unit_energy_j": 0.00043717317911741535,
+      "core_row_reads": 30208
+     },
+     {
+      "session": 6,
+      "columns": 50,
+      "first_column": 850,
+      "cores_touched": 1,
+      "calibrations": 57,
+      "unit_cycles": 4381889,
+      "unit_energy_j": 0.00042235352871109556,
+      "core_row_reads": 29184
+     },
+     {
+      "session": 7,
+      "columns": 50,
+      "first_column": 900,
+      "cores_touched": 1,
+      "calibrations": 55,
+      "unit_cycles": 4228137,
+      "unit_energy_j": 0.0004075338783047757,
+      "core_row_reads": 28160
+     },
+     {
+      "session": 8,
+      "columns": 50,
+      "first_column": 950,
+      "cores_touched": 1,
+      "calibrations": 51,
+      "unit_cycles": 3920633,
+      "unit_energy_j": 0.00037789457749213607,
+      "core_row_reads": 26112
+     }
+    ],
+    "energy_unit_j": 0.006612144198473503,
+    "energy_reads_j": {
+     "4phase_2ops": 0.019692601075409835,
+     "1phase_2ops": 0.004923150268852459,
+     "1phase_1op": 0.0024615751344262294
+    },
+    "energy_calibrations_j": {
+     "4phase_2ops": 0.026304745273883337,
+     "1phase_2ops": 0.01153529446732596,
+     "1phase_1op": 0.009073719332899733
+    }
+   },
+   "E": {
+    "horizon_s": 5443199,
+    "horizon_days": 62.99998842592593,
+    "ticks": 5443199,
+    "standby_j": {
+     "M1": 46848.75261194445,
+     "M2": 0.19790218588736594,
+     "M3": 0.0
+    },
+    "rule_energy_j": {
+     "M1": {
+      "4phase_2ops": 46848.77891668973,
+      "1phase_2ops": 46848.76414723892,
+      "1phase_1op": 46848.76168566378
+     },
+     "M2": {
+      "4phase_2ops": 0.2242069311612493,
+      "1phase_2ops": 0.2094374803546919,
+      "1phase_1op": 0.20697590522026568
+     },
+     "M3": {
+      "4phase_2ops": 0.026304745273883337,
+      "1phase_2ops": 0.01153529446732596,
+      "1phase_1op": 0.009073719332899733
+     }
+    },
+    "copy_bits_per_session": [
+     2457600,
+     2662400,
+     2867200,
+     3072000,
+     3276800,
+     3481600,
+     3686400,
+     3891200,
+     4096000
+    ],
+    "session_durations_s": [
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604800,
+     604799
+    ],
+    "energy_per_query_j": {
+     "one_lane": 1.5134579114921112e-07,
+     "lanes": 3.450417399970984e-08
+    },
+    "mvm_energy_per_query_j": {
+     "4phase_2ops": 4.2974426229508196e-07,
+     "1phase_2ops": 1.0743606557377049e-07,
+     "1phase_1op": 5.3718032786885245e-08
+    },
+    "energy_per_evaluation_j": {
+     "4phase_2ops": 0.00019108817187092088,
+     "1phase_2ops": 0.00010857727351026514,
+     "1phase_1op": 9.482545711682252e-05
+    },
+    "evaluations_equal_log_clock": {
+     "4phase_2ops": 137.6576321618277,
+     "1phase_2ops": 106.24041380294365,
+     "1phase_1op": 95.68864320602373
+    },
+    "evaluations_equal_log_clock_per_day": {
+     "4phase_2ops": 2.1850421817725043,
+     "1phase_2ops": 1.6863560844595855,
+     "1phase_1op": 1.518867631516035
+    },
+    "F_standby_j": {
+     "S_on": 150.51380321060867,
+     "S_nv": 0.0
+    },
+    "extra_weight_programmings": 3174400,
+    "break_even": {
+     "M1": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 46848.77891668973,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": 0.014710895008026435,
+        "standby_share": 0.9999994385180172,
+        "supply_v_rule_wins": 20866517.741881467,
+        "supply_v_rule_wins_14nm": 941497280.5136918,
+        "supply_v_all_rounds": 647914.3364028379,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 46848.76414723892,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": 0.01471089035535166,
+        "standby_share": 0.9999997537759068,
+        "supply_v_rule_wins": 20866511.14234278,
+        "supply_v_rule_wins_14nm": 941496982.7425061,
+        "supply_v_all_rounds": 647914.1314843277,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 46848.76168566378,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": 0.014710889579905862,
+        "standby_share": 0.9999998063189078,
+        "supply_v_rule_wins": 20866510.04241966,
+        "supply_v_rule_wins_14nm": 941496933.1139752,
+        "supply_v_all_rounds": 647914.0973312425,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 46848.77891668973,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.014758309890590262,
+        "standby_share": 0.9999994385180172,
+        "supply_v_rule_wins": 20933772.89445427,
+        "supply_v_rule_wins_14nm": 944531832.9977767,
+        "supply_v_all_rounds": 650002.6377709871,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 46848.76414723892,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.014758305237915487,
+        "standby_share": 0.9999997537759068,
+        "supply_v_rule_wins": 20933766.294915583,
+        "supply_v_rule_wins_14nm": 944531535.2265911,
+        "supply_v_all_rounds": 650002.4328524768,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 46848.76168566378,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 0.01475830446246969,
+        "standby_share": 0.9999998063189078,
+        "supply_v_rule_wins": 20933765.194992464,
+        "supply_v_rule_wins_14nm": 944531485.59806,
+        "supply_v_all_rounds": 650002.3986993917,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       }
+      }
+     },
+     "M2": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.2242069311612493,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": -4.734425286020899e-05,
+        "standby_share": 0.8826764848988321,
+        "margin_j": 150.2895962794474,
+        "headroom_w": 2.761052761059212e-05,
+        "queries_max": 993021313.2341261,
+        "queries_max_per_day": 15762245.962976642
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.2094374803546919,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": -4.7348905534984245e-05,
+        "standby_share": 0.9449224921547451,
+        "margin_j": 150.30436573025398,
+        "headroom_w": 2.761324098756154e-05,
+        "queries_max": 993118900.690602,
+        "queries_max_per_day": 15763794.970506867
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.20697590522026568,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": -4.734968098078012e-05,
+        "standby_share": 0.9561605041744187,
+        "margin_j": 150.3068273053884,
+        "headroom_w": 2.761369321705644e-05,
+        "queries_max": 993135165.2666812,
+        "queries_max_per_day": 15764053.13842857
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.2242069311612493,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 7.062970361682501e-08,
+        "standby_share": 0.8826764848988321,
+        "supply_v_rule_wins": 100.1839767614539,
+        "supply_v_rule_wins_14nm": 4520.3010314768,
+        "supply_v_all_rounds": 3.1107554995298394,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.2094374803546919,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 6.597702884157381e-08,
+        "standby_share": 0.9449224921547451,
+        "supply_v_rule_wins": 93.58443807315433,
+        "supply_v_rule_wins_14nm": 4222.529845860724,
+        "supply_v_all_rounds": 2.905836989278741,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.20697590522026568,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 6.520158304569862e-08,
+        "standby_share": 0.9561605041744187,
+        "supply_v_rule_wins": 92.48451495843776,
+        "supply_v_rule_wins_14nm": 4172.901314924711,
+        "supply_v_all_rounds": 2.871683904236891,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       }
+      }
+     },
+     "M3": {
+      "S_on": {
+       "4phase_2ops": {
+        "E_rule_j": 0.026304745273883337,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": -4.740659603872694e-05,
+        "standby_share": 0.0,
+        "margin_j": 150.4874984653348,
+        "headroom_w": 2.764688530868241e-05,
+        "queries_max": 994328929.285981,
+        "queries_max_per_day": 15783001.77713671
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.01153529446732596,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": -4.741124871350218e-05,
+        "standby_share": 0.0,
+        "margin_j": 150.50226791614134,
+        "headroom_w": 2.7649598685651827e-05,
+        "queries_max": 994426516.7424567,
+        "queries_max_per_day": 15784550.784666931
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.009073719332899733,
+        "E_F_standby_j": 150.51380321060867,
+        "E_star_w_j": -4.741202415929807e-05,
+        "standby_share": 0.0,
+        "margin_j": 150.50472949127578,
+        "headroom_w": 2.7650050915146734e-05,
+        "queries_max": 994442781.318536,
+        "queries_max_per_day": 15784808.952588636
+       }
+      },
+      "S_nv": {
+       "4phase_2ops": {
+        "E_rule_j": 0.026304745273883337,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 8.28652509887958e-09,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 11.753936310467488,
+        "supply_v_rule_wins_14nm": 530.3376063282931,
+        "supply_v_all_rounds": 0.36496476982513015,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_2ops": {
+        "E_rule_j": 0.01153529446732596,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 3.6338503236283897e-09,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 5.154397622167928,
+        "supply_v_rule_wins_14nm": 232.56642071221694,
+        "supply_v_all_rounds": 0.1600462595740317,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       },
+       "1phase_1op": {
+        "E_rule_j": 0.009073719332899733,
+        "E_F_standby_j": 0.0,
+        "E_star_w_j": 2.8584045277531923e-09,
+        "standby_share": 0.0,
+        "supply_v_rule_wins": 4.054474507451336,
+        "supply_v_rule_wins_14nm": 182.9378897762043,
+        "supply_v_all_rounds": 0.125893174532182,
+        "slope_j_per_w": 1.7147174269153225,
+        "per_query_j": 4.7676975538435964e-14
+       }
+      }
+     }
+    }
+   },
+   "L": {
+    "session_interval_days": 7,
+    "sessions_per_year": 52.17857142857143,
+    "F_programmed_device_programmings": 9,
+    "F_programmed_device_pulses_max": 558,
+    "F_reset_device_pulses": 9,
+    "F_programmings_per_year": 52.17857142857143,
+    "F_pulses_per_year_max": 3235.071428571429,
+    "incremental_programmings_per_device": 1,
+    "limits": {
+     "1e+06": {
+      "years_programming_counted": 19164.955509924708,
+      "years_pulse_counted": 309.1121856439469,
+      "min_interval_s_programming_counted": 315.576,
+      "min_interval_s_pulse_counted": 19565.712,
+      "scenario_fraction_pulse_counted": 0.000558
+     },
+     "1e+09": {
+      "years_programming_counted": 19164955.50992471,
+      "years_pulse_counted": 309112.18564394687,
+      "min_interval_s_programming_counted": 0.315576,
+      "min_interval_s_pulse_counted": 19.565712,
+      "scenario_fraction_pulse_counted": 5.58e-07
+     }
+    }
+   },
+   "T": {
+    "per_weight_s": [
+     6.100000000000001e-06,
+     6.110000000000001e-05
+    ],
+    "verify_reads_per_weight": [
+     5,
+     275
+    ],
+    "F_last_session_weights": 512000,
+    "F_last_session_s": [
+     3.1232000000000006,
+     31.283200000000004
+    ],
+    "rule_session_weights": 25600,
+    "rule_session_s": [
+     0.15616000000000002,
+     1.5641600000000002
+    ],
+    "F_over_rule_columns_last_session": 20.0,
+    "F_scenario_s": [
+     22.487040000000004,
+     225.23904000000002
+    ],
+    "incremental_scenario_s": [
+     3.1232000000000006,
+     31.283200000000004
+    ]
+   }
+  }
+ },
+ "growth": [
+  {
+   "sessions": 1,
+   "columns": 60,
+   "ratio": 1.0
+  },
+  {
+   "sessions": 2,
+   "columns": 65,
+   "ratio": 1.9230769230769231
+  },
+  {
+   "sessions": 3,
+   "columns": 70,
+   "ratio": 2.7857142857142856
+  },
+  {
+   "sessions": 4,
+   "columns": 75,
+   "ratio": 3.6
+  },
+  {
+   "sessions": 5,
+   "columns": 80,
+   "ratio": 4.375
+  },
+  {
+   "sessions": 6,
+   "columns": 85,
+   "ratio": 5.117647058823529
+  },
+  {
+   "sessions": 7,
+   "columns": 90,
+   "ratio": 5.833333333333333
+  },
+  {
+   "sessions": 8,
+   "columns": 95,
+   "ratio": 6.526315789473684
+  },
+  {
+   "sessions": 9,
+   "columns": 100,
+   "ratio": 7.2
+  },
+  {
+   "sessions": 10,
+   "columns": 105,
+   "ratio": 7.857142857142857
+  },
+  {
+   "sessions": 11,
+   "columns": 110,
+   "ratio": 8.5
+  },
+  {
+   "sessions": 12,
+   "columns": 115,
+   "ratio": 9.130434782608695
+  },
+  {
+   "sessions": 13,
+   "columns": 120,
+   "ratio": 9.75
+  },
+  {
+   "sessions": 14,
+   "columns": 125,
+   "ratio": 10.36
+  },
+  {
+   "sessions": 15,
+   "columns": 130,
+   "ratio": 10.961538461538462
+  },
+  {
+   "sessions": 16,
+   "columns": 135,
+   "ratio": 11.555555555555555
+  }
+ ],
+ "A": {
+  "cifar100": {
+   "decision_point": {
+    "session_index": 8,
+    "write_number": 9,
+    "offset": "1 h"
+   },
+   "policies": {
+    "F": {
+     "acc_base": {
+      "mean_pct": 65.76333333333334,
+      "se_pct": 0.24818849865414314
+     },
+     "acc_novel": {
+      "mean_pct": 16.3525,
+      "se_pct": 0.4549641316753563
+     },
+     "acc_all": {
+      "mean_pct": 45.999,
+      "se_pct": 0.13744049217348178
+     }
+    },
+    "S2": {
+     "acc_base": {
+      "mean_pct": 65.52666666666667,
+      "se_pct": 0.2525572908969083
+     },
+     "acc_novel": {
+      "mean_pct": 14.320000000000002,
+      "se_pct": 0.4300807417735004
+     },
+     "acc_all": {
+      "mean_pct": 45.044000000000004,
+      "se_pct": 0.1805805452792002
+     }
+    },
+    "S2r1.2_p0": {
+     "acc_base": {
+      "mean_pct": 65.27166666666666,
+      "se_pct": 0.28318133177641946
+     },
+     "acc_novel": {
+      "mean_pct": 14.812500000000004,
+      "se_pct": 0.529087920650035
+     },
+     "acc_all": {
+      "mean_pct": 45.088,
+      "se_pct": 0.18026400392510736
+     }
+    },
+    "Hs": {
+     "acc_base": {
+      "mean_pct": 65.29499999999999,
+      "se_pct": 0.26346515687826466
+     },
+     "acc_novel": {
+      "mean_pct": 14.5675,
+      "se_pct": 0.43887561512979434
+     },
+     "acc_all": {
+      "mean_pct": 45.004000000000005,
+      "se_pct": 0.18741635171160756
+     }
+    }
+   },
+   "differences": {
+    "F - S2r1.2_p0": {
+     "acc_base": {
+      "mean_pp": 0.49166666666666803,
+      "se_pp": 0.23141072992825124
+     },
+     "acc_novel": {
+      "mean_pp": 1.54,
+      "se_pp": 0.27626476833324637
+     },
+     "acc_all": {
+      "mean_pp": 0.9110000000000011,
+      "se_pp": 0.1283004286820582
+     }
+    },
+    "F - S2": {
+     "acc_base": {
+      "mean_pp": 0.23666666666666725,
+      "se_pp": 0.2025120023877872
+     },
+     "acc_novel": {
+      "mean_pp": 2.0325,
+      "se_pp": 0.21940734566858372
+     },
+     "acc_all": {
+      "mean_pp": 0.9550000000000003,
+      "se_pp": 0.14462403365661972
+     }
+    },
+    "F - Hs": {
+     "acc_base": {
+      "mean_pp": 0.4683333333333339,
+      "se_pp": 0.1682966590045647
+     },
+     "acc_novel": {
+      "mean_pp": 1.7850000000000001,
+      "se_pp": 0.2522730002728527
+     },
+     "acc_all": {
+      "mean_pp": 0.9950000000000004,
+      "se_pp": 0.1377134706555606
+     }
+    }
+   },
+   "largest_over_offsets": {
+    "F - S2r1.2_p0": {
+     "acc_base": {
+      "mean_pp": 0.6549999999999989,
+      "offset": "1 min"
+     },
+     "acc_novel": {
+      "mean_pp": 1.8275000000000001,
+      "offset": "1 day"
+     },
+     "acc_all": {
+      "mean_pp": 1.1119999999999992,
+      "offset": "1 min"
+     }
+    },
+    "F - S2": {
+     "acc_base": {
+      "mean_pp": -0.6483333333333319,
+      "offset": "7 days"
+     },
+     "acc_novel": {
+      "mean_pp": 2.1825,
+      "offset": "1 min"
+     },
+     "acc_all": {
+      "mean_pp": 1.114,
+      "offset": "1 min"
+     }
+    },
+    "F - Hs": {
+     "acc_base": {
+      "mean_pp": 0.7366666666666666,
+      "offset": "1 min"
+     },
+     "acc_novel": {
+      "mean_pp": 1.7850000000000001,
+      "offset": "1 h"
+     },
+     "acc_all": {
+      "mean_pp": 1.1059999999999997,
+      "offset": "10 min"
+     }
+    }
+   }
+  },
+  "mini_imagenet": {
+   "decision_point": {
+    "session_index": 8,
+    "write_number": 9,
+    "offset": "1 h"
+   },
+   "policies": {
+    "F": {
+     "acc_base": {
+      "mean_pct": 67.39999999999999,
+      "se_pct": 0.06634180106012463
+     },
+     "acc_novel": {
+      "mean_pct": 12.165000000000001,
+      "se_pct": 0.14917364974343747
+     },
+     "acc_all": {
+      "mean_pct": 45.306,
+      "se_pct": 0.036520922466139666
+     }
+    },
+    "S2": {
+     "acc_base": {
+      "mean_pct": 67.58500000000001,
+      "se_pct": 0.08945824600213073
+     },
+     "acc_novel": {
+      "mean_pct": 10.93,
+      "se_pct": 0.21300756376763305
+     },
+     "acc_all": {
+      "mean_pct": 44.922999999999995,
+      "se_pct": 0.05471237926141088
+     }
+    },
+    "S2r1.2_p0": {
+     "acc_base": {
+      "mean_pct": 67.50333333333333,
+      "se_pct": 0.08399000528428505
+     },
+     "acc_novel": {
+      "mean_pct": 11.2075,
+      "se_pct": 0.18081797169775157
+     },
+     "acc_all": {
+      "mean_pct": 44.985,
+      "se_pct": 0.0405859855396199
+     }
+    },
+    "Hs": {
+     "acc_base": {
+      "mean_pct": 67.48,
+      "se_pct": 0.0965708337228476
+     },
+     "acc_novel": {
+      "mean_pct": 11.2425,
+      "se_pct": 0.22684582380501905
+     },
+     "acc_all": {
+      "mean_pct": 44.985,
+      "se_pct": 0.05600099205470475
+     }
+    }
+   },
+   "differences": {
+    "F - S2r1.2_p0": {
+     "acc_base": {
+      "mean_pp": -0.10333333333333306,
+      "se_pp": 0.03989182904670228
+     },
+     "acc_novel": {
+      "mean_pp": 0.9574999999999999,
+      "se_pp": 0.13192222035056195
+     },
+     "acc_all": {
+      "mean_pp": 0.320999999999999,
+      "se_pp": 0.034687493743742887
+     }
+    },
+    "F - S2": {
+     "acc_base": {
+      "mean_pp": -0.1849999999999985,
+      "se_pp": 0.042633233428776604
+     },
+     "acc_novel": {
+      "mean_pp": 1.2349999999999999,
+      "se_pp": 0.16588148379691647
+     },
+     "acc_all": {
+      "mean_pp": 0.3830000000000017,
+      "se_pp": 0.04903626775719713
+     }
+    },
+    "F - Hs": {
+     "acc_base": {
+      "mean_pp": -0.07999999999999896,
+      "se_pp": 0.04699619107234735
+     },
+     "acc_novel": {
+      "mean_pp": 0.9224999999999998,
+      "se_pp": 0.16945377934213599
+     },
+     "acc_all": {
+      "mean_pp": 0.32100000000000134,
+      "se_pp": 0.048406840655244136
+     }
+    }
+   },
+   "largest_over_offsets": {
+    "F - S2r1.2_p0": {
+     "acc_base": {
+      "mean_pp": -0.2316666666666667,
+      "offset": "3 days"
+     },
+     "acc_novel": {
+      "mean_pp": 1.1025,
+      "offset": "1 min"
+     },
+     "acc_all": {
+      "mean_pp": 0.358,
+      "offset": "1 min"
+     }
+    },
+    "F - S2": {
+     "acc_base": {
+      "mean_pp": -0.19166666666666665,
+      "offset": "6 h"
+     },
+     "acc_novel": {
+      "mean_pp": 1.2375,
+      "offset": "1 min"
+     },
+     "acc_all": {
+      "mean_pp": 0.3859999999999997,
+      "offset": "1 min"
+     }
+    },
+    "F - Hs": {
+     "acc_base": {
+      "mean_pp": -0.09666666666666823,
+      "offset": "3 days"
+     },
+     "acc_novel": {
+      "mean_pp": 0.9224999999999998,
+      "offset": "1 h"
+     },
+     "acc_all": {
+      "mean_pp": 0.32100000000000134,
+      "offset": "1 h"
+     }
+    }
+   }
+  }
+ },
+ "B": {
+  "text": "7.2 times as many weight programmings over nine sessions and a digital copy of every class vector",
+  "ratios": {
+   "cifar100": 7.2,
+   "mini_imagenet": 7.2
+  },
+  "sessions": {
+   "cifar100": 9,
+   "mini_imagenet": 9
+  }
+ },
+ "endurance_cycles": [
+  1000000.0,
+  1000000000.0
+ ],
+ "energy_wording": {
+  "cifar100": {
+   "M1": {
+    "S_on": "CIFAR-100, 63 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 1.18 J; this threshold rises by 137 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 381 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)",
+    "S_nv": "CIFAR-100, 63 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 1.18 J; this threshold rises by 137 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 381 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M2": {
+    "S_on": "CIFAR-100, 63 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 15.1 nJ each) together stays below 1.68 J over the horizon (for example 309 nW of average power with no queries, or 1.11e+08 queries, 1.76e+06 per day, with no such power)",
+    "S_nv": "CIFAR-100, 63 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 5.04 uJ; this threshold rises by 137 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 381 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M3": {
+    "S_on": "CIFAR-100, 63 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 15.1 nJ each) together stays below 1.88 J over the horizon (for example 345 nW of average power with no queries, or 1.24e+08 queries, 1.97e+06 per day, with no such power)",
+    "S_nv": "CIFAR-100, 63 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 53.4 nJ; this threshold rises by 137 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 381 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so a write supply above 75.8 V means the rule uses less energy within the counted terms (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   }
+  },
+  "mini_imagenet": {
+   "M1": {
+    "S_on": "miniImageNet, 63 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 148 mJ; this threshold rises by 17.1 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)",
+    "S_nv": "miniImageNet, 63 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 148 mJ; this threshold rises by 17.1 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M2": {
+    "S_on": "miniImageNet, 63 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 15.1 nJ each) together stays below 14.8 J over the horizon (for example 2.73 uW of average power with no queries, or 9.8e+08 queries, 1.56e+07 per day, with no such power)",
+    "S_nv": "miniImageNet, 63 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 677 nJ; this threshold rises by 17.1 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M3": {
+    "S_on": "miniImageNet, 63 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 15.1 nJ each) together stays below 15 J over the horizon (for example 2.76 uW of average power with no queries, or 9.93e+08 queries, 1.58e+07 per day, with no such power)",
+    "S_nv": "miniImageNet, 63 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 53.3 nJ; this threshold rises by 17.1 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so a write supply above 75.6 V means the rule uses less energy within the counted terms (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   }
+  },
+  "cub200": {
+   "M1": {
+    "S_on": "CUB-200, 77 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 77.1 mJ; this threshold rises by 8.96 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 40.8 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)",
+    "S_nv": "CUB-200, 77 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 77.1 mJ; this threshold rises by 8.96 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 40.8 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M2": {
+    "S_on": "CUB-200, 77 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 30.3 nJ each) together stays below 34.2 J over the horizon (for example 5.15 uW of average power with no queries, or 1.13e+09 queries, 1.47e+07 per day, with no such power)",
+    "S_nv": "CUB-200, 77 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 355 nJ; this threshold rises by 8.96 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 40.8 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M3": {
+    "S_on": "CUB-200, 77 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 30.3 nJ each) together stays below 34.5 J over the horizon (for example 5.18 uW of average power with no queries, or 1.14e+09 queries, 1.48e+07 per day, with no such power)",
+    "S_nv": "CUB-200, 77 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 28.8 nJ; this threshold rises by 8.96 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 40.8 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so a write supply above 40.8 V means the rule uses less energy within the counted terms (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   }
+  },
+  "imagenet": {
+   "M1": {
+    "S_on": "ImageNet, 63 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 14.7 mJ; this threshold rises by 1.71 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)",
+    "S_nv": "ImageNet, 63 days from the first write to 7 days after the last; unit always clocked (a reference, not a design point) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 14.8 mJ; this threshold rises by 1.71 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M2": {
+    "S_on": "ImageNet, 63 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 151 nJ each) together stays below 150 J over the horizon (for example 27.6 uW of average power with no queries, or 9.93e+08 queries, 1.58e+07 per day, with no such power)",
+    "S_nv": "ImageNet, 63 days from the first write to 7 days after the last; unit clock-gated while idle (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 70.6 nJ; this threshold rises by 1.71 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so the threshold needs a write supply above 100 V, which no realistic supply reaches: the supply voltage cannot decide this case (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   },
+   "M3": {
+    "S_on": "ImageNet, 63 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in on-chip sky130 flip-flops (tt liberty); calibration reads at the 4-phase energy of a 14 nm chip (a proxy): within the counted terms, the rule uses less energy than full reprogramming for any programming energy as long as the energy of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and of the queries of the unit (one lane, 151 nJ each) together stays below 150 J over the horizon (for example 27.6 uW of average power with no queries, or 9.94e+08 queries, 1.58e+07 per day, with no such power)",
+    "S_nv": "ImageNet, 63 days from the first write to 7 days after the last; unit power-gated between calibrations (a lower bound: timer, wake-up and state retention not included) (sky130 tt, pre-layout, vectorless); F's copy in non-volatile storage outside the budget; calibration reads at the 4-phase energy of a 14 nm chip (a proxy): at zero queries and within the counted terms, full reprogramming uses less energy than the rule if and only if one weight programming (pulses, verify reads and drivers) costs less than 8.29 nJ; this threshold rises by 1.71 uJ for each µW of average power of the always-on parts of the rule not included here (timer, clock source and gate, wake-up, state retention) and by 47.7 fJ for each query (one lane), and costs of F not included lower it; every weight programming draws at least 705 pC (Joshi 2020, 90 nm), so a write supply above 11.8 V means the rule uses less energy within the counted terms (with one 14 nm programming pulse of 15.6 pC, Le Gallo 2023: above 100 V, out of reach)"
+   }
+  }
+ }
+}

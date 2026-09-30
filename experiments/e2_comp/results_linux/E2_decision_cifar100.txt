@@ -1,0 +1,98 @@
+E2 DECISION (pre-registered rules in e2_config.json)
+  setting        : cifar100 | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | 10 device seeds | primary read model IND
+  validity       : input checks passed | S0/S1 mismatches 0 | E1 regression EXACT | R2 gains consistent True
+  G0 (recomputed): H - S1 at the decision point +8.36 pp (SE 0.24); per seed [8.067, 8.2, 8.883, 9.45, 9.233, 7.533, 8.35, 8.3, 8.617, 6.967]
+  Q1  S2 - Hs    : NOT EQUIVALENT (OVER-CORRECTION)  (read model IND; margin +-1.0 pp, 90 % CI)
+        acc_base     1 min: +0.34 [+0.20, +0.47] ok
+        acc_base    10 min: +0.35 [+0.18, +0.52] ok
+        acc_base       1 h: +0.23 [+0.11, +0.35] ok
+        acc_base       6 h: +0.19 [+0.11, +0.26] ok
+        acc_base     1 day: +0.17 [+0.10, +0.24] ok
+        acc_base    3 days: +0.17 [+0.11, +0.22] ok
+        acc_base    7 days: +0.10 [+0.06, +0.14] ok
+        acc_novel    1 min: -0.60 [-0.84, -0.35] ok
+        acc_novel   10 min: -0.33 [-0.51, -0.14] ok
+        acc_novel      1 h: -0.25 [-0.37, -0.12] ok
+        acc_novel      6 h: -0.22 [-0.33, -0.10] ok
+        acc_novel    1 day: -0.14 [-0.18, -0.11] ok
+        acc_novel   3 days: -0.18 [-0.27, -0.09] ok
+        acc_novel   7 days: -0.11 [-0.15, -0.06] ok
+        capture      1 min: -0.69 [-1.01, -0.36] NOT EQUIVALENT
+        capture     10 min: -0.68 [-0.92, -0.43] ok
+        capture        1 h: -0.52 [-0.73, -0.31] ok
+        capture        6 h: -0.32 [-0.45, -0.18] ok
+        capture      1 day: -0.30 [-0.43, -0.17] ok
+        capture     3 days: -0.22 [-0.34, -0.10] ok
+        capture     7 days: -0.14 [-0.20, -0.08] ok
+        to_younger   1 min: -0.65 [-0.88, -0.43] ok
+        to_younger  10 min: -0.65 [-0.84, -0.46] ok
+        to_younger     1 h: -0.52 [-0.65, -0.40] ok
+        to_younger     6 h: -0.39 [-0.49, -0.29] ok
+        to_younger   1 day: -0.34 [-0.42, -0.26] ok
+        to_younger  3 days: -0.31 [-0.38, -0.24] ok
+        to_younger  7 days: -0.25 [-0.33, -0.17] ok
+  Q2  g*         : NONE  (fixed sequence from the finest level)
+        global   S1 - H    : age FAIL (worst to_younger 1 min: +23.86 [+23.37, +24.35]) | vs finer FAIL (largest gain of a finer level: S2 - S1 acc_base 1 min: +13.46 [+12.99, +13.92])
+        newest   S2n - H2n : age FAIL (worst to_younger 6 h: +3.14 [+2.98, +3.31]) | vs finer FAIL (largest gain of a finer level: S2c - S2n acc_base 1 h: +2.22 [+1.60, +2.84])
+        session  S2 - Hs   : age FAIL (worst capture 1 min: -0.69 [-1.01, -0.36]) | vs finer PASS (largest gain of a finer level: S2c - S2 acc_novel 1 min: +0.42 [-0.11, +0.94])
+        block5   S2b - Hb  : age FAIL (worst capture 1 min: -0.71 [-1.05, -0.36]) | vs finer PASS (largest gain of a finer level: S2c - S2b acc_novel 1 day: +0.38 [-0.18, +0.95])
+        column   S2c - Hc  : age FAIL (worst capture 1 min: -1.01 [-1.59, -0.43])
+  Q3  r*         : NONE
+        r = 1.2   vs Hs FAIL  base group  64 calibrations  analytic worst gain error  1.0 %  (worst S2r1.2_p0 - Hs to_younger 3 days: -0.76 [-1.20, -0.33])  | vs S2 PASS
+        r = 1.5   vs Hs FAIL  base group  29 calibrations  analytic worst gain error  2.3 %  (worst S2r1.5_p0.75 - Hs to_younger 10 min: -1.41 [-1.86, -0.97])  | vs S2 FAIL
+        r = 2     vs Hs FAIL  base group  18 calibrations  analytic worst gain error  3.9 %  (worst S2r2_p0.25 - Hs acc_novel 3 days: -1.68 [-1.94, -1.42])  | vs S2 FAIL
+        r = 3     vs Hs FAIL  base group  12 calibrations  analytic worst gain error  6.3 %  (worst S2r3_p0.25 - Hs to_younger 3 days: -1.87 [-2.17, -1.57])  | vs S2 FAIL
+        r = 5     vs Hs FAIL  base group   8 calibrations  analytic worst gain error  9.4 %  (worst S2r5_p0 - Hs to_younger 1 h: -3.15 [-3.49, -2.80])  | vs S2 FAIL
+        r = 10    vs Hs FAIL  base group   6 calibrations  analytic worst gain error 13.7 %  (worst S2r10_p0 - Hs to_younger 7 days: +5.66 [+5.14, +6.18])  | vs S2 FAIL
+        r = 100   vs Hs FAIL  base group   4 calibrations  analytic worst gain error 29.2 %  (worst S2r100_p0.5 - Hs to_younger 10 min: +10.15 [+9.37, +10.94])  | vs S2 FAIL
+  S3 reversal    : REPLICATED  (novel accuracy S3 - S2 at 7 days: -2.02 [-2.63, -1.42], 95 % CI; needs mean <= -1.0)
+  R2 (gain law)  : FAIL  (single-exponent law, max |law/sim - 1| 2.90 % over 56 points, tolerance 2 %; 200 device seeds, largest relative SE of the simulated ratio 0.13 %)
+        mu_eff 0.0557 (95 % CI 0.0555-0.0558); target-conductance-weighted mean drift exponent 0.0573; semi-analytic curve (E1-C) vs simulation: max |dev| 1.51 %, mean +0.80 %
+        capture of base queries by the newest session (%), predicted by the law / simulated S1: 1 min 29.3/26.0, 10 min 24.4/22.0, 1 h 20.1/17.8, 6 h 16.0/13.4, 1 day 12.1/9.9, 3 days 8.9/7.4, 7 days 6.3/5.9
+  reallocation   : newest session SUPPORTED (S1 - H +46.36 [+42.92, +49.80]); older sessions on average SUPPORTED (mean of 1-7: -0.54 [-0.97, -0.11]); gain grows with recency SUPPORTED (slope per session +4.32 [+4.10, +4.55]), 95 % CI
+        S1 - H accuracy per true session at the decision point: 0: -8.4, 1: -1.1, 2: -7.0, 3: -3.6, 4: -1.1, 5: +3.1, 6: +1.0, 7: +4.9, 8: +46.4
+  read model SAME (secondary): Q1 EQUIVALENT | Q2 g* NONE | Q3 r* NONE | S3 reversal REPLICATED
+        verdicts that depend on the read model: Q1
+  abstract numbers (pinned): [X] 8.36 pp | [W] 0.52 pp (S2 vs Hs, largest |90 % bound| of base accuracy) | [Z] every evaluation calibrations per session
+  context only (test-set resampling, 95 %, images / classes):
+        S2 - Hs          acc_base     1 min: +0.34  images [+0.28, +0.39]  classes [+0.16, +0.53]
+        S2 - Hs          acc_base    10 min: +0.35  images [+0.29, +0.41]  classes [+0.17, +0.59]
+        S2 - Hs          acc_base       1 h: +0.23  images [+0.19, +0.28]  classes [+0.12, +0.36]
+        S2 - Hs          acc_base       6 h: +0.19  images [+0.15, +0.23]  classes [+0.12, +0.27]
+        S2 - Hs          acc_base     1 day: +0.17  images [+0.13, +0.21]  classes [+0.08, +0.28]
+        S2 - Hs          acc_base    3 days: +0.17  images [+0.13, +0.20]  classes [+0.10, +0.24]
+        S2 - Hs          acc_base    7 days: +0.10  images [+0.08, +0.13]  classes [+0.06, +0.15]
+        S2 - Hs          acc_novel    1 min: -0.59  images [-0.71, -0.48]  classes [-1.18, -0.17]
+        S2 - Hs          acc_novel   10 min: -0.33  images [-0.43, -0.23]  classes [-0.66, -0.06]
+        S2 - Hs          acc_novel      1 h: -0.25  images [-0.33, -0.16]  classes [-0.53, -0.02]
+        S2 - Hs          acc_novel      6 h: -0.21  images [-0.30, -0.14]  classes [-0.36, -0.07]
+        S2 - Hs          acc_novel    1 day: -0.14  images [-0.21, -0.07]  classes [-0.31, -0.00]
+        S2 - Hs          acc_novel   3 days: -0.18  images [-0.25, -0.11]  classes [-0.35, -0.03]
+        S2 - Hs          acc_novel   7 days: -0.11  images [-0.16, -0.05]  classes [-0.23, -0.01]
+        S2 - Hs          capture      1 min: -0.69  images [-0.77, -0.60]  classes [-1.04, -0.39]
+        S2 - Hs          capture     10 min: -0.68  images [-0.77, -0.59]  classes [-1.13, -0.34]
+        S2 - Hs          capture        1 h: -0.52  images [-0.59, -0.45]  classes [-0.79, -0.30]
+        S2 - Hs          capture        6 h: -0.32  images [-0.37, -0.27]  classes [-0.49, -0.19]
+        S2 - Hs          capture      1 day: -0.30  images [-0.35, -0.25]  classes [-0.51, -0.15]
+        S2 - Hs          capture     3 days: -0.22  images [-0.27, -0.18]  classes [-0.34, -0.13]
+        S2 - Hs          capture     7 days: -0.14  images [-0.18, -0.11]  classes [-0.22, -0.07]
+        S2 - Hs          to_younger   1 min: -0.65  images [-0.72, -0.59]  classes [-0.89, -0.45]
+        S2 - Hs          to_younger  10 min: -0.65  images [-0.72, -0.59]  classes [-0.93, -0.43]
+        S2 - Hs          to_younger     1 h: -0.52  images [-0.58, -0.47]  classes [-0.71, -0.37]
+        S2 - Hs          to_younger     6 h: -0.39  images [-0.44, -0.34]  classes [-0.51, -0.29]
+        S2 - Hs          to_younger   1 day: -0.34  images [-0.39, -0.29]  classes [-0.48, -0.23]
+        S2 - Hs          to_younger  3 days: -0.31  images [-0.36, -0.27]  classes [-0.39, -0.23]
+        S2 - Hs          to_younger  7 days: -0.25  images [-0.29, -0.22]  classes [-0.31, -0.20]
+        S1 - H           acc_base       1 h: -8.36  images [-8.86, -7.85]  classes [-12.25, -5.15]
+        S2n - H2n        acc_base       1 h: -1.20  images [-1.34, -1.08]  classes [-1.61, -0.84]
+        S2 - Hs          acc_base       1 h: +0.23  images [+0.19, +0.28]  classes [+0.12, +0.36]
+        S2b - Hb         acc_base       1 h: +0.24  images [+0.20, +0.28]  classes [+0.13, +0.38]
+        S2c - Hc         acc_base       1 h: +0.32  images [+0.27, +0.37]  classes [+0.17, +0.49]
+        S2r1.2_p0 - Hs   acc_base       1 h: -0.02  images [-0.09, +0.04]  classes [-0.18, +0.15]
+        S2r1.5_p0 - Hs   acc_base       1 h: -0.02  images [-0.09, +0.04]  classes [-0.17, +0.13]
+        S2r2_p0 - Hs     acc_base       1 h: +0.55  images [+0.47, +0.63]  classes [+0.34, +0.78]
+        S2r3_p0 - Hs     acc_base       1 h: +0.51  images [+0.43, +0.59]  classes [+0.26, +0.80]
+        S2r5_p0 - Hs     acc_base       1 h: +1.65  images [+1.50, +1.79]  classes [+1.20, +2.10]
+        S2r10_p0 - Hs    acc_base       1 h: -1.33  images [-1.48, -1.19]  classes [-1.81, -0.92]
+        S2r100_p0 - Hs   acc_base       1 h: -0.68  images [-0.82, -0.54]  classes [-1.23, -0.13]
+  config SHA-256 : 9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5

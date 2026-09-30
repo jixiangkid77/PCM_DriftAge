@@ -1,0 +1,154 @@
+{
+  "name": "PCM_DriftAge E2 pre-registration",
+  "version": "v1",
+  "frozen": "2026-09-26 JST, before E2 had produced any number on real features; changing any value changes the SHA-256 printed in every E2 log",
+  "purpose": "Contribution 3 (calibration rule) of the paper: Q1 does session-wise recalibration remove the drift-induced recency bias; Q2 what is the coarsest sufficient calibration granularity, including the effect of noisy calibration reads; Q3 how often must each session be recalibrated on a logarithmic clock; plus the S3 reversal, the R2 gain-ratio law, reallocation metrics and a replication on miniImageNet. E1 (G0 PASS) is not re-decided.",
+  "primary": {
+    "dataset": "cifar100",
+    "backbone": "CEC ResNet-20 base-session model session0_max_acc7455_cos.pth, frozen (as E1)",
+    "representation": "CL2N",
+    "device_model": "PCMLike",
+    "device_params": {"g_max": 25.0, "t_0": 20.0, "t_read": 2.5e-07, "prog_noise_scale": 1.0, "read_noise_scale": 1.0, "drift_scale": 1.0},
+    "write_days": [0, 7, 14, 21, 28, 35, 42, 49, 56],
+    "eval_offsets_s": [60, 600, 3600, 21600, 86400, 259200, 604799],
+    "eval_offset_names": ["1 min", "10 min", "1 h", "6 h", "1 day", "3 days", "7 days"],
+    "decision_point": {"session": 8, "offset_s": 3600, "note": "1 h after the 9th write (day 56)"},
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "mapping_periphery_array": "as E1: one differential pair per weight, scale fixed at the base write, ideal periphery, all class vectors in one array",
+    "must_equal_e1_config": ["dataset", "representation", "device_model", "device_params", "write_days", "eval_offsets_s", "eval_offset_names", "decision_point", "seeds"]
+  },
+  "calibration": {
+    "readout": "mean |w| over the weights of a group (E1, aihwkit-style per-weight readout); the hardware cost model of the paper must use the same readout definition",
+    "factor": "reference readout / current readout of the group; applied to every column output of the group (E1)",
+    "delay_s": 60,
+    "read_models": {
+      "IND": "primary. Every calibration is a separate read with its own read-noise draw; the reference of each column is a separate read 60 s after the column was written. Independent draws: the largest calibration noise the read-noise model allows.",
+      "SAME": "E1 convention (as aihwkit): reference = programmed weights; a calibration at the evaluation time uses the evaluation read itself (its read noise is cancelled group by group); calibrations at other times (S3, log clocks) are separate reads. The smallest calibration noise.",
+      "note": "the aihwkit read noise is accumulated 1/f noise, which is correlated over time; real calibration and inference reads lie between the two models"
+    },
+    "primary_read_model": "IND",
+    "groupings": {
+      "global": "one factor for the array",
+      "newest": "two factors: the newest session / all older columns",
+      "session": "one factor per write session",
+      "block5": "one factor per block of at most 5 columns: the 60 base columns in 12 consecutive blocks of 5, each later session one block",
+      "column": "one factor per column"
+    },
+    "log_clock_ratios": [1.2, 1.5, 2, 3, 5, 10, 100],
+    "log_clock_phases": [0, 0.25, 0.5, 0.75],
+    "log_clock_note": "session j is calibrated at age 60 s and at ages 60 s * r^(m + p), m = 0, 1, 2, ...; each factor is held until the next calibration. The four phases p move the calibration instants against the fixed evaluation instants, so that late points of the calibration cycle (largest staleness) are also evaluated.",
+    "policies": {
+      "S0": "staggered, no compensation",
+      "S1": "staggered, global, measured at the evaluation time",
+      "S2n": "staggered, newest/older, measured at the evaluation time",
+      "S2": "staggered, per session, measured at the evaluation time",
+      "S2b": "staggered, per block of 5, measured at the evaluation time",
+      "S2c": "staggered, per column, measured at the evaluation time",
+      "S3": "staggered, per session, all groups measured 60 s after the newest write and held until the next write (E1)",
+      "S2r<r>_p<p>": "staggered, per session, log clock with ratio r and phase p",
+      "H, H2n, Hs, Hb, Hc": "all columns written at day 0 (same devices and draws), global / newest-older / per session / per block of 5 / per column, measured at the evaluation time",
+      "F": "all present columns rewritten at every write, global, measured at the evaluation time"
+    }
+  },
+  "metrics": {
+    "acc_base": "accuracy on the base-class test images",
+    "acc_novel": "accuracy on the test images of the classes of sessions 1..k",
+    "acc_all": "accuracy on all seen classes",
+    "capture": "share of base-class test images predicted as one of the newest 5 classes",
+    "to_younger": "share of test images of sessions 0..k-1 predicted as a class of a more recently written session (covers every younger session, not only the newest)",
+    "acc_sess": "accuracy per true session",
+    "HM": "2 * acc_base * acc_novel / (acc_base + acc_novel), per seed, then averaged"
+  },
+  "rules": {
+    "evaluation_set": "the 7 offsets after the 9th write (session 8)",
+    "difference": "paired over the 10 device seeds, percentage points",
+    "equivalence_margin_pp": 1.0,
+    "equivalence_margin_note": "half of the smallest effect of interest fixed in G0 (2.0 pp); below 1/8 of the observed G0 effect (8.36 pp)",
+    "equivalence_test": "two one-sided tests at 5 %: the 90 % confidence interval mean +- t(0.95, 9) x SE lies inside (-margin, +margin). Two-sided because over-correction (the S3 failure: newest classes suppressed) is a failure too. A question passes only if all of its tests pass (intersection-union, no multiplicity correction).",
+    "noninferiority_test": "upper end of the 90 % confidence interval (one-sided 5 %) below +margin",
+    "t_quantiles_df9": {"0.95": 1.8331129326536335, "0.975": 2.2621571627409915},
+    "precondition": {
+      "rule": "Q1-Q3 are decided only if the G0-type effect is present in the same run: H - S1 base accuracy at the decision point >= min_effect_pp and > se_multiplier x SE (otherwise equivalence would hold trivially)",
+      "min_effect_pp": 2.0,
+      "se_multiplier": 2.0
+    },
+    "Q1": {
+      "question": "does session-wise recalibration remove the recency bias?",
+      "staggered": "S2", "simultaneous": "Hs", "metrics": ["acc_base", "acc_novel", "capture", "to_younger"], "read_model": "IND",
+      "verdicts": {"EQUIVALENT": "all 28 tests pass", "NOT EQUIVALENT": "at least one test fails; every failing test is listed with its direction and the outcome is read with the rule below"},
+      "reading_of_failures": {
+        "RESIDUAL RECENCY": "any failing test with acc_base lower, capture higher or to_younger higher in the staggered array. Pre-registered reading: mean compensation leaves an age-dependent residual (the drift exponent depends on conductance, so the spread within a group grows with age); Q2 shows whether a finer granularity removes it; if no level does, the residual motivates refresh/rewriting (E5)",
+        "OVER-CORRECTION": "otherwise, any failing test with acc_novel lower, capture lower or to_younger lower: the calibration over-compensates the young sessions",
+        "YOUTH BENEFIT": "otherwise (only acc_base or acc_novel higher in the staggered array): younger columns carry less drift spread and read noise; the bias is removed and the staggered array is better"
+      }
+    },
+    "Q2": {
+      "question": "coarsest sufficient calibration granularity",
+      "ladder": [["global", "S1", "H"], ["newest", "S2n", "H2n"], ["session", "S2", "Hs"], ["block5", "S2b", "Hb"], ["column", "S2c", "Hc"]],
+      "metrics": ["acc_base", "acc_novel", "capture", "to_younger"],
+      "absolute_metrics": ["acc_base", "acc_novel", "acc_all"],
+      "read_model": "IND",
+      "level_passes": "(a) age effect removed: staggered - simultaneous at that granularity equivalent on the 28 tests of the Q1 form; and (b) no meaningful gain from a finer level under read noise: for every finer level f, (staggered f) - (staggered level) non-inferior on acc_base, acc_novel, acc_all at the 7 offsets",
+      "verdict": "fixed sequence from the finest level: g* = the coarsest level such that it and every finer level pass; NONE if the finest level fails"
+    },
+    "Q3": {
+      "question": "how often must each session be recalibrated?",
+      "reference": "Hs", "secondary_reference": "S2", "metrics": ["acc_base", "acc_novel", "capture", "to_younger"], "read_model": "IND",
+      "verdict": "a ratio passes if, for all four clock phases, S2r<r>_p<p> - Hs passes the 28 tests of the Q1 form; r* = the largest ratio such that it and every smaller ratio pass; NONE if the smallest ratio fails. Reported: calibrations per session until 7 days after the 9th write (largest over phases), the comparison with S2 (secondary) and the analytic worst-case gain error r^mu_eff - 1"
+    },
+    "S3_reversal": {
+      "metric": "acc_novel", "contrast": "S3 - S2", "offset": "7 days", "read_model": "IND",
+      "verdict": "REPLICATED if the 95 % confidence interval lies below 0 and the mean is at most -margin (1.0 pp); SAME reported"
+    },
+    "R2": {
+      "verdict": "PASS if the single-exponent law B = ((a_0 + t_0) / (a_k + t_0))^mu_eff, with mu_eff fitted by least squares through the origin of ln B (a = time since the group's write, t_0 of the device model), reproduces the simulated gain ratio within the tolerance at all 56 points (sessions 1-8 x the 7 offsets after each write; primary setting): |B / B_sim - 1| <= tolerance",
+      "simulated_ratio": "B_sim(k, dt) = mean over the R2 device seeds of gain(session k) / gain(base), gain = current / programmed mean |w| (E1 definition, evaluation read, staggered array); a gain-only simulation with the same random streams as the main run (its first 10 seeds must reproduce the main run exactly)",
+      "device_seeds": 200,
+      "tolerance": 0.02,
+      "tolerance_note": "equal to the gain tolerance epsilon = 2 % of the log-clock rule. 200 device seeds make the sampling error of B_sim small against the tolerance (with 10 seeds the maximum over 56 points was dominated by seed noise). A criterion based on the 95 % interval of the simulation was rejected because it tightens with more seeds and fails on effects of no practical relevance; a range check on mu_eff was rejected because with a spread of drift exponents the effective exponent is legitimately below the smallest mean exponent of the model.",
+      "reported": "the parameter-free semi-analytic curve of E1 (fscil_sim.semi_analytic_gain_ratio, figure E1-C; it ignores the reset device of each pair, so it is expected slightly above the simulation) with its maximum and mean deviation; mu_eff with its 95 % interval (per-seed fits); the target-conductance-weighted mean drift exponent; the capture of base queries by the newest session predicted by the law from the noise-free class scores vs the simulated S1 capture. The time-window criterion of the handover (trend consistent) is reported only."
+    },
+    "reallocation": {
+      "contrast": "S1 - H accuracy per true session at the decision point",
+      "newest": "SUPPORTED if the 95 % confidence interval for session 8 lies above 0",
+      "older": "SUPPORTED if the 95 % confidence interval of the mean over sessions 1-7 lies below 0 (wording: older sessions lose on average)",
+      "trend": "SUPPORTED if the 95 % confidence interval of the per-seed least-squares slope of the difference over sessions 0-8 lies above 0 (the gain grows with how recently a session was written)",
+      "reported": "the difference for every session; base, novel, all-class accuracy and HM of S1, H, S2, Hs, S2c, Hc, S3, F at every offset after the 9th write"
+    },
+    "context_only": "95 % intervals from resampling the test images and the test classes (2000 resamples) for the Q1 contrasts at every offset and for the Q2 levels and the Q3 ratios (phase 0) at the decision point; never part of a rule",
+    "abstract_numbers": {
+      "X": "H - S1 base accuracy at the decision point (pp)",
+      "W": "largest absolute 90 % bound of (S2r*_p - Hs) base accuracy over the 7 offsets and the 4 phases; S2 - Hs if r* is NONE",
+      "Z": "calibrations per session over 63 days at r* (largest over phases and sessions)"
+    },
+    "validity": {
+      "invalid_input": "the E1.1 manifest is missing, does not match the features or reports a failed check -> no verdict",
+      "invalid": "any S0/S1 prediction differs (either read model), the E1 regression fails or is skipped, or the R2 gain simulation does not reproduce the main run -> no verdict until fixed",
+      "e1_regression": "the E1 policies (S0, S1, S2, S2c, S3, H, Hc, F) under read model SAME must reproduce the E1 summary file of the same setting (results_pc or results of e1_fscil) within the tolerances, and (primary) the G0 per-seed values must match the E1 decision file; exact agreement is expected, the tolerance only absorbs a few flipped predictions between BLAS libraries",
+      "e1_regression_tolerance": {"cell_pp": 0.05, "g0_per_seed_pp": 0.05}
+    },
+    "streams_note": "random streams are keyed by seed, purpose, session and offset index; E3 must keep the offset list or document new draws"
+  },
+  "secondary_same_run": [
+    "L2 + PCMLike, CL2N + Hermes, L2 + Hermes: every quantity above is printed, marked secondary, never a verdict",
+    "read model SAME for Q1-Q3 and the S3 reversal: printed next to IND; if a verdict differs between the read models, the paper states it as read-model dependent"
+  ],
+  "mini_imagenet_replication": {
+    "when": "after its features and its E1.2 results exist (e1_1_colab.ipynb last cell on Colab); same four settings",
+    "criteria": [
+      "1 G0-type effect: H - S1 base accuracy at the decision point >= 2.0 pp and > 2 SE",
+      "2 Q1 EQUIVALENT",
+      "3 the level g* found on CIFAR-100 passes on miniImageNet together with every finer level (the miniImageNet g* is reported)",
+      "4 the ratio r* found on CIFAR-100 passes on miniImageNet together with every smaller ratio (the miniImageNet r* is reported)",
+      "5 R2 PASS"
+    ],
+    "conditions": "criteria 2-5 are evaluated only if criterion 1 is met; criteria 3-4 only if the CIFAR-100 run has valid verdicts and its g* / r* is not NONE; otherwise NOT EVALUATED",
+    "use": "each criterion is reported as REPLICATED, NOT REPLICATED or NOT EVALUATED; never used to change a CIFAR-100 verdict; failures are reported as limitations"
+  },
+  "not_allowed": [
+    "changing this file after E2 has produced any number on real features",
+    "using secondary settings, miniImageNet, other offsets or extra metrics to overturn a primary verdict",
+    "changing the margin, the ratio grid, the phases, the ladder, the metrics or the R2 tolerance after seeing results",
+    "rerunning with other seeds or a modified pipeline to obtain a different verdict (a rerun after a documented fix of an INVALID or INVALID-INPUT outcome is allowed)"
+  ]
+}

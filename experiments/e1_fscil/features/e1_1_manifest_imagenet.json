@@ -1,0 +1,132 @@
+{
+  "dataset": "imagenet",
+  "purpose": "E3.4 ImageNet-scale stress evaluation (features only; no drift simulation)",
+  "data": "ImageNet-1K (ILSVRC2012) validation set as an ImageFolder tree",
+  "val_root": "/content/imagenet_val_kaggle/imagenet-val",
+  "source": {
+    "route": "kaggle",
+    "dataset": "titericz/imagenet1k-val",
+    "kaggle_cli": "Kaggle CLI 2.0.2",
+    "key_file": "MyDrive/PCM_Research7/kaggle.json",
+    "archive": "imagenet1k-val.zip",
+    "bytes": 6671276585,
+    "md5": "dc2554263aa9fafe735a4d06b2ece298",
+    "kaggle_metadata": {
+      "info": {
+        "datasetId": 3655658,
+        "datasetSlug": "imagenet1k-val",
+        "ownerUser": "titericz",
+        "usabilityRating": 0.4375,
+        "totalViews": 11568,
+        "totalVotes": 22,
+        "totalDownloads": 5721,
+        "title": "Imagenet-1k Validation set",
+        "subtitle": "",
+        "description": "",
+        "keywords": [
+          "computer science"
+        ],
+        "licenses": [
+          {
+            "name": "CC0-1.0"
+          }
+        ],
+        "expectedUpdateFrequency": "not specified"
+      }
+    }
+  },
+  "class_order": "sorted WordNet ids (torchvision convention); images sorted by file name; class-major",
+  "backbone": "torchvision ResNet-18, frozen; feature = global average pool of layer4 (512-d)",
+  "weights": {
+    "source": "torchvision ResNet18_Weights.IMAGENET1K_V1",
+    "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "file": "resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "sha256_prefix_in_url": "f37072fd",
+    "sha256_matches_url_prefix": true,
+    "torchvision_metadata_top1_top5": [
+      69.758,
+      89.078
+    ],
+    "metadata_in_this_torchvision": {
+      "acc@1": 69.758,
+      "acc@5": 89.078
+    }
+  },
+  "preprocessing": "ImageClassification(     crop_size=[224]     resize_size=[256]     mean=[0.485, 0.456, 0.406]     std=[0.229, 0.224, 0.225]     interpolation=InterpolationMode.BILINEAR )",
+  "code_sha256": {
+    "e1_1_extract_features_imagenet.py": "53e482474fdbb1a466e07d798b898a673a52653438ff1875e972f522dc050ae6",
+    "run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "run": {
+    "batch": 250,
+    "workers": 2,
+    "cudnn_deterministic": true,
+    "cudnn_allow_tf32": false,
+    "cuda_matmul_allow_tf32": false
+  },
+  "versions": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "PIL": "11.3.0",
+    "numpy": "2.1.3",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "jpeg_library": {
+      "libjpeg_turbo": "3.1.1",
+      "jpg": "6.2"
+    },
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "colab_release_tag": "release-colab-external-images_20260921-060100_RC00",
+    "device": "NVIDIA L4"
+  },
+  "sanity_checks": {
+    "n_wnid_folders": 1000,
+    "other_folders": [],
+    "n_other_folders": 0,
+    "stray_files_at_root": [
+      "dataset-metadata.json"
+    ],
+    "n_stray_files_at_root": 1,
+    "ignored_hidden_at_root": [],
+    "n_ignored_hidden_in_class_folders": 0,
+    "non_image_files_in_class_folders": 0,
+    "n_images": 50000,
+    "images_per_class_min_max": [
+      50,
+      50
+    ],
+    "image_list_sha256": "af6f44e13c12a3b8cb2aa2929dfed80e9e8853c5b0512d154a15da3b54f2770b",
+    "wnid_list_sha256": "385e0240499426c022b773be1ae4da780f057b89c9694c7f47199f62746b6edd",
+    "first_wnid": "n01440764",
+    "last_wnid": "n15075141",
+    "expected_classes_x_images": [
+      1000,
+      50
+    ],
+    "counts_ok": true,
+    "expected_is_official_imagenet_val": true,
+    "wnids_equal_official_ilsvrc2012": true,
+    "forward_manual_minus_torchvision_max_abs": 0.0,
+    "forward_matches_torchvision": true,
+    "backbone_top1_pct": 69.76,
+    "backbone_top5_pct": 89.082,
+    "torchvision_metadata_top1_top5_pct": [
+      69.758,
+      89.078
+    ],
+    "top1_minus_metadata_pp": 0.002,
+    "top5_minus_metadata_pp": 0.004,
+    "top1_top5_within_0.5pp_of_metadata": true,
+    "top1_top5_within_5pp_of_metadata": true,
+    "feature_dim": 512,
+    "feature_min": 0.0,
+    "feature_max": 23.621944427490234,
+    "features_finite": true,
+    "image_bytes_sha256_ordered": "e29fab4d0c0159df8634c76c68281cc520c4d5f9ec8481af5a32d26b315b5863"
+  },
+  "features_file": "features_imagenet_val_r18.npz",
+  "features_sha256_of_arrays": "e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0",
+  "wall_time_s": 183.4
+}

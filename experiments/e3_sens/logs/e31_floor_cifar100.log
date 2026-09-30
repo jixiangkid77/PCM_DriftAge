@@ -1,0 +1,18 @@
+# started: 2026-09-27 05:05:02 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e31_floor.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e3_config.json SHA-256 (canonical) 696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141 (E3.1 uses its common settings and floor level)
+features: /home/claude/e21/e1_fscil/features/features_cifar100_cec.npz | SHA-256 of arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35
+E1.1 manifest: checkpoint session0_max_acc7455_cos.pth (SHA-256 7329a7b568fe1983...), software accuracy per session (L2, no PCM): [71.82, 67.43, 63.63, 59.55, 56.11, 53.8, 51.67, 49.66, 47.67], base-test accuracy with the checkpoint classifier: 74.55 | all input checks passed
+variant 1 (floor mapping as is): S2 - Hs r_max 2.857 (capture 1 min, 25 of 28 outside +-1 pp, RESIDUAL RECENCY) | capture 1 min +2.86 [+2.05, +3.67] | all-class 1 h S0/S2/H/Hs 39.49/40.89/41.40/40.97 | S2 cost vs default mapping +4.16 pp | reproduces E3 floor run: True | 3 s
+variant 2 (device-to-device spread 0 (all exponents 0.049)): S2 - Hs r_max 0.310 (acc_novel 1 min, 0 of 28 outside +-1 pp) | capture 1 min +0.31 [+0.18, +0.43] | all-class 1 h S0/S2/H/Hs 41.29/43.92/44.02/43.90 | S2 cost vs default mapping +2.01 pp | default mapping of this variant: r_max 0.673 | 6 s
+variant 3 (no read noise): S2 - Hs r_max 2.325 (capture 1 min, 21 of 28 outside +-1 pp, RESIDUAL RECENCY) | capture 1 min +2.33 [+1.69, +2.96] | all-class 1 h S0/S2/H/Hs 40.52/42.44/42.67/42.40 | S2 cost vs default mapping +3.11 pp | default mapping of this variant: r_max 0.667 | 6 s
+variant 4 (no programming noise): S2 - Hs r_max 3.510 (capture 1 min, 25 of 28 outside +-1 pp, RESIDUAL RECENCY) | capture 1 min +3.51 [+2.49, +4.53] | all-class 1 h S0/S2/H/Hs 40.58/41.86/42.54/41.93 | S2 cost vs default mapping +3.70 pp | default mapping of this variant: r_max 0.641 | 6 s
+variant 5 (spread 0 and no read noise (identity check)): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 outside +-1 pp) | capture 1 min +0.00 [+0.00, +0.00] | all-class 1 h S0/S2/H/Hs 42.47/45.62/45.62/45.62 | S2 cost vs default mapping +0.74 pp | default mapping of this variant: r_max 0.623 | 6 s
+reading: (a) random difference of the drift exponents of the two devices (r_max variant 2 0.310 vs 1/3 of variant 1 0.952; variant 3 2.325, variant 4 3.510) | identity (variant 5) ok | variant 1 reproduces E3: True
+written /home/claude/e21/e3_sens/results/e31_floor_results.json
+
+# finished: 2026-09-27 05:05:31 JST
+# exit status: 0 | wall time: 29 s

@@ -1,0 +1,31 @@
+# started: 2026-09-29 12:59:41 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e34_scale.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E3.4 SCALE SERIES (descriptive; plain class vectors; device seeds 10-19; G0-type effect with the SAME read model as R1, the other quantities IND; no test across benchmarks)
+  the benchmarks differ in backbone / feature dimension, number of writes, classes per write, test images per class and images
+  per base class vector: no trend over the number of classes is identified
+  cifar100      ( 100 classes) CL2N PCMLike (primary): G0-type effect +8.60 [+8.23, +8.98] pp | removal by S2 96.2 % | S3 - S2 novel 7 days -2.38 | CNd - S2 all 1 h +0.50 | r_new CNd 2.22, S2 4.62 | software all 47.18 %
+  cifar100      ( 100 classes) L2   PCMLike (native): G0-type effect +16.88 [+16.04, +17.71] pp | removal by S2 96.7 % | S3 - S2 novel 7 days -2.63 | CNd - S2 all 1 h +1.18 | r_new CNd 3.10, S2 8.14 | software all 47.67 %
+  cifar100      ( 100 classes) CL2N Hermes  (secondary): G0-type effect +9.14 [+8.71, +9.56] pp | removal by S2 89.5 % | S3 - S2 novel 7 days -2.59 | CNd - S2 all 1 h +1.37 | r_new CNd 1.12, S2 13.12 | software all 47.18 %
+  cifar100      ( 100 classes) L2   Hermes  (secondary): G0-type effect +18.64 [+17.88, +19.40] pp | removal by S2 93.0 % | S3 - S2 novel 7 days -2.80 | CNd - S2 all 1 h +1.63 | r_new CNd 2.30, S2 16.60 | software all 47.67 %
+  mini_imagenet ( 100 classes) CL2N PCMLike (primary): G0-type effect +2.67 [+2.52, +2.82] pp | removal by S2 97.4 % | S3 - S2 novel 7 days -2.34 | CNd - S2 all 1 h +0.46 | r_new CNd 3.96, S2 2.24 | software all 45.61 %
+  mini_imagenet ( 100 classes) L2   PCMLike (native): G0-type effect +4.83 [+4.72, +4.95] pp | removal by S2 97.7 % | S3 - S2 novel 7 days -2.48 | CNd - S2 all 1 h +0.43 | r_new CNd 3.50, S2 4.36 | software all 45.61 %
+  mini_imagenet ( 100 classes) CL2N Hermes  (secondary): G0-type effect +4.00 [+3.89, +4.10] pp | removal by S2 96.8 % | S3 - S2 novel 7 days -1.98 | CNd - S2 all 1 h +1.15 | r_new CNd 2.32, S2 3.10 | software all 45.61 %
+  mini_imagenet ( 100 classes) L2   Hermes  (secondary): G0-type effect +7.87 [+7.62, +8.12] pp | removal by S2 97.2 % | S3 - S2 novel 7 days -2.21 | CNd - S2 all 1 h +1.02 | r_new CNd 2.62, S2 4.98 | software all 45.61 %
+  cub200        ( 200 classes) CL2N PCMLike (primary): G0-type effect +5.76 [+5.64, +5.89] pp | removal by S2 98.1 % | S3 - S2 novel 7 days -2.23 | CNd - S2 all 1 h +0.15 | r_new CNd 4.47, S2 2.23 | software all 45.43 %
+  cub200        ( 200 classes) L2   PCMLike (native): G0-type effect +24.29 [+23.72, +24.87] pp | removal by S2 98.5 % | S3 - S2 novel 7 days -2.85 | CNd - S2 all 1 h +0.46 | r_new CNd 5.83, S2 6.40 | software all 49.78 %
+  cub200        ( 200 classes) CL2N Hermes  (secondary): G0-type effect +8.41 [+8.27, +8.55] pp | removal by S2 97.9 % | S3 - S2 novel 7 days -2.26 | CNd - S2 all 1 h +0.37 | r_new CNd 3.03, S2 3.67 | software all 45.43 %
+  cub200        ( 200 classes) L2   Hermes  (secondary): G0-type effect +37.86 [+37.08, +38.63] pp | removal by S2 98.3 % | S3 - S2 novel 7 days -3.14 | CNd - S2 all 1 h +1.52 | r_new CNd 3.43, S2 9.30 | software all 49.78 %
+  imagenet      (1000 classes) CL2N PCMLike (primary): G0-type effect +9.63 [+9.50, +9.75] pp | removal by S2 97.4 % | S3 - S2 novel 7 days -5.48 | CNd - S2 all 1 h +0.64 | r_new CNd 3.34, S2 7.30 | software all 57.61 %
+  imagenet      (1000 classes) L2   PCMLike (native): G0-type effect +57.06 [+56.81, +57.30] pp | removal by S2 98.3 % | S3 - S2 novel 7 days -7.39 | CNd - S2 all 1 h +1.63 | r_new CNd 15.34, S2 12.04 | software all 57.30 %
+  imagenet      (1000 classes) CL2N Hermes  (secondary): G0-type effect +15.97 [+15.84, +16.10] pp | removal by S2 96.0 % | S3 - S2 novel 7 days -5.85 | CNd - S2 all 1 h +1.28 | r_new CNd 1.52, S2 11.44 | software all 57.61 %
+  imagenet      (1000 classes) L2   Hermes  (secondary): G0-type effect +58.79 [+58.51, +59.07] pp | removal by S2 97.5 % | S3 - S2 novel 7 days -8.33 | CNd - S2 all 1 h +2.75 | r_new CNd 9.94, S2 15.21 | software all 57.30 %
+  CUB-200 LIMITATION: these CUB-200 features did not reproduce CEC Table 2 (Decoupled-Cosine) within the 1 pp of E3.3 in sessions [7, 9] (CEC-style accuracy minus Table 2: [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44]); E3.4 reports this and does not use it as a gate (frozen plan); CUB-200 results are supporting evidence
+  NOTE: ImageNet: stress evaluation of the explicit memory with 1000 class vectors; the backbone was trained on all 1000 classes, so it is not an FSCIL benchmark
+  complete: yes | e34_config SHA-256 b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef | e33_config SHA-256 ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd
+
+
+# finished: 2026-09-29 12:59:42 JST
+# exit status: 0 | wall time: 0 s

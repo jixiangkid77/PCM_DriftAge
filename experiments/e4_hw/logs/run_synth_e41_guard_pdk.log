@@ -1,0 +1,14 @@
+# started: 2026-09-30 01:22:20 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: synth/run_synth_e41.py --yosys /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/e41guard/fake_yosys --openroad_python /bin/false --pdk /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/e41guard/pdk --kid_confirmed GUARD TEST, not a confirmation
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e41_config.json SHA-256 (canonical) dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd | e4_config.json SHA-256 (canonical) af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22 | KID confirmed the E4.1 frozen plan: GUARD TEST, not a confirmation
+PDK files: sky130_fd_sc_hd__tt_025C_1v80.lib 997890bc85c57964..., sky130_fd_sc_hd.tlef 997890bc85c57964..., sky130_fd_sc_hd_merged.lef 997890bc85c57964..., sky130_fd_sc_hd__ss_100C_1v60.lib 997890bc85c57964... -- DIFFER FROM THE FROZEN PLAN
+Yosys: Yosys 0.69 (git sha1 9f75ca1f9, Release) -> 0.69 9f75ca1f9 (frozen: 0.69 9f75ca1f9)
+openroadpy binaries and yowasp-yosys pip version (report only):  | yowasp-yosys pip unknown
+Qualifiers: sky130_fd_sc_hd; the E4 ABC mapping followed by ABC buffering and gate sizing (abc -constr, delay target 10 ns) and OpenROAD resizer sizing before placement; netlist mapped and resized with the tt library; timing at the tt corner (25 C, 1.80 V; the timing statement) and the ss corner (100 C, 1.60 V; report only); pre-layout (no placement, routing or clock tree); ideal clock; no wire parasitics; ideal input drivers; zero input and output delays; area = sum of standard-cell areas (lower bound); "timing met" = worst slack >= 0 and no max-slew, max-capacitance or max-fanout violation; power: tt, vectorless, no clock tree, no wires, no output load, nets driven by input ports not counted, report only; the input activity 0.1 of "active" is an assumption, not a measurement
+E4.1 does not run: PDK files differ
+
+# finished: 2026-09-30 01:22:20 JST
+# exit status: 1 | wall time: 0 s

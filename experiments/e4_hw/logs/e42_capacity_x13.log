@@ -1,0 +1,17 @@
+# started: 2026-09-30 14:34:54 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: synth/e42_capacity.py --copies 13 --period_ns 3.73 --yosys /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/yowasp-yosys --openroad_python /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/python --pdk /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e42_config.json SHA-256 (canonical) e3dc8e2c0028f0b095f991a1d1740ea4667b1dabe4fe3434e22c577d76d18e85; capacity check, not a result
+synthetic netlist: 13 copies of the toy netlist, 15691 instances, 145577 um2, 2535 flip-flops
+clock period 3.73 ns (the plan: 10.0 ns)
+attempts (utilization, accepted, failure, s, peak MB): [(50, True, None, 1111.1, 1702.4)]
+layout session, cumulative s at the end of each stage: [('netlist', 0.7), ('floorplan', 4.0), ('global_placement', 21.1), ('repair_design', 23.1), ('detailed_placement', 24.1), ('clock_tree', 29.2), ('repair_after_clock_tree', 73.9), ('global_route', 81.3), ('global_route_after_repair', 118.3), ('extracted', 1090.1)]
+peak memory MB per session: {'pnr': 1702.4, 'tt_spef': 251.2, 'ss': 250.4} | equivalence s: 18.7 | total s: 1148
+valid True, tool failure False, problems []
+x13: utilization 50 % (final 62.4 %), cells 176395.4 um2 + 3900 tap cells 4879.7 um2, core 290348 um2; new: cts_buffer 438 (6400 um2), cts_dummy_load 356 (3637 um2), hold_buffer 212 (3236 um2), repair_buffer 897 (7985 um2); hold buffers on input nets 113; E4.1 buffers removed 16 (60 um2); routed wire 471122 um; clock latency 0.916-0.978 ns, skew 0.061 ns; layout 1110 s, peak memory 1702 MB | tt: setup -0.657 ns (reg2reg -0.657), hold -0.040 ns, f_max 228.0 MHz (reg2reg 228.0), violations {'max_slew': 0, 'max_capacitance': 0, 'max_fanout': 0} (NOT met) | ss: f_max 115.6 MHz | equivalence proven | energy per cycle (pJ) active 461.91, clock_only 207.18, idle_scan 209.70
+capacity check (not a result): done
+
+# finished: 2026-09-30 14:54:03 JST
+# exit status: 0 | wall time: 1149 s

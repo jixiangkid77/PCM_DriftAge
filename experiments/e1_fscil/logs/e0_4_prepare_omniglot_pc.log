@@ -1,0 +1,12 @@
+# runstamp: 2026-09-26 02:14:04 JST (started 2026-09-26 02:10:00)
+# env: python 3.10.20 | Windows AMD64 | numpy 2.0.1 | matplotlib 3.10.8 | torch 2.5.1 | torchvision 0.20.1 | BLAS mkl-sdl 2023.1
+# script: e0_4_prepare_omniglot.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+images_background.zip 9464212 bytes
+images_evaluation.zip 6462886 bytes
+converted and saved D:\Project\PCM_DriftAge\e1_fscil\data\omni28.npz
+background (19280, 784) 964 classes; evaluation (13180, 784) 659 classes
+SHA-256 of the array contents: 8948ba6d0b66a0a32c1295021be35dc76efbd9e9f5eb6a2aeb0669840300b68d
+
+# exit status: 0 | wall time: 244 s

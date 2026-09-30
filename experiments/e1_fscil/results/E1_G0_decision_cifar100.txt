@@ -1,0 +1,11 @@
+G0 DECISION (pre-registered rule in e1_config.json)
+  setting        : cifar100 | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | 10 device seeds
+  decision point : 1 h after write 9 (day 56)
+  base accuracy  : H 64.41 %  S1 56.05 %
+  delta H - S1   : +8.36 pp  (SE 0.24, 2 x SE 0.47); per seed [8.067, 8.2, 8.883, 9.45, 9.233, 7.533, 8.35, 8.3, 8.617, 6.967]
+  base -> newest : S1 17.78 %  H 2.05 %  diff +15.73 pp (SE 0.40)
+  S0/S1 prediction mismatches (whole run): 0
+  input checks   : passed
+  VERDICT        : PASS  -> delta >= 2.0 and delta > 2*SE and capture_diff > 2*SE_capture -> continue to E2
+  context only (not part of the rule): 95 % interval of delta when the test data are resampled: images +7.85 to +8.87 pp, classes +5.34 to +11.80 pp
+  config SHA-256 : 5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9

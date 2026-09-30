@@ -1,0 +1,10 @@
+# runstamp: 2026-09-25 21:30:33 JST (started 2026-09-25 21:26:57)
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e0_4_train_embeddings.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+embed_mlp.npz: 19280 images, trained in 129 s, final train loss 0.176, train acc 0.950
+embed_mlp_heldout15.npz: 14460 images, trained in 82 s, final train loss 0.021, train acc 0.998
+held-out images of the same 964 classes (5 per class): 964-way accuracy 0.447
+
+# exit status: 0 | wall time: 216 s

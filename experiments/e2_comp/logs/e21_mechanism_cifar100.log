@@ -1,0 +1,30 @@
+# started: 2026-09-27 00:06:50 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e21_mechanism.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+features: /home/claude/e21/e1_fscil/features/features_cifar100_cec.npz | SHA-256 of arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35
+variant 1 (PCMLike as is) | IND capture 1 min -0.687 [-1.011, -0.362] | SAME capture 1 min -0.712 | session-8 accuracy 1 h -2.02 | R2 max error 2.90 % (mu_eff 0.0557) | 40 s
+    IND: acc_base +0.34 +0.35 +0.23 +0.19 +0.17 +0.17 +0.10 | acc_novel -0.60 -0.33 -0.25 -0.22 -0.14 -0.18 -0.11 | capture -0.69 -0.68 -0.52 -0.32 -0.30 -0.22 -0.14 | to_younger -0.65 -0.65 -0.52 -0.39 -0.34 -0.31 -0.25
+    SAME: acc_base +0.35 +0.31 +0.20 +0.21 +0.17 +0.15 +0.13 | acc_novel -0.51 -0.36 -0.25 -0.18 -0.16 -0.12 -0.18 | capture -0.71 -0.61 -0.46 -0.36 -0.28 -0.19 -0.18 | to_younger -0.72 -0.61 -0.49 -0.42 -0.31 -0.29 -0.26
+variant 2 (mean exponent independent of conductance (0.0573), spread as is) | IND capture 1 min -0.115 [-0.410, +0.180] | SAME capture 1 min -0.092 | session-8 accuracy 1 h +0.68 | R2 max error 1.08 % (mu_eff 0.0537) | 41 s
+    IND: acc_base +0.07 -0.03 -0.03 -0.02 -0.02 +0.03 -0.02 | acc_novel +0.19 +0.20 +0.15 +0.19 +0.10 +0.09 +0.09 | capture -0.11 +0.03 -0.00 +0.06 +0.02 -0.05 +0.01 | to_younger -0.09 +0.02 +0.01 +0.03 +0.01 -0.05 +0.01
+    SAME: acc_base +0.06 +0.00 -0.05 +0.00 -0.01 +0.03 -0.01 | acc_novel +0.19 +0.22 +0.13 +0.22 +0.13 +0.15 +0.13 | capture -0.09 +0.06 +0.05 +0.04 +0.03 -0.01 +0.03 | to_younger -0.10 +0.00 +0.02 +0.02 +0.02 -0.06 +0.02
+variant 3 (mean exponent as is, device-to-device spread 0) | IND capture 1 min -0.567 [-0.787, -0.346] | SAME capture 1 min -0.587 | session-8 accuracy 1 h -3.14 | R2 max error 3.51 % (mu_eff 0.0590) | 40 s
+    IND: acc_base +0.26 +0.28 +0.21 +0.17 +0.15 +0.14 +0.12 | acc_novel -0.67 -0.63 -0.46 -0.37 -0.27 -0.23 -0.22 | capture -0.57 -0.57 -0.40 -0.33 -0.19 -0.23 -0.12 | to_younger -0.59 -0.61 -0.47 -0.40 -0.30 -0.29 -0.21
+    SAME: acc_base +0.29 +0.22 +0.19 +0.15 +0.15 +0.15 +0.10 | acc_novel -0.73 -0.61 -0.42 -0.42 -0.29 -0.24 -0.21 | capture -0.59 -0.51 -0.37 -0.33 -0.22 -0.21 -0.12 | to_younger -0.59 -0.55 -0.45 -0.40 -0.29 -0.27 -0.20
+variant 4 (one exponent for all devices (0.0573, spread 0)) | IND capture 1 min -0.055 [-0.149, +0.039] | SAME capture 1 min -0.080 | session-8 accuracy 1 h -0.16 | R2 max error 0.37 % (mu_eff 0.0570) | 40 s
+    IND: acc_base +0.02 +0.03 +0.02 +0.01 +0.01 +0.01 +0.02 | acc_novel -0.02 -0.01 -0.01 -0.01 +0.02 -0.00 -0.01 | capture -0.05 -0.06 -0.04 -0.03 -0.01 -0.02 -0.02 | to_younger -0.02 -0.07 -0.02 -0.03 -0.01 -0.02 -0.02
+    SAME: acc_base +0.04 +0.01 +0.01 +0.01 +0.01 +0.01 +0.00 | acc_novel -0.04 +0.01 +0.01 +0.00 +0.02 +0.00 +0.00 | capture -0.08 -0.02 -0.03 -0.01 -0.00 -0.02 +0.00 | to_younger -0.04 -0.03 -0.02 -0.03 -0.01 -0.02 -0.00
+variant 5 (PCMLike as is, no read noise) | IND capture 1 min -0.663 [-0.945, -0.382] | SAME capture 1 min -0.643 | session-8 accuracy 1 h -2.24 | R2 max error 2.98 % (mu_eff 0.0558) | 38 s
+    IND: acc_base +0.33 +0.29 +0.26 +0.21 +0.18 +0.14 +0.11 | acc_novel -0.48 -0.39 -0.33 -0.25 -0.23 -0.17 -0.11 | capture -0.66 -0.58 -0.48 -0.35 -0.25 -0.19 -0.14 | to_younger -0.67 -0.59 -0.51 -0.42 -0.35 -0.30 -0.23
+    SAME: acc_base +0.31 +0.27 +0.24 +0.20 +0.16 +0.13 +0.10 | acc_novel -0.44 -0.35 -0.28 -0.23 -0.19 -0.15 -0.12 | capture -0.64 -0.55 -0.46 -0.35 -0.25 -0.18 -0.13 | to_younger -0.63 -0.56 -0.49 -0.39 -0.33 -0.26 -0.20
+variant 6 (one exponent for all devices, no read noise) | IND capture 1 min +0.000 [+0.000, +0.000] | SAME capture 1 min +0.000 | session-8 accuracy 1 h +0.00 | R2 max error 0.00 % (mu_eff 0.0573) | 39 s
+    IND: acc_base +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | acc_novel +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | capture +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | to_younger +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+    SAME: acc_base +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | acc_novel +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | capture +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | to_younger +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+reading (a): drift-exponent heterogeneity is the main source of the residual: True (|variant 4| 0.055 vs 1/3 of variant 1 0.229; interval of variant 4 [-0.149, +0.039])
+reading (b): pure power law exact (variant 6): True; R2 residual mainly from heterogeneity: True (variant 4 0.37 % vs 1/3 of variant 1 0.97 %)
+written /home/claude/e21/e2_comp/results/e21_mechanism_results.json
+
+# finished: 2026-09-27 00:10:49 JST
+# exit status: 0 | wall time: 238 s

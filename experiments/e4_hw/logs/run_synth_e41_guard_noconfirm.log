@@ -1,0 +1,9 @@
+# started: 2026-09-30 01:22:20 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: synth/run_synth_e41.py --yosys /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/e41guard/fake_yosys --openroad_python /bin/false --pdk /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/e41guard/pdk
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E4.1 runs the real configurations only after KID has confirmed the E4.1 frozen plan: give --kid_confirmed
+
+# finished: 2026-09-30 01:22:20 JST
+# exit status: 1 | wall time: 0 s

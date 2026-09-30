@@ -1,0 +1,20 @@
+# runstamp: 2026-09-25 13:20:25 JST
+# env: python 3.11.15 | numpy 2.4.4 | scikit-learn 1.8.0 | Pillow 12.2.0
+# script: e0_1_two_column_example.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+tau(after dog write) | D_cat  D_dog  B=D_dog/D_cat | cat img: none / GDC | calib-once gains (cat,dog) ratio | cat img / dog img under calib-once
+   1 min | 0.555 0.947 1.706 | none 0.444 vs 0.568 -> dog; GDC(a=1.332) 0.591 vs 0.757 -> dog | 1.000,1.000 r=1.000 | cat img 0.800 vs 0.600 -> cat; dog img cat 0.600 vs dog 0.800 -> dog
+  10 min | 0.555 0.846 1.524 | none 0.444 vs 0.507 -> dog; GDC(a=1.428) 0.634 vs 0.725 -> dog | 1.000,0.893 r=0.893 | cat img 0.800 vs 0.536 -> cat; dog img cat 0.600 vs dog 0.714 -> dog
+     1 h | 0.555 0.775 1.398 | none 0.444 vs 0.465 -> dog; GDC(a=1.503) 0.667 vs 0.700 -> dog | 1.000,0.819 r=0.819 | cat img 0.800 vs 0.491 -> cat; dog img cat 0.600 vs dog 0.655 -> dog
+     6 h | 0.555 0.712 1.284 | none 0.444 vs 0.427 -> cat; GDC(a=1.579) 0.701 vs 0.675 -> cat | 1.000,0.752 r=0.752 | cat img 0.800 vs 0.451 -> cat; dog img cat 0.600 vs dog 0.602 -> dog
+   1 day | 0.554 0.667 1.204 | none 0.444 vs 0.400 -> cat; GDC(a=1.637) 0.726 vs 0.655 -> cat | 0.999,0.705 r=0.705 | cat img 0.799 vs 0.423 -> cat; dog img cat 0.600 vs dog 0.564 -> cat
+  3 days | 0.554 0.634 1.146 | none 0.443 vs 0.380 -> cat; GDC(a=1.684) 0.746 vs 0.641 -> cat | 0.998,0.670 r=0.671 | cat img 0.798 vs 0.402 -> cat; dog img cat 0.599 vs dog 0.536 -> cat
+  7 days | 0.552 0.610 1.105 | none 0.442 vs 0.366 -> cat; GDC(a=1.722) 0.760 vs 0.630 -> cat | 0.995,0.644 r=0.648 | cat img 0.796 vs 0.386 -> cat; dog img cat 0.597 vs dog 0.515 -> cat
+
+P1 world (both written day 0), day56+1h: D_cat=D_dog=0.555, B=1.000
+cat image (0.8, 0.6): margin 1.333 -> stolen until tau = 9686 s = 2.69 h = 0.11 days
+cat image (0.7, 0.6): margin 1.167 -> stolen until tau = 171792 s = 47.72 h = 1.99 days
+calibrate-once: dog image (0.80 vs 0.60) misread as cat from tau = 23070 s = 6.41 h
+
+# exit status: 0 | wall time: 0 s

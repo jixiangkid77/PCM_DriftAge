@@ -1,0 +1,68 @@
+# started: 2026-09-29 12:33:23 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e34_simulation.py --dataset imagenet
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e34_config.json: PCM_DriftAge E3.4 frozen plan v1 | SHA-256 (canonical) b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef
+e33/e32/e3/e2/e1_config.json: e33 ff9b6c475ce94959..., e32 8e5e7c9237dee797..., e3 696945a70a89821e..., e2 9366857abc08896a..., e1 5da30b7fb6aea8dc...
+code SHA-256: e1_fscil/pcm_model.py 594b6008b58d, e1_fscil/fscil_sim.py 2700f1dfd64e, e1_fscil/e1_2_g0_simulation.py 6b1a3758943b, e1_fscil/e1_1_extract_features_cub200.py 7fa18c14d6e8, e2_comp/e2_sim.py 071bf52b1b9f, e2_comp/e2_rules.py 53af99278f92, e3_sens/e3_sim.py e86bcaf7ebbc, e3_sens/e3_rules.py 5effef4f956e, e3_sens/e3_simulation.py 0dd054a3c9b5, e3_sens/e32_sim.py 0f3e225c617b, e3_sens/e32_rules.py 1d2ab7774465, e3_sens/e32_simulation.py bd1d198a6e2b, e3_sens/e32_selftest.py b78ceefe9dc4, e3_sens/e33_sim.py 073d79411031, e3_sens/e33_rules.py e559f8d4b2a1, e3_sens/e33_simulation.py f0780a925772, e3_sens/e33_selftest.py 55e1f531629c, e1_fscil/e1_1_extract_features_imagenet.py 53e482474fdb, e3_sens/e34_data.py 3acc7af12dee, e3_sens/e34_rules.py 95a1f0ba67dc, e3_sens/e34_simulation.py 8a9f1470d94f, e3_sens/e34_selftest.py dfe14724f21f, e3_sens/e34_scale.py f9ca375e24ff
+features: features_imagenet_val_r18.npz | SHA-256 of arrays e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0
+ImageNet manifest: weights resnet18-f37072fd.pth (SHA-256 f37072fd47e89c5e...), 50000 images in 1000 classes, backbone Top-1/Top-5 69.76/89.082 % (torchvision 69.758/89.078), duplicate groups 29, split 0f56a61181452d71... | all input checks passed
+engine identity checks on a synthetic task: 3 of 3 passed
+class vectors: structure {'CL2N': {'n_classes': 1000, 'class_counts_per_session': [600, 50, 50, 50, 50, 50, 50, 50, 50], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 2.6647573037053007e-12, 'test_classes_present': 1000, 'n_test': 25000, 'ok': True, 'test_images_per_class_min_max': [25, 25]}, 'L2': {'n_classes': 1000, 'class_counts_per_session': [600, 50, 50, 50, 50, 50, 50, 50, 50], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 5.295763827461997e-14, 'test_classes_present': 1000, 'n_test': 25000, 'ok': True, 'test_images_per_class_min_max': [25, 25]}} | problems: none
+E3.3 regression (CIFAR-100, plain, seeds 10-19, 17 policies): EXACT (146680 values; 32 s)
+
+--- imagenet | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: primary
+  done (368 s)
+
+--- imagenet | L2 | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: native
+  done (375 s)
+
+--- imagenet | CL2N | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: secondary
+  done (374 s)
+
+--- imagenet | L2 | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: secondary
+  done (362 s)
+
+E3.4 DECISION (frozen rules of e34_config.json, E3.3 rules reused) | dataset imagenet | device seeds 10-19 | plain class vectors
+  validity       : valid: input checks passed; problems: none
+  inputs         : ImageNet manifest: weights resnet18-f37072fd.pth (SHA-256 f37072fd47e89c5e...), 50000 images in 1000 classes, backbone Top-1/Top-5 69.76/89.082 % (torchvision 69.758/89.078), duplicate groups 29, split 0f56a61181452d71... | all input checks passed
+  split          : seed 20260928; excluded duplicate images 58 (29 groups of identical files); base class vectors from 12000 images; session images 250 x 8; test images 25000; split SHA-256 0f56a61181452d71...
+  NOTE           : stress evaluation of the explicit memory with 1000 class vectors; the backbone was trained on all 1000 classes, so this is not an FSCIL benchmark and no FSCIL accuracy is claimed
+  E3.3 regression: EXACT (4 CIFAR-100 runs, seeds 10-19, 146680 values; largest difference 0 pp)
+  PART R  R1 H - S1 base 1 h (SAME) >= 2 pp and > 2 SE | R2 removal 1 - r_max(S2 - Hs) / r_max(S1 - H) >= 90 % | R3 S3 - S2 novel 7 days <= -1 pp, 95 % CI < 0 | R4 S1 - H at 1 h | R5 WAd - HWAd (28 tests)
+    CL2N PCMLike (primary): R1 PRESENT +9.63 [+9.50, +9.75] | R2 HOLDS 97.4 % (S2 - Hs NOT EQUIVALENT (OVER-CORRECTION), r_max 0.96; S1 - H r_max 36.28) | R3 REVERSES -5.48 [-5.64, -5.33] | R4 all LOWERS -5.09 [-5.25, -4.93], HM LOWERS -2.77 [-2.97, -2.57] | R5 RESIDUAL RECENCY (r_max 4.65; removal 87.2 %; failing directions: acc_base -, acc_novel +, to_younger +)
+    L2   PCMLike (native): R1 PRESENT +57.06 [+56.81, +57.30] | R2 HOLDS 98.3 % (S2 - Hs NOT EQUIVALENT (OVER-CORRECTION), r_max 1.66; S1 - H r_max 98.81) | R3 REVERSES -7.39 [-7.60, -7.18] | R4 all LOWERS -45.74 [-45.91, -45.56], HM LOWERS -45.69 [-45.97, -45.41] | R5 RESIDUAL RECENCY (r_max 28.72; removal 70.9 %; failing directions: acc_base -, acc_novel +, capture +, to_younger +)
+    CL2N Hermes  (secondary): R1 PRESENT +15.97 [+15.84, +16.10] | R2 HOLDS 96.0 % (S2 - Hs NOT EQUIVALENT (OVER-CORRECTION), r_max 1.78; S1 - H r_max 44.86) | R3 REVERSES -5.85 [-5.96, -5.74] | R4 all LOWERS -10.01 [-10.17, -9.84], HM LOWERS -7.17 [-7.41, -6.93] | R5 RESIDUAL RECENCY (r_max 6.47; removal 85.6 %; failing directions: acc_base -, acc_novel +, to_younger +)
+    L2   Hermes  (secondary): R1 PRESENT +58.79 [+58.51, +59.07] | R2 HOLDS 97.5 % (S2 - Hs NOT EQUIVALENT (OVER-CORRECTION), r_max 2.49; S1 - H r_max 98.93) | R3 REVERSES -8.33 [-8.56, -8.10] | R4 all LOWERS -47.60 [-47.73, -47.47], HM LOWERS -48.12 [-48.28, -47.96] | R5 RESIDUAL RECENCY (r_max 40.96; removal 58.6 %; failing directions: acc_base -, acc_novel +, to_younger +)
+  PART C  CNd vs S2, IND: CA1 all-class 1 h (95 % CI > 0) | CA2 base (90 % lower end > -1 pp at every offset) | CB1 CNd - HCNd (28 tests) | CB2 newest session CNd - HCNd (+-1 pp) | S2 comparators | D pattern of this benchmark (E3.3 rule; E3.3 decision D unchanged)
+    CL2N PCMLike (primary): CA1 SUPERIOR +0.64 [+0.51, +0.78] (every offset: yes) | CA2 NON-INFERIOR (1 h -0.14 [-0.26, -0.01]; lowest lower end -0.33 at 1 min) | CB1 AGE EFFECT REMOVED (r_max 0.72) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 3.34 at 1 min)
+                     S2 - Hs NOT EQUIVALENT (OVER-CORRECTION) (r_max 0.96), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 7.30) | age yes, newest yes | D pattern CNd RECOMMENDED | software base/novel/all 64.91/46.67/57.61 | clipped 1
+    L2   PCMLike (native): CA1 SUPERIOR +1.63 [+1.40, +1.86] (every offset: yes) | CA2 NON-INFERIOR (1 h +0.05 [-0.21, +0.31]; lowest lower end -0.50 at 1 min) | CB1 RESIDUAL RECENCY (r_max 3.77) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 15.34 at 1 min)
+                     S2 - Hs NOT EQUIVALENT (OVER-CORRECTION) (r_max 1.66), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 12.04) | age no, newest no | D pattern S2 KEPT (failed: age, newest) | software base/novel/all 65.60/44.84/57.30 | clipped 1
+    CL2N Hermes  (secondary): CA1 SUPERIOR +1.28 [+1.15, +1.40] (every offset: yes) | CA2 NON-INFERIOR (1 h +0.07 [-0.06, +0.21]; lowest lower end -0.09 at 1 min) | CB1 AGE EFFECT REMOVED (r_max 0.43) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 1.52 at 1 h)
+                     S2 - Hs NOT EQUIVALENT (OVER-CORRECTION) (r_max 1.78), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 11.44) | age yes, newest yes | D pattern CNd RECOMMENDED | software base/novel/all 64.91/46.67/57.61 | clipped 1
+    L2   Hermes  (secondary): CA1 SUPERIOR +2.75 [+2.50, +3.00] (every offset: yes) | CA2 NON-INFERIOR (1 h +2.07 [+1.71, +2.43]; lowest lower end +1.71 at 1 h) | CB1 RESIDUAL RECENCY (r_max 2.13) | CB2 NEWEST-SESSION RESIDUAL (HIGHER) (r_new 9.94 at 1 min)
+                     S2 - Hs NOT EQUIVALENT (OVER-CORRECTION) (r_max 2.49), newest S2 - Hs NEWEST-SESSION RESIDUAL (LOWER) (r_new 15.21) | age yes, newest yes | D pattern CNd RECOMMENDED | software base/novel/all 65.60/44.84/57.30 | clipped 1
+  PART N / M  N1 CNs - HCNs | N2 CNs - S2 | N3 CNd - CNs all 1 h | M1 HCNd - Hs all 1 h | M2 (CNd - S2) - 2 (HCNd - Hs)
+    CL2N PCMLike (primary): N1 AGE EFFECT REMOVED (r_max 0.69) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 1.95) | N3 SUPERIOR +0.31 [+0.16, +0.46] | M1 PRESENT WITHOUT AGE DIFFERENCES +0.37 [+0.23, +0.52] | M2 NOT DETERMINED -0.11 [-0.29, +0.08]
+    L2   PCMLike (native): N1 RESIDUAL RECENCY (r_max 3.56) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 4.68) | N3 SUPERIOR +1.00 [+0.73, +1.27] | M1 PRESENT WITHOUT AGE DIFFERENCES +1.04 [+0.78, +1.30] | M2 MOSTLY STATIC -0.45 [-0.77, -0.13]
+    CL2N Hermes  (secondary): N1 AGE EFFECT REMOVED (r_max 0.43) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 2.88) | N3 SUPERIOR +0.67 [+0.53, +0.81] | M1 PRESENT WITHOUT AGE DIFFERENCES +0.82 [+0.67, +0.96] | M2 MOSTLY STATIC -0.36 [-0.53, -0.18]
+    L2   Hermes  (secondary): N1 RESIDUAL RECENCY (r_max 2.17) | N2 NOT EQUIVALENT (RESIDUAL RECENCY) (r_max 2.98) | N3 SUPERIOR +2.22 [+1.96, +2.47] | M1 PRESENT WITHOUT AGE DIFFERENCES +1.99 [+1.76, +2.21] | M2 MOSTLY STATIC -1.22 [-1.44, -1.01]
+  CLAIMS (imagenet; primary / native / all 4 settings)
+    R1          PRESENT: primary YES; native YES; all 4 YES
+    R2          HOLDS: primary YES; native YES; all 4 YES
+    R3          REVERSES: primary YES; native YES; all 4 YES
+    R4_acc_all  LOWERS: primary YES; native YES; all 4 YES
+    R4_HM       RAISES: primary NO; native NO; all 4 NO
+    R5          RESIDUAL RECENCY: primary YES; native YES; all 4 YES
+    D pattern (primary): CNd RECOMMENDED; r_new CNd 3.34 / S2 7.30; r_max CNd 0.72 / S2 0.96
+    E3.3 patterns (seeds 10-19, each benchmark alone): cifar100 CNd RECOMMENDED; mini_imagenet CNd AS AN ALTERNATIVE (failed: CA2, newest)
+    E3.3 decision D stays S2 KEPT; E3.4 reports patterns only.
+  config SHA-256 : b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef
+
+
+E3.4 finished (1513 s).
+
+# finished: 2026-09-29 12:58:36 JST
+# exit status: 0 | wall time: 1513 s

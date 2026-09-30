@@ -1,0 +1,25 @@
+# started: 2026-09-28 21:34:36 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e33_simulation.py --dataset cub200
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e33_config.json: PCM_DriftAge E3.3 pre-registration v1 | SHA-256 (canonical) ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd
+e32/e3/e2/e1_config.json: e32 8e5e7c9237dee797..., e3 696945a70a89821e..., e2 9366857abc08896a..., e1 5da30b7fb6aea8dc...
+code SHA-256: e1_fscil/pcm_model.py 594b6008b58d, e1_fscil/fscil_sim.py 2700f1dfd64e, e1_fscil/e1_2_g0_simulation.py 6b1a3758943b, e1_fscil/e1_1_extract_features_cub200.py 7fa18c14d6e8, e2_comp/e2_sim.py 071bf52b1b9f, e2_comp/e2_rules.py 53af99278f92, e3_sens/e3_sim.py e86bcaf7ebbc, e3_sens/e3_rules.py 5effef4f956e, e3_sens/e3_simulation.py 0dd054a3c9b5, e3_sens/e32_sim.py 0f3e225c617b, e3_sens/e32_rules.py 1d2ab7774465, e3_sens/e32_simulation.py bd1d198a6e2b, e3_sens/e32_selftest.py b78ceefe9dc4, e3_sens/e33_sim.py 073d79411031, e3_sens/e33_rules.py e559f8d4b2a1, e3_sens/e33_simulation.py f0780a925772, e3_sens/e33_selftest.py 55e1f531629c
+features: features_cub200_cec.npz | SHA-256 of arrays 525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058 | base train (3000, 512), sessions (10, 50, 512), test (5794, 512)
+CUB-200 manifest: checkpoint session0_max_acc7552_cos.pth (SHA-256 5fa428674b56d02c...), counts {'n_images': 11788, 'n_train': 5994, 'n_test': 5794, 'n_classes': 200}, fc shape [200, 512], CEC-style accuracy per session [75.4, 71.2, 67.0, 62.01, 60.94, 57.2, 56.41, 54.23, 53.34, 51.4, 49.75], minus CEC Table 2 [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44] | PROBLEMS: matches_cec_table2_sessions_2_to_11_within_1pp is not true; class-mean cosine accuracy differs from CEC Table 2 by more than 1.0 pp in sessions 2-11 ([-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44])
+parts: C (CNd vs S2), N (per-session normalization CNs), M (advantage without age differences), T (TEEN-calibrated class vectors), R (CUB-200 replication of E1-E3.2)
+engine identity checks on a synthetic task: 3 of 3 passed (0 s)
+
+E3.3 VALIDITY RECORD (stopped before any seed 10-19 simulation) | dataset cub200
+  validity       : INVALID-INPUT: input checks FAILED; problems: input checks failed
+  inputs         : CUB-200 manifest: checkpoint session0_max_acc7552_cos.pth (SHA-256 5fa428674b56d02c...), counts {'n_images': 11788, 'n_train': 5994, 'n_test': 5794, 'n_classes': 200}, fc shape [200, 512], CEC-style accuracy per session [75.4, 71.2, 67.0, 62.01, 60.94, 57.2, 56.41, 54.23, 53.34, 51.4, 49.75], minus CEC Table 2 [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44] | PROBLEMS: matches_cec_table2_sessions_2_to_11_within_1pp is not true; class-mean cosine accuracy differs from CEC Table 2 by more than 1.0 pp in sessions 2-11 ([-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44])
+  engine checks  : 3 of 3 passed
+  no rule outcome and no number of the confirmation runs exists for this run
+  config SHA-256 : ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd
+
+
+E3.3 stopped (1 s): no seed 10-19 simulation was run.
+
+# finished: 2026-09-28 21:34:38 JST
+# exit status: 0 | wall time: 2 s

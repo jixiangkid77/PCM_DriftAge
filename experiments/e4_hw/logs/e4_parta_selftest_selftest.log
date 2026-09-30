@@ -1,0 +1,28 @@
+# started: 2026-09-29 19:22:06 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: sim/e4_parta_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E4 Part A self-test (fake features only)
+e4_config.json SHA-256 (canonical) af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22 | code and configuration pins: all as frozen
+  [PASS] quantize: round half up, saturation | [1.0, 1.000244140625, 1.00048828125, 7.999755859375, 0.0]
+  [PASS] quantize(ref / now) = divide_gain(ref, now) of the RTL on integer read-outs, all candidate F | 40008 pairs x 4 widths, 0 differ
+  [PASS] p = 0 hardware ages equal the RTL clock table | 63 reads until 63 days
+  [PASS] hardware ages = E2 nominal ages rounded; E2 keys map to the same nominal ages
+  [PASS] reads per session until 63 days, p = 0: base session 63 (1 reference + 62)
+  [PASS] float S2, Hs, S2r1.2_p* equal the E2 engine (IND) bit for bit on the fake task
+  [PASS] F = 40: HWe equals S2, HWHs equals Hs, HWl equals HWl_Finf (every metric bit for bit)
+  [PASS] HWe with F = 8 runs (difference to S2 reported, fake data) | largest cell difference 0.83 pp
+  [PASS] no drift, no noise: every policy gives the same metrics (all gains 1) | 20 policies
+  [PASS] rule: +0.3 pp in one test fails +-0.2 pp; identical passes (e2_rules, 28 tests)
+  [PASS] rule: A1 fixed sequence 14 -> 8, stop at the first failure; 14 failing -> F* = 14, NOT FOUND | (12, True, [14, 12, 10]); (14, False, [14]); (8, True, [14, 12, 10, 8])
+  [PASS] rule: Q1 reading of E2 (capture lower -> OVER-CORRECTION; base lower -> RESIDUAL RECENCY; only novel higher -> YOUTH BENEFIT; failing test with mean 0 counts as lower) | NOT EQUIVALENT (OVER-CORRECTION); NOT EQUIVALENT (RESIDUAL RECENCY); NOT EQUIVALENT (YOUTH BENEFIT); NOT EQUIVALENT (RESIDUAL RECENCY); NOT EQUIVALENT (OVER-CORRECTION); EQUIVALENT
+  [PASS] rule: boundary flip (float end 0.95 -> 1.05) / changed (0.5 -> 1.1; 0.75 -> 1.02) / same | BOUNDARY FLIP; CHANGED; CHANGED; same
+  [PASS] decision script end to end on fake result files: every section produced | F* = 8, tested [14, 12, 10, 8], A2 EQUIVALENT, A2b UNCHANGED (24 labels) (fake data, not a result)
+  [PASS] decision script: a file made with another configuration -> INVALID | cifar100_L2_Hermes: produced with another configuration
+  [PASS] decision script: E2 verdicts recomputed from the arrays must equal those stored in the E2 file -> else INVALID | mini_imagenet_L2_PCMLike: recomputed E2 verdicts differ from the E2 file (Q3_r: ['FAIL'] vs ['PASS'])
+
+E4 Part A self-test: ALL PASSED
+
+# finished: 2026-09-29 19:22:19 JST
+# exit status: 0 | wall time: 13 s

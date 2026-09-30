@@ -1,0 +1,51 @@
+# started: 2026-09-26 22:31:27 JST
+# env: python 3.10.20 | Windows AMD64 | numpy 2.0.1 | matplotlib 3.10.8 | torch 2.5.1 | torchvision 0.20.1 | BLAS mkl-sdl 2023.1
+# script: e2_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+1. regression against the E1 engine (synthetic task, 2 seeds, PCMLike and Hermes)
+  PASS  PCMLikeNoiseModel: E1 policies, all metrics identical
+  PASS  PCMLikeNoiseModel: gains, clip counts and no-PCM accuracies identical
+  PASS  PCMLikeNoiseModel: S0/S1 mismatches 0 (E1, IND, SAME)
+  PASS  PCMLikeNoiseModel: prediction matrices S1 and H identical
+  PASS  PCMLikeNoiseModel: R2 gain simulation reproduces the main run
+  PASS  HermesNoiseModel: E1 policies, all metrics identical
+  PASS  HermesNoiseModel: gains, clip counts and no-PCM accuracies identical
+  PASS  HermesNoiseModel: S0/S1 mismatches 0 (E1, IND, SAME)
+  PASS  HermesNoiseModel: prediction matrices S1 and H identical
+  PASS  HermesNoiseModel: R2 gain simulation reproduces the main run
+2. invariants of the new code paths
+  PASS  per-session accuracies average to the all-class accuracy
+  PASS  base-group raw gain identical in S and H
+  PASS  before the first new session: S1 = S2 = S2n, S2 = Hs, S2b = Hb, S2c = Hc
+  PASS  S0, S1, H and F identical in both read models (a global factor never changes a prediction)
+  PASS  to_younger: 0 <= share <= 1 and defined only after the first new session
+  PASS  per-query counts at the last session sum to the seed accuracies
+  PASS  without read noise a log-clock calibration at the evaluation instant equals the evaluation-time calibration
+  PASS  log clock, phase 0: calibrations at 60 s * r^m
+  PASS  log clock, phase 0.5: 60 s first, then 60 s * r^(m + 0.5)
+  PASS  calibrations of the base group over 63 days: r = 1.5 -> 29, r = 10 -> 5, S3 -> 9 (phase 0)
+  PASS  blocks: 12 base blocks of 5, one block per later session
+3. decision logic on constructed arrays
+  PASS  paired statistics: 90 % interval = mean -+ t(0.95, 9) SE
+  PASS  Q1 EQUIVALENT when S2 and Hs agree
+  PASS  Q1 NOT EQUIVALENT, reading RESIDUAL RECENCY (acc_base -1.5 pp)
+  PASS  Q1 NOT EQUIVALENT, reading RESIDUAL RECENCY (to_younger +1.5 pp)
+  PASS  Q1 NOT EQUIVALENT, reading OVER-CORRECTION (acc_novel -1.5 pp)
+  PASS  Q1 NOT EQUIVALENT, reading YOUTH BENEFIT (acc_novel +1.5 pp)
+  PASS  Q2 g* = session when global and newest fail
+  PASS  Q2 moves to a finer level when it gains > 1 pp in absolute accuracy (non-inferiority fails)
+  PASS  Q2 NONE when the finest level fails
+  PASS  Q3 r* = last ratio before a failure in any phase  (r* = 2)
+  PASS  Q3 NONE when the smallest ratio fails
+  PASS  S3 reversal REPLICATED at -2.0 pp (needs <= -1 pp and CI below 0)
+  PASS  S3 reversal NOT REPLICATED at -0.5 pp (needs <= -1 pp and CI below 0)
+  PASS  S3 reversal NOT REPLICATED at +0.0 pp (needs <= -1 pp and CI below 0)
+  PASS  reallocation: newest gains, older lose on average, trend with recency
+  PASS  R2 PASS for a power law, FAIL for a strongly curved law  (pure 0.03 %, curved 11.85 %)
+  PASS  E1 regression check: EXACT, FAILED after a 0.2 pp change, SKIPPED without the file
+
+self-test: 38 of 38 checks passed -> OK
+
+# finished: 2026-09-26 22:31:40 JST
+# exit status: 0 | wall time: 13 s

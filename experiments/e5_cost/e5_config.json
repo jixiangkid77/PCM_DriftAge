@@ -1,0 +1,428 @@
+{
+ "name": "PCM_DriftAge E5 frozen plan: cost of full reprogramming at every session versus session-wise recalibration",
+ "version": "v1",
+ "status": "frozen plan v1 (after three rounds of independent review; all findings fixed), 2026-09-30 JST, awaiting KID's confirmation; E5 is analytic (no simulation). No energy, area, accuracy or break-even number of E5 has been computed on the real inputs (only the code self-test on fake data has run); the exact counts in check_values were hand-computed from the split as checks that the run must reproduce. After the confirmation nothing in this file or in the pinned code changes; E2, E4 and E4.1 files are read only",
+ "purpose": "The cost side of the comparison in the abstract: \"Session-wise recalibration costs [A] in open-source 130 nm technology, versus [B] for full reprogramming at every session.\" [A] is fixed by E4.1. E5 counts what full reprogramming at every session (F) needs and the rule does not (weight programmings, programmings per device, a digital copy of every class vector), counts what the rule needs and F does not (calibrations, array reads, unit cycles, the unit and its state), and compares the energy under operating modes fixed here; it fills [B] by the rule below",
+ "kid_decisions": {
+  "2026-09-29 23:36": "KID: \"还有能耗不需要计算吗？\" -> Claude (23:40): E4.1 reports the power of the unit (report only); E5 computes the system energy with an operating mode of the unit fixed in the E5 plan",
+  "2026-09-30 03:22": "KID: \"写 E5 冻结方案\""
+ },
+ "choices_by_claude": [
+  "[B] is a count (weight programmings and the digital copy), not an energy: no verified energy per PCM programming was found, and the energy comparison depends on the operating mode of the unit and on where F keeps its copy (part E)",
+  "operating modes M1-M3 of the unit, with M2 (clock gated while sched_idle is high and no query is pending) as the primary mode: sched_idle is the output that the E4 RTL provides for this",
+  "storage of F's copy: S_on (volatile, on-chip sky130 flip-flops from the liberty pinned by E4.1: the same library and corner as [A]; per storage cell a foundry SRAM is likely denser and less leaky, so S_on is likely the upper side of the storage cost per cell; the read multiplexer and write decoder of the copy are not included) and S_nv (non-volatile, outside the budget: zero, the lower side, most favorable to F). The OpenRAM SRAM macros are used for area only: their liberty leakage is an analytical placeholder of OpenRAM (1 nW per bitcell), not a characterization",
+  "a weight programming as in Joshi 2020: one device of the pair programmed iteratively, the other RESET with one pulse",
+  "8-bit copy as the primary precision (64-bit, the float64 targets of the simulations, also reported), with the quantization check of part D (with the clip at 0 of the PCM model)",
+  "array-read energy: the 4-phase read mode of Le Gallo 2023 (used for all experiments of that paper; about 4 times the energy of the 1-phase peak) with two operations per multiply-accumulate, as the primary proxy (the largest of the three conventions reported; least favorable to the rule)",
+  "row read time 1 µs (read and ADC of the 90 nm chip of Joshi 2020): the unit stays clocked while it waits for a row",
+  "the refresh policy (when rewriting old columns pays off) is not part of E5: default A = not in E5 (the paper states periodic refresh as future work and reports the residual as a limitation); B = a separate E5.1 with its own simulation plan. KID chooses when confirming; E5 reports only the write-count cost of a periodic refresh"
+ ],
+ "definitions": {
+  "F": "full reprogramming at every session: at every write session all present columns are rewritten from their targets (E2: \"all present columns rewritten at every write, global, measured at the evaluation time\"; the global gain does not change the ranking, so F needs no calibration)",
+  "rule": "session-wise recalibration on the logarithmic clock of the E4 unit (clock phase 0, the RTL table); every column is programmed once, when its session is written (incremental writing)",
+  "weight_programming": "one programming of one weight as in Joshi 2020: one device of the differential pair is programmed iteratively (RESET and 6 staircase pulses, then at most 55 program-and-verify rounds, each with 5 reads and at most one pulse), and the other device is RESET with one pulse",
+  "scenario": "the write schedule of E4 Part C per dataset (sessions every 7 days) until 7 days after the last write (the horizon of E4 Part C and of the evaluations in E2-E3.4)"
+ },
+ "inputs": {
+  "e4_config": "e4_hw/e4_config.json",
+  "e4_partc": "e4_hw/results/E4_partC_cost.json",
+  "e41_config": "e4_hw/e41_config.json",
+  "e41_results": "e4_hw/results/E41_results.json",
+  "e2_config": "e2_comp/e2_config.json",
+  "e2_npz": {
+   "cifar100": "e2_comp/results/e2_cifar100_CL2N_PCMLike.npz",
+   "mini_imagenet": "e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz"
+  },
+  "pcm_model": "e1_fscil/pcm_model.py",
+  "note": "paths relative to D:\\Project\\PCM_DriftAge\\ (Linux: /home/claude/e21/); the SRAM macro files are in e5_cost\\sram_macros\\; the sky130 tt liberty is the one pinned by E4.1 (--pdk, not distributed)"
+ },
+ "flipflop": {
+  "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib",
+  "cell": "sky130_fd_sc_hd__dfxtp_1",
+  "note": "area and cell_leakage_power of one D flip-flop from the tt liberty pinned by E4.1 (same library and corner as [A]); the copy as flip-flops: area = bits x cell area (a lower bound: no read multiplexer or write decoder), leakage = bits x cell leakage"
+ },
+ "code_files": [
+  "e5_cost/e5_cost.py",
+  "e5_cost/e5_freeze.py"
+ ],
+ "literature": {
+  "joshi2020": {
+   "reference": "V. Joshi et al., \"Accurate deep neural network inference using computational phase-change memory\", Nature Communications 11, 2473 (2020), doi:10.1038/s41467-020-16108-9 (arXiv:1906.03138)",
+   "url": "https://www.nature.com/articles/s41467-020-16108-9",
+   "arxiv": "https://arxiv.org/abs/1906.03138",
+   "quotes": [
+    "The sequence starts with a RESET pulse of amplitude 450 µA and width 50 ns, followed by 6 pulses of amplitude decreasing regularly from 160 µA to 60 µA and with a constant width of 1000 ns. [arXiv; Claude and the reviewer]",
+    "The conductance of all devices in the array is read 5 times consecutively at a voltage of 0.3 V … If the read conductance of a specific device does not fall within 0.25 µS from its target conductance, it receives a programming pulse … [arXiv; Claude and the reviewer]",
+    "The pulse amplitude ranges between 80 and 400 μA, and the pulse width is 1000 ns. [Nature version only (the arXiv text gives no width for these pulses); read by Claude on two days; the reviewer could not reach the Nature page; to be confirmed from the published PDF]",
+    "This program-and-verify scheme is repeated for a maximum of 55 iterations. [arXiv; Claude and the reviewer]",
+    "Depending on the sign of G_T,ij^l, either G_ij^(l,+) or G_ij^(l,-) was iteratively programmed to |G_T,ij^l|, and the other device was RESET close to 0 μS with a single pulse of 450 μA amplitude and 50 ns width. [Nature (\"was\") and arXiv (\"is\"); Claude and the reviewer]",
+    "The total duration of applying the read pulse and converting the data with the ADC is 1 μs. [Nature (Claude) and arXiv (the reviewer)]",
+    "two PCM devices organized in a differential configuration [arXiv; Claude and the reviewer]"
+   ],
+   "reads": "arXiv HTML (ar5iv) and the Nature article page, 2026-09-29/30 JST; the source of each read is given in brackets after each quote; the iterations are array-level rounds (every device read 5 times per round, at most one pulse per device per round); 90 nm CMOS",
+   "used_for": "pulses, charge, pulse time and verify reads of a weight programming (parts E, L, T); row read time (part R)"
+  },
+  "legallo2023": {
+   "reference": "M. Le Gallo et al., \"A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference\", Nature Electronics 6, 680-693 (2023), doi:10.1038/s41928-023-01010-1 (arXiv:2212.02872)",
+   "url": "https://arxiv.org/abs/2212.02872",
+   "quotes": [
+    "The chip can achieve a maximal throughput of 63.1 TOPS at an energy efficiency of 9.76 TOPS/W for 8-bit input/output matrix-vector multiplications.",
+    "A peak MVM throughput of 63.1 TOPS is achieved at an energy efficiency of 9.76 TOPS/W and MVM area efficiency of 1.55 TOPS/mm2 for the 1-phase read mode, when all 64 cores are fully utilized to perform MVMs in parallel.",
+    "For the 4-phase read mode, the former metrics are approximately 4 times lower due to the ∼ 4x higher latency.",
+    "Therefore, all experiments in this work were performed using the higher precision 4-phase mode.",
+    "64 256x256 AIMC cores",
+    "The programming pulses are square pulses of 125 ns width and amplitude varying between 125 µA and 700 µA.",
+    "The programming sequence ends when the error between the target conductance and the programmed conductance of the unit-cell is smaller than a margin of 5 ADC counts or when the maximum number of iterations (30) has been reached."
+   ],
+   "reads": "arXiv abstract page and ar5iv HTML, 2026-09-29/30 JST (Claude and the reviewer); the operation convention is not stated in the text read; 14 nm",
+   "used_for": "an order-of-magnitude proxy for the energy of one core row read (the chip reports no single-row read energy), parts R and E; one 14 nm programming pulse as an alternative smallest charge (part E)"
+  },
+  "zheng2025": {
+   "reference": "J. Zheng et al., \"Extended switching endurance of phase change memory through nano-confined cell structure\", Nature Communications 16, 5788 (2025), doi:10.1038/s41467-025-60644-1",
+   "url": "https://www.nature.com/articles/s41467-025-60644-1",
+   "quotes": [
+    "many PCM devices exhibit endurance limits in the range of 1 × 10^6 to 1 × 10^9 cycles for the mushroom-type structure"
+   ],
+   "reads": "Nature article page, twice (2026-09-30 JST), and the reviewer; a statement of the Introduction citing earlier work; switching (SET/RESET) cycles",
+   "used_for": "endurance range (part L)"
+  },
+  "openram_sky130": {
+   "reference": "OpenRAM sky130 technology file, VLSIDA/OpenRAM (stable), technology/sky130/tech/tech.py",
+   "url": "https://raw.githubusercontent.com/VLSIDA/OpenRAM/stable/technology/sky130/tech/tech.py",
+   "quotes": [
+    "# analytical power parameters, many values are temporary",
+    "spice[\"bitcell_leakage\"] = 1     # Leakage power of a single bitcell in nW",
+    "sky130_sram_macros Makefile: \"# Do not characterize (default)\""
+   ],
+   "reads": "raw.githubusercontent.com, 2026-09-30 JST (Claude and the reviewer)",
+   "used_for": "why the leakage in the SRAM macro liberty files is not used (area only)"
+  },
+  "not_found": "no primary source with a verifiable energy per PCM programming was found; E5 therefore uses no programming energy and reports break-even values instead"
+ },
+ "sram_macros": {
+  "repository": "https://github.com/VLSIDA/sky130_sram_macros (OpenRAM sky130 macros; Apache License 2.0)",
+  "raw_base_url": "https://raw.githubusercontent.com/VLSIDA/sky130_sram_macros/main",
+  "fetched": "2026-09-30 JST (LEF and TT 1.8 V 25 C liberty of each macro; LICENSE)",
+  "macros": [
+   {
+    "name": "sky130_sram_1kbyte_1rw1r_32x256_8",
+    "lef": "sky130_sram_1kbyte_1rw1r_32x256_8.lef",
+    "lib": "sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib"
+   },
+   {
+    "name": "sky130_sram_1kbyte_1rw1r_8x1024_8",
+    "lef": "sky130_sram_1kbyte_1rw1r_8x1024_8.lef",
+    "lib": "sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib"
+   },
+   {
+    "name": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "lef": "sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+    "lib": "sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+   }
+  ],
+  "selection": "per dataset, the macro that gives the smallest total area (ceil(bits / bits per macro) macros)",
+  "values": "area only: liberty \"area\" (checked against the LEF SIZE), a laid-out footprint of a small dual-port (1rw1r) macro with a large periphery share, whereas [A] is a pre-layout sum of cell areas; the liberty leakage is not used (OpenRAM analytical placeholder)",
+  "note": "the repository README lists 1, 2 and 4 kB sizes; the reviewer saw a directory sky130_sram_4kbyte_1rw1r_128x256_128, but its raw LEF and liberty returned 404 (as did the other names tried); the Makefile marks the 8 kB and 16 kB configurations as broken. Larger or commercial memories are denser. The files are not distributed (like the cell libraries); e5_cost.py --fetch_sram downloads them and checks the SHA-256"
+ },
+ "parameters": {
+  "datasets": [
+   "cifar100",
+   "mini_imagenet",
+   "cub200",
+   "imagenet"
+  ],
+  "unit": {
+   "primary": "B1",
+   "lanes": "B2",
+   "note": "B1: 16 session slots, 1024 columns, one lane (the [A] configuration); B2: 8 lanes (per-query energy with lanes); E4.1 netlists, power at tt, 10 ns clock, vectorless, report only"
+  },
+  "clock_period_ns": 10.0,
+  "horizon_s": 604799,
+  "tick_s": 1,
+  "row_read_time_s": 1e-06,
+  "copy_bits": {
+   "primary": 8,
+   "as_simulated": 64
+  },
+  "quantization_grid": 2001,
+  "joshi2020": {
+   "reset_uA": 450,
+   "reset_ns": 50,
+   "staircase_uA": [
+    160,
+    140,
+    120,
+    100,
+    80,
+    60
+   ],
+   "staircase_ns": 1000,
+   "pv_max_iterations": 55,
+   "pv_uA_range": [
+    80,
+    400
+   ],
+   "pv_ns": 1000,
+   "verify_reads_per_iteration": 5,
+   "note": "\"6 pulses of amplitude decreasing regularly from 160 µA to 60 µA\" = 160, 140, 120, 100, 80, 60 µA; charge of a weight programming: minimum = the initialization of the programmed device and the RESET pulse of the other device (no program-and-verify pulse); maximum = plus 55 pulses at 400 µA (an extreme bound: the amplitude scales with the error); pulse time likewise; verify reads 5 per round, at least one round"
+  },
+  "legallo2023": {
+   "tops_per_w": 9.76,
+   "core_rows": 256,
+   "core_cols": 256,
+   "primary": "4phase_2ops",
+   "conventions": {
+    "4phase_2ops": {
+     "ops_per_mac": 2,
+     "efficiency_divisor": 4
+    },
+    "1phase_2ops": {
+     "ops_per_mac": 2,
+     "efficiency_divisor": 1
+    },
+    "1phase_1op": {
+     "ops_per_mac": 1,
+     "efficiency_divisor": 1
+    }
+   },
+   "note": "energy of one core row read = ops_per_mac x 256 x 256 x efficiency_divisor / 9.76e12 J (one MVM of one core at chip level; 4-phase: \"approximately 4 times lower\" efficiency); columns laid out contiguously in increasing order (the RTL); a calibration read of session j reads d rows, each touching the cores its columns span; a query touches ceil(d / 256) x ceil(C / 256) cores"
+  },
+  "legallo2023_programming": {
+   "pulse_ns": 125,
+   "pulse_uA_range": [
+    125,
+    700
+   ],
+   "max_iterations": 30,
+   "note": "alternative smallest charge of a weight programming: one pulse of 125 µA x 125 ns (an assumption: at least one pulse)"
+  },
+  "endurance_cycles": [
+   1000000.0,
+   1000000000.0
+  ],
+  "lifetime_years": 10,
+  "lifetime_note": "a reference choice (a common memory lifetime), not from a source",
+  "refresh_every": [
+   2,
+   4,
+   8
+  ],
+  "scaling_dataset": "cifar100",
+  "part_a": {
+   "read_model": "IND",
+   "seeds": 10,
+   "policies": [
+    "F",
+    "S2",
+    "S2r1.2_p0",
+    "Hs"
+   ],
+   "decision_offset": "1 h",
+   "clock_policy": "S2r1.2_p0",
+   "metrics": [
+    "acc_base",
+    "acc_novel",
+    "acc_all"
+   ],
+   "differences": [
+    [
+     "F",
+     "S2r1.2_p0"
+    ],
+    [
+     "F",
+     "S2"
+    ],
+    [
+     "F",
+     "Hs"
+    ]
+   ]
+  },
+  "rule_B": {
+   "datasets": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "labels": {
+    "cifar100": "CIFAR-100",
+    "mini_imagenet": "miniImageNet"
+   },
+   "tail": "and a digital copy of every class vector"
+  },
+  "wording": {
+   "modes": {
+    "M1": "always clocked (a reference, not a design point)",
+    "M2": "clock-gated while idle",
+    "M3": "power-gated between calibrations (a lower bound: timer, wake-up and state retention not included)"
+   },
+   "storages": {
+    "S_on": "F's copy in on-chip sky130 flip-flops (tt liberty)",
+    "S_nv": "F's copy in non-volatile storage outside the budget"
+   },
+   "unit_qualifier": "sky130 tt, pre-layout, vectorless",
+   "reads": "calibration reads at the 4-phase energy of a 14 nm chip (a proxy)",
+   "charge_source": "Joshi 2020, 90 nm",
+   "charge_source_14nm": "Le Gallo 2023",
+   "supply_cap_v": 100,
+   "omitted_rule": "timer, clock source and gate, wake-up, state retention"
+  }
+ },
+ "part_w": {
+  "what": "weight programmings over the scenario. Incremental writing (the rule and every staggered policy): d x C (every column once). F: d x sum over sessions s of the present columns n_base + s x way. Ratio R = F / incremental (exact fraction). Extra = F - incremental. Each weight programming = one iterative device programming + one RESET pulse on the other device. Largest number of programmings of one device: F N_S (base-class weights), incremental 1",
+  "read_then_write": "F without a copy would read the present columns before rewriting them ((N_S - 1) x d row reads); its accuracy is not simulated (no claim); only the read count is reported",
+  "refresh": "report only (cost side of the excluded refresh policy): write-count ratio when all columns present before session s are rewritten at every session s with s mod k = 0 (k = 2, 4, 8); F is k = 1; no accuracy claim",
+  "growth": "report only: R for K = 1..16 sessions (the 16 session slots of the unit) continuing the CIFAR-100 split (60 + 5 per session; beyond 9 sessions hypothetical)"
+ },
+ "part_d": {
+  "what": "F needs the target of every present column at every session: a digital copy of C x d weights at b bits (b = 8 primary; 64 as the float64 targets of the simulations). The rule keeps no copy; its state is the E4 Part C rule_state bits (implemented / minimal)",
+  "on_chip": "S_on: the copy as flip-flops of the pinned tt liberty (area and leakage per bit; area / [A], leakage / the leakage of the unit). Area also as OpenRAM SRAM macros (the macro with the smallest total area per dataset); both next to \"[A] is a pre-layout sum of cell areas\"",
+  "quantization_check": "report only: standard deviation of the 8-bit quantization of a weight (step = 2 g_max / 255, sigma = step / sqrt(12)) divided by the smallest standard deviation of a programmed weight of the PCM models PCMLike and Hermes (two devices), with the clip at 0 of pcm_model.program (rectified normal: the device with target 0 has sigma(0) sqrt(1/2 - 1/(2 pi))), minimum over targets in [0, g_max]. The quantization error is the same at every rewrite (fixed), the programming noise is drawn anew; the accuracy of F with an 8-bit copy is not simulated"
+ },
+ "part_r": {
+  "what": "calibrations of the rule per session (E4 Part C reads_per_session, clock phase 0, until the horizon); row reads = calibrations x d (per-weight read-out); core row reads = sum over calibrations of d x the cores that the session's columns span (contiguous layout)",
+  "cycles": "unit cycles per calibration of session j (B1, P = 1, from the RTL; not simulated here; the reviewer checked the counts by RTL simulation with fake data): N_G + 1 scan cycles before the request (one more than the RTL needs), N_G scan cycles after the calibration before sched_idle rises, and per row ceil(n_j / P) + R cycles with R = row read time / clock period (the array controller reads a row, then streams it; no pipelining assumed, which is conservative for the rule); every later read (m > 0) adds W_A + F_G + 3 (divider start, the W_A + F_G + 1 division cycles, write-back)",
+  "energy": "calibration energy = scan cycles x idle_scan energy per cycle + beats x active energy per cycle (input activity 0.1, an assumption of E4.1) + waiting cycles x clock_only energy per cycle + division cycles x active energy per cycle + core row reads x the energy of one core row read (legallo2023, each convention)"
+ },
+ "part_e": {
+  "modes_of_the_unit": {
+   "M1": "always clocked: the unit scans every cycle at 100 MHz (E4.1 idle_scan power) for the whole horizon; an upper reference, not a design point",
+   "M2": "primary: clock gated while sched_idle is high and no query is pending (the gate enable is !sched_idle or inf_valid or out_valid); leakage all the time (the largest leakage of the three E4.1 scenarios of B1) plus, once per second (now_s is a seconds counter), N_G + 1 scan cycles at the idle_scan energy per cycle; the clock gate and the wake-up logic are not in the RTL and their cost is not included",
+   "M3": "power gated between calibrations and queries: no standby energy; retention of the rule state, wake-up and the timer are not modeled (a lower bound)"
+  },
+  "storage_of_the_copy": {
+   "S_on": "the copy in on-chip flip-flops (part D), powered as the copy grows (the bits of the columns written so far) for the whole horizon (volatile)",
+   "S_nv": "the copy in non-volatile storage outside the energy and area budget (for example the host): no standby energy and no area; the lower side, most favorable to F"
+  },
+  "rule_energy": "E_rule(M) = standby(M) + calibration energy (part R), at zero queries",
+  "break_even": "E* = (E_rule(M) - E_F_standby(S)) / extra weight programmings, per mode, storage, dataset and read convention. Within the counted terms and at zero queries, F uses less energy than the rule if and only if one weight programming (pulses, verify reads, drivers) costs less than E*. E* > 0: every weight programming draws at least the minimum charge from the write supply, so a write supply above E* / q_min means the rule uses less energy (one-sided; also reported with one 14 nm pulse as q_min, and with the maximum charge); the slope T / extra (how much E* rises per watt of always-on power of the rule that is not included) and the rise per query are reported. E* <= 0: the rule uses less energy for any programming energy; the headroom (E_F_standby - E_rule) / T (the largest always-on power of the omitted parts of the rule for which this holds) and the number of queries at which the per-query energy of the unit closes the gap are reported",
+  "queries": "the unit adds ceil(C / P) cycles x the active energy per cycle to every query of the memory (one lane: B1; lanes: B2 with its own energy per cycle); F adds nothing per query; the MVM energy of a query (14 nm proxy) is reported as context, without a conclusion across technologies",
+  "per_evaluation": "report only, a lower bound: energy of one per-evaluation recalibration (the CIFAR-100 comparison in the abstract) with a datapath that accumulates all groups in one pass (not the E4 RTL, which streams one group per request): d rows x ceil(C / 256) cores of reads, d x (ceil(C / P) + R) unit cycles and N_S divisions; and the number of evaluations whose recalibration energy equals the log-clock calibration energy of the horizon",
+  "wording": "the sentences of e5_cost.energy_wording (primary read convention) are the only energy statements allowed in the body; each names the dataset, the horizon, the mode, the storage, the qualifiers of the unit, the read proxy, \"within the counted terms\" and the omitted always-on parts of the rule. E* > 0: \"at zero queries\", \"if and only if\", the rise of E* per µW of omitted always-on power and per query, and the supply statements with the 90 nm and the 14 nm charge (above supply_cap_v: \"no realistic supply reaches\"). E* <= 0: one shared margin for the omitted always-on power and the queries. The six sentences of a dataset are reported together",
+  "technologies_and_directions": [
+   "unit: sky130 130 nm, pre-layout, tt 25 C (E4.1); moving it to the node of the array would lower its energy per cycle and change its leakage (not quantified)",
+   "array read: 14 nm chip, 4-phase proxy (Le Gallo 2023); no single-row read energy is reported by the chip",
+   "programming charge: 90 nm chip, 1000 ns pulses (Joshi 2020): a large charge per weight programming, i.e. a lower supply threshold; the 14 nm chip uses 125 ns pulses (alternative threshold reported)",
+   "row read time 1 µs (90 nm chip): more waiting cycles of the unit than a faster array"
+  ]
+ },
+ "part_l": {
+  "what": "programmings per device: the programmed device of a weight N_S times in the scenario under F (base-class weights), the other device N_S single RESET pulses; incremental writing once. Pulses per programming of the programmed device 7-62 (joshi2020). Continued deployment at the session interval of the scenario: programmings and pulses per device per year; years until the endurance limits of zheng2025 (1e6, 1e9 switching cycles) with every programming or every pulse counted as a cycle; the shortest session interval that keeps F within the limit for lifetime_years"
+ },
+ "part_t": {
+  "what": "pulse time of one weight programming 6.10-61.10 µs and 5-275 verify reads (joshi2020; the rounds are array-level, so the time per session depends on how many devices are verified together); serial pulse time of F at the last session (all C columns) and of the rule at a session (the new columns); the ratio of columns written at the last session (C / way); not the total programming time"
+ },
+ "part_a": {
+  "what": "report only (context for the cost): E2 primary setting (CL2N, PCMLike, read model IND, 10 seeds) at the decision point (1 h after the 9th write): base, novel and all-class accuracy of F, S2, S2r1.2_p0 (the costed rule: the RTL clock, phase 0) and Hs; paired differences F - S2r1.2_p0 (primary), F - S2, F - Hs (mean, SE over seeds) and the largest mean difference over the seven offsets after the 9th write; CIFAR-100 and miniImageNet; no test and no verdict"
+ },
+ "rule_B": {
+  "text": "[B] = \"<R> times as many weight programmings over <N_S in words> sessions and a digital copy of every class vector\", with R = the part-W ratio of CIFAR-100 and miniImageNet (the two FSCIL benchmarks of the main results) when both are equal (and N_S equal); otherwise both ratios with their dataset names. R is written with at most three significant digits. [B] is produced only if every validity check passes",
+  "body": "the body defines a weight programming (Joshi 2020) and the comparator (writing each class once); CUB-200 and ImageNet ratios, programmings per device, the copy size, area and leakage, the six energy sentences per dataset, endurance and time go to the body; [A] is the cost of the logarithmic-clock variant; after [A] and [B] are filled, the abstract is recounted (<= 250 words; compress the cost sentence first, then the CUB-200 parenthesis; no qualifier is deleted)"
+ },
+ "validity": [
+  "the run refuses to start without --kid_confirmed \"YYYY-MM-DD HH:MM\", without --config_sha equal to the canonical SHA-256 of e5_config.json, without --pdk, or when any pinned file, configuration or the running e5_cost.py differs from the pins (depends_on)",
+  "E4 Part C made with the E4 configuration; E4.1 results made with the E4.1 configuration and the same E4 configuration",
+  "E4.1 global checks passed; B1 and B2 implementation- and power-valid; [A] uses E4.1; clock period 10 ns",
+  "horizon 604799 s as in E4 Part C; the flip-flop liberty equals the file pinned by E4.1 and is at 1.8 V, 25 C; W_A of B1 as in E4 Part C",
+  "per dataset: n_base + (N_S - 1) way = C, N_S >= 2, increasing write days with a constant interval; N_S calibration counts, d and array reads as in Part C; N_S <= N_G and C <= C_MAX of the unit",
+  "SRAM: LEF size equals the liberty area",
+  "E2 files: the primary setting (CL2N, PCMLike, 10 seeds, the four policies, IND) made with the E2 configuration; decision point 1 h after the last write; E2 clock counts of S2r1.2_p0 equal Part C",
+  "every check runs before any number is computed; any failed check: the run is INVALID, no number is computed or written, and [B] is not produced"
+ ],
+ "check_values": {
+  "note": "hand-computed from the split, E4 Part C and the literature parameters before the run; the run must reproduce them (checks, not predictions)",
+  "W": "R = 36/5 = 7.2 for CIFAR-100, miniImageNet, ImageNet; 33/4 = 8.25 for CUB-200; F programs the programmed device of a base-class weight 9 times (CIFAR-100), 9 times (miniImageNet), 11 times (CUB-200), 9 times (ImageNet); incremental writing once",
+  "D_bits": "copy at 8 bits: 51,200 bits (CIFAR-100), 409,600 bits (miniImageNet), 819,200 bits (CUB-200), 4,096,000 bits (ImageNet), against rule states of 693-990 bits (E4 Part C)",
+  "R": "calibrations as in E4 Part C (530 CIFAR-100, 530 miniImageNet, 658 CUB-200, 530 ImageNet)",
+  "weight_programming": "8-63 pulses, 705.0-22,705.0 pC, 6.10-61.10 µs per weight programming (Joshi 2020)",
+  "B": "\"7.2 times as many weight programmings over nine sessions and a digital copy of every class vector\""
+ },
+ "predictions": {
+  "note": "written before the run; order-of-magnitude expectations from the input values in the plan document",
+  "D": "the flip-flop copy is at least 10 times the area [A] and at least 5 times the leakage of the unit for every dataset; the SRAM-macro area is at least 10 times [A]; the 8-bit quantization sigma is 0.2-0.4 of the smallest programmed-weight sigma (with the clip)",
+  "E": "M1: E* > 0 with both storages. M2: E* <= 0 with S_on, with a headroom between 0.1 and 10 µW for CIFAR-100 (larger for the larger copies); E* > 0 with S_nv, largest for CIFAR-100 (µJ order) and smallest for ImageNet (tens of nJ). M3: E* <= 0 with S_on; E* > 0 with S_nv between 1 and 1000 nJ per weight programming, with a supply threshold above 10 V (so undecided without a verified programming energy)",
+  "L": "at weekly sessions endurance does not limit F: the shortest 10-year session interval at 1e6 cycles, every pulse counted, is below one day",
+  "T": "F's serial pulse time at the last session at most 1 s on CIFAR-100 and at most 100 s on ImageNet"
+ },
+ "known_context": {
+  "A": "from E1 and E2: F is slightly above the rule in all-class accuracy at the decision point; E5 reports F - S2r1.2_p0 without a verdict"
+ },
+ "claims_allowed": [
+  "[B] as produced by rule_B, in the sentence \"Session-wise recalibration costs [A] in open-source 130 nm technology, versus [B] for full reprogramming at every session.\"",
+  "part W counts for every dataset (exact, from the split): weight programmings, the ratio, programmings and pulses per device; the growth of the ratio with the number of sessions; the write-count ratio of a periodic refresh (report only)",
+  "part D: the copy in bits against the rule state; the copy as sky130 flip-flops (area, leakage) and as OpenRAM SRAM macros (area only), each with \"[A] is a pre-layout sum of cell areas\" and the macro or cell named; the quantization check as a check, not as F's accuracy",
+  "part R: calibrations, row reads and unit cycles (cycles from the RTL with the stated row read time)",
+  "part E: only the sentences of energy_wording, the six of a dataset together, with the technologies of the inputs; the per-query and per-evaluation energies of the unit with the activity assumption",
+  "part L: endurance statements with the cited range (\"switching cycles\"), the counting (programming or pulse) and the session interval",
+  "part T: serial pulse time and verify reads, named as such",
+  "part A: the numbers as context, without a test or verdict"
+ ],
+ "not_allowed": [
+  "\"the rule uses less energy than full reprogramming\" (or the reverse) without the mode, the storage, the horizon and the query condition (at zero queries, or the shared margin that includes the queries), or in the abstract; a subset of the six cases of a dataset",
+  "any energy per PCM programming or per pulse as a number (no verified source); the supply threshold as a device fact (it is a one-sided break-even)",
+  "a weight programming counted as two program-and-verify operations",
+  "the OpenRAM liberty leakage as a characterized value; the SRAM or flip-flop area as the minimum area of a copy; any area ratio to [A] without \"[A] is a pre-layout sum of cell areas\"",
+  "the array-read energy as a measured single-row read energy; comparing the unit (130 nm) and the array (14 nm) as one technology",
+  "\"negligible\", \"free\" or \"no overhead\" for the rule; \"measured\" for any E4.1 or E5 energy",
+  "accuracy of F with an 8-bit copy or with read-then-write (not simulated)",
+  "\"endurance does not limit F\" without the counting, the session interval and \"switching cycles\"; endurance of a specific device; pulse time as the total programming time",
+  "changing the modes, storages, parameters, the [B] rule or the code after any E5 number exists on the real inputs"
+ ],
+ "not_included": [
+  "the refresh policy (how large the residual must become before rewriting old columns pays off): in the E5 row of the handover since v1.1, but not in the current scope (handover section 12, item 3); default A: not in E5, the paper states periodic refresh as future work and the residual as a limitation; B: a separate E5.1 with its own simulation plan (KID chooses when confirming); E5 reports only the write-count cost of a periodic refresh",
+  "the accuracy of F with an 8-bit copy or with read-then-write; F with calibration (not needed for ranking)",
+  "per-evaluation recalibration as an implemented design (only its energy per evaluation is estimated, report only)",
+  "the energy of one PCM programming (no verified source; break-even instead)",
+  "omitted on the side of the rule (leaving them out favors the rule): timer or real-time clock, clock source and gate, wake-up, state retention in M3, clock tree, the unit in the node of the array",
+  "omitted on the side of F (leaving them out favors F): reading the copy out of storage or transferring it from the host at every session, the rewrite controller, ECC of a long-lived copy, the active time of the write circuit",
+  "both sides: temperature (25 C only), the array periphery (drivers, ADC beyond the read proxy), post-layout effects, read disturb, drift of a digital copy stored in PCM, the host system"
+ ],
+ "files": {
+  "place": "D:\\Project\\PCM_DriftAge\\e5_cost\\ (new folder); docs\\ not uploaded to GitHub",
+  "new": [
+   "e5_config.json",
+   "e5_cost.py",
+   "e5_freeze.py",
+   "README_E5.md",
+   "logs/e5_selftest.log",
+   "logs/e5_guard_noconfirm.log",
+   "after confirmation: logs/e5_run.log, results/E5_results.json and .txt",
+   "not distributed: sram_macros/ (fetched with e5_cost.py --fetch_sram; SHA-256 pinned); the sky130 tt liberty (--pdk)"
+  ]
+ },
+ "context_from_files": {
+  "A_um2_one_lane": 83095.94559999998,
+  "A_um2_per_additional_lane": 6962.213028571431,
+  "B1_leakage_nw_max": 34.89454059035779,
+  "note": "values read by the builder from E41_results.json, for the plan document only; e5_cost.py reads the files itself"
+ },
+ "depends_on": {
+  "configs_canonical_sha256": {
+   "e4_hw/e4_config.json": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+   "e4_hw/e41_config.json": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd",
+   "e2_comp/e2_config.json": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5"
+  },
+  "files_sha256": {
+   "e4_hw/results/E4_partC_cost.json": "227836bcae985dfd31aa160f47f99390a8c0698cad145b6d6c6d7eabe52b0839",
+   "e4_hw/results/E41_results.json": "11184027d8e5c17ab49ed0fa6cdb0b9295cf6419115e224f2673074678f3d97b",
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e2_comp/results/e2_cifar100_CL2N_PCMLike.npz": "023a6dafe3052727005803b6b789032b6db835555d44cd35ad27a7f7ed3336a5",
+   "e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz": "5213432f642fdd1eeb867c87b6c46543ea8596661acb0c70f4b231d3a00d9c46"
+  },
+  "sram_sha256": {
+   "sky130_sram_1kbyte_1rw1r_32x256_8.lef": "f5389fa908c5876ef034c487b4363e755b3e13bf88ba924815c6fcea17965b92",
+   "sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib": "f36f91f35700d936c1c82aeaffed0084b938aceed60551588ae9a02cbd706f56",
+   "sky130_sram_1kbyte_1rw1r_8x1024_8.lef": "21335003e08e9bde67b8a9f43ac192361a62b10ac0aa46d0d62cba1815a35843",
+   "sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib": "7cd70c91074a336d3ca9182237be49e1f3339fba293381fd8153f7e2e95b2a89",
+   "sky130_sram_2kbyte_1rw1r_32x512_8.lef": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e",
+   "sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba"
+  },
+  "pdk_sha256": {
+   "sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9"
+  },
+  "code_sha256_lf": {
+   "e5_cost/e5_cost.py": "debea9de89198ef3f09f6129c256c019adf770cdef6ad9d1ebcddb2a91e0e241",
+   "e5_cost/e5_freeze.py": "85e6785f0eaa1d36f31ceb2fbc8478496657fcf4079c7f0bbe49127d674c2b81"
+  }
+ }
+}

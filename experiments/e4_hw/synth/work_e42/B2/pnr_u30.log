@@ -1,0 +1,732 @@
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+E42_STEP floorplan
+[WARNING IFP-0028] Core area lower left (5.000, 5.000) snapped to (5.060, 5.440).
+[INFO IFP-0001] Added 243 rows of 1440 site unithd.
+E42_STEP tracks
+E42_STEP tap cells
+[INFO TAP-0005] Inserted 5757 tapcells.
+E42_STEP placement without I/O
+[INFO GPL-0005] Execute conjugate gradient initial placement.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.060  5.440 ) ( 667.460 666.400 ) um
+[INFO GPL-0006] Number of instances:             21734
+[INFO GPL-0007] Movable instances:               15977
+[INFO GPL-0008] Fixed instances:                  5757
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  16164
+[INFO GPL-0011] Number of pins:                  60067
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 672.900 672.900 ) um
+[INFO GPL-0013] Core BBox: (  5.060  5.440 ) ( 667.460 666.400 ) um
+[INFO GPL-0016] Core area:                  437819.904 um^2
+[INFO GPL-0017] Fixed instances area:         7203.158 um^2
+[INFO GPL-0018] Movable instances area:     131831.437 um^2
+[INFO GPL-0019] Utilization:                    30.615 %
+[INFO GPL-0020] Standard cells area:        131831.437 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00009963 HPWL: 116198960
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00007162 HPWL: 125501045
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00006345 HPWL: 125526216
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00006996 HPWL: 126218090
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00006600 HPWL: 125970498
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00007511 HPWL: 126393052
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00006696 HPWL: 126087622
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00006960 HPWL: 126452200
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00006394 HPWL: 126157859
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00007014 HPWL: 126490097
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00006471 HPWL: 126176331
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00006938 HPWL: 126500753
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00006578 HPWL: 126198396
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00006775 HPWL: 126507636
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00006528 HPWL: 126195186
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00006932 HPWL: 126510055
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00006463 HPWL: 126226378
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00006789 HPWL: 126536095
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00006510 HPWL: 126220172
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00006910 HPWL: 126539637
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:      8.251 um^2
+[INFO GPL-0025] Ideal bin area:                 13.752 um^2
+[INFO GPL-0026] Ideal bin count:                 31836
+[INFO GPL-0027] Total bin area:             437819.904 um^2
+[INFO GPL-0028] Bin count (X, Y):         128 ,    128
+[INFO GPL-0029] Bin size (W * H):       5.175 *  5.164 um
+[INFO GPL-0030] Number of bins:                  16384
+[INFO GPL-0007] Execute nesterov global placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9982 |  3.566132e+04 |   +0.00% |  3.55e-16 |      
+       10 |   0.9985 |  2.420920e+04 |  -32.11% |  5.78e-16 |      
+       20 |   0.9986 |  2.417479e+04 |   -0.14% |  9.41e-16 |      
+       30 |   0.9986 |  2.417172e+04 |   -0.01% |  1.53e-15 |      
+       40 |   0.9986 |  2.417169e+04 |   -0.00% |  2.50e-15 |      
+       50 |   0.9986 |  2.417160e+04 |   -0.00% |  4.07e-15 |      
+       60 |   0.9985 |  2.417194e+04 |   +0.00% |  6.62e-15 |      
+       70 |   0.9984 |  2.417365e+04 |   +0.01% |  1.08e-14 |      
+       80 |   0.9983 |  2.418015e+04 |   +0.03% |  1.76e-14 |      
+       90 |   0.9982 |  2.420137e+04 |   +0.09% |  2.86e-14 |      
+      100 |   0.9981 |  2.426370e+04 |   +0.26% |  4.66e-14 |      
+      110 |   0.9980 |  2.444151e+04 |   +0.73% |  7.59e-14 |      
+      120 |   0.9978 |  2.490888e+04 |   +1.91% |  1.24e-13 |      
+      130 |   0.9968 |  2.601317e+04 |   +4.43% |  2.01e-13 |      
+      140 |   0.9961 |  2.819685e+04 |   +8.39% |  3.28e-13 |      
+      150 |   0.9948 |  3.216911e+04 |  +14.09% |  5.34e-13 |      
+      160 |   0.9909 |  3.900278e+04 |  +21.24% |  8.70e-13 |      
+      170 |   0.9863 |  4.878401e+04 |  +25.08% |  1.41e-12 |      
+      180 |   0.9799 |  6.035174e+04 |  +23.71% |  2.30e-12 |      
+      190 |   0.9729 |  7.319399e+04 |  +21.28% |  3.74e-12 |      
+      200 |   0.9626 |  8.811507e+04 |  +20.39% |  6.09e-12 |      
+      210 |   0.9507 |  1.051663e+05 |  +19.35% |  9.90e-12 |      
+      220 |   0.9352 |  1.259829e+05 |  +19.79% |  1.61e-11 |      
+      230 |   0.9137 |  1.503214e+05 |  +19.32% |  2.61e-11 |      
+      240 |   0.8871 |  1.752545e+05 |  +16.59% |  4.25e-11 |      
+      250 |   0.8549 |  2.009253e+05 |  +14.65% |  6.90e-11 |      
+      260 |   0.8253 |  2.273765e+05 |  +13.16% |  1.12e-10 |      
+      270 |   0.7947 |  2.501997e+05 |  +10.04% |  1.82e-10 |      
+      280 |   0.7604 |  2.750873e+05 |   +9.95% |  2.96e-10 |      
+      290 |   0.7233 |  2.993988e+05 |   +8.84% |  4.80e-10 |      
+      300 |   0.6824 |  3.225553e+05 |   +7.73% |  7.81e-10 |      
+      310 |   0.6409 |  3.396299e+05 |   +5.29% |  1.27e-09 |      
+      320 |   0.5962 |  3.553960e+05 |   +4.64% |  2.06e-09 |      
+      330 |   0.5488 |  3.698089e+05 |   +4.06% |  3.36e-09 |      
+      340 |   0.4952 |  3.806494e+05 |   +2.93% |  5.46e-09 |      
+      350 |   0.4387 |  3.931564e+05 |   +3.29% |  8.88e-09 |      
+      360 |   0.3870 |  4.055620e+05 |   +3.16% |  1.44e-08 |      
+      370 |   0.3376 |  4.145439e+05 |   +2.21% |  2.33e-08 |      
+      380 |   0.2987 |  4.197233e+05 |   +1.25% |  3.43e-08 |      
+      390 |   0.2652 |  4.243084e+05 |   +1.09% |  5.05e-08 |      
+      400 |   0.2374 |  4.283881e+05 |   +0.96% |  7.43e-08 |      
+      410 |   0.2091 |  4.316017e+05 |   +0.75% |  1.09e-07 |      
+      420 |   0.1823 |  4.338947e+05 |   +0.53% |  1.61e-07 |      
+      430 |   0.1581 |  4.353480e+05 |   +0.33% |  2.37e-07 |      
+      440 |   0.1360 |  4.365825e+05 |   +0.28% |  3.50e-07 |      
+      450 |   0.1158 |  4.376981e+05 |   +0.26% |  5.15e-07 |      
+      460 |   0.0986 |  4.388297e+05 |   +0.26% |  7.59e-07 |      
+      460 |   0.0986 |  4.388297e+05 |          |  7.89e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 460
+[INFO GPL-1002] Placed Cell Area            131831.4368
+[INFO GPL-1003] Available Free Area         430616.7456
+[INFO GPL-1004] Minimum Feasible Density        0.3100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.3402
+[INFO GPL-1008]     - For 80% usage of free space: 0.3827
+[INFO GPL-1009]     - For 50% usage of free space: 0.6123
+[INFO GPL-1014] Final placement area: 131831.44 (+0.00%)
+E42_STEP I/O pins
+[INFO PPL-0001] Number of available slots 2442
+[INFO PPL-0002] Number of I/O             300
+[INFO PPL-0003] Number of I/O w/sink      300
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 47908.96 um.
+E42_STEP global placement (timing- and routability-driven)
+[INFO GPL-0005] Execute conjugate gradient initial placement.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.060  5.440 ) ( 667.460 666.400 ) um
+[INFO GPL-0006] Number of instances:             21734
+[INFO GPL-0007] Movable instances:               15977
+[INFO GPL-0008] Fixed instances:                  5757
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  16164
+[INFO GPL-0011] Number of pins:                  60367
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 672.900 672.900 ) um
+[INFO GPL-0013] Core BBox: (  5.060  5.440 ) ( 667.460 666.400 ) um
+[INFO GPL-0016] Core area:                  437819.904 um^2
+[INFO GPL-0017] Fixed instances area:         7203.158 um^2
+[INFO GPL-0018] Movable instances area:     131831.437 um^2
+[INFO GPL-0019] Utilization:                    30.615 %
+[INFO GPL-0020] Standard cells area:        131831.437 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00236235 HPWL: 584844312
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00067286 HPWL: 256170030
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00051226 HPWL: 254093313
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00195119 HPWL: 252364277
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00062964 HPWL: 250030594
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00046788 HPWL: 246434156
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00073781 HPWL: 242764608
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00066483 HPWL: 240637242
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00042548 HPWL: 239551408
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00022958 HPWL: 238982613
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00018354 HPWL: 238072787
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00015514 HPWL: 237758026
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00012496 HPWL: 237095844
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00009827 HPWL: 236890374
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00008184 HPWL: 236312421
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00008667 HPWL: 236252884
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00008641 HPWL: 235748872
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00007672 HPWL: 235712889
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00007038 HPWL: 235292113
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00006421 HPWL: 235324890
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:      8.251 um^2
+[INFO GPL-0025] Ideal bin area:                 13.752 um^2
+[INFO GPL-0026] Ideal bin count:                 31836
+[INFO GPL-0027] Total bin area:             437819.904 um^2
+[INFO GPL-0028] Bin count (X, Y):         128 ,    128
+[INFO GPL-0029] Bin size (W * H):       5.175 *  5.164 um
+[INFO GPL-0030] Number of bins:                  16384
+[INFO GPL-0007] Execute nesterov global placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9442 |  1.737289e+05 |   +0.00% |  1.20e-15 |      
+       10 |   0.8743 |  2.313525e+05 |  +33.17% |  1.94e-15 |      
+       20 |   0.8508 |  2.430070e+05 |   +5.04% |  3.16e-15 |      
+       30 |   0.8426 |  2.461258e+05 |   +1.28% |  5.14e-15 |      
+       40 |   0.8349 |  2.540889e+05 |   +3.24% |  8.37e-15 |      
+       50 |   0.8270 |  2.620319e+05 |   +3.13% |  1.36e-14 |      
+       60 |   0.8215 |  2.670454e+05 |   +1.91% |  2.22e-14 |      
+       70 |   0.8192 |  2.695620e+05 |   +0.94% |  3.61e-14 |      
+       80 |   0.8176 |  2.699906e+05 |   +0.16% |  5.88e-14 |      
+       90 |   0.8179 |  2.691297e+05 |   -0.32% |  9.58e-14 |      
+      100 |   0.8176 |  2.680795e+05 |   -0.39% |  1.56e-13 |      
+      110 |   0.8170 |  2.675973e+05 |   -0.18% |  2.54e-13 |      
+      120 |   0.8169 |  2.680028e+05 |   +0.15% |  4.14e-13 |      
+      130 |   0.8165 |  2.693178e+05 |   +0.49% |  6.74e-13 |      
+      140 |   0.8146 |  2.712862e+05 |   +0.73% |  1.10e-12 |      
+      150 |   0.8128 |  2.734019e+05 |   +0.78% |  1.79e-12 |      
+      160 |   0.8108 |  2.755896e+05 |   +0.80% |  2.91e-12 |      
+      170 |   0.8087 |  2.778322e+05 |   +0.81% |  4.74e-12 |      
+      180 |   0.8060 |  2.804745e+05 |   +0.95% |  7.72e-12 |      
+      190 |   0.8024 |  2.841791e+05 |   +1.32% |  1.26e-11 |      
+      200 |   0.7969 |  2.896521e+05 |   +1.93% |  2.05e-11 |      
+      210 |   0.7883 |  2.975310e+05 |   +2.72% |  3.33e-11 |      
+      220 |   0.7766 |  3.075306e+05 |   +3.36% |  5.42e-11 |      
+      230 |   0.7619 |  3.176919e+05 |   +3.30% |  8.82e-11 |      
+      240 |   0.7445 |  3.295565e+05 |   +3.73% |  1.43e-10 |      
+      250 |   0.7227 |  3.466579e+05 |   +5.19% |  2.33e-10 |      
+      260 |   0.6976 |  3.592191e+05 |   +3.62% |  3.79e-10 |      
+      270 |   0.6677 |  3.733203e+05 |   +3.93% |  6.17e-10 |      
+      280 |   0.6336 |  3.842069e+05 |   +2.92% |  1.00e-09 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 289
+      290 |   0.5959 |  3.965998e+05 |   +3.23% |  1.63e-09 |      
+      300 |   0.5534 |  4.080059e+05 |   +2.88% |  2.66e-09 |      
+      310 |   0.5079 |  4.166635e+05 |   +2.12% |  4.32e-09 |      
+      320 |   0.4565 |  4.275053e+05 |   +2.60% |  7.03e-09 |      
+      330 |   0.4041 |  4.394669e+05 |   +2.80% |  1.14e-08 |      
+      340 |   0.3517 |  4.489117e+05 |   +2.15% |  1.86e-08 |      
+      350 |   0.3115 |  4.552973e+05 |   +1.42% |  2.80e-08 |      
+[INFO GPL-0040] Routability iteration: 1
+[INFO GPL-0041] Total routing overflow: 19.2066
+[INFO GPL-0042] Number of overflowed tiles: 165 (1.75%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.2681
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.1834
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.1008
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9977
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.2257
+[INFO GPL-0048] Routing congestion (1.2257) lower than previous minimum (1e+30). Updating minimum.
+[INFO GPL-0051] Inflated area:                7665.306 um^2 (+5.81%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 16722, After: 15710 (-6.05%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 126538.623, After: 118878.198 (-6.05%)
+[INFO GPL-0078] Removed fillers count: 1012, area removed: 7657.844 um^2. Remaining area to be compensated by modifying density: 7.461 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          118878.198 um^2 (-6.05%)
+[INFO GPL-0061] Total non-inflated area:    258374.941 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        266040.247 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      360 |   0.5796 |  4.186811e+05 |   -8.04% |  1.90e-09 |      
+      370 |   0.5539 |  4.250261e+05 |   +1.52% |  2.80e-09 |      
+      380 |   0.5148 |  4.317565e+05 |   +1.58% |  4.12e-09 |      
+      390 |   0.4734 |  4.388072e+05 |   +1.63% |  6.07e-09 |      
+      400 |   0.4322 |  4.491725e+05 |   +2.36% |  8.94e-09 |      
+      410 |   0.3880 |  4.577144e+05 |   +1.90% |  1.32e-08 |      
+      420 |   0.3498 |  4.649030e+05 |   +1.57% |  1.94e-08 |      
+      430 |   0.3120 |  4.705541e+05 |   +1.22% |  2.85e-08 |      
+[INFO GPL-0040] Routability iteration: 2
+[INFO GPL-0041] Total routing overflow: 8.9091
+[INFO GPL-0042] Number of overflowed tiles: 126 (1.34%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.1359
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0903
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.0405
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9627
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.1131
+[INFO GPL-0048] Routing congestion (1.1131) lower than previous minimum (1.226). Updating minimum.
+[INFO GPL-0051] Inflated area:                1672.552 um^2 (+1.20%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15710, After: 15489 (-1.41%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 118878.198, After: 117205.883 (-1.41%)
+[INFO GPL-0078] Removed fillers count: 221, area removed: 1672.316 um^2. Remaining area to be compensated by modifying density: 0.236 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          117205.883 um^2 (-1.41%)
+[INFO GPL-0061] Total non-inflated area:    258375.177 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        260047.729 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      440 |   0.5753 |  4.253360e+05 |   -9.61% |  1.98e-09 |      
+      450 |   0.5508 |  4.315108e+05 |   +1.45% |  2.91e-09 |      
+      460 |   0.5107 |  4.368672e+05 |   +1.24% |  4.29e-09 |      
+      470 |   0.4681 |  4.444650e+05 |   +1.74% |  6.31e-09 |      
+      480 |   0.4247 |  4.553687e+05 |   +2.45% |  9.28e-09 |      
+      490 |   0.3826 |  4.634313e+05 |   +1.77% |  1.37e-08 |      
+      500 |   0.3461 |  4.710712e+05 |   +1.65% |  2.01e-08 |      
+      510 |   0.3069 |  4.763999e+05 |   +1.13% |  2.96e-08 |      
+[INFO GPL-0040] Routability iteration: 3
+[INFO GPL-0041] Total routing overflow: 5.0947
+[INFO GPL-0042] Number of overflowed tiles: 90 (0.96%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0908
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0536
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.0127
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9485
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0722
+[INFO GPL-0048] Routing congestion (1.0722) lower than previous minimum (1.113). Updating minimum.
+[INFO GPL-0051] Inflated area:                1018.957 um^2 (+0.72%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15489, After: 15355 (-0.87%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 117205.883, After: 116191.899 (-0.87%)
+[INFO GPL-0078] Removed fillers count: 134, area removed: 1013.983 um^2. Remaining area to be compensated by modifying density: 4.973 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          116191.899 um^2 (-0.87%)
+[INFO GPL-0061] Total non-inflated area:    258380.150 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        259399.107 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      520 |   0.5688 |  4.324115e+05 |   -9.23% |  2.13e-09 |      
+      530 |   0.5439 |  4.385341e+05 |   +1.42% |  3.14e-09 |      
+      540 |   0.5025 |  4.415928e+05 |   +0.70% |  4.63e-09 |      
+      550 |   0.4597 |  4.499065e+05 |   +1.88% |  6.81e-09 |      
+      560 |   0.4172 |  4.606327e+05 |   +2.38% |  1.00e-08 |      
+      570 |   0.3755 |  4.679734e+05 |   +1.59% |  1.48e-08 |      
+      580 |   0.3373 |  4.751248e+05 |   +1.53% |  2.17e-08 |      
+      590 |   0.2988 |  4.803300e+05 |   +1.10% |  3.20e-08 |      
+[INFO GPL-0040] Routability iteration: 4
+[INFO GPL-0041] Total routing overflow: 5.4650
+[INFO GPL-0042] Number of overflowed tiles: 96 (1.02%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0934
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0575
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.0172
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9494
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0755
+[INFO GPL-0049] Routing congestion (1.0755) higher than minimum (1.0722). Consecutive non-improvement count: 1.
+[INFO GPL-0051] Inflated area:                1059.655 um^2 (+0.75%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15355, After: 15215 (-0.91%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 116191.899, After: 115132.514 (-0.91%)
+[INFO GPL-0078] Removed fillers count: 140, area removed: 1059.386 um^2. Remaining area to be compensated by modifying density: 0.269 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          115132.514 um^2 (-0.91%)
+[INFO GPL-0061] Total non-inflated area:    258380.419 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        259440.074 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      600 |   0.5652 |  4.344291e+05 |   -9.56% |  2.31e-09 |      
+      610 |   0.5355 |  4.437145e+05 |   +2.14% |  3.39e-09 |      
+      620 |   0.4930 |  4.463740e+05 |   +0.60% |  5.00e-09 |      
+      630 |   0.4511 |  4.549686e+05 |   +1.93% |  7.36e-09 |      
+      640 |   0.4089 |  4.654532e+05 |   +2.30% |  1.08e-08 |      
+      650 |   0.3688 |  4.722655e+05 |   +1.46% |  1.59e-08 |      
+      660 |   0.3293 |  4.800861e+05 |   +1.66% |  2.35e-08 |      
+[INFO GPL-0040] Routability iteration: 5
+[INFO GPL-0041] Total routing overflow: 3.3827
+[INFO GPL-0042] Number of overflowed tiles: 82 (0.87%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0607
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0353
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.0042
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9447
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0480
+[INFO GPL-0048] Routing congestion (1.0480) lower than previous minimum (1.072). Updating minimum.
+[INFO GPL-0051] Inflated area:                 535.330 um^2 (+0.37%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15215, After: 15145 (-0.46%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 115132.514, After: 114602.821 (-0.46%)
+[INFO GPL-0078] Removed fillers count: 70, area removed: 529.693 um^2. Remaining area to be compensated by modifying density: 5.637 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          114602.821 um^2 (-0.46%)
+[INFO GPL-0061] Total non-inflated area:    258386.056 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        258921.386 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      670 |   0.6180 |  4.028246e+05 |  -16.09% |  1.70e-09 |      
+      680 |   0.5623 |  4.373356e+05 |   +8.57% |  2.49e-09 |      
+      690 |   0.5270 |  4.453675e+05 |   +1.84% |  3.67e-09 |      
+      700 |   0.4848 |  4.486140e+05 |   +0.73% |  5.40e-09 |      
+      710 |   0.4438 |  4.585908e+05 |   +2.22% |  7.95e-09 |      
+      720 |   0.4000 |  4.686469e+05 |   +2.19% |  1.17e-08 |      
+      730 |   0.3598 |  4.756216e+05 |   +1.49% |  1.72e-08 |      
+      740 |   0.3208 |  4.824032e+05 |   +1.43% |  2.53e-08 |      
+[INFO GPL-0040] Routability iteration: 6
+[INFO GPL-0041] Total routing overflow: 2.4720
+[INFO GPL-0042] Number of overflowed tiles: 74 (0.79%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0466
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0241
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9932
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9391
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0353
+[INFO GPL-0048] Routing congestion (1.0353) lower than previous minimum (1.048). Updating minimum.
+[INFO GPL-0051] Inflated area:                 389.441 um^2 (+0.27%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15145, After: 15094 (-0.34%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 114602.821, After: 114216.902 (-0.34%)
+[INFO GPL-0078] Removed fillers count: 51, area removed: 385.919 um^2. Remaining area to be compensated by modifying density: 3.522 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          114216.902 um^2 (-0.34%)
+[INFO GPL-0061] Total non-inflated area:    258389.579 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        258779.020 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      750 |   0.5825 |  4.325402e+05 |  -10.34% |  1.83e-09 |      
+      760 |   0.5588 |  4.375819e+05 |   +1.17% |  2.69e-09 |      
+      770 |   0.5184 |  4.459172e+05 |   +1.90% |  3.96e-09 |      
+      780 |   0.4768 |  4.516698e+05 |   +1.29% |  5.83e-09 |      
+      790 |   0.4341 |  4.627748e+05 |   +2.46% |  8.58e-09 |      
+      800 |   0.3909 |  4.716691e+05 |   +1.92% |  1.26e-08 |      
+      810 |   0.3515 |  4.785216e+05 |   +1.45% |  1.86e-08 |      
+      820 |   0.3154 |  4.845795e+05 |   +1.27% |  2.74e-08 |      
+[INFO GPL-0040] Routability iteration: 7
+[INFO GPL-0041] Total routing overflow: 2.3409
+[INFO GPL-0042] Number of overflowed tiles: 66 (0.70%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0462
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0221
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9918
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9358
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0342
+[INFO GPL-0048] Routing congestion (1.0342) lower than previous minimum (1.035). Updating minimum.
+[INFO GPL-0051] Inflated area:                 432.979 um^2 (+0.30%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15094, After: 15037 (-0.38%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 114216.902, After: 113785.580 (-0.38%)
+[INFO GPL-0078] Removed fillers count: 57, area removed: 431.321 um^2. Remaining area to be compensated by modifying density: 1.658 um^2
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          113785.580 um^2 (-0.38%)
+[INFO GPL-0061] Total non-inflated area:    258391.236 um^2 (+0.00%)
+[INFO GPL-0062] Total inflated area:        258824.215 um^2 (+0.00%)
+[INFO GPL-0063] New Target Density:             0.6000
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      830 |   0.5743 |  4.390891e+05 |   -9.39% |  1.90e-09 |      
+      840 |   0.5556 |  4.406534e+05 |   +0.36% |  2.80e-09 |      
+      850 |   0.5141 |  4.478310e+05 |   +1.63% |  4.12e-09 |      
+      860 |   0.4718 |  4.544488e+05 |   +1.48% |  6.06e-09 |      
+      870 |   0.4293 |  4.654645e+05 |   +2.42% |  8.92e-09 |      
+      880 |   0.3864 |  4.737142e+05 |   +1.77% |  1.31e-08 |      
+      890 |   0.3487 |  4.803966e+05 |   +1.41% |  1.93e-08 |      
+      900 |   0.3101 |  4.861979e+05 |   +1.21% |  2.85e-08 |      
+[INFO GPL-0040] Routability iteration: 8
+[INFO GPL-0041] Total routing overflow: 1.7347
+[INFO GPL-0042] Number of overflowed tiles: 46 (0.49%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0361
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0108
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9833
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9291
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0234
+[INFO GPL-0048] Routing congestion (1.0234) lower than previous minimum (1.034). Updating minimum.
+[INFO GPL-0051] Inflated area:                 275.239 um^2 (+0.19%)
+[INFO GPL-0052] Placement target density:       0.6000
+[INFO GPL-0076] Removing fillers, count: Before: 15037, After: 15037 (+0.00%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 113785.580, After: 113785.580 (+0.00%)
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining area to be compensated by modifying density: 275.239 um^2
+[INFO GPL-0079] New target density: 0.6006884
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          113785.580 um^2 (+0.00%)
+[INFO GPL-0061] Total non-inflated area:    258666.476 um^2 (+0.11%)
+[INFO GPL-0062] Total inflated area:        258941.715 um^2 (+0.11%)
+[INFO GPL-0063] New Target Density:             0.6007
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      910 |   0.5668 |  4.429261e+05 |   -8.90% |  2.05e-09 |      
+      920 |   0.5485 |  4.464549e+05 |   +0.80% |  3.02e-09 |      
+      930 |   0.5064 |  4.496877e+05 |   +0.72% |  4.45e-09 |      
+      940 |   0.4619 |  4.574646e+05 |   +1.73% |  6.55e-09 |      
+      950 |   0.4207 |  4.683057e+05 |   +2.37% |  9.64e-09 |      
+      960 |   0.3777 |  4.751220e+05 |   +1.46% |  1.42e-08 |      
+      970 |   0.3397 |  4.820828e+05 |   +1.47% |  2.09e-08 |      
+      980 |   0.3016 |  4.872511e+05 |   +1.07% |  3.08e-08 |      
+[INFO GPL-0040] Routability iteration: 9
+[INFO GPL-0041] Total routing overflow: 1.9933
+[INFO GPL-0042] Number of overflowed tiles: 55 (0.58%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0410
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0158
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9852
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9293
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0284
+[INFO GPL-0049] Routing congestion (1.0284) higher than minimum (1.0234). Consecutive non-improvement count: 1.
+[INFO GPL-0051] Inflated area:                 463.085 um^2 (+0.32%)
+[INFO GPL-0052] Placement target density:       0.6007
+[INFO GPL-0076] Removing fillers, count: Before: 15037, After: 15037 (+0.00%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 113785.580, After: 113785.580 (+0.00%)
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining area to be compensated by modifying density: 463.085 um^2
+[INFO GPL-0079] New target density: 0.6017638
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          113785.580 um^2 (+0.00%)
+[INFO GPL-0061] Total non-inflated area:    259129.561 um^2 (+0.18%)
+[INFO GPL-0062] Total inflated area:        259592.646 um^2 (+0.18%)
+[INFO GPL-0063] New Target Density:             0.6018
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      990 |   0.5639 |  4.414528e+05 |   -9.40% |  2.22e-09 |      
+     1000 |   0.5396 |  4.501295e+05 |   +1.97% |  3.26e-09 |      
+     1010 |   0.4972 |  4.521011e+05 |   +0.44% |  4.80e-09 |      
+     1020 |   0.4529 |  4.602821e+05 |   +1.81% |  7.07e-09 |      
+     1030 |   0.4115 |  4.709730e+05 |   +2.32% |  1.04e-08 |      
+     1040 |   0.3708 |  4.776732e+05 |   +1.42% |  1.53e-08 |      
+     1050 |   0.3326 |  4.845290e+05 |   +1.44% |  2.26e-08 |      
+[INFO GPL-0040] Routability iteration: 10
+[INFO GPL-0041] Total routing overflow: 1.9447
+[INFO GPL-0042] Number of overflowed tiles: 57 (0.61%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0397
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0155
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9870
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9335
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0276
+[INFO GPL-0049] Routing congestion (1.0276) higher than minimum (1.0234). Consecutive non-improvement count: 2.
+[INFO GPL-0051] Inflated area:                 331.738 um^2 (+0.23%)
+[INFO GPL-0052] Placement target density:       0.6018
+[INFO GPL-0076] Removing fillers, count: Before: 15037, After: 15037 (+0.00%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 113785.580, After: 113785.580 (+0.00%)
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining area to be compensated by modifying density: 331.738 um^2
+[INFO GPL-0079] New target density: 0.6025342
+[INFO GPL-0058] White space area:           430616.746 um^2 (+0.00%)
+[INFO GPL-0059] Movable instances area:     258370.060 um^2 (+0.00%)
+[INFO GPL-0060] Total filler area:          113785.580 um^2 (+0.00%)
+[INFO GPL-0061] Total non-inflated area:    259461.299 um^2 (+0.13%)
+[INFO GPL-0062] Total inflated area:        259793.036 um^2 (+0.13%)
+[INFO GPL-0063] New Target Density:             0.6025
+[INFO GPL-0087] Routability end iteration: reverting from divergence.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+     1060 |   0.6325 |  3.951380e+05 |  -18.45% |  1.63e-09 |      
+     1070 |   0.5624 |  4.410492e+05 |  +11.62% |  2.39e-09 |      
+     1080 |   0.5308 |  4.509486e+05 |   +2.24% |  3.52e-09 |      
+     1090 |   0.4880 |  4.537901e+05 |   +0.63% |  5.19e-09 |      
+     1100 |   0.4447 |  4.629235e+05 |   +2.01% |  7.64e-09 |      
+     1110 |   0.4044 |  4.734152e+05 |   +2.27% |  1.12e-08 |      
+     1120 |   0.3640 |  4.794290e+05 |   +1.27% |  1.66e-08 |      
+     1130 |   0.3235 |  4.864510e+05 |   +1.46% |  2.44e-08 |      
+[INFO GPL-0040] Routability iteration: 11
+[INFO GPL-0041] Total routing overflow: 2.2690
+[INFO GPL-0042] Number of overflowed tiles: 58 (0.62%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.0458
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.0184
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.9865
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.9317
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.0321
+[INFO GPL-0049] Routing congestion (1.0321) higher than minimum (1.0234). Consecutive non-improvement count: 3.
+[INFO GPL-0051] Inflated area:                 363.117 um^2 (+0.25%)
+[INFO GPL-0052] Placement target density:       0.6025
+[INFO GPL-0076] Removing fillers, count: Before: 15037, After: 15037 (+0.00%)
+[INFO GPL-0077] Filler area (um^2)     : Before: 113785.580, After: 113785.580 (+0.00%)
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining area to be compensated by modifying density: 363.117 um^2
+[INFO GPL-0079] New target density: 0.6033774
+[INFO GPL-0054] No improvement in routing congestion for 3 consecutive iterations (limit is 3).
+[INFO GPL-0055] Reverting inflation values and target density from the iteration with minimum observed routing congestion.
+[INFO GPL-0056] Minimum observed routing congestion: 1.0234
+[INFO GPL-0057] Target density at minimum routing congestion: 0.6000
+[INFO GPL-0080] Restoring 0 previously removed fillers.
+[INFO GPL-0089] Routability finished. Reverting to minimal observed routing congestion, could not reach target.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+     1140 |   0.5952 |  4.214391e+05 |  -13.36% |  1.76e-09 |      
+     1150 |   0.5587 |  4.384196e+05 |   +4.03% |  2.59e-09 |      
+     1160 |   0.5201 |  4.471910e+05 |   +2.00% |  3.81e-09 |      
+     1170 |   0.4783 |  4.517364e+05 |   +1.02% |  5.61e-09 |      
+     1180 |   0.4357 |  4.624688e+05 |   +2.38% |  8.26e-09 |      
+     1190 |   0.3938 |  4.720727e+05 |   +2.08% |  1.22e-08 |      
+     1200 |   0.3543 |  4.786113e+05 |   +1.39% |  1.79e-08 |      
+     1210 |   0.3161 |  4.849200e+05 |   +1.32% |  2.63e-08 |      
+     1220 |   0.2824 |  4.888055e+05 |   +0.80% |  3.88e-08 |      
+     1230 |   0.2495 |  4.925556e+05 |   +0.77% |  5.71e-08 |      
+     1240 |   0.2211 |  4.952678e+05 |   +0.55% |  8.41e-08 |      
+     1250 |   0.1933 |  4.975172e+05 |   +0.45% |  1.24e-07 |      
+     1260 |   0.1680 |  4.995878e+05 |   +0.42% |  1.83e-07 |      
+     1270 |   0.1466 |  5.009223e+05 |   +0.27% |  2.69e-07 |      
+     1280 |   0.1274 |  5.021407e+05 |   +0.24% |  3.96e-07 |      
+     1290 |   0.1088 |  5.031648e+05 |   +0.20% |  5.83e-07 |      
+     1296 |   0.0984 |  5.037860e+05 |          |  7.65e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 1296
+[INFO GPL-1003] Routability mode iteration count: 914
+[INFO GPL-1005] Routability final weighted congestion: 0.9678
+[INFO GPL-1002] Placed Cell Area            145675.7181
+[INFO GPL-1003] Available Free Area         430616.7456
+[INFO GPL-1004] Minimum Feasible Density        0.3100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.3759
+[INFO GPL-1008]     - For 80% usage of free space: 0.4229
+[INFO GPL-1009]     - For 50% usage of free space: 0.6766
+[INFO GPL-1011] Original area (um^2): 131831.44
+[INFO GPL-1012] Total routability artificial inflation: 13844.28 (+10.50%)
+[INFO GPL-1013] Total timing-driven delta area: 0.00 (+0.00%)
+[INFO GPL-1014] Final placement area: 145675.72 (+10.50%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     16164
+    final |     +0.5% |      47 |      29 |            54 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 54 slew violations.
+[INFO RSZ-0036] Found 7 capacitance violations.
+[INFO RSZ-0039] Resized 47 instances.
+[INFO RSZ-0038] Inserted 29 buffers in 54 nets.
+E42_STEP detailed placement
+E42_STEP clock tree synthesis
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 1747 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 2 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1747.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 10 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 266.
+[INFO CTS-0024]  Normalized sink region: [(9.48524, 2.84349), (48.3477, 47.8522)].
+[INFO CTS-0025]     Width:  38.8624.
+[INFO CTS-0026]     Height: 45.0087.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 133
+    Sub-region size: 38.8624 X 22.5044
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 67
+    Sub-region size: 19.4312 X 22.5044
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 34
+    Sub-region size: 19.4312 X 11.2522
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 17
+    Sub-region size: 9.7156 X 11.2522
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 9
+    Sub-region size: 9.7156 X 5.6261
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 266.
+[INFO CTS-0018]     Created 301 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 301 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:2, 3:3, 4:10, 5:20, 6:70, 7:128, 8:45, 9:9, 10:4, 12:4, 13:1..
+[INFO CTS-0017]     Max level of the clock tree: 5.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1958
+[INFO CTS-0100]  Leaf buffers 264
+[INFO CTS-0101]  Average sink wire length 982.80 um
+[INFO CTS-0102]  Path depth 3 - 4
+[INFO CTS-0207]  Leaf load cells 211
+[INFO RSZ-0058] Using max wire length 1912um.
+E42_STEP detailed placement after clock tree
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 184 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 184 out of 184 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   TNS      |  Viol  | Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpt
+--------------------------------------------------------------------------------------------------------------
+        0 |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -4.280 |     -412.8 |    184 | _29383_/D
+    final |      17 |     687 |       37 |      0 |    26 |    +1.4% |   -0.006 |       -0.0 |      1 | _27749_/D
+--------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 17 buffers.
+[INFO RSZ-0040] Inserted 37 buffers.
+[INFO RSZ-0051] Resized 687 instances: 687 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 26 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0046] Found 1575 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -1.311 | -820.782 | _28562_/RESET_B
+    final |       2 |     124 |            0 |    +0.9% |   0.021 |   0.000 | _27685_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 124 hold buffers.
+E42_STEP detailed placement after repair
+E42_STEP global routing
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 50%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 27412
+[INFO GRT-0019] Found 302 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 149
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal     189150         68016          64.04%
+met2       Vertical       141814         65568          53.76%
+met3       Horizontal      94575         46752          50.57%
+met4       Vertical        56939         28128          50.60%
+met5       Horizontal      18915          9312          50.77%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0103] Extra Run for hard benchmark.
+[WARNING GRT-0273] Disabled NDR for the clknet_0_clk net.
+[INFO GRT-0103] Extra Run for hard benchmark.
+[WARNING GRT-0273] Disabled NDR for the clk net.
+[INFO GRT-0103] Extra Run for hard benchmark.
+[INFO GRT-0197] Via related to pin nodes: 114261
+[INFO GRT-0198] Via related Steiner nodes: 3959
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 171299
+[INFO GRT-0112] Final usage 3D: 656007
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1             68016         42345           62.26%             4 /  2 / 751
+met2             65568         50674           77.28%             1 /  4 / 1262
+met3             46752         29231           62.52%             4 /  1 / 755
+met4             28128         15127           53.78%             1 /  3 / 742
+met5              9312          4733           50.83%             2 /  1 / 173
+---------------------------------------------------------------------------------------
+Total           217776        142110           65.26%            12 / 11 / 3683
+
+[INFO GRT-0018] Total wirelength: 1424346 um
+[INFO GRT-0014] Routed nets: 16638
+[WARNING GRT-0704] Try reduce the layer adjustment from 50% to 20%
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+E42_API_ERROR in [global routing]: GRT-0116

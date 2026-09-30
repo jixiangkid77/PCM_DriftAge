@@ -1,0 +1,32 @@
+{
+  "route": "kaggle",
+  "dataset": "titericz/imagenet1k-val",
+  "kaggle_cli": "Kaggle CLI 2.0.2",
+  "key_file": "MyDrive/PCM_Research7/kaggle.json",
+  "archive": "imagenet1k-val.zip",
+  "bytes": 6671276585,
+  "md5": "dc2554263aa9fafe735a4d06b2ece298",
+  "kaggle_metadata": {
+    "info": {
+      "datasetId": 3655658,
+      "datasetSlug": "imagenet1k-val",
+      "ownerUser": "titericz",
+      "usabilityRating": 0.4375,
+      "totalViews": 11568,
+      "totalVotes": 22,
+      "totalDownloads": 5721,
+      "title": "Imagenet-1k Validation set",
+      "subtitle": "",
+      "description": "",
+      "keywords": [
+        "computer science"
+      ],
+      "licenses": [
+        {
+          "name": "CC0-1.0"
+        }
+      ],
+      "expectedUpdateFrequency": "not specified"
+    }
+  }
+}

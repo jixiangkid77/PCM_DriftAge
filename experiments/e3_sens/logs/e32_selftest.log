@@ -1,0 +1,114 @@
+# started: 2026-09-28 12:49:56 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e32_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+1. engine: identity with the E3 and E2 engines (synthetic task, 2 seeds)
+  PASS  PCMLikeNoiseModel: simulate_last32 = e3_sim.simulate_last for the E3 policies (every array)
+  PASS  PCMLikeNoiseModel: no WA factor recorded when WAd/HWAd are not requested
+  PASS  PCMLikeNoiseModel: with all 15 policies the E3 policies are unchanged
+  PASS  PCMLikeNoiseModel: reversed policy order gives the same numbers
+  PASS  PCMLikeNoiseModel: a subset (WAd, S1, CNd) gives the same numbers
+  PASS  PCMLikeNoiseModel: the 11 policies E2 simulated (incl. S2n, H2n) = e2_sim.simulate at session 8
+  PASS  PCMLikeNoiseModel: S0/S1 prediction mismatches 0
+  PASS  HermesNoiseModel: simulate_last32 = e3_sim.simulate_last for the E3 policies (every array)
+  PASS  HermesNoiseModel: no WA factor recorded when WAd/HWAd are not requested
+  PASS  HermesNoiseModel: with all 15 policies the E3 policies are unchanged
+  PASS  HermesNoiseModel: reversed policy order gives the same numbers
+  PASS  HermesNoiseModel: a subset (WAd, S1, CNd) gives the same numbers
+  PASS  HermesNoiseModel: the 11 policies E2 simulated (incl. S2n, H2n) = e2_sim.simulate at session 8
+  PASS  HermesNoiseModel: S0/S1 prediction mismatches 0
+  PASS  non-negative (L2-like) task: E3 policies identical to e3_sim.simulate_last
+  PASS  64-d task: E3 policies identical to e3_sim.simulate_last
+  PASS  quick_checks (run before every real run) all pass
+2. new policies: independent recomputation and idealized identities
+  PASS  PCMLikeNoiseModel: WAd, HWAd, CNd, HCNd recomputed from explicit reads (both read models, 3 offsets) give the same accuracy
+  PASS  PCMLikeNoiseModel: recorded dynamic WA factors equal the recomputed ones
+  PASS  HermesNoiseModel: WAd, HWAd, CNd, HCNd recomputed from explicit reads (both read models, 3 offsets) give the same accuracy
+  PASS  HermesNoiseModel: recorded dynamic WA factors equal the recomputed ones
+  PASS  PCMLike idealized (one exponent, no noise, equal L1 norms): CNd = S2c in every metric, both read models
+  PASS  PCMLike idealized (one exponent, no noise, equal L1 norms): HCNd = Hc in every metric, both read models
+  PASS  PCMLike idealized (one exponent, no noise, equal L1 norms): WAd = S2n in every metric, both read models
+  PASS  PCMLike idealized (one exponent, no noise, equal L1 norms): HWAd = H2n in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, equal L1 norms): CNd = S2c in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, equal L1 norms): HCNd = Hc in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, equal L1 norms): WAd = S2n in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, equal L1 norms): HWAd = H2n in every metric, both read models
+  PASS  idealized, unequal L1 norms (no clipping): CNd = S2c still (per column); WAd and S2n may differ (unweighted vs L1-weighted mean)  (clipped 0; WAd = S2n here: False)
+  PASS  idealized (no clipping): dynamic WA factor = mean drift factor of the older columns / drift factor of the newest  (max rel. dev 2.2e-16)
+3. TEEN transcription
+  PASS  base rows returned bit-identical
+  PASS  calibrated rows have unit norm (1e-12) and softmax rows sum to 1 (1e-12)
+  PASS  code weight 0 and paper alpha 1 leave the vectors unchanged (1e-15)
+  PASS  code weight 1 = normalized softmax-weighted mean of the base vectors (independent loop, 1e-13)
+  PASS  very large temperature: code weight 1 gives the most similar base vector (novel classes with a clear nearest base class)  (33 of 40 classes with a gap >= 0.01)
+  PASS  hand-computed 2-D example (code and paper formula, weight 0.1 and 0.5)
+  PASS  sessions are calibrated independently (changing session 2 leaves session 1 bit-identical)
+  PASS  code and paper formula differ at an equal mix (the paper does not normalize the base mixture)  (max difference 0.093)
+  PASS  float32 (as the official code) and float64 agree within 1e-6  (max difference 7.3e-08)
+  PASS  make_variant and teen_checks: plain returns the task; TEEN variant passes the validity checks
+  PASS  teen_checks fails when a base row changes
+  PASS  clip_loss: base maximum 0.707; novel (0.8, 0.6) -> 1 weight beyond, clipped to (0.707, 0.6), relative norm loss 1 - 0.9274  ({'n_weights_beyond_base_max': 40, 'max_rel_norm_loss': 0.07263815045042954, 'mean_rel_norm_loss': 0.07263815045042954})
+  PASS  clip_loss of the synthetic plain task: no weight beyond the base maximum, zero loss
+  PASS  W0: static WA factor of every write = 1 and every norm = 1 (1e-12) on TEEN vectors
+  PASS  W0 detects a non-unit norm
+4. decision logic on constructed arrays
+  PASS  T1 PERSISTS (+5 pp), T2 HOLDS (removal 97.5 %), T3 REVERSES (-2 pp); T4 acc_all NO CLEAR CHANGE, HM LOWERS (H base +5 pp)  (PERSISTS, HOLDS, REVERSES, NO CLEAR CHANGE, LOWERS)
+  PASS  T1 REDUCED BELOW THE THRESHOLD at +1.5 pp; change against plain -3.5 pp; T2 then NOT EVALUATED (removal still reported)
+  PASS  T2 DOES NOT HOLD at removal 85 %
+  PASS  T3 DOES NOT REVERSE at -0.8 pp
+  PASS  T3 DOES NOT REVERSE when the 95 % CI includes 0 (mean -2 pp, large seed spread)
+  PASS  T4: acc_all LOWERS (-3 pp), HM RAISES (novel +10 pp)  (LOWERS, RAISES)
+  PASS  T4: HM NO CLEAR CHANGE when S1 and H have the same base and novel accuracy
+  PASS  T0 TEEN RAISES HM (novel +4 pp, base -1 pp)
+  PASS  T0 NO MEANINGFUL HM CHANGE (base -8 pp: HM -0.64 pp, inside +-1 pp)
+  PASS  T0 TEEN LOWERS HM (novel -5 pp)
+  PASS  T0 NO MEANINGFUL HM CHANGE for a small rise (novel +0.5 pp: HM +0.66 pp < 1 pp)
+  PASS  software accuracies must not depend on the seed (assertion)
+  PASS  read models: T1 from SAME, T2/T3/T4/newest session/W1/C1 from IND (IND and SAME arrays differ)  (PERSISTS, HOLDS, REVERSES, LOWERS, newest -2.00, RESIDUAL RECENCY, AGE EFFECT REMOVED)
+  PASS  T4 uses the 95 % CI: mean +2 pp, SE 1 pp -> 90 % CI above 0 but 95 % CI includes 0 -> NO CLEAR CHANGE  (NO CLEAR CHANGE)
+  PASS  T1 needs > 2 SE as well: +2.5 pp with SE 1.5 pp -> REDUCED BELOW THE THRESHOLD
+  PASS  HM formula: base 60 %, novel 20 % -> 30 %
+  PASS  W1 AGE EFFECT REMOVED and C1 AGE EFFECT REMOVED without differences
+  PASS  W1 RESIDUAL RECENCY (to_younger +3 pp; removal 85 %); C1 OTHER RESIDUAL (OVER-CORRECTION)  (RESIDUAL RECENCY, OTHER RESIDUAL (OVER-CORRECTION))
+  PASS  W1 OTHER RESIDUAL (YOUTH BENEFIT)
+  PASS  W1 with recency and over-correction directions: RESIDUAL RECENCY, flagged mixed, both directions listed  ({'failing': ['acc_novel -', 'to_younger +'], 'mixed': True})
+  PASS  claims T: all 16 evaluations pass -> TEEN-calibrated (CL2N and L2), CL2N, L2 and all settings YES for T1-T3
+  PASS  claims T: a failure in TEEN's own geometry (native, teen_code, one dataset) removes the unqualified sentence; only the CL2N-qualified one remains and the native outcome is listed
+  PASS  claims T: a failure in one primary setting leaves only the L2-qualified sentence of that rule; other rules unaffected
+  PASS  claims T: an exception in a secondary setting / TEEN variant keeps the main sentences, removes "all settings" and is named
+  PASS  claims T: with one dataset the statements for both benchmarks are pending (None)
+  PASS  claims W: all RESIDUAL RECENCY -> YES; one non-primary exception -> primary YES, all settings NO
+  PASS  claims O: both benchmarks = intersection (0.5, 1.25, 2); O1 needs both; O3 everywhere on both
+  PASS  claims O: without the E3 decision file only miniImageNet statements
+  PASS  an invalid run prints no rule outcome, failing direction or failing count; a valid run prints them and the claims  (leaked: [])
+  PASS  summary rows map every rule to its own field (T0-T4; W1 with its mixed flag; C1)  ({'dataset': 'cifar100', 'representation': 'CL2N', 'device_model': 'PCMLike', 'role': 'primary', 'variant': 'teen_code', 'T0': 'TEEN RAISES HM', 'T1': 'PERSISTS', 'T2': 'HOLDS', 'T3': 'REVERSES', 'T4_acc_all': 'LOWERS', 'T4_HM': 'RAISES'})
+5. E2 regression check
+  PASS  E2 regression: EXACT with 11 policies incl. S2n/H2n; FAILED after a 1 pp change of H2n and after per-seed changes of S2n that cancel  (EXACT 11, FAILED, FAILED)
+  PASS  E2 regression: FAILED when a policy is missing in the E2 file; EXACT from the csv; SKIPPED without files  (FAILED, EXACT, SKIPPED)
+6. configuration
+  PASS  e1/e2/e3_config.json are the frozen pre-registrations named in e32_config.json
+  PASS  keys that must equal E2 and E3 are equal (common settings, rules, removal threshold, part O grid, rules and statements)  ([])
+  PASS  TEEN hyperparameters of the official scripts: CIFAR-100 shift_weight 0.1, miniImageNet 0.5, softmax_t 16; paper alpha 0.1 / 0.5
+  PASS  part T: 4 settings per dataset with roles primary / native / secondary / secondary; variants; 15 policies
+  PASS  part O: E3 grid, drift scales, 12 policies of E3 part S, rules copied verbatim
+  PASS  datasets: CIFAR-100 parts T, W; miniImageNet parts T, W, O
+  PASS  code pin: every code file used matches the LF-normalized SHA-256 in e32_config.json; a changed hash is detected  (12 files; mismatches [])
+  PASS  CRLF and LF files have the same pinned hash; the other dataset is combined only with the same config and code; the E3 CIFAR-100 decision file only if it is valid and belongs to the frozen e3_config.json
+  PASS  TEEN hyperparameters parsed from the official repository (TEEN_REPO): CIFAR-100 script and miniImageNet train.py defaults = teen_code; the code formula is (1 - shift_weight) cur + shift_weight delta  (CIFAR 0.1/16.0, defaults 0.5/16.0)
+  e32_config.json SHA-256 (canonical): 8e5e7c9237dee797a73d0945da40da1db84fb4dc1489c41b1d1c18522a45f580
+7. end to end on synthetic features (both dataset formats)
+  PASS  CIFAR-100 format (64-d): valid run, 8 TEEN evaluations, 4 plain W rows, files written, E2 regression EXACT in 4 settings  (valid: input checks passed; problems: none)
+  PASS  CIFAR-100 format: statements for both benchmarks pending (miniImageNet not yet run)
+  PASS  CIFAR-100 format: npz holds per-variant arrays, calibrated class vectors and softmax weights
+  PASS  a subset of parts is a code test (no rule outcome) written to *_subset files; the full decision file is kept
+  PASS  miniImageNet format (512-d): valid run with part O; statements for both benchmarks computed from the CIFAR-100 file (16 evaluations)  (valid: input checks passed; problems: none)
+  PASS  miniImageNet format: decision text lists CLAIM T1-T3, W1 and O for both benchmarks
+  PASS  main() stops when a code file differs from the version pinned in e32_config.json
+  PASS  missing E2 file -> INVALID, every rule outcome withheld in the text and anywhere in the json  (leaked: [] / json: [])
+  PASS  missing E1.1 manifest -> INVALID-INPUT, outcomes withheld
+
+self-test: 96 of 96 checks passed -> OK
+
+# finished: 2026-09-28 12:53:39 JST
+# exit status: 0 | wall time: 223 s

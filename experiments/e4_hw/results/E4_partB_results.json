@@ -1,0 +1,341 @@
+{
+ "config_sha256": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+ "pdk_files": {
+  "sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "sky130_fd_sc_hd.tlef": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+  "sky130_fd_sc_hd_merged.lef": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+  "sky130_fd_sc_hd__ss_100C_1v60.lib": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361"
+ },
+ "pdk_as_frozen": true,
+ "yosys": "Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+ "F_star": 8,
+ "qualifiers": "sky130_fd_sc_hd; netlist mapped with the tt library; timing at the tt corner (25 C, 1.80 V; the timing statement) and the ss corner (100 C, 1.60 V; report only); pre-layout (no placement, routing or clock tree); ideal clock; no wire parasitics; area = sum of standard-cell areas (lower bound)",
+ "runs": [
+  {
+   "id": "B1",
+   "ok": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "area_um2_yosys": 80355.8176,
+   "area_um2_cells": 80355.81760000001,
+   "seq_area_um2": 41811.350399999996,
+   "comb_area_um2": 38544.467200000014,
+   "n_flipflops": 1670,
+   "n_latches": 0,
+   "n_cells": 7806,
+   "period_ns": 10.0,
+   "worst_slack_ns": -9.611236251316768,
+   "tns_ns": -519.9055976845557,
+   "timing_met": false,
+   "critical_path_ns": 19.611236251316768,
+   "f_max_mhz": 50.99117603730139,
+   "drv_violations": {
+    "max_slew": 3984,
+    "max_capacitance": 52,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "openroad_area_um2": 80356.0,
+   "ss": {
+    "worst_slack_ns": -24.567064826896967,
+    "tns_ns": -4783.997610502411,
+    "timing_met": false,
+    "critical_path_ns": 34.56706482689697,
+    "f_max_mhz": 28.929271403509226,
+    "drv_violations": {
+     "max_slew": 5236,
+     "max_capacitance": 82,
+     "max_fanout": 0
+    }
+   },
+   "role": "primary: 16 groups, 1024 columns, 1 lane, 8-bit column outputs"
+  },
+  {
+   "id": "B2",
+   "ok": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 8,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "area_um2_yosys": 125653.0112,
+   "area_um2_cells": 125653.01119999998,
+   "seq_area_um2": 43738.1984,
+   "comb_area_um2": 81914.81279999999,
+   "n_flipflops": 1747,
+   "n_latches": 0,
+   "n_cells": 14353,
+   "period_ns": 10.0,
+   "worst_slack_ns": -8.416735752803106,
+   "tns_ns": -620.4878673088388,
+   "timing_met": false,
+   "critical_path_ns": 18.416735752803106,
+   "f_max_mhz": 54.29843884510292,
+   "drv_violations": {
+    "max_slew": 6500,
+    "max_capacitance": 103,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "openroad_area_um2": 125653.0,
+   "ss": {
+    "worst_slack_ns": -21.832143204392196,
+    "tns_ns": -6545.536962221377,
+    "timing_met": false,
+    "critical_path_ns": 31.832143204392196,
+    "f_max_mhz": 31.414787046510273,
+    "drv_violations": {
+     "max_slew": 8769,
+     "max_capacitance": 160,
+     "max_fanout": 0
+    }
+   },
+   "role": "8 lanes (cost per lane)"
+  },
+  {
+   "id": "B3",
+   "ok": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 6,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "area_um2_yosys": 79924.1536,
+   "area_um2_cells": 79924.15359999999,
+   "seq_area_um2": 41761.3024,
+   "comb_area_um2": 38162.85119999999,
+   "n_flipflops": 1668,
+   "n_latches": 0,
+   "n_cells": 7768,
+   "period_ns": 10.0,
+   "worst_slack_ns": -9.034167192112363,
+   "tns_ns": -478.97202648528037,
+   "timing_met": false,
+   "critical_path_ns": 19.034167192112363,
+   "f_max_mhz": 52.537102879625515,
+   "drv_violations": {
+    "max_slew": 4431,
+    "max_capacitance": 54,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "openroad_area_um2": 79924.0,
+   "ss": {
+    "worst_slack_ns": -23.221952361041076,
+    "tns_ns": -6400.590336852474,
+    "timing_met": false,
+    "critical_path_ns": 33.221952361041076,
+    "f_max_mhz": 30.10057895250871,
+    "drv_violations": {
+     "max_slew": 5622,
+     "max_capacitance": 83,
+     "max_fanout": 0
+    }
+   },
+   "role": "6-bit column outputs"
+  },
+  {
+   "id": "B4",
+   "ok": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 10,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "area_um2_yosys": 82156.2944,
+   "area_um2_cells": 82156.2944,
+   "seq_area_um2": 41861.3984,
+   "comb_area_um2": 40294.896,
+   "n_flipflops": 1672,
+   "n_latches": 0,
+   "n_cells": 8298,
+   "period_ns": 10.0,
+   "worst_slack_ns": -8.7381142321874,
+   "tns_ns": -496.7084237250674,
+   "timing_met": false,
+   "critical_path_ns": 18.7381142321874,
+   "f_max_mhz": 53.367163184556205,
+   "drv_violations": {
+    "max_slew": 3643,
+    "max_capacitance": 48,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "openroad_area_um2": 82156.0,
+   "ss": {
+    "worst_slack_ns": -22.309002645215514,
+    "tns_ns": -5238.489393377677,
+    "timing_met": false,
+    "critical_path_ns": 32.309002645215514,
+    "f_max_mhz": 30.95112563457867,
+    "drv_violations": {
+     "max_slew": 5239,
+     "max_capacitance": 85,
+     "max_fanout": 0
+    }
+   },
+   "role": "10-bit column outputs"
+  },
+  {
+   "id": "B5",
+   "ok": true,
+   "problems": [],
+   "params": {
+    "N_G": 8,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "area_um2_yosys": 48121.152,
+   "area_um2_cells": 48121.15200000001,
+   "seq_area_um2": 23708.988800000003,
+   "comb_area_um2": 24412.163200000006,
+   "n_flipflops": 947,
+   "n_latches": 0,
+   "n_cells": 5199,
+   "period_ns": 10.0,
+   "worst_slack_ns": -2.319093361791147,
+   "tns_ns": -97.80109166968032,
+   "timing_met": false,
+   "critical_path_ns": 12.319093361791147,
+   "f_max_mhz": 81.1748048847163,
+   "drv_violations": {
+    "max_slew": 1704,
+    "max_capacitance": 24,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "openroad_area_um2": 48121.0,
+   "ss": {
+    "worst_slack_ns": -13.504996232427402,
+    "tns_ns": -1144.882162407157,
+    "timing_met": false,
+    "critical_path_ns": 23.504996232427402,
+    "f_max_mhz": 42.544146364099554,
+    "drv_violations": {
+     "max_slew": 2422,
+     "max_capacitance": 42,
+     "max_fanout": 0
+    }
+   },
+   "role": "8 groups (sessions)"
+  },
+  {
+   "id": "B6",
+   "ok": true,
+   "problems": [],
+   "params": {
+    "N_G": 32,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "F_G": 8
+   },
+   "area_um2_yosys": 145249.3056,
+   "area_um2_cells": 145249.3056,
+   "seq_area_um2": 77941.0016,
+   "comb_area_um2": 67308.30399999999,
+   "n_flipflops": 3113,
+   "n_latches": 0,
+   "n_cells": 13601,
+   "period_ns": 10.0,
+   "worst_slack_ns": -30.929463434858917,
+   "tns_ns": -13988.566024636384,
+   "timing_met": false,
+   "critical_path_ns": 40.92946343485892,
+   "f_max_mhz": 24.432277290699034,
+   "drv_violations": {
+    "max_slew": 9182,
+    "max_capacitance": 77,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "openroad_area_um2": 145249.0,
+   "ss": {
+    "worst_slack_ns": -46.905732631330466,
+    "tns_ns": -42781.06280253269,
+    "timing_met": false,
+    "critical_path_ns": 56.905732631330466,
+    "f_max_mhz": 17.572921984479155,
+    "drv_violations": {
+     "max_slew": 13947,
+     "max_capacitance": 153,
+     "max_fanout": 0
+    }
+   },
+   "role": "32 groups (sessions)"
+  }
+ ],
+ "valid": true,
+ "problems": []
+}

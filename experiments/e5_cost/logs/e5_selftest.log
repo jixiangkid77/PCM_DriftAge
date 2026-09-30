@@ -1,0 +1,116 @@
+E5 selftest | 2026-09-30 05:13:57 | python 3.11.15 | numpy 2.4.4
+1. fake project (fake data) built; pins computed for the fake files
+  [PASS] pins match on the untouched fake project
+  [PASS] all validity checks pass on consistent fake inputs
+2. parts W, D, R, E, L, T against an independent recomputation
+  [PASS] charge and pulse time of one weight programming (pulse by pulse)
+  [PASS] cifar100: F and incremental weight programmings
+  [PASS] cifar100: largest programmings per device
+  [PASS] cifar100: refresh ratios
+  [PASS] cifar100: unit cycles (row by row)
+  [PASS] cifar100: core row reads (cores from column indices)
+  [PASS] cifar100: calibration energy
+  [PASS] cifar100: flip-flop copy area and leakage
+  [PASS] cifar100: SRAM area (smallest total over the macros)
+  [PASS] cifar100: per-query energy
+  [PASS] cifar100: break-even M1 S_on
+  [PASS] cifar100: break-even M1 S_nv
+  [PASS] cifar100: break-even M2 S_on
+  [PASS] cifar100: break-even M2 S_nv
+  [PASS] cifar100: break-even M3 S_on
+  [PASS] cifar100: break-even M3 S_nv
+  [PASS] cifar100: endurance interval and years
+  [PASS] cifar100: pulse time of F at the last session
+  [PASS] mini_imagenet: F and incremental weight programmings
+  [PASS] mini_imagenet: largest programmings per device
+  [PASS] mini_imagenet: refresh ratios
+  [PASS] mini_imagenet: unit cycles (row by row)
+  [PASS] mini_imagenet: core row reads (cores from column indices)
+  [PASS] mini_imagenet: calibration energy
+  [PASS] mini_imagenet: flip-flop copy area and leakage
+  [PASS] mini_imagenet: SRAM area (smallest total over the macros)
+  [PASS] mini_imagenet: per-query energy
+  [PASS] mini_imagenet: break-even M1 S_on
+  [PASS] mini_imagenet: break-even M1 S_nv
+  [PASS] mini_imagenet: break-even M2 S_on
+  [PASS] mini_imagenet: break-even M2 S_nv
+  [PASS] mini_imagenet: break-even M3 S_on
+  [PASS] mini_imagenet: break-even M3 S_nv
+  [PASS] mini_imagenet: endurance interval and years
+  [PASS] mini_imagenet: pulse time of F at the last session
+  [PASS] cub200: F and incremental weight programmings
+  [PASS] cub200: largest programmings per device
+  [PASS] cub200: refresh ratios
+  [PASS] cub200: unit cycles (row by row)
+  [PASS] cub200: core row reads (cores from column indices)
+  [PASS] cub200: calibration energy
+  [PASS] cub200: flip-flop copy area and leakage
+  [PASS] cub200: SRAM area (smallest total over the macros)
+  [PASS] cub200: per-query energy
+  [PASS] cub200: break-even M1 S_on
+  [PASS] cub200: break-even M1 S_nv
+  [PASS] cub200: break-even M2 S_on
+  [PASS] cub200: break-even M2 S_nv
+  [PASS] cub200: break-even M3 S_on
+  [PASS] cub200: break-even M3 S_nv
+  [PASS] cub200: endurance interval and years
+  [PASS] cub200: pulse time of F at the last session
+  [PASS] imagenet: F and incremental weight programmings
+  [PASS] imagenet: largest programmings per device
+  [PASS] imagenet: refresh ratios
+  [PASS] imagenet: unit cycles (row by row)
+  [PASS] imagenet: core row reads (cores from column indices)
+  [PASS] imagenet: calibration energy
+  [PASS] imagenet: flip-flop copy area and leakage
+  [PASS] imagenet: SRAM area (smallest total over the macros)
+  [PASS] imagenet: per-query energy
+  [PASS] imagenet: break-even M1 S_on
+  [PASS] imagenet: break-even M1 S_nv
+  [PASS] imagenet: break-even M2 S_on
+  [PASS] imagenet: break-even M2 S_nv
+  [PASS] imagenet: break-even M3 S_on
+  [PASS] imagenet: break-even M3 S_nv
+  [PASS] imagenet: endurance interval and years
+  [PASS] imagenet: pulse time of F at the last session
+  [PASS] both signs of the break-even occur in the fake case (both sentence branches tested)
+  [PASS] fake ImageNet session straddles a core boundary (cores from the layout)
+3. sentences, quantization, part A, growth
+  [PASS] every energy sentence names the dataset, the horizon, the mode, the storage, the qualifiers and the reads
+  [PASS] E* > 0 sentences: "if and only if", the rise per µW and per query, the 90 nm and the 14 nm supply statements
+  [PASS] E* <= 0 sentences: one shared margin for the omitted power and the queries (margin = headroom x T = queries x e_q)
+  [PASS] supply thresholds above the cap are not printed as voltages; below the cap they are (both occur in the fake case)
+  [PASS] quantization (PCMLike): analytic pair sigma at target 0 equals Monte Carlo with the clip (1 %)
+  [PASS] quantization (PCMLike): minimum over targets is not above the value at 0
+  [PASS] quantization (Hermes2): analytic pair sigma at target 0 equals Monte Carlo with the clip (1 %)
+  [PASS] quantization (Hermes2): minimum over targets is not above the value at 0
+  [PASS] growth of the ratio: K = 1 gives 1, and it increases
+  [PASS] cifar100: F - S2r1.2_p0 all-class mean and SE
+  [PASS] cifar100: largest mean difference over offsets
+  [PASS] mini_imagenet: F - S2r1.2_p0 all-class mean and SE
+  [PASS] mini_imagenet: largest mean difference over offsets
+4. [B] rule
+  [PASS] [B] with equal ratios
+  [PASS] [B] with different ratios names both datasets
+  [PASS] ratio formatting
+5. guards: the run refuses, or computes nothing when a check fails
+  [PASS] a changed pinned input is detected (E4_partC_cost.json)
+  [PASS] a changed pinned input is detected (e2_cifar100_CL2N_PCMLike.npz)
+  [PASS] a changed SRAM file is detected
+  [PASS] restored inputs match again
+  [PASS] run without --kid_confirmed is refused
+  [PASS] run with a malformed confirmation is refused
+  [PASS] run with a wrong --config_sha is refused
+  [PASS] an edited plan is refused (its SHA differs from the confirmed one)
+  [PASS] run without --pdk is refused
+  [PASS] a running e5_cost.py that is not the pinned one is refused
+  [PASS] inconsistent split -> invalid, and no number computed
+  [PASS] E4.1 power not valid -> invalid, and no number computed
+  [PASS] Part C from another E4 configuration -> invalid, and no number computed
+  [PASS] LEF and liberty areas disagree -> invalid, and no number computed
+  [PASS] [A] not from E4.1 -> invalid, and no number computed
+  [PASS] E2 file from another configuration -> invalid, and no number computed
+  [PASS] E2 clock counts differ from Part C -> invalid, and no number computed
+  [PASS] another flip-flop liberty -> invalid, and no number computed
+  [PASS] one session only -> invalid, and no number computed
+  [PASS] run on the fake project writes E5_results.json and .txt
+SELF-TEST PASSED: 0 failure(s)

@@ -1,0 +1,135 @@
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+STA_JSON {"worst_slack_ns": -9.867505035288104, "tns_ns": -2141.833419955219, "drv_violations": {"max_slew": 21, "max_capacitance": 2, "max_fanout": 0}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}}
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _27751_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ input external delay
+   0.000    0.000 ^ rst_n (in)
+   0.000    0.000 ^ _27751_/SET_B (sky130_fd_sc_hd__dfstp_1)
+            0.000   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _27751_/CLK (sky130_fd_sc_hd__dfstp_1)
+   0.256   10.256   library recovery time
+           10.256   data required time
+-----------------------------------------------------------
+           10.256   data required time
+           -0.000   data arrival time
+-----------------------------------------------------------
+           10.256   slack (MET)
+
+
+Startpoint: inf_col0[1] (input port clocked by clk)
+Endpoint: _27683_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 v input external delay
+   0.000    0.000 v inf_col0[1] (in)
+   0.284    0.284 v _17522_/X (sky130_fd_sc_hd__buf_2)
+   0.340    0.623 v _17523_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.362    0.985 v _17584_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.329    1.314 ^ _19688_/Y (sky130_fd_sc_hd__nand2_1)
+   0.513    1.827 ^ _19689_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.288    2.115 v _23472_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.162    2.277 ^ _23474_/Y (sky130_fd_sc_hd__nand2_1)
+   0.462    2.740 ^ _23475_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.563    3.303 ^ _23476_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.567    3.870 ^ _23504_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.260    4.129 v _23529_/Y (sky130_fd_sc_hd__o22ai_1)
+   0.265    4.394 ^ _23531_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.273    4.667 v _23532_/Y (sky130_fd_sc_hd__o221ai_1)
+   0.197    4.864 ^ _23535_/Y (sky130_fd_sc_hd__nand3_1)
+   0.124    4.988 v _23548_/Y (sky130_fd_sc_hd__nand2_1)
+   0.700    5.688 v _23549_/X (sky130_fd_sc_hd__or3_1)
+   0.299    5.986 v _23550_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.388    6.375 ^ _23660_/Y (sky130_fd_sc_hd__nor2_1)
+   0.687    7.062 ^ _23661_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.729    7.791 ^ _23662_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.729    8.520 ^ _23800_/X (sky130_fd_sc_hd__buf_1)
+   0.791    9.311 ^ _23801_/X (sky130_fd_sc_hd__buf_1)
+   0.356    9.667 v _23848_/Y (sky130_fd_sc_hd__o22ai_1)
+   1.034   10.701 v _23852_/X (sky130_fd_sc_hd__mux4_2)
+   0.741   11.442 ^ _23853_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.470   11.912 v _24022_/Y (sky130_fd_sc_hd__nand2_1)
+   0.407   12.319 v _24178_/X (sky130_fd_sc_hd__xor2_1)
+   0.352   12.671 ^ _24179_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.558   13.229 ^ _24180_/X (sky130_fd_sc_hd__xor2_1)
+   0.883   14.112 v _24182_/X (sky130_fd_sc_hd__xor3_1)
+   0.758   14.870 v _24185_/X (sky130_fd_sc_hd__xnor3_1)
+   0.627   15.498 v _24187_/X (sky130_fd_sc_hd__or2_2)
+   0.215   15.712 ^ _24188_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.326   16.039 v _24212_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.358   16.396 ^ _24227_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.228   16.624 v _24236_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.508   17.132 ^ _24241_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.523   17.655 ^ _24242_/X (sky130_fd_sc_hd__maj3_1)
+   0.183   17.838 v _24248_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.779   18.617 v _24249_/X (sky130_fd_sc_hd__maj3_1)
+   0.373   18.989 v _24262_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.155   19.144 ^ _24271_/Y (sky130_fd_sc_hd__nand2_1)
+   0.247   19.392 ^ _24272_/X (sky130_fd_sc_hd__xor2_1)
+   0.157   19.549 v _24274_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.000   19.549 v _27683_/D (sky130_fd_sc_hd__dfrtp_1)
+           19.549   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _27683_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.318    9.682   library setup time
+            9.682   data required time
+-----------------------------------------------------------
+            9.682   data required time
+          -19.549   data arrival time
+-----------------------------------------------------------
+           -9.868   slack (VIOLATED)
+
+
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_23727_/Y                               1.50    1.59   -0.09 (VIOLATED)
+_23728_/A                               1.50    1.59   -0.09 (VIOLATED)
+_23734_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_23750_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_23755_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_23838_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_23966_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_23971_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_24004_/S                               1.50    1.59   -0.09 (VIOLATED)
+_24052_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_24057_/S0                              1.50    1.59   -0.09 (VIOLATED)
+_19853_/Y                               1.49    1.51   -0.01 (VIOLATED)
+_19854_/A                               1.50    1.51   -0.01 (VIOLATED)
+_19867_/A                               1.50    1.51   -0.01 (VIOLATED)
+_20023_/A                               1.50    1.51   -0.01 (VIOLATED)
+_20064_/A1                              1.50    1.51   -0.01 (VIOLATED)
+_20244_/C1                              1.50    1.51   -0.01 (VIOLATED)
+_20245_/A1                              1.50    1.51   -0.01 (VIOLATED)
+_20248_/C1                              1.50    1.51   -0.01 (VIOLATED)
+_20253_/C1                              1.50    1.51   -0.01 (VIOLATED)
+_20259_/A1                              1.50    1.51   -0.01 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_23727_/Y                               0.05    0.05   -0.00 (VIOLATED)
+_19853_/Y                               0.02    0.02   -0.00 (VIOLATED)
+
+Design area 131831 u^2 100% utilization.

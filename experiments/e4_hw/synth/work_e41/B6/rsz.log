@@ -1,0 +1,1241 @@
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     15180
+     1000 |     +0.0% |       0 |       0 |             0 |     14180
+     2000 |     +0.0% |       0 |       0 |             0 |     13180
+     3000 |     +0.0% |       0 |       0 |             0 |     12180
+     4000 |     +0.0% |       0 |       0 |             0 |     11180
+     5000 |     +0.0% |       0 |       0 |             0 |     10180
+     6000 |     +0.0% |       0 |       0 |             0 |      9180
+     7000 |     +0.0% |       0 |       0 |             0 |      8180
+     8000 |     +0.0% |       0 |       0 |             0 |      7180
+     9000 |     +0.0% |       0 |       0 |             0 |      6180
+    10000 |     +0.0% |       0 |       0 |             0 |      5180
+    11000 |     +0.0% |       0 |       0 |             0 |      4180
+    12000 |     +0.0% |       0 |       0 |             0 |      3180
+    13000 |     +0.0% |       0 |       0 |             0 |      2180
+    14000 |     +0.0% |       0 |       0 |             0 |      1180
+    15000 |     +0.0% |       0 |       0 |             0 |       180
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 106 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 106 out of 106 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   TNS      |  Viol  | Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpt
+--------------------------------------------------------------------------------------------------------------
+        0 |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -1.512 |     -114.2 |    106 | _24059_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+       10 |       0 |       3 |        0 |      0 |     6 |    +0.0% |   -1.481 |     -112.2 |    106 | _24059_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+       20 |       0 |       3 |        0 |      0 |    16 |    +0.0% |   -1.438 |     -110.3 |    106 | _24059_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+       30 |       0 |       3 |        0 |      0 |    26 |    +0.0% |   -1.379 |     -107.8 |    106 | _24059_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+       40 |       1 |       4 |        0 |      0 |    34 |    +0.0% |   -1.271 |      -84.0 |    106 | _24059_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21190_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21197_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21190_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21195_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21197_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21197_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21190_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21195_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21197_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21190_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21195_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20893_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21190_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21197_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21195_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20895_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21188_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20922_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20917_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20910_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20908_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20904_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20902_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20896_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20914_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20900_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20913_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20899_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20916_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20912_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20898_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20894_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21197_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21190_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21195_/Y
+       50 |       2 |      10 |        0 |      1 |    36 |    +0.0% |   -1.185 |      -83.5 |    106 | _24052_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20891_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20888_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21191_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20920_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _25462_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20919_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20905_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20906_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20918_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21189_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _21192_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20907_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20911_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20909_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20903_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20897_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20915_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _20901_/X
+[WARNING RSZ-0075] message limit (1000) reached. This message will no longer print.
+       53 |       2 |       8 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       55 |       2 |       8 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       58 |       2 |       8 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       60 |       2 |       9 |        0 |      1 |    34 |    +0.0% |   -1.177 |      -83.2 |    106 | _24059_/D
+       61 |       2 |       8 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       64 |       2 |       8 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       67 |       2 |       9 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       70 |       2 |      10 |        0 |      1 |    35 |    +0.0% |   -1.177 |      -83.2 |    106 | _24056_/D
+       70 |       2 |      10 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       73 |       2 |      10 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       76 |       2 |      10 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       79 |       2 |      10 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       80 |       2 |      10 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -83.2 |    106 | _24059_/D
+       88 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |    104 | _24059_/D
+       89 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |    103 | _24059_/D
+       90 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |    103 | _24059_/D
+       90 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |    102 | _24059_/D
+       91 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |    101 | _24059_/D
+       92 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |    100 | _24059_/D
+       93 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     99 | _24059_/D
+       94 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     98 | _24059_/D
+       95 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     97 | _24059_/D
+       96 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     96 | _24059_/D
+       97 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     95 | _24059_/D
+       98 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     94 | _24059_/D
+       99 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     93 | _24059_/D
+      100 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     93 | _24059_/D
+      100 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     92 | _24059_/D
+      101 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     91 | _24059_/D
+      102 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     90 | _24059_/D
+      103 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     89 | _24059_/D
+      104 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     88 | _24059_/D
+      105 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     87 | _24059_/D
+      106 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     86 | _24059_/D
+      107 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     85 | _24059_/D
+      108 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     84 | _24059_/D
+      109 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     83 | _24059_/D
+      110 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     83 | _24059_/D
+      110 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     82 | _24059_/D
+      111 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     81 | _24059_/D
+      112 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     80 | _24059_/D
+      113 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     79 | _24059_/D
+      114 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     78 | _24059_/D
+      115 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     77 | _24059_/D
+      116 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     76 | _24059_/D
+      117 |       5 |      15 |        0 |      1 |    34 |    +0.0% |   -1.173 |      -35.3 |     75 | _24059_/D
+      119 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     75 | _24059_/D
+      120 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     75 | _24059_/D
+      120 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     74 | _24059_/D
+      121 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     73 | _24059_/D
+      122 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     72 | _24059_/D
+      123 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     71 | _24059_/D
+      124 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     70 | _24059_/D
+      125 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     69 | _24059_/D
+      126 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     68 | _24059_/D
+      127 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     67 | _24059_/D
+      128 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     66 | _24059_/D
+      129 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     65 | _24059_/D
+      130 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     65 | _24059_/D
+      130 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     64 | _24059_/D
+      131 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     63 | _24059_/D
+      132 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     62 | _24059_/D
+      133 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     61 | _24059_/D
+      134 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     60 | _24059_/D
+      135 |       5 |      15 |        0 |      1 |    35 |    +0.0% |   -1.172 |      -35.3 |     59 | _24059_/D
+      140 |       5 |      19 |        0 |      1 |    35 |    +0.0% |   -1.173 |      -30.7 |     59 | _24059_/D
+      150 |       5 |      27 |        0 |      3 |    35 |    +0.0% |   -1.219 |      -29.5 |     59 | _24059_/D
+      156 |       5 |      20 |        0 |      1 |    35 |    +0.0% |   -1.168 |      -30.2 |     59 | _24059_/D
+      160 |       5 |      22 |        0 |      2 |    35 |    +0.0% |   -1.219 |      -29.9 |     59 | _24059_/D
+      170 |       5 |      29 |        0 |      3 |    37 |    +0.0% |   -1.219 |      -29.2 |     59 | _24059_/D
+      171 |       5 |      20 |        0 |      1 |    35 |    +0.0% |   -1.168 |      -30.2 |     59 | _24059_/D
+      180 |       5 |      27 |        0 |      2 |    35 |    +0.0% |   -1.219 |      -29.5 |     59 | _24059_/D
+      188 |       5 |      23 |        0 |      1 |    35 |    +0.0% |   -1.168 |      -29.9 |     59 | _24059_/D
+      190 |       5 |      24 |        0 |      1 |    35 |    +0.0% |   -1.168 |      -29.8 |     59 | _24059_/D
+      200 |       5 |      32 |        0 |      2 |    36 |    +0.0% |   -1.168 |      -29.1 |     59 | _24059_/D
+      203 |       5 |      32 |        0 |      2 |    36 |    +0.0% |   -1.168 |      -29.1 |     59 | _24059_/D
+      209 |       5 |      33 |        0 |      2 |    37 |    +0.0% |   -1.168 |      -29.1 |     59 | _24059_/D
+      210 |       5 |      33 |        0 |      2 |    37 |    +0.0% |   -1.168 |      -29.1 |     59 | _24059_/D
+      215 |       5 |      34 |        0 |      2 |    38 |    +0.0% |   -1.168 |      -29.1 |     59 | _24059_/D
+      220 |       5 |      35 |        0 |      3 |    40 |    +0.0% |   -1.168 |      -29.1 |     59 | _24059_/D
+      221 |       5 |      35 |        0 |      2 |    39 |    +0.0% |   -1.168 |      -29.0 |     59 | _24059_/D
+      227 |       5 |      36 |        0 |      2 |    40 |    +0.0% |   -1.168 |      -29.0 |     59 | _24059_/D
+      230 |       5 |      37 |        0 |      2 |    41 |    +0.0% |   -1.168 |      -28.9 |     59 | _24059_/D
+      232 |       5 |      37 |        0 |      3 |    42 |    +0.0% |   -1.168 |      -29.0 |     59 | _24059_/D
+      236 |       5 |      38 |        0 |      3 |    43 |    +0.0% |   -1.168 |      -28.9 |     59 | _24059_/D
+      240 |       5 |      39 |        0 |      3 |    45 |    +0.0% |   -1.168 |      -28.9 |     59 | _24059_/D
+      240 |       5 |      39 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -28.9 |     59 | _24059_/D
+      241 |       5 |      39 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -28.9 |     58 | _24059_/D
+      242 |       5 |      39 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -28.9 |     57 | _24059_/D
+      250 |       5 |      44 |        0 |      5 |    44 |    +0.1% |   -1.219 |      -28.5 |     57 | _24059_/D
+      252 |       5 |      39 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -28.9 |     57 | _24059_/D
+      260 |       5 |      43 |        0 |      5 |    45 |    +0.1% |   -1.219 |      -28.4 |     57 | _24059_/D
+      261 |       5 |      39 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -28.9 |     57 | _24059_/D
+      270 |       5 |      43 |        0 |      5 |    46 |    +0.1% |   -1.219 |      -28.4 |     57 | _24059_/D
+      270 |       5 |      39 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -28.9 |     57 | _24059_/D
+      280 |       5 |      48 |        0 |      3 |    44 |    +0.0% |   -1.200 |      -27.1 |     57 | _24059_/D
+      287 |       5 |      44 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -27.6 |     57 | _24059_/D
+      290 |       5 |      46 |        0 |      3 |    44 |    +0.0% |   -1.175 |      -26.9 |     57 | _24059_/D
+      299 |       5 |      44 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -27.6 |     57 | _24059_/D
+      300 |       5 |      44 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -27.6 |     57 | _24059_/D
+      310 |       5 |      51 |        0 |      5 |    45 |    +0.1% |   -1.219 |      -27.7 |     57 | _24059_/D
+      311 |       5 |      44 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -27.6 |     57 | _24059_/D
+      320 |       5 |      51 |        0 |      4 |    44 |    +0.1% |   -1.219 |      -27.4 |     57 | _24059_/D
+      323 |       5 |      44 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -27.6 |     57 | _24059_/D
+      330 |       5 |      49 |        0 |      4 |    44 |    +0.1% |   -1.219 |      -27.3 |     57 | _24059_/D
+      335 |       5 |      44 |        0 |      3 |    44 |    +0.0% |   -1.168 |      -27.6 |     57 | _24059_/D
+      339 |       5 |      45 |        0 |      3 |    45 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      340 |       5 |      45 |        0 |      3 |    45 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      343 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      350 |       5 |      50 |        0 |      5 |    46 |    +0.1% |   -1.219 |      -27.2 |     57 | _24059_/D
+      353 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      360 |       5 |      50 |        0 |      4 |    47 |    +0.1% |   -1.219 |      -27.2 |     57 | _24059_/D
+      363 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      370 |       5 |      50 |        0 |      4 |    47 |    +0.1% |   -1.219 |      -27.2 |     57 | _24059_/D
+      373 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      380 |       5 |      51 |        0 |      4 |    46 |    +0.1% |   -1.219 |      -27.3 |     57 | _24059_/D
+      385 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      390 |       5 |      50 |        0 |      3 |    46 |    +0.0% |   -1.200 |      -27.0 |     57 | _24059_/D
+      397 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      400 |       5 |      48 |        0 |      3 |    46 |    +0.0% |   -1.200 |      -27.1 |     57 | _24059_/D
+      407 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      410 |       5 |      48 |        0 |      3 |    46 |    +0.0% |   -1.175 |      -26.8 |     57 | _24059_/D
+      419 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      420 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      430 |       5 |      53 |        0 |      5 |    47 |    +0.1% |   -1.219 |      -27.6 |     57 | _24059_/D
+      431 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     57 | _24059_/D
+      432 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     56 | _24059_/D
+      440 |       5 |      50 |        0 |      5 |    47 |    +0.1% |   -1.219 |      -27.3 |     56 | _24059_/D
+      440 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     56 | _24059_/D
+      441 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     55 | _24059_/D
+      446 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     55 | _24059_/D
+      447 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     54 | _24059_/D
+      450 |       5 |      48 |        0 |      3 |    46 |    +0.0% |   -1.200 |      -27.1 |     54 | _24059_/D
+      453 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     54 | _24059_/D
+      460 |       5 |      49 |        0 |      4 |    48 |    +0.1% |   -1.219 |      -27.3 |     54 | _24059_/D
+      460 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     54 | _24059_/D
+      461 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     53 | _24059_/D
+      462 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     52 | _24059_/D
+      463 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     51 | _24059_/D
+      464 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     50 | _24059_/D
+      465 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     49 | _24059_/D
+      466 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     48 | _24059_/D
+      467 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     47 | _24059_/D
+      468 |       5 |      46 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -27.5 |     46 | _24059_/D
+      470 |       5 |      47 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.8 |     46 | _24059_/D
+      472 |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+      473 |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     43 | _24059_/D
+      474 |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     42 | _24059_/D
+     475* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     476* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     477* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     478* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     479* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     480* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     480* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     481* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     482* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     483* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     484* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     485* |       6 |      48 |        0 |      3 |    46 |    +0.0% |   -1.168 |      -26.6 |     44 | _24059_/D
+     487* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     488* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     489* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     490* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     490* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     491* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     492* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     493* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     494* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     495* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     496* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     497* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     498* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     499* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     500* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     500* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     501* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     502* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     503* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     504* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     505* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     506* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     507* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     508* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     509* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     510* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     510* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     511* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     512* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     513* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     514* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     515* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     516* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     517* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     518* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+     519* |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+    final |       6 |      49 |        0 |      3 |    46 |    +0.1% |   -1.168 |      -26.5 |     44 | _24059_/D
+--------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 6 buffers.
+[INFO RSZ-0051] Resized 49 instances: 48 up, 1 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 46 instances.
+[INFO RSZ-0049] Cloned 3 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+RSZ_JSON {"before": {"worst_slack_ns": -1.5124843599778615, "tns_ns": -114.15367850986513, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 151002.32531040092}, "after_repair_design": {"worst_slack_ns": -1.5124843599778615, "tns_ns": -114.15367850986513, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 151002.32531040092}, "after_repair_timing": {"worst_slack_ns": -1.1676677402761015, "tns_ns": -26.545254883103553, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 151079.9023662912}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}}

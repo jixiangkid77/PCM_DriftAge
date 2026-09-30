@@ -1,0 +1,1262 @@
+{
+ "config_sha256": "8a8fc4c5d60f3b68e7c4e1e8e755da51df55b9f45f33dba68d3b0e1eee73389d",
+ "e41_config_sha256": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd",
+ "e4_config_sha256": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+ "kid_confirmed": "2026-09-30 15:51 JST (KID: \u786e\u8ba4 E4.2 \u65b9\u6848)",
+ "pdk_files": {
+  "sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "sky130_fd_sc_hd.tlef": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+  "sky130_fd_sc_hd_merged.lef": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+  "sky130_fd_sc_hd__ss_100C_1v60.lib": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361"
+ },
+ "rules_sha256": "d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476",
+ "yosys": "Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+ "openroadpy_binaries": "_openroadpy.so:315b2a6dd24792ce9cd7d28c71ae40186e7a72bfc99bf1ab9ff59882bfcac6ed | yowasp-yosys pip 0.69.0.0.post1233",
+ "qualifiers": "sky130_fd_sc_hd; E4.1 netlists placed, clock-tree-synthesized, globally and detailed routed with OpenROAD (openroadpy 0.0.1); parasitics extracted with OpenRCX (the OpenROAD-flow-scripts sky130 rules, one nominal RC corner used for both tt and ss); no power grid, no fillers, no DRC/LVS sign-off; tt (25 C, 1.80 V) with ss (100 C, 1.60 V) reported, hold only at tt; zero input and output delays at the clock port; no clock uncertainty, jitter, on-chip variation derates or crosstalk; power vectorless at tt with the three E4.1 scenarios",
+ "runs": [
+  {
+   "id": "B1",
+   "impl_valid": false,
+   "power_valid": false,
+   "tool_failure": false,
+   "problems": [
+    "no utilization of the ladder completed without a routability failure"
+   ],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 82.8,
+     "peak_rss_mb": 466.9
+    },
+    {
+     "utilization_percent": 40,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 88.3,
+     "peak_rss_mb": 427.8
+    },
+    {
+     "utilization_percent": 30,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 95.2,
+     "peak_rss_mb": 432.2
+    }
+   ],
+   "role": "primary: 16 groups, 1024 columns, 1 lane, 8-bit column outputs",
+   "compare": null
+  },
+  {
+   "id": "B2",
+   "impl_valid": false,
+   "power_valid": false,
+   "tool_failure": false,
+   "problems": [
+    "no utilization of the ladder completed without a routability failure"
+   ],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 189.2,
+     "peak_rss_mb": 585.6
+    },
+    {
+     "utilization_percent": 40,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 233.4,
+     "peak_rss_mb": 590.4
+    },
+    {
+     "utilization_percent": 30,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 258.9,
+     "peak_rss_mb": 603.5
+    }
+   ],
+   "role": "8 lanes (cost per lane)",
+   "compare": null
+  },
+  {
+   "id": "B3",
+   "impl_valid": false,
+   "power_valid": false,
+   "tool_failure": false,
+   "problems": [
+    "no utilization of the ladder completed without a routability failure"
+   ],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 88.9,
+     "peak_rss_mb": 429.8
+    },
+    {
+     "utilization_percent": 40,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 95.4,
+     "peak_rss_mb": 432.3
+    },
+    {
+     "utilization_percent": 30,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 115.8,
+     "peak_rss_mb": 437.3
+    }
+   ],
+   "role": "6-bit column outputs",
+   "compare": null
+  },
+  {
+   "id": "B4",
+   "impl_valid": false,
+   "power_valid": false,
+   "tool_failure": false,
+   "problems": [
+    "no utilization of the ladder completed without a routability failure"
+   ],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 98.9,
+     "peak_rss_mb": 431.6
+    },
+    {
+     "utilization_percent": 40,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 107.7,
+     "peak_rss_mb": 439.6
+    },
+    {
+     "utilization_percent": 30,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 123.5,
+     "peak_rss_mb": 443.4
+    }
+   ],
+   "role": "10-bit column outputs",
+   "compare": null
+  },
+  {
+   "id": "B5",
+   "impl_valid": true,
+   "power_valid": true,
+   "tool_failure": false,
+   "problems": [],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0064": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 57.0,
+     "peak_rss_mb": 332.2
+    },
+    {
+     "utilization_percent": 40,
+     "accepted": true,
+     "failure": null,
+     "warnings": {
+      "IFP-0028": 1,
+      "DRT-0349": 10,
+      "DRT-0120": 6,
+      "DRT-0290": 1
+     },
+     "seconds": 534.8,
+     "peak_rss_mb": 879.5
+    }
+   ],
+   "utilization_percent": 40,
+   "n_tap_cells": 1637,
+   "tap_area_um2": 2048.2144,
+   "core_area_um2": 123474.67199999999,
+   "die_area_um2": 131163.48722500002,
+   "cell_area_um2": 54238.26721084879,
+   "n_instances": 7595,
+   "detailed_wirelength_um": 202539.0,
+   "global_route_wirelength_um": 312038.0,
+   "clock_latency_ns": [
+    0.672,
+    0.728
+   ],
+   "clock_skew_ns": 0.056,
+   "new_instances": {
+    "hold_buffer": {
+     "n": 98,
+     "area_um2": 1015.9743999999985
+    },
+    "repair_buffer": {
+     "n": 8,
+     "area_um2": 200.192
+    },
+    "cts_buffer": {
+     "n": 161,
+     "area_um2": 2227.1360000000045
+    },
+    "cts_dummy_load": {
+     "n": 99,
+     "area_um2": 952.1632000000004
+    }
+   },
+   "hold_buffers_on_input_nets": 95,
+   "removed_e41_buffers": {
+    "n": 3,
+    "area_um2": 11.2608
+   },
+   "resized_e41_instances": {
+    "n": 71,
+    "area_change_um2": 245.2352000000001
+   },
+   "origin": {
+    "load_slew4": "repair_design",
+    "load_slew5": "repair_design",
+    "load_slew6": "repair_design",
+    "load_slew3": "repair_design",
+    "load_slew2": "repair_design",
+    "load_slew7": "repair_design",
+    "load_slew1": "repair_design",
+    "clkbuf_leaf_107_clk": "clock_tree",
+    "clkbuf_0_clk": "clock_tree",
+    "clkload73": "clock_tree",
+    "clkload90": "clock_tree",
+    "clkload87": "clock_tree",
+    "clkload72": "clock_tree",
+    "clkbuf_leaf_111_clk": "clock_tree",
+    "clkload64": "clock_tree",
+    "clkload45": "clock_tree",
+    "clkbuf_leaf_134_clk": "clock_tree",
+    "clkbuf_leaf_77_clk": "clock_tree",
+    "clkbuf_leaf_119_clk": "clock_tree",
+    "clkload19": "clock_tree",
+    "clkload26": "clock_tree",
+    "clkbuf_leaf_37_clk": "clock_tree",
+    "clkload24": "clock_tree",
+    "clkbuf_leaf_65_clk": "clock_tree",
+    "clkbuf_leaf_61_clk": "clock_tree",
+    "clkload42": "clock_tree",
+    "clkbuf_leaf_56_clk": "clock_tree",
+    "clkload96": "clock_tree",
+    "clkbuf_4_15_0_clk": "clock_tree",
+    "clkload16": "clock_tree",
+    "clkbuf_leaf_133_clk": "clock_tree",
+    "clkbuf_leaf_109_clk": "clock_tree",
+    "clkbuf_leaf_29_clk": "clock_tree",
+    "clkload74": "clock_tree",
+    "clkload3": "clock_tree",
+    "clkbuf_leaf_51_clk": "clock_tree",
+    "clkload51": "clock_tree",
+    "clkload62": "clock_tree",
+    "clkbuf_leaf_120_clk": "clock_tree",
+    "clkbuf_leaf_138_clk": "clock_tree",
+    "clkload86": "clock_tree",
+    "clkbuf_leaf_0_clk": "clock_tree",
+    "clkbuf_leaf_88_clk": "clock_tree",
+    "clkbuf_leaf_78_clk": "clock_tree",
+    "clkload47": "clock_tree",
+    "clkload58": "clock_tree",
+    "clkbuf_leaf_83_clk": "clock_tree",
+    "clkload59": "clock_tree",
+    "clkload49": "clock_tree",
+    "clkload31": "clock_tree",
+    "clkload63": "clock_tree",
+    "clkload84": "clock_tree",
+    "clkbuf_leaf_32_clk": "clock_tree",
+    "clkload11": "clock_tree",
+    "clkbuf_leaf_113_clk": "clock_tree",
+    "clkbuf_leaf_97_clk": "clock_tree",
+    "clkload98": "clock_tree",
+    "clkbuf_leaf_106_clk": "clock_tree",
+    "clkbuf_leaf_137_clk": "clock_tree",
+    "clkload35": "clock_tree",
+    "clkload41": "clock_tree",
+    "clkbuf_leaf_60_clk": "clock_tree",
+    "clkbuf_leaf_124_clk": "clock_tree",
+    "clkbuf_leaf_49_clk": "clock_tree",
+    "clkbuf_4_4_0_clk": "clock_tree",
+    "clkbuf_leaf_72_clk": "clock_tree",
+    "clkbuf_leaf_95_clk": "clock_tree",
+    "clkbuf_4_0_0_clk": "clock_tree",
+    "clkload44": "clock_tree",
+    "clkbuf_leaf_7_clk": "clock_tree",
+    "clkbuf_4_9_0_clk": "clock_tree",
+    "clkbuf_4_11_0_clk": "clock_tree",
+    "clkbuf_leaf_30_clk": "clock_tree",
+    "clkload80": "clock_tree",
+    "clkbuf_leaf_16_clk": "clock_tree",
+    "clkload89": "clock_tree",
+    "clkbuf_leaf_110_clk": "clock_tree",
+    "clkbuf_leaf_82_clk": "clock_tree",
+    "clkbuf_leaf_117_clk": "clock_tree",
+    "clkload38": "clock_tree",
+    "clkbuf_leaf_5_clk": "clock_tree",
+    "clkload61": "clock_tree",
+    "clkload21": "clock_tree",
+    "clkbuf_leaf_42_clk": "clock_tree",
+    "clkbuf_leaf_81_clk": "clock_tree",
+    "clkbuf_leaf_21_clk": "clock_tree",
+    "clkload91": "clock_tree",
+    "clkload6": "clock_tree",
+    "clkload39": "clock_tree",
+    "clkbuf_leaf_127_clk": "clock_tree",
+    "clkload33": "clock_tree",
+    "clkbuf_4_2_0_clk": "clock_tree",
+    "clkload12": "clock_tree",
+    "clkbuf_leaf_89_clk": "clock_tree",
+    "clkbuf_4_7_0_clk": "clock_tree",
+    "clkbuf_leaf_75_clk": "clock_tree",
+    "clkbuf_leaf_3_clk": "clock_tree",
+    "clkbuf_leaf_122_clk": "clock_tree",
+    "clkbuf_leaf_73_clk": "clock_tree",
+    "clkload14": "clock_tree",
+    "clkload66": "clock_tree",
+    "clkbuf_leaf_2_clk": "clock_tree",
+    "clkload8": "clock_tree",
+    "clkbuf_4_5_0_clk": "clock_tree",
+    "clkload60": "clock_tree",
+    "clkbuf_leaf_115_clk": "clock_tree",
+    "clkload13": "clock_tree",
+    "clkbuf_leaf_99_clk": "clock_tree",
+    "clkbuf_leaf_8_clk": "clock_tree",
+    "clkbuf_leaf_31_clk": "clock_tree",
+    "clkbuf_leaf_57_clk": "clock_tree",
+    "clkbuf_leaf_91_clk": "clock_tree",
+    "clkbuf_leaf_101_clk": "clock_tree",
+    "clkbuf_leaf_136_clk": "clock_tree",
+    "clkload34": "clock_tree",
+    "clkbuf_leaf_6_clk": "clock_tree",
+    "clkload23": "clock_tree",
+    "clkbuf_leaf_39_clk": "clock_tree",
+    "clkbuf_leaf_28_clk": "clock_tree",
+    "clkload94": "clock_tree",
+    "clkload97": "clock_tree",
+    "clkload9": "clock_tree",
+    "clkbuf_leaf_9_clk": "clock_tree",
+    "clkbuf_leaf_33_clk": "clock_tree",
+    "clkload53": "clock_tree",
+    "clkload71": "clock_tree",
+    "clkbuf_leaf_25_clk": "clock_tree",
+    "clkbuf_leaf_50_clk": "clock_tree",
+    "clkbuf_leaf_92_clk": "clock_tree",
+    "clkload78": "clock_tree",
+    "clkbuf_leaf_48_clk": "clock_tree",
+    "clkbuf_leaf_80_clk": "clock_tree",
+    "clkload1": "clock_tree",
+    "clkload50": "clock_tree",
+    "clkbuf_leaf_100_clk": "clock_tree",
+    "clkbuf_leaf_79_clk": "clock_tree",
+    "clkbuf_leaf_41_clk": "clock_tree",
+    "clkbuf_leaf_35_clk": "clock_tree",
+    "clkload69": "clock_tree",
+    "clkbuf_leaf_26_clk": "clock_tree",
+    "clkbuf_leaf_125_clk": "clock_tree",
+    "clkload40": "clock_tree",
+    "clkbuf_leaf_128_clk": "clock_tree",
+    "clkbuf_leaf_10_clk": "clock_tree",
+    "clkload75": "clock_tree",
+    "clkbuf_leaf_54_clk": "clock_tree",
+    "clkload2": "clock_tree",
+    "clkload46": "clock_tree",
+    "clkbuf_4_6_0_clk": "clock_tree",
+    "clkload7": "clock_tree",
+    "clkload27": "clock_tree",
+    "clkload32": "clock_tree",
+    "clkbuf_leaf_45_clk": "clock_tree",
+    "clkload15": "clock_tree",
+    "clkload17": "clock_tree",
+    "clkload76": "clock_tree",
+    "clkload4": "clock_tree",
+    "clkbuf_leaf_1_clk": "clock_tree",
+    "clkbuf_leaf_44_clk": "clock_tree",
+    "clkload28": "clock_tree",
+    "clkbuf_leaf_70_clk": "clock_tree",
+    "clkbuf_leaf_103_clk": "clock_tree",
+    "clkbuf_leaf_38_clk": "clock_tree",
+    "clkload70": "clock_tree",
+    "clkload20": "clock_tree",
+    "clkbuf_leaf_58_clk": "clock_tree",
+    "clkbuf_leaf_63_clk": "clock_tree",
+    "clkload5": "clock_tree",
+    "clkbuf_leaf_121_clk": "clock_tree",
+    "clkbuf_leaf_27_clk": "clock_tree",
+    "clkbuf_leaf_116_clk": "clock_tree",
+    "clkbuf_leaf_142_clk": "clock_tree",
+    "clkbuf_leaf_40_clk": "clock_tree",
+    "clkload79": "clock_tree",
+    "clkbuf_leaf_52_clk": "clock_tree",
+    "clkbuf_leaf_84_clk": "clock_tree",
+    "clkload92": "clock_tree",
+    "clkload10": "clock_tree",
+    "clkbuf_leaf_123_clk": "clock_tree",
+    "clkbuf_leaf_93_clk": "clock_tree",
+    "clkload56": "clock_tree",
+    "clkbuf_leaf_34_clk": "clock_tree",
+    "clkload85": "clock_tree",
+    "clkload52": "clock_tree",
+    "clkload22": "clock_tree",
+    "clkbuf_leaf_46_clk": "clock_tree",
+    "clkbuf_leaf_47_clk": "clock_tree",
+    "clkbuf_leaf_22_clk": "clock_tree",
+    "clkbuf_leaf_132_clk": "clock_tree",
+    "clkbuf_leaf_143_clk": "clock_tree",
+    "clkload93": "clock_tree",
+    "clkbuf_leaf_68_clk": "clock_tree",
+    "clkbuf_4_8_0_clk": "clock_tree",
+    "clkload68": "clock_tree",
+    "clkload18": "clock_tree",
+    "clkbuf_leaf_19_clk": "clock_tree",
+    "clkbuf_leaf_11_clk": "clock_tree",
+    "clkbuf_leaf_90_clk": "clock_tree",
+    "clkbuf_leaf_139_clk": "clock_tree",
+    "clkbuf_leaf_74_clk": "clock_tree",
+    "clkbuf_leaf_53_clk": "clock_tree",
+    "clkbuf_leaf_112_clk": "clock_tree",
+    "clkbuf_leaf_43_clk": "clock_tree",
+    "clkbuf_4_14_0_clk": "clock_tree",
+    "clkbuf_leaf_62_clk": "clock_tree",
+    "clkload36": "clock_tree",
+    "clkbuf_leaf_12_clk": "clock_tree",
+    "clkbuf_leaf_64_clk": "clock_tree",
+    "clkload37": "clock_tree",
+    "clkload83": "clock_tree",
+    "clkbuf_leaf_135_clk": "clock_tree",
+    "clkbuf_leaf_114_clk": "clock_tree",
+    "clkbuf_leaf_129_clk": "clock_tree",
+    "clkload54": "clock_tree",
+    "clkbuf_4_3_0_clk": "clock_tree",
+    "clkload81": "clock_tree",
+    "clkload65": "clock_tree",
+    "clkbuf_leaf_4_clk": "clock_tree",
+    "clkbuf_leaf_131_clk": "clock_tree",
+    "clkbuf_leaf_67_clk": "clock_tree",
+    "clkbuf_leaf_14_clk": "clock_tree",
+    "clkbuf_leaf_102_clk": "clock_tree",
+    "clkbuf_leaf_55_clk": "clock_tree",
+    "clkbuf_leaf_118_clk": "clock_tree",
+    "clkbuf_leaf_96_clk": "clock_tree",
+    "clkbuf_leaf_104_clk": "clock_tree",
+    "clkbuf_leaf_140_clk": "clock_tree",
+    "clkbuf_leaf_76_clk": "clock_tree",
+    "clkbuf_4_13_0_clk": "clock_tree",
+    "clkbuf_leaf_15_clk": "clock_tree",
+    "clkload57": "clock_tree",
+    "clkbuf_leaf_105_clk": "clock_tree",
+    "clkbuf_4_1_0_clk": "clock_tree",
+    "clkbuf_leaf_87_clk": "clock_tree",
+    "clkbuf_leaf_69_clk": "clock_tree",
+    "clkbuf_leaf_141_clk": "clock_tree",
+    "clkbuf_leaf_94_clk": "clock_tree",
+    "clkbuf_leaf_130_clk": "clock_tree",
+    "clkbuf_leaf_18_clk": "clock_tree",
+    "clkbuf_leaf_24_clk": "clock_tree",
+    "clkbuf_leaf_66_clk": "clock_tree",
+    "clkload43": "clock_tree",
+    "clkload82": "clock_tree",
+    "clkbuf_leaf_71_clk": "clock_tree",
+    "clkload30": "clock_tree",
+    "clkbuf_leaf_20_clk": "clock_tree",
+    "clkbuf_leaf_86_clk": "clock_tree",
+    "clkload48": "clock_tree",
+    "clkload55": "clock_tree",
+    "clkbuf_leaf_108_clk": "clock_tree",
+    "clkload0": "clock_tree",
+    "clkbuf_4_10_0_clk": "clock_tree",
+    "clkload25": "clock_tree",
+    "clkbuf_leaf_59_clk": "clock_tree",
+    "clkbuf_leaf_23_clk": "clock_tree",
+    "clkload29": "clock_tree",
+    "clkbuf_leaf_98_clk": "clock_tree",
+    "clkload67": "clock_tree",
+    "clkbuf_leaf_126_clk": "clock_tree",
+    "clkbuf_leaf_36_clk": "clock_tree",
+    "clkload95": "clock_tree",
+    "clkload88": "clock_tree",
+    "clkbuf_leaf_85_clk": "clock_tree",
+    "clkbuf_leaf_13_clk": "clock_tree",
+    "clkbuf_leaf_17_clk": "clock_tree",
+    "clkload77": "clock_tree",
+    "clkbuf_4_12_0_clk": "clock_tree",
+    "hold16": "repair_hold",
+    "hold66": "repair_hold",
+    "hold30": "repair_hold",
+    "hold15": "repair_hold",
+    "hold95": "repair_hold",
+    "hold55": "repair_hold",
+    "hold84": "repair_hold",
+    "hold89": "repair_hold",
+    "hold27": "repair_hold",
+    "hold29": "repair_hold",
+    "hold71": "repair_hold",
+    "hold21": "repair_hold",
+    "hold13": "repair_hold",
+    "hold58": "repair_hold",
+    "hold65": "repair_hold",
+    "hold88": "repair_hold",
+    "hold18": "repair_hold",
+    "hold22": "repair_hold",
+    "hold45": "repair_hold",
+    "hold64": "repair_hold",
+    "hold67": "repair_hold",
+    "hold102": "repair_hold",
+    "hold33": "repair_hold",
+    "hold70": "repair_hold",
+    "hold43": "repair_hold",
+    "hold50": "repair_hold",
+    "hold83": "repair_hold",
+    "hold47": "repair_hold",
+    "hold68": "repair_hold",
+    "hold41": "repair_hold",
+    "hold48": "repair_hold",
+    "hold82": "repair_hold",
+    "hold17": "repair_hold",
+    "hold76": "repair_hold",
+    "hold37": "repair_hold",
+    "hold26": "repair_hold",
+    "hold23": "repair_hold",
+    "hold92": "repair_hold",
+    "hold19": "repair_hold",
+    "hold80": "repair_hold",
+    "hold56": "repair_hold",
+    "hold93": "repair_hold",
+    "hold44": "repair_hold",
+    "hold74": "repair_hold",
+    "hold73": "repair_hold",
+    "hold39": "repair_hold",
+    "hold101": "repair_hold",
+    "hold77": "repair_hold",
+    "hold87": "repair_hold",
+    "hold69": "repair_hold",
+    "hold100": "repair_hold",
+    "hold103": "repair_hold",
+    "hold34": "repair_hold",
+    "hold28": "repair_hold",
+    "hold63": "repair_hold",
+    "hold46": "repair_hold",
+    "hold104": "repair_hold",
+    "hold79": "repair_hold",
+    "hold97": "repair_hold",
+    "hold99": "repair_hold",
+    "hold24": "repair_hold",
+    "hold38": "repair_hold",
+    "hold40": "repair_hold",
+    "hold85": "repair_hold",
+    "hold25": "repair_hold",
+    "hold53": "repair_hold",
+    "hold8": "repair_hold",
+    "hold105": "repair_hold",
+    "hold94": "repair_hold",
+    "hold31": "repair_hold",
+    "hold32": "repair_hold",
+    "hold57": "repair_hold",
+    "hold78": "repair_hold",
+    "hold20": "repair_hold",
+    "hold62": "repair_hold",
+    "hold86": "repair_hold",
+    "hold81": "repair_hold",
+    "hold54": "repair_hold",
+    "hold36": "repair_hold",
+    "hold51": "repair_hold",
+    "hold35": "repair_hold",
+    "hold98": "repair_hold",
+    "hold9": "repair_hold",
+    "hold12": "repair_hold",
+    "hold61": "repair_hold",
+    "hold10": "repair_hold",
+    "hold42": "repair_hold",
+    "hold91": "repair_hold",
+    "hold11": "repair_hold",
+    "hold59": "repair_hold",
+    "hold49": "repair_hold",
+    "hold75": "repair_hold",
+    "hold60": "repair_hold",
+    "hold90": "repair_hold",
+    "hold72": "repair_hold",
+    "hold52": "repair_hold",
+    "hold96": "repair_hold",
+    "hold14": "repair_hold",
+    "rebuffer106": "route_repair_setup"
+   },
+   "versions": {
+    "pnr": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "tt_spef": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "ss": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    }
+   },
+   "stages": [
+    {
+     "tag": "netlist",
+     "cell_area_um2": 49608.82904470054,
+     "n_instances": 5595,
+     "seconds": 0.5,
+     "worst_setup_slack_ns": 1.4476961851528358,
+     "tns_ns": 0.0,
+     "worst_hold_slack_ns": -0.29559105163556865,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "classes": {
+      "reg2reg_max": 1.447696,
+      "reg2reg_min": 0.427869,
+      "in2reg_max": 2.621728,
+      "in2reg_min": 0.03143,
+      "reg2out_max": 8.62905,
+      "reg2out_min": 0.272128,
+      "in2out_max": 8.757833,
+      "in2out_min": 0.190397,
+      "async_max": 10.129212,
+      "async_min": -0.295591
+     }
+    },
+    {
+     "tag": "floorplan",
+     "cell_area_um2": 49608.82904470054,
+     "n_instances": 7232,
+     "seconds": 1.7,
+     "worst_setup_slack_ns": 1.4476961851528358,
+     "worst_hold_slack_ns": -0.29559105163556865
+    },
+    {
+     "tag": "global_placement",
+     "cell_area_um2": 49608.82904470054,
+     "n_instances": 7232,
+     "seconds": 6.1,
+     "worst_setup_slack_ns": -3.207333953980651,
+     "worst_hold_slack_ns": 0.0315162201891539
+    },
+    {
+     "tag": "repair_design",
+     "cell_area_um2": 49801.514023783966,
+     "n_instances": 7239,
+     "seconds": 6.9,
+     "worst_setup_slack_ns": -3.207333953980651,
+     "worst_hold_slack_ns": -0.2738395898926882
+    },
+    {
+     "tag": "detailed_placement",
+     "cell_area_um2": 49801.514023783966,
+     "n_instances": 7239,
+     "seconds": 7.2,
+     "worst_setup_slack_ns": -3.207333953980651,
+     "worst_hold_slack_ns": -0.2738395898926882
+    },
+    {
+     "tag": "clock_tree",
+     "cell_area_um2": 52980.81262594678,
+     "n_instances": 7499,
+     "seconds": 10.0,
+     "worst_setup_slack_ns": -3.261619418992723,
+     "worst_hold_slack_ns": -1.0556563401209473
+    },
+    {
+     "tag": "repair_after_clock_tree",
+     "cell_area_um2": 54050.588005338795,
+     "n_instances": 7595,
+     "seconds": 12.7,
+     "worst_setup_slack_ns": 0.015066170533373224,
+     "worst_hold_slack_ns": 0.008880673973976627
+    },
+    {
+     "tag": "global_route",
+     "cell_area_um2": 54050.588005338795,
+     "n_instances": 7595,
+     "seconds": 14.9,
+     "worst_setup_slack_ns": -1.2970726714911507,
+     "worst_hold_slack_ns": 0.05479461329116475
+    },
+    {
+     "tag": "global_route_after_repair",
+     "cell_area_um2": 54238.26721084879,
+     "n_instances": 7595,
+     "seconds": 19.4,
+     "worst_setup_slack_ns": -0.05936762192959577,
+     "tns_ns": -0.7936282742093681,
+     "worst_hold_slack_ns": 0.047276738079915503,
+     "drv_violations": {
+      "max_slew": 33,
+      "max_capacitance": 4,
+      "max_fanout": 0
+     },
+     "classes": {
+      "reg2reg_max": -0.059368,
+      "reg2reg_min": 0.49375,
+      "in2reg_max": 0.192824,
+      "in2reg_min": 0.047277,
+      "reg2out_max": 6.543885,
+      "reg2out_min": 1.086166,
+      "in2out_max": 6.108016,
+      "in2out_min": 0.84975,
+      "async_max": 7.913555,
+      "async_min": 0.590324
+     }
+    },
+    {
+     "tag": "extracted",
+     "cell_area_um2": 54238.26721084879,
+     "n_instances": 7595,
+     "seconds": 527.1,
+     "worst_setup_slack_ns": 0.8337313062156682,
+     "tns_ns": 0.0,
+     "worst_hold_slack_ns": 0.0537849209614194,
+     "drv_violations": {
+      "max_slew": 20,
+      "max_capacitance": 2,
+      "max_fanout": 0
+     },
+     "classes": {
+      "reg2reg_max": 0.833731,
+      "reg2reg_min": 0.466572,
+      "in2reg_max": 1.155033,
+      "in2reg_min": 0.053785,
+      "reg2out_max": 6.767582,
+      "reg2out_min": 1.014723,
+      "in2out_max": 6.351717,
+      "in2out_min": 0.772478,
+      "async_max": 8.124019,
+      "async_min": 0.559908
+     }
+    }
+   ],
+   "pnr_seconds": 534.5,
+   "n_flipflops": 947,
+   "async_pins": [
+    "RESET_B",
+    "SET_B"
+   ],
+   "peak_rss_mb": {
+    "pnr": 879.5,
+    "tt_spef": 168.0,
+    "ss": 168.0
+   },
+   "utilization_final": 0.45585447362718073,
+   "tt": {
+    "worst_setup_slack_ns": 0.8337313062156682,
+    "tns_ns": 0.0,
+    "worst_hold_slack_ns": 0.0537849209614194,
+    "drv_violations": {
+     "max_slew": 20,
+     "max_capacitance": 2,
+     "max_fanout": 0
+    },
+    "classes": {
+     "reg2reg_max": 0.833731,
+     "reg2reg_min": 0.466572,
+     "in2reg_max": 1.155033,
+     "in2reg_min": 0.053785,
+     "reg2out_max": 6.767582,
+     "reg2out_min": 1.014723,
+     "in2out_max": 6.351717,
+     "in2out_min": 0.772478,
+     "async_max": 8.124019,
+     "async_min": 0.559908
+    },
+    "critical_path_ns": 9.166268693784332,
+    "f_max_mhz": 109.09564550274446,
+    "reg2reg_f_max_mhz": 109.09564185820861,
+    "setup_met": false,
+    "hold_met": true,
+    "drv_ok": false,
+    "reg2reg_met": false
+   },
+   "tt_global_route_estimate": {
+    "worst_setup_slack_ns": -0.05936762192959577,
+    "tns_ns": -0.7936282742093681,
+    "worst_hold_slack_ns": 0.047276738079915503,
+    "drv_violations": {
+     "max_slew": 33,
+     "max_capacitance": 4,
+     "max_fanout": 0
+    },
+    "classes": {
+     "reg2reg_max": -0.059368,
+     "reg2reg_min": 0.49375,
+     "in2reg_max": 0.192824,
+     "in2reg_min": 0.047277,
+     "reg2out_max": 6.543885,
+     "reg2out_min": 1.086166,
+     "in2out_max": 6.108016,
+     "in2out_min": 0.84975,
+     "async_max": 7.913555,
+     "async_min": 0.590324
+    },
+    "critical_path_ns": 10.059367621929596,
+    "f_max_mhz": 99.40982749452189,
+    "reg2reg_f_max_mhz": 99.40982375831166,
+    "setup_met": false,
+    "hold_met": true,
+    "drv_ok": false,
+    "reg2reg_met": false
+   },
+   "class_coverage_ns": {
+    "netlist": [
+     1.8515283572995145e-07,
+     5.1635568654173625e-08
+    ],
+    "global_route_after_repair": [
+     3.780704042263827e-07,
+     2.619200844961034e-07
+    ],
+    "extracted": [
+     3.0621566815547396e-07,
+     7.903858059710167e-08
+    ]
+   },
+   "spef_nets": 5933,
+   "spef_wire_cap_pf": 32.65381242290002,
+   "spef_cap_ff_per_um": 0.16122234445168593,
+   "area_accounting_um2": {
+    "e41": 49608.82880000001,
+    "e42": 54238.268800000005,
+    "new": 4395.465600000003,
+    "resized": 245.2352000000001,
+    "removed": 11.2608
+   },
+   "session_seconds": {
+    "pnr": 534.8,
+    "tt_spef": 2.6,
+    "ss": 2.7,
+    "equivalence": 214.9
+   },
+   "tt_spef_warnings": {},
+   "spef_round_trip_ps": {
+    "setup": 0.0,
+    "hold": 0.0
+   },
+   "ss_warnings": {},
+   "ss": {
+    "worst_setup_slack_ns": -8.205272017391962,
+    "tns_ns": -971.083636613912,
+    "worst_hold_slack_ns": 0.2325040160400249,
+    "drv_violations": {
+     "max_slew": 585,
+     "max_capacitance": 67,
+     "max_fanout": 0
+    },
+    "classes": {
+     "reg2reg_max": -8.205273,
+     "reg2reg_min": 0.935427,
+     "in2reg_max": -7.527081,
+     "in2reg_min": 0.232504,
+     "reg2out_max": 3.538181,
+     "reg2out_min": 1.846047,
+     "in2out_max": 2.598993,
+     "in2out_min": 1.323844,
+     "async_max": 6.811331,
+     "async_min": 1.058426
+    },
+    "critical_path_ns": 18.205272017391962,
+    "f_max_mhz": 54.92914354944405,
+    "reg2reg_f_max_mhz": 54.92914058470862,
+    "setup_met": false,
+    "hold_met": true,
+    "drv_ok": false,
+    "reg2reg_met": false
+   },
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 5094,
+    "n_proven": 5094,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 214.9,
+    "note": ""
+   },
+   "flipflop_clock_pin_energy_pj": 5.485734719999894,
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.008625833317637444,
+       "switching": 0.0068759857676923275,
+       "leakage": 2.3404009397154368e-08,
+       "total": 0.015501842834055424
+      },
+      "sequential": {
+       "internal": 0.004489042796194553,
+       "switching": 0.000507648044731468,
+       "leakage": 1.2024541362620766e-08,
+       "total": 0.004996703006327152
+      },
+      "combinational": {
+       "internal": 0.0022154736798256636,
+       "switching": 0.004813830833882093,
+       "leakage": 9.683505552970928e-09,
+       "total": 0.007029314059764147
+      },
+      "clock": {
+       "internal": 0.0019213126506656408,
+       "switching": 0.0015545058995485306,
+       "leakage": 1.6956157589120835e-09,
+       "total": 0.003475820180028677
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 15.501842834055424,
+     "leakage_nw": 23.40400939715437,
+     "energy_per_cycle_pj": 155.0181943004603,
+     "sequential_share": 0.3223296133121722
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.005759953986853361,
+       "switching": 0.0015545058995485306,
+       "leakage": 2.3413887717538273e-08,
+       "total": 0.007314483169466257
+      },
+      "sequential": {
+       "internal": 0.0038386352825909853,
+       "switching": 0.0,
+       "leakage": 1.2043377850545767e-08,
+       "total": 0.0038386473897844553
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 9.674717027507995e-09,
+       "total": 9.674717027507995e-09
+      },
+      "clock": {
+       "internal": 0.0019213126506656408,
+       "switching": 0.0015545058995485306,
+       "leakage": 1.6956157589120835e-09,
+       "total": 0.003475820180028677
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.314483169466257,
+     "leakage_nw": 23.413887717538273,
+     "energy_per_cycle_pj": 73.1445975557854,
+     "sequential_share": 0.5248009053884478
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.006445789244025946,
+       "switching": 0.0030927867628633976,
+       "leakage": 2.29237393511994e-08,
+       "total": 0.009538599289953709
+      },
+      "sequential": {
+       "internal": 0.0038461070507764816,
+       "switching": 1.5792018530191854e-05,
+       "leakage": 9.917489940391988e-09,
+       "total": 0.003861909033730626
+      },
+      "combinational": {
+       "internal": 0.0006783615099266171,
+       "switching": 0.001522488659247756,
+       "leakage": 1.1310710590350936e-08,
+       "total": 0.002200861694291234
+      },
+      "clock": {
+       "internal": 0.0019213126506656408,
+       "switching": 0.0015545058995485306,
+       "leakage": 1.6956157589120835e-09,
+       "total": 0.003475820180028677
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 9.538599289953709,
+     "leakage_nw": 22.9237393511994,
+     "energy_per_cycle_pj": 95.38576366214357,
+     "sequential_share": 0.4048717129566482
+    }
+   },
+   "role": "8 groups (sessions)",
+   "compare": {
+    "cell_area_ratio": 1.0933188410779167,
+    "tt_f_max_e41_mhz": 116.92755795975785,
+    "tt_f_max_e42_mhz": 109.09564550274446,
+    "tt_reg2reg_f_max_e42_mhz": 109.09564185820861,
+    "ss_f_max_e41_mhz": 60.20549237995869,
+    "ss_f_max_e42_mhz": 54.92914354944405,
+    "energy_per_cycle_ratio": {
+     "active": 1.6567254130794298,
+     "clock_only": 1.8729533256482795,
+     "idle_scan": 1.8110538350880692
+    },
+    "energy_per_cycle_ratio_same_accounting": {
+     "active": 1.59809773933411,
+     "clock_only": 1.7324846453795566,
+     "idle_scan": 1.7068982407781967
+    },
+    "leakage_ratio": 1.1109981538857994
+   }
+  },
+  {
+   "id": "B6",
+   "impl_valid": false,
+   "power_valid": false,
+   "tool_failure": false,
+   "problems": [
+    "no utilization of the ladder completed without a routability failure"
+   ],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2
+     },
+     "seconds": 264.2,
+     "peak_rss_mb": 646.8
+    },
+    {
+     "utilization_percent": 40,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2
+     },
+     "seconds": 277.3,
+     "peak_rss_mb": 651.1
+    },
+    {
+     "utilization_percent": 30,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 334.4,
+     "peak_rss_mb": 672.1
+    }
+   ],
+   "role": "32 groups (sessions)",
+   "compare": null
+  }
+ ],
+ "partial": false,
+ "global_valid": true,
+ "global_problems": [],
+ "implementation_valid": {
+  "B1": false,
+  "B2": false,
+  "B3": false,
+  "B4": false,
+  "B5": true,
+  "B6": false
+ },
+ "power_valid": {
+  "B1": false,
+  "B2": false,
+  "B3": false,
+  "B4": false,
+  "B5": true,
+  "B6": false
+ },
+ "tool_failures": [],
+ "valid": false,
+ "reporting": {
+  "abstract": "unchanged ([A] from E4.1, pre-layout)",
+  "uses": "E4.1 only",
+  "timing": "E4.2 is not usable (B1 or B2 not implementation-valid, or the global checks failed): the body keeps the E4.1 pre-layout statement and reports the E4.2 attempts"
+ }
+}

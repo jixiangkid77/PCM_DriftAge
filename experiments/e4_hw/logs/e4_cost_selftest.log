@@ -1,0 +1,9 @@
+# started: 2026-09-29 19:22:20 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: sim/e4_cost.py --selftest
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E4 Part C self-test (synthetic inputs): PASS | CIFAR-100 reads per session: [63, 62, 62, 61, 60, 59, 57, 55, 51] | minimal reference widths per column (CIFAR-100, miniImageNet): 14 17 | per group (CIFAR-100, miniImageNet, CUB-200, ImageNet): 19 22 23 26 | lane cost and refusal of invalid inputs checked
+
+# finished: 2026-09-29 19:22:20 JST
+# exit status: 0 | wall time: 0 s

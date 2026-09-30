@@ -1,0 +1,53 @@
+E4 PART A DECISION (hardware arithmetic of the session-wise recalibration unit, real features)
+e4_config.json SHA-256 (canonical): af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22
+validity: valid: 8 result files, E2 regression PASSED in all, input checks passed, features as pinned, recomputed E2 verdicts and [W] equal to the E2 files
+
+A1 gain width (fixed sequence F = 14, 12, 10, 8, stop at the first failure): F* = 8 fraction bits (gain 11 bits)
+  F = 14: PASS (+-0.2 pp) | largest |CI end| per setting: cifar100_CL2N_PCMLike: 0.005, cifar100_L2_PCMLike: 0.011, cifar100_CL2N_Hermes: 0.005, cifar100_L2_Hermes: 0.005, mini_imagenet_CL2N_PCMLike: 0.014, mini_imagenet_L2_PCMLike: 0.007, mini_imagenet_CL2N_Hermes: 0.007, mini_imagenet_L2_Hermes: 0.007
+  F = 12: PASS (+-0.2 pp) | largest |CI end| per setting: cifar100_CL2N_PCMLike: 0.015, cifar100_L2_PCMLike: 0.015, cifar100_CL2N_Hermes: 0.017, cifar100_L2_Hermes: 0.014, mini_imagenet_CL2N_PCMLike: 0.011, mini_imagenet_L2_PCMLike: 0.014, mini_imagenet_CL2N_Hermes: 0.011, mini_imagenet_L2_Hermes: 0.014
+  F = 10: PASS (+-0.2 pp) | largest |CI end| per setting: cifar100_CL2N_PCMLike: 0.030, cifar100_L2_PCMLike: 0.044, cifar100_CL2N_Hermes: 0.027, cifar100_L2_Hermes: 0.028, mini_imagenet_CL2N_PCMLike: 0.023, mini_imagenet_L2_PCMLike: 0.031, mini_imagenet_CL2N_Hermes: 0.022, mini_imagenet_L2_Hermes: 0.023
+  F =  8: PASS (+-0.2 pp) | largest |CI end| per setting: cifar100_CL2N_PCMLike: 0.062, cifar100_L2_PCMLike: 0.131, cifar100_CL2N_Hermes: 0.076, cifar100_L2_Hermes: 0.077, mini_imagenet_CL2N_PCMLike: 0.049, mini_imagenet_L2_PCMLike: 0.065, mini_imagenet_CL2N_Hermes: 0.044, mini_imagenet_L2_Hermes: 0.069
+
+A2 hardware log clock (F* = 8, r = 1.2, reference = the read at 60 s, integer ages): EQUIVALENT within +-0.5 pp in 32/32 (setting x phase); largest |CI end| 0.303 pp
+
+A2b E2 labels with the hardware arithmetic (+-1 pp; Q1: HWe_F* - HWHs_F*; Q3 at r = 1.2: HWl_F*_p - HWHs_F*, 4 phases; secondary: HWl_F*_p - HWe_F*): UNCHANGED
+  per label: float -> hardware | margin distance 1 - largest |CI end| (float -> hardware) | status
+  cifar100_CL2N_PCMLike Q1: NOT EQUIVALENT (OVER-CORRECTION) -> NOT EQUIVALENT (OVER-CORRECTION) | -0.011 -> -0.007 | same
+  cifar100_CL2N_PCMLike Q3_r: FAIL -> FAIL | -0.197 -> -0.219 | same (2 flipping tests)
+  cifar100_CL2N_PCMLike secondary: PASS -> PASS | +0.121 -> +0.079 | same
+  cifar100_L2_PCMLike Q1: NOT EQUIVALENT (OVER-CORRECTION) -> NOT EQUIVALENT (OVER-CORRECTION) | -1.138 -> -1.157 | same (1 flipping tests)
+  cifar100_L2_PCMLike Q3_r: FAIL -> FAIL | -2.506 -> -2.554 | same (2 flipping tests)
+  cifar100_L2_PCMLike secondary: FAIL -> FAIL | -1.146 -> -1.146 | same (4 flipping tests)
+  cifar100_CL2N_Hermes Q1: NOT EQUIVALENT (OVER-CORRECTION) -> NOT EQUIVALENT (OVER-CORRECTION) | -2.375 -> -2.389 | same
+  cifar100_CL2N_Hermes Q3_r: FAIL -> FAIL | -2.394 -> -2.370 | same (2 flipping tests)
+  cifar100_CL2N_Hermes secondary: PASS -> PASS | +0.315 -> +0.343 | same
+  cifar100_L2_Hermes Q1: NOT EQUIVALENT (OVER-CORRECTION) -> NOT EQUIVALENT (OVER-CORRECTION) | -3.784 -> -3.793 | same
+  cifar100_L2_Hermes Q3_r: FAIL -> FAIL | -3.861 -> -3.793 | same (1 flipping tests)
+  cifar100_L2_Hermes secondary: FAIL -> FAIL | -0.253 -> -0.265 | same (3 flipping tests)
+  mini_imagenet_CL2N_PCMLike Q1: EQUIVALENT -> EQUIVALENT | +0.503 -> +0.487 | same
+  mini_imagenet_CL2N_PCMLike Q3_r: PASS -> PASS | +0.167 -> +0.137 | same
+  mini_imagenet_CL2N_PCMLike secondary: PASS -> PASS | +0.564 -> +0.563 | same
+  mini_imagenet_L2_PCMLike Q1: EQUIVALENT -> EQUIVALENT | +0.078 -> +0.070 | same
+  mini_imagenet_L2_PCMLike Q3_r: FAIL -> FAIL | -0.330 -> -0.350 | same (1 flipping tests)
+  mini_imagenet_L2_PCMLike secondary: PASS -> PASS | +0.265 -> +0.258 | same
+  mini_imagenet_CL2N_Hermes Q1: EQUIVALENT -> EQUIVALENT | +0.219 -> +0.188 | same
+  mini_imagenet_CL2N_Hermes Q3_r: FAIL -> FAIL | -0.046 -> -0.067 | same
+  mini_imagenet_CL2N_Hermes secondary: PASS -> PASS | +0.606 -> +0.591 | same
+  mini_imagenet_L2_Hermes Q1: NOT EQUIVALENT (OVER-CORRECTION) -> NOT EQUIVALENT (OVER-CORRECTION) | -0.374 -> -0.346 | same
+  mini_imagenet_L2_Hermes Q3_r: FAIL -> FAIL | -0.748 -> -0.738 | same (1 flipping tests)
+  mini_imagenet_L2_Hermes secondary: PASS -> PASS | +0.339 -> +0.395 | same
+
+A3 (secondary, report only) one-read read-out sum(G+ + G-) with the hardware clock vs the float clock:
+  cifar100_CL2N_PCMLike: within +-0.5 pp no, within +-1 pp yes (largest |CI end| 0.698) | Q3 r=1.2 vs HWHs_F* FAIL
+  cifar100_L2_PCMLike: within +-0.5 pp no, within +-1 pp no (largest |CI end| 1.449) | Q3 r=1.2 vs HWHs_F* FAIL
+  cifar100_CL2N_Hermes: within +-0.5 pp no, within +-1 pp yes (largest |CI end| 0.630) | Q3 r=1.2 vs HWHs_F* FAIL
+  cifar100_L2_Hermes: within +-0.5 pp no, within +-1 pp yes (largest |CI end| 0.993) | Q3 r=1.2 vs HWHs_F* FAIL
+  mini_imagenet_CL2N_PCMLike: within +-0.5 pp no, within +-1 pp no (largest |CI end| 1.014) | Q3 r=1.2 vs HWHs_F* FAIL
+  mini_imagenet_L2_PCMLike: within +-0.5 pp no, within +-1 pp no (largest |CI end| 1.328) | Q3 r=1.2 vs HWHs_F* FAIL
+  mini_imagenet_CL2N_Hermes: within +-0.5 pp no, within +-1 pp yes (largest |CI end| 0.618) | Q3 r=1.2 vs HWHs_F* FAIL
+  mini_imagenet_L2_Hermes: within +-0.5 pp no, within +-1 pp no (largest |CI end| 1.032) | Q3 r=1.2 vs HWHs_F* FAIL
+
+Report only: hardware clock without gain rounding (HWl_Finf_p - S2r1.2_p), largest |CI end|: cifar100_CL2N_PCMLike: 0.173, cifar100_L2_PCMLike: 0.303, cifar100_CL2N_Hermes: 0.078, cifar100_L2_Hermes: 0.183, mini_imagenet_CL2N_PCMLike: 0.104, mini_imagenet_L2_PCMLike: 0.096, mini_imagenet_CL2N_Hermes: 0.039, mini_imagenet_L2_Hermes: 0.032
+Report only: [W] (largest |CI end| of base-class accuracy vs the simultaneous control) and hardware reads per session until 7 days after the 9th write:
+  cifar100_CL2N_PCMLike: [W] with per-evaluation recalibration: float 0.517 pp (E2 file 0.517), hardware 0.532 pp | hardware reads: at most 64 per session (phase 0, base session: 63)
+  mini_imagenet_CL2N_PCMLike: [W] with clock r=1.2: float 0.302 pp (E2 file 0.302), hardware 0.300 pp | hardware reads: at most 64 per session (phase 0, base session: 63)

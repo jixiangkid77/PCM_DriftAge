@@ -1,0 +1,147 @@
+# runstamp: 2026-09-28 21:17:11 JST (started 2026-09-28 21:12:33)
+# env: python 3.10.20 | Windows AMD64 | numpy 2.0.1 | matplotlib 3.10.8 | torch 2.5.1 | torchvision 0.20.1 | BLAS mkl-sdl 2023.1
+# script: e1_1_extract_features_cub200.py --ckpt ..\cec_params\cub200\session0_max_acc7552_cos.pth --data_root ..\data --source_json features\e1_1_cub200_source.json
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=4
+
+encoder loaded: 120 tensors, fc (200, 512), device cpu
+{
+  "dataset": "cub200",
+  "ckpt": "session0_max_acc7552_cos.pth",
+  "ckpt_sha256": "5fa428674b56d02cbcd679839b988d0c2ceec4f901c669b9c9435baa28ee8a6b",
+  "split": "TOPIC / CEC (commit 3a5d335): 100 base classes + 10 sessions x 10 classes x 5 shots",
+  "index_list_sha256": {
+    "session_1.txt": "8ff06fb1d506efa57189f841414c68d0c9ab69b824787ef4fff246a44ad65ebf",
+    "session_2.txt": "2873ab4cf7acd513150a6aa7b2d704e857dbe24ddd0212401ddf969df1f0434d",
+    "session_3.txt": "80f7bf4bb6eaea6e14873ef268ed5a9dfaea44c32c2a97553d4fe4a1b2bdb27b",
+    "session_4.txt": "36324270d6b8476d655d3879bc2d61bcd5975e33cdc4c65224ed58d0c801a9f0",
+    "session_5.txt": "a0ebf6aa3e7ac6a0d7c1c0f6e16ef14fbd4c9b8a83ddfddaaf197fa7fa59cf88",
+    "session_6.txt": "5fdcc751f3ad85393547e0818abec483eee5b62a74e387ed4895417cf6aa9563",
+    "session_7.txt": "4eb4c5ef46aa39b010a48b647040ff5cde6bbdc0cdd055785d33f38f939f0f0c",
+    "session_8.txt": "24ebf17528cb58c131c4ca6bc238bab1616632b2afd20505402aed1d13916ef0",
+    "session_9.txt": "d6f93d9d189da8a839a7d0b0c26301f108e6235dac5a251dc7a89a45d38e074b",
+    "session_10.txt": "18b0c14c5da5c12c45bd7dae0a0bfc3bcd51a38865cb336d660af30f3acdd667",
+    "session_11.txt": "7503528e1a58c93aaaebbcb1ff4f1e4088e7b270983ecbdff8b08f09b42a65b4"
+  },
+  "data_md5": {
+    "images.txt": "619b5c21b05008767b6d09160bdfba38",
+    "train_test_split.txt": "f4e2dc5d3ef7e13b510f88d55c9d9807",
+    "image_class_labels.txt": "3d8c4b071f61d8491ca681918115d7f1"
+  },
+  "source_archive": {
+    "archive": "CUB_200_2011.tgz",
+    "bytes": 1150585339,
+    "md5": "97eceeb196236b17998738112f37df78",
+    "md5_equals_official_caltech_archive": true
+  },
+  "preprocessing": "Resize(256), CenterCrop(224), ToTensor, Normalize(ImageNet mean, std) (CEC test transform)",
+  "run": {
+    "batch": 200,
+    "cudnn_allow_tf32": true,
+    "cuda_matmul_allow_tf32": false
+  },
+  "versions": {
+    "python": "3.10.20",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "numpy": "2.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "device": "cpu"
+  },
+  "sanity_checks": {
+    "base_set_equals_session_1_list": true,
+    "session_shape": [
+      10,
+      50
+    ],
+    "session_classes_as_expected": true,
+    "ckpt_fc_shape": [
+      200,
+      512
+    ],
+    "ckpt_fc_shape_as_cec_cub200": true,
+    "counts": {
+      "n_images": 11788,
+      "n_train": 5994,
+      "n_test": 5794,
+      "n_classes": 200
+    },
+    "counts_as_official_cub_200_2011": true,
+    "n_train_base": 3000,
+    "n_test": 5794,
+    "test_images_per_class_min_max": [
+      11,
+      30
+    ],
+    "feature_min": 0.0,
+    "software_acc_class_mean_cosine_per_session": [
+      75.24,
+      71.27,
+      67.35,
+      62.93,
+      60.75,
+      58.04,
+      56.39,
+      54.39,
+      52.5,
+      51.4,
+      49.78
+    ],
+    "software_acc_cec_style_batch100_per_session": [
+      75.4,
+      71.2,
+      67.0,
+      62.01,
+      60.94,
+      57.2,
+      56.41,
+      54.23,
+      53.34,
+      51.4,
+      49.75
+    ],
+    "cec_table2_decoupled_cosine": [
+      75.52,
+      70.95,
+      66.46,
+      61.2,
+      60.86,
+      56.88,
+      55.4,
+      53.49,
+      51.94,
+      50.93,
+      49.31
+    ],
+    "cec_style_minus_table2_pp": [
+      -0.12,
+      0.25,
+      0.54,
+      0.81,
+      0.08,
+      0.32,
+      1.01,
+      0.74,
+      1.4,
+      0.47,
+      0.44
+    ],
+    "matches_cec_table2_sessions_2_to_11_within_1pp": false,
+    "base_test_acc_with_ckpt_fc": 75.56,
+    "cos_ckpt_fc_vs_class_means_min_mean": [
+      0.7216,
+      0.7612
+    ],
+    "ckpt_fc_rows_equal_class_means": false,
+    "checkpoint_name_accuracy_pct": 75.52
+  },
+  "features_file": "features_cub200_cec.npz",
+  "features_sha256_of_arrays": "525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058",
+  "wall_time_s": 274.4
+}
+
+E1.1 (CUB-200) sanity: OK
+WARNING: the class-mean cosine accuracy differs from CEC Table 2 by more than 1 pp in sessions 2-11 (differences [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44]); keep the files and send the log to Claude
+no drift simulation is run on CUB-200 before the E3.3 pre-registration is frozen and confirmed
+saved D:\Project\PCM_DriftAge\e1_fscil\features\features_cub200_cec.npz
+
+# exit status: 0 | wall time: 278 s

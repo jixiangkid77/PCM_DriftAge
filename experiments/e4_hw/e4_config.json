@@ -1,0 +1,469 @@
+{
+ "name": "PCM_DriftAge E4 frozen plan",
+ "version": "v1",
+ "status": "frozen plan v1 (after the first independent review), 2026-09-29 JST, awaiting KID's confirmation; no E4 number exists on real data or on a real design configuration; after the confirmation nothing in this file or in the pinned code changes",
+ "purpose": "Cost of contribution 3 ([A] of the abstract): the session-wise, closed-loop recalibration rule on a logarithmic clock as digital hardware (RTL), verified bit for bit, its accuracy with the hardware arithmetic on the real features (Part A), its area and timing in sky130 (Part B), and its calibration reads next to per-column calibration and per-column normalization at read time (Part C). E5 (full reprogramming, [B]) is separate.",
+ "kid_decisions": {
+  "2026-09-29 15:48": "contribution 3 and the abstract (plan v1.2): rule = session-wise, measured, logarithmic clock; CNd only in the discussion",
+  "2026-09-29 17:05": "KID: \"你确认待定项最好的解决办法，然后继续。\" -> Claude decided the open items (handover section 11) and continues with E4; E4 still runs only after KID confirms this frozen plan (working convention since E1)"
+ },
+ "depends_on": {
+  "e2_config": "e2_comp/e2_config.json (E2 frozen plan; its calibration.readout requires the hardware cost model to use the same read-out: mean |w| of a group)",
+  "e2_results": "e2_comp/results/e2_<dataset>_<repr>_<model>.npz (8 files; Part A must reproduce S2, Hs, S2r1.2_p* from them bit for bit). e2_arrays_sha256_linux: SHA-256 of these arrays in Claude's Linux re-run of E2 (2026-09-26/27); Part A records the value of the files it uses: equal -> reported as equal; different -> reported, not invalid by itself (E2 on Windows and Linux gave identical decisions; the E2 regression compares Part A with the file actually used)",
+  "features": "e1_fscil/features/features_cifar100_cec.npz, features_mini_imagenet_cec.npz (E1.1; input checks of E1.2); features_sha256_of_arrays: the array SHA-256 recorded in the E1.1 manifests; Part A is INVALID with other features and runs on these only with --kid_confirmed",
+  "code_sha256_lf": {
+   "e4_hw/rtl/swr_lut.v": "cab02019657b2bbde4b91c7b8792c5a0d2e8bf64da07837edafe99cd25cf14b1",
+   "e4_hw/rtl/swr_div.v": "b95fb7857c5ab25fd1f7de19ea9f566b7ed53835340eb385d4b46fbc300360ab",
+   "e4_hw/rtl/swr_lane.v": "afe2fd80970b66faddc1ed657de2a4ee07b53efe10c7c9bf7433dfba10a4fcdc",
+   "e4_hw/rtl/swr_unit.v": "96c42bf0e3cfa48e0e65fa1cd09042219153c61b34acd7761a2f384343bdc6de",
+   "e4_hw/tb/tb_swr_div.v": "a1a4f6596c036560b37d24030061fb10dd3074f57b1273548fd32a52dd53f447",
+   "e4_hw/tb/tb_swr_lane.v": "ade0d7777bb45ffbfb54e6cdfdbf742693121a35823de8f32b8078a2ed33ef5d",
+   "e4_hw/tb/tb_swr_unit.v": "d2ffcff9114d11571ff620fdcfeec2c89315eefa932d33ea22953749db021899",
+   "e4_hw/tb/tb_swr_abort.v": "f8eb7ca8862ce9b158c1b0a1d8d5eaf34c7ade35be7870d6420d6e98e59d778b",
+   "e4_hw/sim/swr_golden.py": "a9b981238a0cd00c28b2fe02341f9631c392ff83eee6373dacbe394ebc8700c8",
+   "e4_hw/sim/gen_swr_lut.py": "a9240541e8a1de352565cd7dfba20d8d2c811fd27482d5a4dd2470ed83350334",
+   "e4_hw/sim/e4_parta_sim.py": "9fc6018b28a9ab16f41a98007cb9e3ad6d82c51897584c74eda3f39b97a24987",
+   "e4_hw/sim/e4_parta.py": "4057431a00dd17c65cdc330b65930edea9d279f58f9c29d339371f1e8b869515",
+   "e4_hw/sim/e4_decide.py": "7107f267d4979ae4bf9ccd780e459f5704b77d52e7cb4854b45739232ecda7f6",
+   "e4_hw/sim/e4_cost.py": "96c9ac9412502c1821e53e3141a0b39bb8af51de1e725ffa7a7e3a1210f9e3b3",
+   "e4_hw/sim/e4_pins.py": "90003c7a2255339b5be7bc458dd7857aa42d1e157248be194ace9cc734a0935f",
+   "e4_hw/sim/e4_selftest_rtl.py": "60e031bbf7ffa427f7748923d88ad3b55266a2e4f0bf8b24af92da07203b3ea6",
+   "e4_hw/sim/e4_parta_selftest.py": "529546b2f9ed45abc2205bf2402d82ac9a92e7b420fb96be04def9d01fb07628",
+   "e4_hw/synth/run_synth.py": "a522b3d32e9b40b442c5407a248701c7aa4ad19f7afaf190223bf0184f6a99b5",
+   "e4_hw/run_step.py": "5e5e4810b7d4643738a76f74f28030cf4482b8ef4e6c15eff0078bbb16f80e13",
+   "e4_hw/sim/e4_freeze.py": "57f2161702ff8c57cc0e733cabe95f11ae9c6cdba19928ba04c698a815bbda42",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045"
+  },
+  "config_sha256": {
+   "e1_config": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9",
+   "e2_config": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5"
+  },
+  "features_sha256_of_arrays": {
+   "cifar100": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+   "mini_imagenet": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c"
+  },
+  "e2_arrays_sha256_linux": {
+   "cifar100_CL2N_PCMLike": "272753a95387f1f06d0820bd8764795924373a4adc8d26b070048a23b9e8cf9a",
+   "cifar100_L2_PCMLike": "0f855dffdb83ff6e07d896c2fa8632990f6a87d0641009c0907b769ca8273156",
+   "cifar100_CL2N_Hermes": "175c6cfd33052e2bb59cc46e3e773cc2edbe3b2d1f51ea6b94ebbd3bea03207a",
+   "cifar100_L2_Hermes": "2bc1c9cc440db217bd7b5fa80bd5656f6a116c98e9a0c86fe02738325358599c",
+   "mini_imagenet_CL2N_PCMLike": "2fca7a697ab9d202c467aac71d6f1bd6c3db6d5a38089380fbdb158ec83e3e1a",
+   "mini_imagenet_L2_PCMLike": "3da22fc7f10a128aa2d12873293149cd79546624ddf9b60485a519652b84900e",
+   "mini_imagenet_CL2N_Hermes": "0d9d8bbbc5527019da9ce8405c342c7163a106dfd3ea9527ba46b64f5c767027",
+   "mini_imagenet_L2_Hermes": "4b8b2fb3bc357be46ef2b57a124d8a06f0b4b9a4c87f07f49cb765e8e0e9335c"
+  }
+ },
+ "rule": {
+  "delay_s": 60,
+  "clock_ratio": 1.2,
+  "clock_ratio_num": 6,
+  "clock_ratio_den": 5,
+  "clock_entries": 86,
+  "reference": "the read at age 60 s (m = 0) is the reference of the group; the gain is exactly 1 until the next read",
+  "gain": "g = round(ref * 2^F / now) (half up), saturated at (2^(I_G+F) - 1) / 2^F; held until the next read",
+  "readout": "primary: sum of |w| over the weights of the group (per-weight reads: one read per row with one input on, d reads per calibration; the ratio of two sums over the same weights equals the ratio of the mean |w| of E1/E2); secondary (Part A3, report only): one read with every input on and both devices of each pair summed, sum(G+ + G-)"
+ },
+ "rtl": {
+  "N_G": 16,
+  "C_MAX": 1024,
+  "W_S": 8,
+  "W_S_values": [
+   6,
+   8,
+   10
+  ],
+  "I_G": 3,
+  "F_G_candidates": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "W_A": 32,
+  "W_T": 29,
+  "files": [
+   "rtl/swr_lut.v (generated by sim/gen_swr_lut.py)",
+   "rtl/swr_div.v",
+   "rtl/swr_lane.v",
+   "rtl/swr_unit.v"
+  ],
+  "golden_model": "sim/swr_golden.py (integer, bit-exact)",
+  "self_test": "sim/e4_selftest_rtl.py: fake data only; clock table (generated file and an independent decimal computation); golden model = exact rational specification (divider, lane, output range); divider (4 widths); lane (3 x 4 widths); 10 unit configurations (every group programmed, idle cycles between read-out beats); programming during a calibration (tb/tb_swr_abort.v, self-checking, 3 configurations, every abort phase); toy synthesis",
+  "interface": [
+   "prog_valid is a one-cycle pulse; groups are programmed in increasing column order (group j's first column is above group j-1's)",
+   "every rising edge of cal_req is answered by exactly one complete calibration stream (until cal_last), also when the unit withdraws the request by an abort; in every beat, lanes outside the requested group carry 0",
+   "the array controller derives the columns of cal_group from the first columns of consecutive groups (and its own next free column for the newest group) and uses the ADC range of a single-row read for the per-weight calibration reads",
+   "now_s (the system's seconds counter) never decreases; after a long stop, the clock entries that became due are read back to back",
+   "reprogramming a group while it is being calibrated aborts that calibration: nothing is written back; the stream and a running division are drained (state S_ABORT); the new session starts with gain 1 and m = 0",
+   "direct, unoptimized RTL (asynchronous reset on every register, 32-bit read-out sums, 29-bit linear time): its area is the cost of this RTL, not the minimum cost of the rule"
+  ]
+ },
+ "part_a": {
+  "datasets": [
+   "cifar100",
+   "mini_imagenet"
+  ],
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike"
+   ],
+   [
+    "L2",
+    "PCMLike"
+   ],
+   [
+    "CL2N",
+    "Hermes"
+   ],
+   [
+    "L2",
+    "Hermes"
+   ]
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ratio": 1.2,
+  "phases": [
+   0,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "I_G": 3,
+  "F_G_candidates": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "margin_A1_pp": 0.2,
+  "margin_A2_pp": 0.5,
+  "t_0.95_df9": 1.8331129326536335,
+  "engine": "sim/e4_parta_sim.py (imports e2_comp/e2_sim.py unchanged); driver sim/e4_parta.py; decisions sim/e4_decide.py",
+  "read_model": "IND (E2 primary): every read has its own read-noise draw; the draws of E2 are reused key for key",
+  "tests": "4 metrics (acc_base, acc_novel, capture, to_younger) x 7 offsets after the 9th write = 28 tests, paired over the 10 seeds, 90 % CI inside (-margin, +margin); computed with e2_comp/e2_rules.py (unchanged; equivalence_block, classify_failures), E4 margins passed in a copy of the E2 configuration",
+  "A1": "gain width, fixed sequence F = 14, 12, 10, 8 (from the finest): F passes if HWe_F − S2 lies inside ±margin_A1_pp in all 28 tests of all 8 settings; stop at the first failure; F* = the smallest F that passes together with every larger F; if F = 14 fails: F* = 14, NOT FOUND, and the failure is reported",
+  "A2": "hardware clock: HWl_F*_p − S2r1.2_p inside ±margin_A2_pp in all 28 tests, 4 phases, 8 settings -> EQUIVALENT; otherwise NOT EQUIVALENT with every failing test listed",
+  "A2b": "E2 labels with the hardware arithmetic, ±1 pp as in E2, every setting; both sides of every hardware comparison use the same arithmetic: Q1 float S2 − Hs vs hardware HWe_F* − HWHs_F* (EQUIVALENT / NOT EQUIVALENT with the E2 reading); Q3 at r = 1.2 float S2r1.2_p − Hs vs hardware HWl_F*_p − HWHs_F* (4 phases); secondary float S2r1.2_p − S2 vs hardware HWl_F*_p − HWe_F* (4 phases). A test flips if its outcome (pass / fail with mean > 0 / fail with mean <= 0) differs. A changed label is a BOUNDARY FLIP if every flipping test has a float 90 % CI end within 0.2 pp of the 1 pp margin (0.8 <= |end| <= 1.2) and both of its ends move by at most 0.2 pp; otherwise CHANGED. Verdict: UNCHANGED / UNCHANGED EXCEPT BOUNDARY FLIPS / CHANGED. Reported per label: float and hardware worst tests (largest |CI end|) and the shift; report only: the hardware labels against the float Hs",
+  "A3": "secondary, report only: HW1_F*_p − S2r1.2_p inside ±margin_A2_pp? inside ±1 pp? Q3 label vs HWHs_F*",
+  "validity": "8 result files with this configuration SHA-256; E2 regression PASSED in every file (S2, Hs, S2r1.2_p0..p0.75, IND, every metric, every cell equal); input checks of E1.2 passed; features as pinned; seeds as frozen; code and configuration pins equal; otherwise INVALID and Part B does not run",
+  "policies": {
+   "S2, Hs, S2r1.2_p<p>": "E2 policies (float), recomputed by the Part A engine; must equal the E2 result files bit for bit",
+   "HWe_F<F>": "per-evaluation recalibration with the divider arithmetic (same reads as S2)",
+   "HWHs_F<F>": "the simultaneous control Hs with the same arithmetic (same reads as Hs)",
+   "HWl_F<F>_p<p>": "hardware clock: reference = the read at 60 s (gain exactly 1 until the next read), integer ages round(60 s x 1.2^(m+p)), divider arithmetic; draws of the E2 read with the same clock key",
+   "HWl_Finf_p<p>": "hardware clock without gain rounding (report only)",
+   "HW1_F<F>_p<p>": "hardware clock with the one-read read-out sum(G+ + G-) (secondary, report only)"
+  },
+  "A2b_paper": {
+   "UNCHANGED": "The three E2 verdict labels recomputed with the unit's arithmetic (Q1, Q3 at r = 1.2, and the secondary comparison with per-evaluation recalibration) are unchanged in all eight settings.",
+   "UNCHANGED EXCEPT BOUNDARY FLIPS": "The three E2 verdict labels recomputed with the unit's arithmetic (Q1, Q3 at r = 1.2, and the secondary comparison with per-evaluation recalibration) are unchanged in all eight settings except <n> label(s) whose floating-point result lay within 0.2 pp of the 1 pp margin; they flip with CI shifts of at most 0.2 pp (listed).",
+   "CHANGED": "The hardware labels are reported next to the E2 labels; statements about the hardware implementation use the hardware labels (the E2 labels stay the results of the simulations)."
+  },
+  "report_only": "HWl_Finf_p − S2r1.2_p (clock without rounding); [W] of the abstract with the hardware arithmetic (primary settings; r = 1.2 when the float Q3 label passes, as E2 r* = 1.2 on miniImageNet, otherwise per-evaluation recalibration, as E2 r* = NONE on CIFAR-100; control HWHs_F*); hardware reads per session until 63 days (hardware = E2 IND reads − 1: the hardware uses its first read at 60 s as the reference, E2 IND adds a separate reference read that E2's count [Z] does not include)"
+ },
+ "part_b": {
+  "clock_period_ns": 10.0,
+  "dont_use_cells": [
+   "sky130_fd_sc_hd__probe_p_8",
+   "sky130_fd_sc_hd__probec_p_8",
+   "sky130_fd_sc_hd__lpflow_bleeder_1",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_1",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_16",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_2",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_4",
+   "sky130_fd_sc_hd__lpflow_clkbufkapwr_8",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_1",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_16",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_2",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_4",
+   "sky130_fd_sc_hd__lpflow_clkinvkapwr_8",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_12",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_3",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_4",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_6",
+   "sky130_fd_sc_hd__lpflow_decapkapwr_8",
+   "sky130_fd_sc_hd__lpflow_inputiso0n_1",
+   "sky130_fd_sc_hd__lpflow_inputiso0p_1",
+   "sky130_fd_sc_hd__lpflow_inputiso1n_1",
+   "sky130_fd_sc_hd__lpflow_inputiso1p_1",
+   "sky130_fd_sc_hd__lpflow_inputisolatch_1",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_1",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_16",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_2",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_4",
+   "sky130_fd_sc_hd__lpflow_isobufsrc_8",
+   "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2",
+   "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+  ],
+  "pdk_sha256": {
+   "sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+   "sky130_fd_sc_hd.tlef": "8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e",
+   "sky130_fd_sc_hd_merged.lef": "44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5",
+   "sky130_fd_sc_hd__ss_100C_1v60.lib": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361"
+  },
+  "configs": [
+   {
+    "id": "B1",
+    "role": "primary: 16 groups, 1024 columns, 1 lane, 8-bit column outputs",
+    "params": {
+     "N_G": 16,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86
+    }
+   },
+   {
+    "id": "B2",
+    "role": "8 lanes (cost per lane)",
+    "params": {
+     "N_G": 16,
+     "C_MAX": 1024,
+     "P": 8,
+     "W_S": 8,
+     "I_G": 3,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86
+    }
+   },
+   {
+    "id": "B3",
+    "role": "6-bit column outputs",
+    "params": {
+     "N_G": 16,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 6,
+     "I_G": 3,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86
+    }
+   },
+   {
+    "id": "B4",
+    "role": "10-bit column outputs",
+    "params": {
+     "N_G": 16,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 10,
+     "I_G": 3,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86
+    }
+   },
+   {
+    "id": "B5",
+    "role": "8 groups (sessions)",
+    "params": {
+     "N_G": 8,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86
+    }
+   },
+   {
+    "id": "B6",
+    "role": "32 groups (sessions)",
+    "params": {
+     "N_G": 32,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86
+    }
+   }
+  ],
+  "F_G": "F* of Part A (E4_partA_decision.json); Part B does not run without a valid Part A decision",
+  "flow": "yosys: read_verilog -sv; read_liberty -lib; chparam; synth -top swr_unit -flatten; check -assert; no latches; dfflibmap and abc with the liberty and dont_use_cells; setundef -zero; hilomap (conb_1); opt_clean; check -assert; stat -liberty; write_verilog. STA: OpenROAD (openroadpy), tech LEF + cell LEF + liberty, clock 10 ns on clk, input/output delay 0, ideal clock, no parasitics",
+  "tools": {
+   "yosys": "0.69 9f75ca1f9",
+   "yosys_full": "Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "opensta": "2.7.0",
+   "openroad_version": "HDL-HEAD",
+   "openroad_git_describe": "bazel-build",
+   "openroad_pip": "0.0.1",
+   "yowasp_yosys_pip": "0.69.0.0.post1233"
+  },
+  "reported": "per configuration: area (sum of cell areas, um^2, pre-layout lower bound), sequential area, flip-flops, cells, worst slack at 10 ns and critical path = 10 ns - slack. Derived: cost per lane = (B2 - B1) / 7; shared = B1 - one lane; cost per group = (B6 - B5) / 24",
+  "validity": "INVALID (exit status 1, written to results/E4_partB_results.json with the problems) unless: code, configuration and PDK files as frozen; Yosys version (-V) and OpenSTA / OpenROAD version strings equal part_b.tools; Part A decision valid and made with this configuration; for every configuration: Yosys and OpenSTA (tt and ss) ran, no latch, no dont_use cell in the netlist, netlist cell counts = Yosys statistics, |Yosys chip area - cell-area sum| < 0.5 um2. If Part B is invalid, no [A] is given; the cause is fixed and the plan is frozen again (new SHA-256) before any rerun",
+  "timing_qualifiers": "netlist mapped with the tt library; timing at the tt corner (25 C, 1.80 V; the timing statement) and at the ss corner (100 C, 1.60 V; report only) on the same netlist; pre-layout (no placement, routing or clock tree); ideal clock; no wire parasitics",
+  "timing_report": "per corner: worst slack and total negative slack at 10 ns; critical path = period − worst slack; f_max = 1 / critical path; numbers of max-slew, max-capacitance and max-fanout violations (report only). The statement \"timing met at 100 MHz\" is made for the tt corner only and only if the tt slack is >= 0 in every configuration; otherwise the tt f_max values are given; the ss f_max values are always reported",
+  "area": "sum of the standard-cell areas of the mapped netlist (Yosys stat -liberty), checked against the sum over the netlist cells with the liberty areas; flip-flops and sequential area from the liberty ff (latch) groups",
+  "liberty_note": "the copy of the cell library in each work folder is deleted after the run; the libraries are not distributed with the code (sources in pdk_sources, SHA-256 in pdk_sha256)",
+  "pdk_sources": {
+   "sky130_fd_sc_hd__tt_025C_1v80.lib": "OpenROAD-flow-scripts flow/platforms/sky130hd/lib (a patched copy of the SkyWater tt file, whose SHA-256 is 8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135); used for mapping and for the tt timing",
+   "sky130_fd_sc_hd.tlef": "OpenROAD-flow-scripts flow/platforms/sky130hd/lef",
+   "sky130_fd_sc_hd_merged.lef": "OpenROAD-flow-scripts flow/platforms/sky130hd/lef",
+   "sky130_fd_sc_hd__ss_100C_1v60.lib": "https://raw.githubusercontent.com/fossi-foundation/skywater-pdk-libs-sky130_fd_sc_hd/main/timing/sky130_fd_sc_hd__ss_100C_1v60.lib (identical file in efabless/skywater-pdk-libs-sky130_fd_sc_hd, branch master); library sky130_fd_sc_hd__ss_100C_1v60, 100 C, 1.60 V; used for the ss timing of the same netlist (report only)"
+  }
+ },
+ "part_c": {
+  "script": "sim/e4_cost.py (after Part A and B)",
+  "C1": "calibration reads of the rule until 7 days after the 9th write (63 days), clock p = 0: reads of every session = entries of the clock table <= its age; each read = d per-weight array reads (d = 64 CIFAR-100, 512 miniImageNet, CUB-200, ImageNet); one-read read-out: 1 array read",
+  "C2": "per-evaluation recalibration (CIFAR-100 primary comparison): d array reads before every evaluation (all sessions from the same reads)",
+  "C3": "per-column calibration (S2c): state bits as implemented C x (W_A + W_G) + N_S x (1 + W_T + W_M + CW) and minimal (reference ceil(log2(d x 2^(W_S-1) + 1)) bits per column, time ceil(log2(T_85 + 1)) bits); register area = bits x (B1 sequential area / B1 flip-flops): flip-flops only, a lower bound",
+  "C4": "per-column normalization at read time (CNd, discussion only): d per-weight array reads before every evaluation (norm of every column), C x W_G bits of normalization factors (register area as C3, lower bound), a squarer-accumulator per lane and a reciprocal square root (not synthesized)",
+  "datasets": {
+   "cifar100": {
+    "C": 100,
+    "N_S": 9,
+    "d": 64,
+    "write_days": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "n_base": 60,
+    "way": 5
+   },
+   "mini_imagenet": {
+    "C": 100,
+    "N_S": 9,
+    "d": 512,
+    "write_days": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "n_base": 60,
+    "way": 5
+   },
+   "cub200": {
+    "C": 200,
+    "N_S": 11,
+    "d": 512,
+    "write_days": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56,
+     63,
+     70
+    ],
+    "n_base": 100,
+    "way": 10
+   },
+   "imagenet": {
+    "C": 1000,
+    "N_S": 9,
+    "d": 512,
+    "write_days": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "n_base": 600,
+    "way": 50
+   }
+  },
+  "horizon": "7 days (604799 s) after the last write, as the evaluation offsets of E2-E3.4",
+  "write_days_source": "E2 (CIFAR-100, miniImageNet), E3.4 config (CUB-200, ImageNet)",
+  "split_source": "n_base and way: e3_sens/e33_config.json (CIFAR-100, miniImageNet) and e34_config.json (CUB-200, ImageNet)",
+  "A": "[A] = B1 area (one lane: one column output per cycle) + (B2 - B1) / 7 per additional lane, pre-layout sky130 tt, with the calibration reads of C1; [A] is the cost of the log-clock rule; per-evaluation recalibration (the CIFAR-100 comparison of the abstract) would reuse the datapath with an external trigger (not implemented); its reads are C2",
+  "rule_state": "state of the rule per dataset with N_S sessions (the RTL has N_G = 16 group slots): as implemented N_S x (1 + W_T + W_M + CW + W_A + W_G) and minimal (group reference ceil(log2(n_max x d x 2^(W_S-1) + 1)) bits, n_max = the largest session)",
+  "validity": "Part C runs only if the Part A decision and the Part B results are valid and were made with this configuration"
+ },
+ "abstract_A": "[A] = \"X um2 for one lane plus Y um2 per additional lane\" (B1, B2; pre-layout, sky130 tt 25 C 1.80 V) with the calibration reads of C1 (per-weight reads); it is the cost of the log-clock rule; the wording is fixed after the results; the abstract is recounted (250-word limit)",
+ "not_included": [
+  "analog read circuits, ADC and DAC (ideal peripherals, as in every simulation of the paper)",
+  "placement and routing (area is a pre-layout lower bound; timing without parasitics)",
+  "energy (no per-read energy figure with a verified source)",
+  "temperature",
+  "the write controller and the real-time clock (inputs of the unit)",
+  "the external trigger of per-evaluation recalibration (the CIFAR-100 comparison of the abstract); its reads are C2",
+  "post-layout timing and any corner other than tt and ss (100 C, 1.60 V)"
+ ],
+ "predictions": {
+  "A1": "F* = 10 or 12",
+  "A2": "EQUIVALENT",
+  "A2b": "UNCHANGED or UNCHANGED EXCEPT BOUNDARY FLIPS; the labels most likely to flip are those whose float result lies within 0.2 pp of the margin (table in the plan, from the E2 result files), above all the CIFAR-100 primary Q1 label (outside by 0.011 pp)",
+  "A3": "within ±1 pp but not within ±0.5 pp in some Hermes settings",
+  "B": "tt: timing met at 100 MHz in every configuration; ss: slack negative in B1 (f_max below 100 MHz, above 50 MHz); B1 area between 10^4 and 10^5 um^2; flip-flops dominate"
+ },
+ "claims_allowed": [
+  "the rule implemented in RTL, verified bit for bit against a golden model (fake data, including reprogramming during a calibration) and synthesized in an open-source 130 nm cell library: \"X um2 for one lane plus Y um2 per additional lane\" (pre-layout); \"timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout\" only if the tt slack is >= 0 in every configuration, otherwise the tt f_max values; always with the ss-corner f_max (100 C, 1.60 V, pre-layout)",
+  "A1 (only if the verdict says so): \"with F* fraction bits, the 90 % CIs of all 28 pre-specified tests lie within ±0.2 pp in all eight settings\"; A2 likewise with ±0.5 pp for the hardware clock",
+  "A2b: the pre-specified sentence of its verdict (part_a.A2b_paper)",
+  "calibration reads: numbers of C1 and C2 with the read-out stated (per-weight reads); hardware reads = E2 IND reads − 1"
+ ],
+ "not_allowed": [
+  "post-layout area or power; energy numbers",
+  "\"negligible cost\" without the comparison of C3, C4 and E5",
+  "that the one-read read-out works, unless A3 shows it (report only)",
+  "any ADC-resolution claim (outputs are a design parameter, not simulated)",
+  "changing parameters, configurations or rules after any E4 number exists",
+  "timing statements without the qualifiers (tt corner, pre-layout, ideal clock, no parasitics); any post-layout timing; a 100 MHz statement for the ss corner unless its slack is >= 0",
+  "any hardware statement about per-evaluation recalibration beyond its reads (C2); the trigger is not implemented",
+  "\"no metric changes by more than 0.2 pp\": the claim is about the 90 % CIs of the 28 pre-specified tests"
+ ],
+ "files": {
+  "place": "D:\\Project\\PCM_DriftAge\\e4_hw\\ (rtl, tb, sim, synth, results, logs); docs\\ not uploaded to GitHub",
+  "outputs": [
+   "results/e4a_<dataset>_<repr>_<model>.npz",
+   "results/E4_partA_decision.txt/.json",
+   "results/E4_partB_results.json/.txt",
+   "results/E4_partC_cost.txt/.json",
+   "logs/*.log",
+   "synth/work/<id>/ (without the library copy)"
+  ]
+ }
+}

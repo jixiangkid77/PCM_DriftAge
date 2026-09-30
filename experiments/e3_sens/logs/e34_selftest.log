@@ -1,0 +1,154 @@
+# started: 2026-09-29 11:37:02 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e34_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+1. engine (synthetic tasks)
+  PASS  E3.3 quick checks with the ImageNet write days (9 writes) all pass
+  PASS  E3.3 quick checks with the CUB-200 write days (11 writes) all pass
+  PASS  ImageNet split structure (600 + 8 x 50 classes): acc_sess has 9 sessions, all finite, S0/S1 mismatches 0  (1 s)
+  PASS  ImageNet split with 11 write times is refused
+2. ImageNet split (synthetic 1000 x 50 layout, 4-d features)
+  PASS  duplicate groups: 3 pairs across classes and 1 triple, each group sorted, groups sorted
+  PASS  every copy excluded (9 images) and none used
+  PASS  counts: 12,000 base-vector images (600 x 20), 8 x 250 session images, 25,000 test images, the rest unused  ({'seed': 20260928, 'n_excluded': 9, 'n_duplicate_groups': 4, 'n_train_base': 12000, 'n_session_images': [250, 250, 250, 250, 250, 250, 250, 250], 'n_test': 25000, 'n_unused': 10991, 'classes_short': [)
+  PASS  an independent implementation of the written rule gives the same assignment and split_sha256
+  PASS  class order: task class i holds the images of original class class_perm[i] (class_perm = default_rng(seed).permutation(1000))
+  PASS  no image in two roles; 25 test images per class; base classes 20, novel classes 5 class-vector images
+  PASS  feature rows are the rows of the chosen images
+  PASS  the split does not depend on the order of the arrays (rows shuffled: same split_sha256 and features)
+  PASS  deterministic: the same seed gives the same split; another seed another split
+  PASS  a class with 26 images left after the exclusion is reported as too short  ([[5, 26]])
+  PASS  build_task_general on the split (CL2N): 600 + 8 x 50 classes, structure ok, class vectors = normalized means (5 classes, 1e-12)  (0.0e+00)
+  PASS  build_task_general on the split (L2): 600 + 8 x 50 classes, structure ok, class vectors = normalized means (5 classes, 1e-12)  (0.0e+00)
+  PASS  label mapping hash = the hash parsed from valprep.sh-style lines (50,000 lines)
+3. ImageNet input checks (test configuration of the synthetic file)
+  PASS  the synthetic file passes every input check and returns the split  (ynthetic (SHA-256 synthetic...), 50000 images in 1000 classes, backbone Top-1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4, split c62db52ef58b0887... | all input checks passed)
+  PASS  array SHA-256 = the definition of the extraction script (text arrays as UTF-8 lines)
+  PASS  ImageNet input check fails when: the manifest is missing  (next to the features | PROBLEMS: manifest e1_1_manifest_imagenet.json not found next to the features)
+  PASS  ImageNet input check fails when: the manifest names other arrays  (1000 classes, backbone Top-1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: features do not match the manifest hash)
+  PASS  ImageNet input check fails when: the features are not the pinned file  (1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: features are not the file fixed in e34_config.json (array SHA-256))
+  PASS  ImageNet input check fails when: a required manifest check is false  (ckbone Top-1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: forward_matches_torchvision is not true in the manifest)
+  PASS  ImageNet input check fails when: the manifest names another extraction script  (ackbone Top-1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: the manifest names another extraction script (SHA-256))
+  PASS  ImageNet input check fails when: the manifest Top-1 differs from the stored predictions  (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: Top-1/Top-5 recomputed from the stored predictions (70.246/90.096) differ from the manifest)
+  PASS  ImageNet input check fails when: Top-1 is more than 0.5 pp from the torchvision metadata  (rchvision 70.84599999999999/90.096), duplicate groups 4 | PROBLEMS: Top-1/Top-5 70.246/90.096 differ from the torchvision metadata by more than 0.5 pp)
+  PASS  ImageNet input check fails when: the WordNet ids are not the official list  (op-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: the WordNet ids are not the official ILSVRC2012 ids (in sorted order))
+  PASS  ImageNet input check fails when: a label does not match the folder of its image  (asses, backbone Top-1/Top-5 70.244/90.094 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: a label does not match the folder of its image)
+  PASS  ImageNet input check fails when: the label mapping differs from valprep.sh  (0.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: the file-name -> WordNet-id mapping differs from valprep.sh (label_mapping_sha256))
+  PASS  ImageNet input check fails when: the duplicate list differs  (-1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: the duplicate images differ from the frozen list (4 groups found))
+  PASS  ImageNet input check fails when: the split differs from split_sha256  (ision 70.246/90.096), duplicate groups 4, split c62db52ef58b0887... | PROBLEMS: the split differs from the one fixed in e34_config.json (split_sha256))
+  PASS  ImageNet input check fails when: an array has another shape than pinned  (ImageNet features: PROBLEMS: array feats has shape [50000, 4], expected [50000, 512])
+  PASS  ImageNet input check fails when: the split needs another number of classes  (ImageNet features: PROBLEMS: 1000 WordNet ids, the split needs 100 classes)
+  PASS  ImageNet input check fails when: an image occurs twice in the file list  (licate groups 4 | PROBLEMS: an image occurs twice in the file list; the file-name -> WordNet-id mapping differs from valprep.sh (label_mapping_sha256))
+  PASS  ImageNet input check fails when: a class keeps too few images after the exclusion  (es with too few images after the exclusion (original class, images): [[5, 26]]; the split differs from the one fixed in e34_config.json (split_sha256))
+  PASS  ImageNet input check fails when: the manifest lists the code hashes in another structure (no crash)  (ackbone Top-1/Top-5 70.246/90.096 % (torchvision 70.246/90.096), duplicate groups 4 | PROBLEMS: the manifest names another extraction script (SHA-256))
+  PASS  a manifest whose weights entry has another structure does not crash (the weights are not a gate)
+  PASS  ImageNet input check fails when: an image path has no class folder (no crash)  (roups 4 | PROBLEMS: a label does not match the folder of its image; the file-name -> WordNet-id mapping differs from valprep.sh (label_mapping_sha256))
+4. CUB-200 input checks of E3.4 (synthetic file with the pattern of the limitation)
+  PASS  synthetic CUB-200 file over Table 2 by > 1 pp in sessions 7 and 9 passes E3.4, limitation reported with sessions [7, 9]  (e [200, 512]; LIMITATION (reported, not a gate in E3.4): CEC-style accuracy minus CEC Table 2 [0.24, 0.25, 0.25, 0.23, 0.21, 0.23, 1.5, 0.25, 1.74, 0.25, 0.24] (sessions over 1 pp: [7, 9]) | all other input checks passed)
+  PASS  the recomputed differences equal the manifest (both reported)
+  PASS  the same file fails the E3.3 check (Table 2 gate), and only because of Table 2  (e2_sessions_2_to_11_within_1pp is not true; class-mean cosine accuracy differs from CEC Table 2 by more than 1.0 pp in sessions 2-11 ([0.24, 0.25, 0.25, 0.23, 0.21, 0.23, 1.5, 0.25, 1.74, 0.25, 0.24]))
+  PASS  CUB-200 input check (E3.4) fails when: the manifest is missing  (_manifest_cub200.json not found next to the features | PROBLEMS: manifest e1_1_manifest_cub200.json not found next to the features)
+  PASS  CUB-200 input check (E3.4) fails when: the manifest names other arrays  (5, 0.23, 0.21, 0.23, 1.5, 0.25, 1.74, 0.25, 0.24] (sessions over 1 pp: [7, 9]) | PROBLEMS: features do not match the manifest hash)
+  PASS  CUB-200 input check (E3.4) fails when: a required check is false  (.23, 0.21, 0.23, 1.5, 0.25, 1.74, 0.25, 0.24] (sessions over 1 pp: [7, 9]) | PROBLEMS: counts_as_official_cub_200_2011 is not true)
+  PASS  CUB-200 input check (E3.4) fails when: the split lists differ  (5, 1.74, 0.25, 0.24] (sessions over 1 pp: [7, 9]) | PROBLEMS: split lists differ from the standard lists pinned in e34_config.json)
+  PASS  CUB-200 input check (E3.4) fails when: the manifest Table 2 differences are not the E3.3 record  (.0] (sessions over 1 pp: []) | PROBLEMS: the Table 2 differences in the manifest are not the ones recorded by E3.3 (another file?))
+  PASS  CUB-200 input check (E3.4) fails when: the manifest accuracies differ from the recomputed ones by 0.2 pp  (ware_acc_cec_style_batch100_per_session recomputed from the features differs from the manifest by more than 0.1 pp (or is missing))
+  PASS  CUB-200 input check (E3.4) fails when: the manifest Table 2 differences are not numbers (no crash)  (s over 1 pp: None) | PROBLEMS: the Table 2 differences in the manifest are not the ones recorded by E3.3 (another file?))
+  PASS  CUB-200 input check (E3.4) fails when: the features are not the pinned file
+  PASS  CUB-200 input check (E3.4) fails when: an array has another shape (ckpt_fc 100 x 512)  (ot a gate in E3.4): not computed | PROBLEMS: array ckpt_fc has shape [100, 512], expected [200, 512])
+  PASS  CUB-200 input check (E3.4): test labels not in class-major order are a failed check (no crash)  (ON (reported, not a gate in E3.4): not computed | PROBLEMS: test images are not in class-major order)
+  PASS  CUB-200 input check (E3.4): train_base_labels of the wrong length are a failed check (no crash)  ( a gate in E3.4): not computed | PROBLEMS: array train_base_labels has shape [2999], expected [3000])
+5. rules on constructed arrays
+  PASS  point: parts R, C, N, M and the software accuracies; equal to the E3.3 rule functions
+  PASS  d_pattern: RECOMMENDED / AS AN ALTERNATIVE (CA2 or newest fails) / S2 KEPT (CA1 or age fails, or no bias), 7 combinations
+  PASS  d_pattern = e33_rules.decision_D applied to three benchmarks with the same primary row (7 combinations)
+  PASS  d_pattern names the failed criteria (CA2, newest)
+  PASS  row: outcomes and numbers taken from the point (IND)
+  PASS  claims (CUB-200, all good): R1 primary / native / all 4 YES; three benchmarks R1 all 12 YES; R2 all 12 NO (recorded CIFAR-100 CL2N Hermes)
+  PASS  claims: CUB-200 primary DOES NOT REVERSE -> primary NO, three benchmarks primary NO with the exception named, native YES
+  PASS  claims: Hermes settings fail R5 -> primary and native YES, all 4 NO
+  PASS  claims (ImageNet): no three-benchmark statement; D pattern of the primary reported with r_new and r_max
+  PASS  claims refuses rows that are not the 4 settings
+6. E3.3 regression (synthetic CIFAR-100 features and E3.3 file)
+  PASS  regression: recomputation of the synthetic E3.3 file is EXACT (4 runs, every array)  (146680 values, 3 s)
+  PASS  cross-code: E3.3 main (e33_simulation.py, unchanged) on synthetic CIFAR-100 features writes a valid E3.3 file; the E3.4 recomputation reproduces its plain runs EXACT  (EXACT; 15 s; )
+  PASS  regression: one value changed by 1 pp -> FAILED
+  PASS  regression: a difference of 1e-4 pp -> WITHIN TOLERANCE
+  PASS  regression: seeds permuted within one cell (means and SEs unchanged) -> FAILED by the single-seed bound  (spread 5.00 pp)
+  PASS  regression: an integer array differs -> FAILED
+  PASS  regression: gain_group differs by a relative 1e-12 -> WITHIN TOLERANCE
+  PASS  regression: gain_group differs by a relative 1e-6 -> FAILED
+  PASS  regression: NaN in one seed of one cell where the other file has a number -> FAILED
+/home/claude/e21/e3_sens/e34_simulation.py:178: RuntimeWarning: Mean of empty slice
+  dmax = max(dmax, float(np.nanmax(np.abs(np.nanmean(a, 0) - np.nanmean(b, 0)))) * 100,
+/usr/local/lib/python3.11/dist-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+  PASS  regression: NaN in all 10 seeds of one cell -> FAILED
+  PASS  regression: NaN in acc_nodrift -> FAILED
+  PASS  regression: E3.3 file with another configuration -> FAILED
+  PASS  regression: E3.3 file with other features -> FAILED
+  PASS  regression: E3.3 file with seeds 0-9 -> FAILED
+  PASS  regression: E3.3 file with 15 policies -> FAILED
+  PASS  regression: E3.3 file with other write days -> FAILED
+  PASS  regression: a key missing -> FAILED
+  PASS  regression: an array of another shape -> FAILED
+  PASS  regression: missing E3.3 file -> FAILED
+  PASS  regression: missing CIFAR-100 features -> FAILED
+  PASS  regression: CIFAR-100 input check fails -> FAILED
+7. configuration e34_config.json
+  PASS  SHA-256 of e1/e2/e3/e32/e33_config.json equal depends_on
+  PASS  config_checks: no problem (dependencies and every key of must_equal_e33_config)
+  PASS  config_checks detects a changed rule and a changed dependency  (['e32_config.json is not the frozen file named in e34_config.json', 'e34_config differs from e33_config in rules.equivalence_margin_pp'])
+  PASS  config_checks detects CUB-200 manifest checks that are not those of E3.3 without the Table 2 check
+  PASS  the 23 code files have the pins of e34_config.json (LF-normalized SHA-256)  ([])
+  PASS  the 17 E1-E3.3 code files have the pins of e33_config.json (unchanged)
+  PASS  the extraction script is the one named in the ImageNet manifest (pin = manifest SHA-256 = file)
+  PASS  constants of the extraction scripts: official WordNet ids, torchvision Top-1/Top-5, 0.5 pp; CEC Table 2 row, fc shape
+  PASS  ImageNet array shapes pinned: 50,000 x 512 features, 1000 WordNet ids
+  PASS  split: 600 + 8 x 50 = 1000 classes, 25 test + 20 / 5 class-vector images, seed 20260928; known counts consistent (12,000 / 8 x 250 / 25,000 / 58 excluded / rest unused)
+  PASS  duplicate list: 29 pairs, each pair in two different classes, 58 different files
+  PASS  write days: ImageNet weekly with 9 writes (= CIFAR-100 of E3.3); CUB-200 = E3.3 (11 writes)
+  PASS  settings, 17 policies and seeds 10-19 as E3.3; E3.3 regression on and pointing to the CIFAR-100 plain runs
+  PASS  CUB-200: the E3.3 record pinned in the configuration has sessions 7 and 9 over the Table 2 tolerance (the real manifest is compared with it at run time)
+  PASS  d_pattern.e33_patterns = e34_rules.d_pattern applied to the E3.3 decision files (primary settings)  ({'cifar100': {'pattern': 'CNd RECOMMENDED', 'failed': []}, 'mini_imagenet': {'pattern': 'CNd AS AN ALTERNATIVE', 'failed': ['CA2', 'newest']}})
+  PASS  predictions, claims_allowed and not_allowed present
+  PASS  VALPREP_SH: the label-mapping pin equals the mapping parsed from valprep.sh (50,000 lines)
+8. end to end: code tests on synthetic features (outcomes withheld)
+  PASS  ImageNet-layout code test: finished, CODE TEST, E3.3 regression EXACT, split line printed, no rule outcome in text or json  (6 s; []; 7.20]     L2   Hermes  (secondary): N1 withheld (r_max 1.14) | N2 withheld (r_max 2.87) | N3 withheld +6.28 [+2.66, +9.89] | M1 withheld +6.25 [+2.67, +9.83] | M2 withheld -6.16 [-9.87, -2.44]   config SHA-256 : 65e4b3dfd8a3ddb324e1900ec12fb73942a34d857439459f7414bf8b1144875c   E3.4 finished (6 s). )
+  PASS  runs npz (code test): seeds 10-19, 17 policies, 9 write days, split SHA-256, 9 sessions in acc_sess
+  PASS  the ImageNet-layout code test is not degenerate: the drift-age bias is present in all 4 settings
+  PASS  a code test never writes the file names of a valid run
+  PASS  CUB-200 code test (noisy synthetic features, drift-age bias present): finished, LIMITATION line, no rule outcome, 11 sessions  (71 s; .03]     L2   Hermes  (secondary): N1 withheld (r_max 0.26) | N2 withheld (r_max 0.71) | N3 withheld +1.52 [+0.27, +2.78] | M1 withheld +1.05 [-0.21, +2.31] | M2 withheld -0.93 [-2.21, +0.35]   config SHA-256 : 65e4b3dfd8a3ddb324e1900ec12fb73942a34d857439459f7414bf8b1144875c   E3.4 finished (71 s). )
+  PASS  the CUB-200 code test is not degenerate: the drift-age bias is present in all 4 settings
+  PASS  imagenet: the text of a valid run prints the outcomes, the R5 directions, the CLAIMS block, the D pattern with the E3.3 patterns (E3.3 decision D stays S2 KEPT) and the note that ImageNet is not an FSCIL benchmark
+  PASS  cub200: the text of a valid run prints the outcomes, the R5 directions, the CLAIMS block, the D pattern with the E3.3 patterns (E3.3 decision D stays S2 KEPT) with the three-benchmark statements and the limitation
+  PASS  engine identity failure: stopped before the seed 10-19 runs, *_codetest_invalid files, no outcome, no runs file  (CODE TEST, INVALID: input checks passed; problems: engine identity check failed)
+  PASS  task structure failure: stopped before the seed 10-19 runs, *_codetest_invalid files, no outcome, no runs file  (CODE TEST, INVALID: input checks passed; problems: task structure check failed (CL2N); task structure check failed (L2))
+  PASS  failed input check (code test): stopped before any simulation, input checks FAILED
+  PASS  E3.3 regression FAILED: stopped before the seed 10-19 runs, the regression recorded
+  PASS  S0/S1 mismatch after the runs: INVALID, outcomes withheld in text and json (numbers kept), *_codetest_invalid files  ([])
+  PASS  --features without --code_test is refused
+  PASS  a code test without the synthetic E3.3 inputs is refused
+  PASS  a code test on the real ImageNet feature file is refused (by its path, before it is read)
+  PASS  a code test with the real CIFAR-100 features for the regression is refused (by its path)
+  PASS  code-test guard: refuses the real file, a link to it, a copy with the same arrays (manifest or pinned hash); accepts other features
+  PASS  a code file that differs from its pin is detected
+  PASS  scale series (E3.3 files written by E3.3 main + E3.4 layout): 4 benchmarks x 4 settings, complete, 100 / 100 / 200 / 1000 classes, the CUB-200 limitation and the ImageNet note printed, no statement about a trend  (t memory with 1000 class vectors; the backbone was trained on all 1000 classes, so it is not an FSCIL benchmark
+  complete: yes | e34_config SHA-256 b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef | e33_config SHA-256 ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd
+)
+  PASS  scale series as a separate process (python e34_scale.py): exit status 0, complete  ( memory with 1000 class vectors; the backbone was trained on all 1000 classes, so it is not an FSCIL benchmark
+  complete: yes | e34_config SHA-256 b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef | e33_config SHA-256 ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd
+
+)
+  PASS  scale series excludes a code-test decision file (imagenet): not complete, note written, 12 rows  (['imagenet: E34_decision_imagenet.json is not a valid decision file'])
+  PASS  scale series excludes another configuration (cub200): not complete, note written, 12 rows  (['cub200: E34_decision_cub200.json was made with another configuration'])
+  PASS  scale series excludes other code (cifar100): not complete, note written, 12 rows  (['cifar100: E33_decision_cifar100.json was made with other code than the pinned one'])
+  PASS  scale series excludes no valid verdicts (mini_imagenet): not complete, note written, 12 rows  (['mini_imagenet: E33_decision_mini_imagenet.json is not a valid decision file'])
+  PASS  scale series excludes runs of other features than its decision file (imagenet): not complete, note written, 12 rows  (['imagenet: e34_imagenet_runs.npz does not belong to E34_decision_imagenet.json'])
+  PASS  scale series excludes a decision file of another benchmark (mini_imagenet): not complete, note written, 12 rows  (['mini_imagenet: E33_decision_mini_imagenet.json belongs to another benchmark (cifar100)'])
+
+E3.4 self-test: 127 of 127 checks passed (119 s)
+
+# finished: 2026-09-29 11:39:01 JST
+# exit status: 0 | wall time: 119 s

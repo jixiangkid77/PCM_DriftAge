@@ -1,0 +1,14 @@
+# runstamp: 2026-09-25 21:26:57 JST (started 2026-09-25 21:26:48)
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e0_4_prepare_omniglot.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+downloading https://raw.githubusercontent.com/brendenlake/omniglot/master/python/images_background.zip
+images_background.zip 9464212 bytes
+downloading https://raw.githubusercontent.com/brendenlake/omniglot/master/python/images_evaluation.zip
+images_evaluation.zip 6462886 bytes
+converted and saved /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/fresh/e1_fscil/data/omni28.npz
+background (19280, 784) 964 classes; evaluation (13180, 784) 659 classes
+SHA-256 of the array contents: 8948ba6d0b66a0a32c1295021be35dc76efbd9e9f5eb6a2aeb0669840300b68d
+
+# exit status: 0 | wall time: 10 s

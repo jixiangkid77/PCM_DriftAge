@@ -1,0 +1,795 @@
+{
+ "name": "PCM_DriftAge E3.4 frozen plan",
+ "version": "v1",
+ "status": "DRAFT written 2026-09-28/29 for KID's confirmation. It becomes the frozen plan when KID confirms it; from then on this file and the pinned code are not changed. No E3.4 number exists on real features: nothing has been simulated on the ImageNet or CUB-200 features. Facts computed before this file was written, from the inputs only: the input checks of both feature files, the 29 duplicate pairs, and the split of the one seed below (which images are test and class-vector images); no accuracy of the split was computed.",
+ "purpose": "E3.4 of the drift-age study (KID 2026-09-28: 18:29 C2, 18:43 \"3 + 1\", 21:44 C, 23:40 \"as recommended\"). (1) ImageNet-scale stress evaluation of the explicit memory: do the drift-age bias, its removal by session-wise recalibration (S2), the reversal by write-time calibration (S3), the residual of dynamic weight aligning and the E3.3 pattern of CNd against S2 hold when the array holds 1000 class vectors? The backbone (torchvision ResNet-18) was trained on all 1000 classes, so this is a stress evaluation of the memory, not an FSCIL benchmark. (2) CUB-200, the third standard FSCIL benchmark, with the E3.3 limitation: its features did not reproduce CEC Table 2 within 1 pp (sessions 7 and 9); E3.4 uses them with this limitation stated, as supporting evidence. (3) A descriptive scale series 100 -> 100 -> 200 -> 1000 classes. E3.4 never changes decision D of E3.3 (S2 KEPT).",
+ "kid_decisions": {
+  "2026-09-28 18:29": "C2: keep E3.3 unchanged; ImageNet-1K as a separate stress evaluation (E3.4)",
+  "2026-09-28 18:43": "\"3 + 1\": CIFAR-100, miniImageNet, CUB-200 (FSCIL benchmarks) + ImageNet-1K (E3.4)",
+  "2026-09-28 21:44": "C: E3.3 ends with its fallback (CUB-200 not used in E3.3, D = S2 KEPT); CUB-200 moves to E3.4",
+  "2026-09-28 23:40": "\"as recommended\": ImageNet split 600 base classes + 8 sessions x 50 classes with a fixed-seed class order; both images of each of the 29 duplicate pairs excluded; CUB-200 included with the limitation, results as supporting evidence"
+ },
+ "depends_on": {
+  "e1_config_sha256": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9",
+  "e2_config_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5",
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e32_config_sha256": "8e5e7c9237dee797a73d0945da40da1db84fb4dc1489c41b1d1c18522a45f580",
+  "e33_config_sha256": "ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e1_fscil/e1_1_extract_features_cub200.py": "7fa18c14d6e8bfed47afae6dfe2bbe8203f480a7760ab3e6386712d40b91bb6f",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+   "e3_sens/e32_simulation.py": "bd1d198a6e2b052138fedb553924ba2ca8b3dfabaf6c6d2e66c8ad6733741613",
+   "e3_sens/e32_selftest.py": "b78ceefe9dc4d2c50378a27448d1fbbfae3bed64a40475474f8dd5ce59aae207",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_rules.py": "e559f8d4b2a16dc8c01ce82edfdc35a368124c64fe8804d9f6b72f11ed2c120d",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e33_selftest.py": "55e1f531629c75e93256ee7e1839c178da9f36ea1657a11398c574f8f1b04876",
+   "e1_fscil/e1_1_extract_features_imagenet.py": "53e482474fdbb1a466e07d798b898a673a52653438ff1875e972f522dc050ae6",
+   "e3_sens/e34_data.py": "3acc7af12deeeadb29133c5f8670edda17b6f8970cc8c89a270402b41282f26e",
+   "e3_sens/e34_rules.py": "95a1f0ba67dc75eaf2be4120add6e71f1cf425a2e98f0e678186dd3132cc7615",
+   "e3_sens/e34_simulation.py": "8a9f1470d94f84b0ee44f77cd7eaa753cd71657cbb393f92f0e22b2e7a2349bf",
+   "e3_sens/e34_selftest.py": "dfe14724f21fc519a735794253713058293e863d8edd0bc0100302e6d54a3fd5",
+   "e3_sens/e34_scale.py": "f9ca375e24ffb55944c4b6a54d6ce3ec784fd78e23789ed59efb12985a4783fc"
+  },
+  "code_note": "SHA-256 of every code file used, CRLF normalized to LF; e34_simulation.py stops if any differs. The 17 E1-E3.3 files and the ImageNet extraction script are unchanged; E3.4 adds e34_data.py, e34_rules.py, e34_simulation.py, e34_selftest.py, e34_scale.py"
+ },
+ "sources": {
+  "imagenet": {
+   "data": "ILSVRC2012 validation set (50,000 images, 1000 classes x 50), obtained as the Kaggle dataset titericz/imagenet1k-val (the route of P1's revision; Kaggle CLI 2.0.2, archive imagenet1k-val.zip, 6,671,276,585 bytes, md5 dc2554263aa9fafe735a4d06b2ece298). Checked by Claude on 2026-09-28: file names ILSVRC2012_val_00000001-00050000 once each, and every image in the WordNet-id folder that valprep.sh (github.com/soumith/imagenetloader.torch, md5 25267e7acda11b174c9d452368cec92e) assigns (label_mapping_sha256 below)",
+   "backbone": "torchvision ResNet-18, ResNet18_Weights.IMAGENET1K_V1 (resnet18-f37072fd.pth, SHA-256 f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec), frozen; feature = global average pool of layer4, 512-d",
+   "extraction": "e1_fscil/e1_1_extract_features_imagenet.py on Google Colab (NVIDIA L4, torch 2.11.0+cu128, torchvision 0.26.0+cu128), 2026-09-28 23:22-23:25 JST; backbone Top-1 / Top-5 69.76 / 89.082 % against the torchvision metadata 69.758 / 89.078 %",
+   "duplicates": "29 groups of byte-identical images (sizes [2]), each image of a group in a different class (all groups: True; 58 images, 37 classes); the same count as reported by Kisel et al., \"Flaws of ImageNet, Computer Vision's Favourite Dataset\", arXiv 2412.00076 (2024)"
+  },
+  "cub200": {
+   "data": "as E3.3 (e33_config.json cub_source): CUB-200-2011, TOPIC split lists of the CEC repository",
+   "backbone": "CEC params/cub200/session0_max_acc7552_cos.pth (ResNet-18, 512-d), as E3.3",
+   "extraction": "e1_fscil/e1_1_extract_features_cub200.py (pinned in E3.3) on KID's PC (CPU), 2026-09-28 21:12-21:17 JST (E3.3 deviation 1: the E3.3 plan said Colab)",
+   "limitation": "E3.3 input check: the class-mean cosine accuracy in CEC style (per batch of 100 test images) differed from CEC Table 2 (Decoupled-Cosine) by more than 1.0 pp in sessions [7, 9] (differences [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44]); by the accuracy over all test images the sessions over 1.0 pp are [4, 6] instead (differences [-0.28, 0.32, 0.89, 1.73, -0.11, 1.16, 0.99, 0.9, 0.56, 0.47, 0.47]). Our accuracies are above the table in sessions 2-11 (10 of 10 in CEC style, 9 of 10 over all test images); this does not mean better features, only that the row was not reproduced within 1 pp. No extraction error was found (E3.3 results record, section 7); a re-extraction was not tried (KID 21:44). E3.4 uses exactly this feature file (SHA-256 pinned) and states the limitation next to every CUB-200 statement."
+  }
+ },
+ "common": {
+  "eval_offsets_s": [
+   60,
+   600,
+   3600,
+   21600,
+   86400,
+   259200,
+   604799
+  ],
+  "eval_offset_names": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "decision_offset_s": 3600,
+  "device_params": {
+   "PCMLike": {
+    "g_max": 25.0,
+    "t_0": 20.0,
+    "t_read": 2.5e-07,
+    "prog_noise_scale": 1.0,
+    "read_noise_scale": 1.0,
+    "drift_scale": 1.0
+   },
+   "Hermes": {}
+  },
+  "representations": [
+   "CL2N",
+   "L2"
+  ],
+  "read_models": [
+   "IND",
+   "SAME"
+  ],
+  "primary_read_model": "IND",
+  "seeds_confirmation": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "seeds_note": "device seeds 10-19, those of E3.3 (whose CUB-200 part would have used them); no seed is chosen or changed after results; the scale series therefore uses seeds 10-19 on all four benchmarks",
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike",
+    "primary"
+   ],
+   [
+    "L2",
+    "PCMLike",
+    "native"
+   ],
+   [
+    "CL2N",
+    "Hermes",
+    "secondary"
+   ],
+   [
+    "L2",
+    "Hermes",
+    "secondary"
+   ]
+  ],
+  "roles": {
+   "primary": "the paper's primary setting (CL2N + PCMLike); decides the main statements and decision D",
+   "native": "TEEN's own geometry (L2 + PCMLike); decides the 'also in TEEN's own geometry' statements",
+   "secondary": "Hermes device model; same rules; counted only in the 'all settings' statements; never overturns a primary statement"
+  },
+  "roles_note": "in E3.4 the primary setting gives the D pattern of each benchmark; decision D of E3.3 is unchanged",
+  "evaluation": "as E3/E3.2/E3.3: every run is evaluated only after its last write (ImageNet: the 9th write, session 8; CUB-200: the 11th write, session 10), at the 7 offsets; the decision offset is 1 h",
+  "mapping_periphery_array": "as E1-E3.2: one differential pair per weight, scale fixed at the base write (largest |w| of the base class vectors; TEEN does not change them), ideal periphery, all class vectors in one array; weights of later classes beyond the base maximum are clipped (clip count reported)",
+  "must_equal_e33_config": {
+   "common.eval_offsets_s": "common.eval_offsets_s",
+   "common.eval_offset_names": "common.eval_offset_names",
+   "common.decision_offset_s": "common.decision_offset_s",
+   "common.device_params": "common.device_params",
+   "common.representations": "common.representations",
+   "common.read_models": "common.read_models",
+   "common.primary_read_model": "common.primary_read_model",
+   "common.seeds_confirmation": "common.seeds_confirmation",
+   "common.settings": "common.settings",
+   "calibration_delay_s": "calibration_delay_s",
+   "rules.equivalence_margin_pp": "rules.equivalence_margin_pp",
+   "rules.t_quantiles_df9": "rules.t_quantiles_df9",
+   "rules.effect_present": "rules.effect_present",
+   "parts.R.removal_threshold": "parts.R.removal_threshold",
+   "policies.policies_run": "policies.policies_run",
+   "datasets.imagenet.write_days": "datasets.cifar100.write_days",
+   "datasets.cub200.split": "datasets.cub200.split",
+   "datasets.cub200.write_days": "datasets.cub200.write_days",
+   "datasets.cub200.settings": "datasets.cub200.settings",
+   "datasets.cub200.inputs.index_list_sha256": "datasets.cub200.index_list_sha256",
+   "datasets.cub200.inputs.array_shapes": "datasets.cub200.array_shapes",
+   "datasets.cub200.inputs.cec_table2_decoupled_cosine": "datasets.cub200.cec_table2_decoupled_cosine",
+   "datasets.cub200.inputs.recompute_tolerance_pp": "datasets.cub200.recompute_tolerance_pp",
+   "e33_regression.split": "datasets.cifar100.split",
+   "e33_regression.write_days": "datasets.cifar100.write_days",
+   "e33_regression.settings": "datasets.cifar100.settings",
+   "datasets.imagenet.settings": "common.settings",
+   "scale_series.settings": "common.settings",
+   "datasets.cub200.inputs.table2_tolerance_pp": "datasets.cub200.table2_tolerance_pp",
+   "validity.tolerances.static_identity": "validity.tolerances.static_identity",
+   "validity.tolerances.regression_pp": "validity.tolerances.e32_regression_pp",
+   "validity.tolerances.regression_seed_pp": "validity.tolerances.e32_regression_seed_pp"
+  },
+  "must_equal_note": "dotted paths from the root of e34_config.json (keys) and of e33_config.json (values)"
+ },
+ "calibration_delay_s": 60,
+ "datasets": {
+  "imagenet": {
+   "features_file": "features_imagenet_val_r18.npz",
+   "split": {
+    "n_base": 600,
+    "way": 50,
+    "n_sessions": 8,
+    "n_classes": 1000,
+    "seed": 20260928,
+    "n_test_per_class": 25,
+    "n_base_vector_images": 20,
+    "n_shot": 5,
+    "split_sha256": "0f56a61181452d7145a3eefc8a6b1716e96e83fe0f7c99e4d67eef8dcb98a5b9",
+    "rule": "1. exclude both images of every byte-identical pair (duplicate_groups); 2. rng = numpy.random.default_rng(seed); class_perm = rng.permutation(1000): task class i = original class class_perm[i] (index in the sorted WordNet ids); classes 0-599 base, 600 + 50 (k - 1) ... 600 + 50 k - 1 written in session k; 3. for every original class in sorted-WordNet-id order, its remaining images in file-name order are permuted with the same generator: the first 25 are test images, the next 20 (base class) or 5 (novel class) are the class-vector images, the rest is unused (e34_data.imagenet_split)",
+    "numpy_version_used": "2.4.4",
+    "numpy_note": "the split uses numpy.random.Generator (PCG64) permutations; it was computed with the numpy version above. Another numpy version might give another stream; the run would then stop with INVALID-INPUT (split_sha256), never use a different split",
+    "seed_note": "20260928 (the date) was chosen once, before any E3.4 number existed; on the real features only this seed was ever computed. Other seeds are used on fake data only: seed + 1 on the fake 1000 x 50 file (to check that another seed gives another split; that assignment is neither printed nor looked at) and seed 7 on the small fake file of the code test. The structure 600 + 8 x 50 is that of the ImageNet-1K FSCIL protocol of LIMIT (Zhou et al., TPAMI 2023); the class assignment is our fixed-seed permutation, not LIMIT's lists",
+    "known_counts": {
+     "train_base_images": 12000,
+     "session_images": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+     ],
+     "test_images": 25000,
+     "unused_images": 10942,
+     "excluded_images": 58,
+     "min_images_per_class_after_exclusion": 45,
+     "class_order_wnids_sha256": "e07ce8c22f89d919d482833a90c0c69a020f43e0a4c3e7b9cf9dbef54c01ef84"
+    }
+   },
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "write_days_note": "the weekly interval of E1-E3.3; 9 writes (base + 8 sessions), as CIFAR-100 and miniImageNet",
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike",
+     "primary"
+    ],
+    [
+     "L2",
+     "PCMLike",
+     "native"
+    ],
+    [
+     "CL2N",
+     "Hermes",
+     "secondary"
+    ],
+    [
+     "L2",
+     "Hermes",
+     "secondary"
+    ]
+   ],
+   "newest_session": "session 8: 50 classes, 1,250 test images",
+   "inputs": {
+    "features_sha256_of_arrays": "e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0",
+    "array_shapes": {
+     "feats": [
+      50000,
+      512
+     ],
+     "labels": [
+      50000
+     ],
+     "rel_paths": [
+      50000
+     ],
+     "wnids": [
+      1000
+     ],
+     "pred_top5": [
+      50000,
+      5
+     ],
+     "image_sha256": [
+      50000,
+      32
+     ],
+     "fc_weight": [
+      1000,
+      512
+     ],
+     "fc_bias": [
+      1000
+     ]
+    },
+    "manifest_checks_true": [
+     "counts_ok",
+     "expected_is_official_imagenet_val",
+     "wnids_equal_official_ilsvrc2012",
+     "forward_matches_torchvision",
+     "features_finite",
+     "top1_top5_within_0.5pp_of_metadata",
+     "top1_top5_within_5pp_of_metadata"
+    ],
+    "extraction_script_sha256": "53e482474fdbb1a466e07d798b898a673a52653438ff1875e972f522dc050ae6",
+    "torchvision_metadata_top1_top5_pct": [
+     69.758,
+     89.078
+    ],
+    "top1_top5_tolerance_pp": 0.5,
+    "official_wnids_sha256": "385e0240499426c022b773be1ae4da780f057b89c9694c7f47199f62746b6edd",
+    "label_mapping_sha256": "b0ac1bf119f3c8a8ad32e56c6e37727a179138865155ab81d666b3b1cde5f1c6",
+    "label_mapping_source": "valprep.sh of github.com/soumith/imagenetloader.torch (md5 25267e7acda11b174c9d452368cec92e): one line \"<file name>\\t<WordNet id>\\n\" per image, sorted by file name (e34_data.label_mapping_sha256)",
+    "duplicate_groups": [
+     [
+      "n01729977/ILSVRC2012_val_00035576.JPEG",
+      "n01739381/ILSVRC2012_val_00033552.JPEG"
+     ],
+     [
+      "n01740131/ILSVRC2012_val_00016352.JPEG",
+      "n01748264/ILSVRC2012_val_00013858.JPEG"
+     ],
+     [
+      "n01753488/ILSVRC2012_val_00007842.JPEG",
+      "n01756291/ILSVRC2012_val_00026190.JPEG"
+     ],
+     [
+      "n01753488/ILSVRC2012_val_00023970.JPEG",
+      "n01756291/ILSVRC2012_val_00021873.JPEG"
+     ],
+     [
+      "n01753488/ILSVRC2012_val_00033459.JPEG",
+      "n01756291/ILSVRC2012_val_00006480.JPEG"
+     ],
+     [
+      "n01753488/ILSVRC2012_val_00041616.JPEG",
+      "n01756291/ILSVRC2012_val_00040445.JPEG"
+     ],
+     [
+      "n01753488/ILSVRC2012_val_00046541.JPEG",
+      "n01756291/ILSVRC2012_val_00012006.JPEG"
+     ],
+     [
+      "n01773157/ILSVRC2012_val_00032657.JPEG",
+      "n01775062/ILSVRC2012_val_00013617.JPEG"
+     ],
+     [
+      "n01773157/ILSVRC2012_val_00042786.JPEG",
+      "n04275548/ILSVRC2012_val_00046830.JPEG"
+     ],
+     [
+      "n02085782/ILSVRC2012_val_00033200.JPEG",
+      "n02086910/ILSVRC2012_val_00022099.JPEG"
+     ],
+     [
+      "n02088466/ILSVRC2012_val_00024505.JPEG",
+      "n02090379/ILSVRC2012_val_00041688.JPEG"
+     ],
+     [
+      "n02106030/ILSVRC2012_val_00027583.JPEG",
+      "n02106166/ILSVRC2012_val_00026245.JPEG"
+     ],
+     [
+      "n02107574/ILSVRC2012_val_00006191.JPEG",
+      "n02107908/ILSVRC2012_val_00044380.JPEG"
+     ],
+     [
+      "n02128757/ILSVRC2012_val_00042484.JPEG",
+      "n02128925/ILSVRC2012_val_00018859.JPEG"
+     ],
+     [
+      "n02128925/ILSVRC2012_val_00046815.JPEG",
+      "n02130308/ILSVRC2012_val_00039217.JPEG"
+     ],
+     [
+      "n02676566/ILSVRC2012_val_00033118.JPEG",
+      "n03272010/ILSVRC2012_val_00025223.JPEG"
+     ],
+     [
+      "n02895154/ILSVRC2012_val_00032037.JPEG",
+      "n03146219/ILSVRC2012_val_00023457.JPEG"
+     ],
+     [
+      "n02895154/ILSVRC2012_val_00048043.JPEG",
+      "n03146219/ILSVRC2012_val_00009449.JPEG"
+     ],
+     [
+      "n03063689/ILSVRC2012_val_00007862.JPEG",
+      "n03297495/ILSVRC2012_val_00041481.JPEG"
+     ],
+     [
+      "n03063689/ILSVRC2012_val_00032771.JPEG",
+      "n03297495/ILSVRC2012_val_00033095.JPEG"
+     ],
+     [
+      "n03179701/ILSVRC2012_val_00032198.JPEG",
+      "n03782006/ILSVRC2012_val_00031326.JPEG"
+     ],
+     [
+      "n03400231/ILSVRC2012_val_00020087.JPEG",
+      "n04597913/ILSVRC2012_val_00039858.JPEG"
+     ],
+     [
+      "n03710637/ILSVRC2012_val_00012018.JPEG",
+      "n03710721/ILSVRC2012_val_00003089.JPEG"
+     ],
+     [
+      "n03710637/ILSVRC2012_val_00037605.JPEG",
+      "n03710721/ILSVRC2012_val_00020057.JPEG"
+     ],
+     [
+      "n03782006/ILSVRC2012_val_00010771.JPEG",
+      "n04152593/ILSVRC2012_val_00046292.JPEG"
+     ],
+     [
+      "n03782006/ILSVRC2012_val_00024976.JPEG",
+      "n04152593/ILSVRC2012_val_00046058.JPEG"
+     ],
+     [
+      "n03782006/ILSVRC2012_val_00039562.JPEG",
+      "n04152593/ILSVRC2012_val_00013766.JPEG"
+     ],
+     [
+      "n04560804/ILSVRC2012_val_00013667.JPEG",
+      "n04579145/ILSVRC2012_val_00038095.JPEG"
+     ],
+     [
+      "n07579787/ILSVRC2012_val_00010018.JPEG",
+      "n07614500/ILSVRC2012_val_00034189.JPEG"
+     ]
+    ]
+   }
+  },
+  "cub200": {
+   "features_file": "features_cub200_cec.npz",
+   "split": {
+    "n_base": 100,
+    "way": 10,
+    "n_sessions": 10,
+    "n_classes": 200
+   },
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56,
+    63,
+    70
+   ],
+   "write_days_note": "the weekly interval of E1-E3.2; 11 writes because the standard split has 10 incremental sessions",
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike",
+     "primary"
+    ],
+    [
+     "L2",
+     "PCMLike",
+     "native"
+    ],
+    [
+     "CL2N",
+     "Hermes",
+     "secondary"
+    ],
+    [
+     "L2",
+     "Hermes",
+     "secondary"
+    ]
+   ],
+   "newest_session": "session 10: 10 classes, about 300 test images (all test images of classes 190-199)",
+   "inputs": {
+    "features_sha256_of_arrays": "525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058",
+    "manifest_checks_true": [
+     "base_set_equals_session_1_list",
+     "session_classes_as_expected",
+     "counts_as_official_cub_200_2011",
+     "ckpt_fc_shape_as_cec_cub200"
+    ],
+    "index_list_sha256": {
+     "session_1.txt": "8ff06fb1d506efa57189f841414c68d0c9ab69b824787ef4fff246a44ad65ebf",
+     "session_2.txt": "2873ab4cf7acd513150a6aa7b2d704e857dbe24ddd0212401ddf969df1f0434d",
+     "session_3.txt": "80f7bf4bb6eaea6e14873ef268ed5a9dfaea44c32c2a97553d4fe4a1b2bdb27b",
+     "session_4.txt": "36324270d6b8476d655d3879bc2d61bcd5975e33cdc4c65224ed58d0c801a9f0",
+     "session_5.txt": "a0ebf6aa3e7ac6a0d7c1c0f6e16ef14fbd4c9b8a83ddfddaaf197fa7fa59cf88",
+     "session_6.txt": "5fdcc751f3ad85393547e0818abec483eee5b62a74e387ed4895417cf6aa9563",
+     "session_7.txt": "4eb4c5ef46aa39b010a48b647040ff5cde6bbdc0cdd055785d33f38f939f0f0c",
+     "session_8.txt": "24ebf17528cb58c131c4ca6bc238bab1616632b2afd20505402aed1d13916ef0",
+     "session_9.txt": "d6f93d9d189da8a839a7d0b0c26301f108e6235dac5a251dc7a89a45d38e074b",
+     "session_10.txt": "18b0c14c5da5c12c45bd7dae0a0bfc3bcd51a38865cb336d660af30f3acdd667",
+     "session_11.txt": "7503528e1a58c93aaaebbcb1ff4f1e4088e7b270983ecbdff8b08f09b42a65b4"
+    },
+    "array_shapes": {
+     "train_base_feats": [
+      3000,
+      512
+     ],
+     "train_base_labels": [
+      3000
+     ],
+     "session_feats": [
+      10,
+      50,
+      512
+     ],
+     "session_labels": [
+      10,
+      50
+     ],
+     "test_feats": [
+      5794,
+      512
+     ],
+     "test_labels": [
+      5794
+     ],
+     "ckpt_fc": [
+      200,
+      512
+     ]
+    },
+    "cec_table2_decoupled_cosine": [
+     75.52,
+     70.95,
+     66.46,
+     61.2,
+     60.86,
+     56.88,
+     55.4,
+     53.49,
+     51.94,
+     50.93,
+     49.31
+    ],
+    "recompute_tolerance_pp": 0.1,
+    "table2_tolerance_pp": 1.0,
+    "e33_recorded_minus_table2_pp": [
+     -0.12,
+     0.25,
+     0.54,
+     0.81,
+     0.08,
+     0.32,
+     1.01,
+     0.74,
+     1.4,
+     0.47,
+     0.44
+    ],
+    "table2_note": "the comparison with CEC Table 2 is computed and reported with every CUB-200 result (the limitation) but is not a gate; the differences recorded in the manifest must equal the ones recorded by E3.3 (file identity), and the accuracies recomputed from the features must equal the manifest within recompute_tolerance_pp (as in E3.3)"
+   }
+  }
+ },
+ "policies": {
+  "policies_run": [
+   "S0",
+   "S1",
+   "S2n",
+   "S2",
+   "S2c",
+   "S3",
+   "H",
+   "H2n",
+   "Hs",
+   "Hc",
+   "F",
+   "WAd",
+   "HWAd",
+   "CNd",
+   "HCNd",
+   "CNs",
+   "HCNs"
+  ],
+  "as_e33": "the 17 policies of E3.3 (e33_sim.simulate_last33, unchanged): S0, S1, S2n, S2, S2c, S3, H, H2n, Hs, Hc, F, WAd, HWAd, CNd, HCNd, CNs, HCNs"
+ },
+ "metrics": "as E3.3 (e33_config.json metrics); newest-session accuracy = acc_sess of the last write",
+ "statistics": {
+  "paired": "every comparison is paired over the 10 device seeds 10-19 (same devices and draws for all policies of a run; TEEN variants differ only in the novel class vectors); pp; SE = sd / sqrt(10); 90 % CI = mean +- t(0.95, 9) SE; 95 % CI = mean +- t(0.975, 9) SE",
+  "superiority": "lower end of the 95 % CI > 0 (as the RAISES category of E3.2 T4)",
+  "non_inferiority": "lower end of the 90 % CI > -1 pp (one-sided 5 %, as E3 O3 with the opposite sign)",
+  "equivalence": "90 % CI inside (-1, +1) pp (two one-sided tests at 5 %, as E2 Q1)",
+  "q1_tests": "the 28 tests of the E2 Q1 form (acc_base, acc_novel, capture, to_younger x 7 offsets); a NOT EQUIVALENT contrast is read with the E2 rule (RESIDUAL RECENCY, OVER-CORRECTION, YOUTH BENEFIT); r_max = largest absolute mean of the 28 tests",
+  "multiplicity": "no correction; a rule over several tests passes only if every test passes (intersection-union, as E2-E3.2)",
+  "scope_of_uncertainty": "the SE and CIs cover the device seeds only; the class assignment (one fixed seed), the test images and the classes are fixed, so the dependence of the results on them is not estimated. ImageNet: 25 test images per class (25,000), CUB-200: 11-30 per class (5,794)"
+ },
+ "rules": {
+  "equivalence_margin_pp": 1.0,
+  "t_quantiles_df9": {
+   "0.95": 1.8331129326536335,
+   "0.975": 2.2621571627409915
+  },
+  "effect_present": {
+   "min_effect_pp": 2.0,
+   "se_multiplier": 2.0
+  }
+ },
+ "rules_text_note": "the rule texts copied from e33_config.json use the current terminology (pre-specified); the rules themselves are those of E3.3 (parameters equal by common.must_equal_e33_config; functions e33_rules unchanged)",
+ "parts": {
+  "R": {
+   "question": "do the core results of E1-E3.2 hold on ImageNet (1000 classes) and on CUB-200: the bias, its removal by S2, the reversal by S3, the effect on standard metrics, the residual of dynamic WA?",
+   "runs": "plain class vectors, all 4 settings, seeds 10-19, the 17 policies",
+   "rules": {
+    "R1": "G0-type effect: H - S1 base accuracy at 1 h (SAME, as E2-E3.2) >= 2.0 pp and > 2 SE -> PRESENT, otherwise BELOW THE THRESHOLD (e3_rules.g0_effect)",
+    "R2": "session-wise recalibration: removal = 1 - r_max(S2 - Hs) / r_max(S1 - H) (28 tests each, IND) >= 0.9 -> HOLDS, otherwise DOES NOT HOLD; NOT EVALUATED if R1 is BELOW THE THRESHOLD (E3 part S rule SE2, E3.2 T2). Reported: the Q1-form verdict and reading of S2 - Hs and the newest-session S2 - Hs at 1 h",
+    "R3": "write-time calibration: S3 - S2 novel accuracy 7 days after the last write (IND): mean <= -1.0 pp and upper end of the 95 % CI < 0 -> REVERSES, otherwise DOES NOT REVERSE",
+    "R4": "S1 - H of acc_all and of HM at 1 h (IND), each by its 95 % CI: upper end < 0 -> LOWERS, lower end > 0 -> RAISES, otherwise NO CLEAR CHANGE (E3.2 T4 on plain vectors)",
+    "R5": "dynamic weight aligning: WAd - HWAd (28 tests, IND) -> RESIDUAL RECENCY / AGE EFFECT REMOVED / OTHER RESIDUAL (<reading>) (E3.2 W1)",
+    "R6": "TEEN: the E3.2 rules T0-T4 (e32_rules.t_point, unchanged) for teen_code and teen_paper against plain on CUB-200"
+   },
+   "removal_threshold": 0.9,
+   "not_run": "R6 (TEEN): no TEEN-calibrated class vectors in E3.4"
+  },
+  "C": {
+   "question": "does the E3.3 pattern of CNd against S2 hold at 1000 classes and on CUB-200?",
+   "runs": "the plain runs of part R",
+   "rules": {
+    "CA1": "all-class accuracy: CNd - S2 (acc_all, IND) at 1 h: lower end of the 95 % CI > 0 -> SUPERIOR; upper end < 0 -> INFERIOR; otherwise NO CLEAR DIFFERENCE. Reported with it: whether the lower end is > 0 at all 7 offsets (\"superior at every offset\")",
+    "CA2": "base-class accuracy: CNd - S2 (acc_base, IND): lower end of the 90 % CI > -1 pp at every one of the 7 offsets -> NON-INFERIOR; otherwise NON-INFERIORITY NOT SHOWN (the failing offsets and the lowest lower end are reported, and whether it holds at 1 h). Every offset, because a recommendation must not trade base accuracy, the quantity the drift-age bias harms, beyond the margin at any tested time",
+    "precondition": "CB1 and CB2 (and N1) compare a staggered policy with its simultaneous-write control, so they are evaluated only if the G0-type effect is present in the same run: H - S1 base accuracy at 1 h (SAME) >= 2.0 pp and > 2 SE (e3_rules.g0_effect, the precondition of the E2 equivalence questions; for TEEN runs, the same effect in the TEEN run = E3.2 T1). Otherwise they are NOT EVALUATED (no drift-age bias to remove; an equivalence would hold trivially); their numbers are still reported",
+    "CB1": "drift-age effect: Q1-form test of CNd - HCNd (28 tests, IND): EQUIVALENT -> AGE EFFECT REMOVED; NOT EQUIVALENT with reading RESIDUAL RECENCY -> RESIDUAL RECENCY; another reading -> OTHER RESIDUAL (<reading>) (the E3.2 rule C1). E2 pre-specified the reading YOUTH BENEFIT as \"the bias is removed and the staggered array is better\"",
+    "CB2": "newest session: CNd - HCNd newest-session accuracy (IND) at the 7 offsets: every 90 % CI inside +-1 pp -> NO NEWEST-SESSION RESIDUAL; otherwise the direction is taken from the failing offsets whose 90 % CI excludes 0: NEWEST-SESSION RESIDUAL (HIGHER) if the one with the largest absolute mean is > 0, (LOWER) if < 0; if no failing offset excludes 0, NEWEST-SESSION RESIDUAL (DIRECTION UNCLEAR). Failing offsets whose CI lies entirely on the other side of 0 are reported (opposite_offsets)",
+    "comparisons_with_S2": "used by decision D, computed with the same tests on S2: age_not_worse_than_S2 = CB1 is AGE EFFECT REMOVED or OTHER RESIDUAL (YOUTH BENEFIT), or r_max(CNd - HCNd) <= r_max(S2 - Hs); newest_not_worse_than_S2 = CB2 is NO NEWEST-SESSION RESIDUAL, or r_new(CNd) <= r_new(S2). Both are false when CB1 / CB2 are NOT EVALUATED. The r_max and r_new comparisons are point comparisons of two largest absolute means (like the removal ratio of E3.2 T2), a decision rule rather than a test; the profiles of both policies are reported with their 90 % CIs"
+   },
+   "reported": "the same four rules with read model SAME; S2 - Hs (28 tests) and the newest-session profile S2 - Hs; the G0-type effect of the run; CNd - S2 for HM and novel accuracy (95 % CI, 7 offsets); acc_base, acc_novel, acc_all, HM of every policy at the 7 offsets; the failing directions of CB1"
+  },
+  "N": {
+   "runs": "the plain runs of part R",
+   "rules": {
+    "N1": "CNs - HCNs (28 tests, IND), classified as CB1: AGE EFFECT REMOVED / RESIDUAL RECENCY / OTHER RESIDUAL (<reading>); precondition as CB1",
+    "N2": "CNs - S2 (28 tests, IND): EQUIVALENT -> EQUIVALENT (the reference-free per-session L2 normalization behaves like S2 within +-1 pp); otherwise NOT EQUIVALENT (<reading>) (two staggered policies: no precondition)",
+    "N3": "CNd - CNs all-class accuracy at 1 h (IND), categories of CA1: SUPERIOR / NO CLEAR DIFFERENCE / INFERIOR"
+   }
+  },
+  "M": {
+   "runs": "the plain runs of part R",
+   "rules": {
+    "M1": "HCNd - Hs all-class accuracy at 1 h (IND): lower end of the 95 % CI > 0 -> PRESENT WITHOUT AGE DIFFERENCES; otherwise NOT SHOWN WITHOUT AGE DIFFERENCES",
+    "M2": "static share above one half, evaluated only if CNd - S2 is SUPERIOR at 1 h (CA1; the share of an advantage that does not exist has no meaning, otherwise NOT EVALUATED): the paired contrast (CNd - S2) - 2 (HCNd - Hs) of all-class accuracy at 1 h (IND): upper end of the 95 % CI < 0 -> MOSTLY STATIC (the part of the advantage present without age differences is larger than the part that depends on the programming times; shares above 100 % included); lower end > 0 -> MOSTLY AGE-DEPENDENT; otherwise NOT DETERMINED. A linear contrast, so no ratio of noisy means is tested; the share (HCNd - Hs) / (CNd - S2) of the means is reported. (An equivalence of the age-dependent part within +-1 pp was considered and rejected: the whole advantage is 0.5-1.8 pp, so it could not fail)"
+   }
+  }
+ },
+ "d_pattern": {
+  "what": "E3.3's decision rule applied to the primary setting of one benchmark alone (e34_rules.d_pattern): CNd RECOMMENDED / CNd AS AN ALTERNATIVE / S2 KEPT, with the failed criteria. Reported for ImageNet and CUB-200 next to the E3.3 patterns (E3.3, seeds 10-19: CIFAR-100 alone failed no criterion; miniImageNet alone failed CA2 and newest).",
+  "consequence": "none for contribution 3: decision D of E3.3 is S2 KEPT and E3.4 does not change it (KID 21:44)",
+  "e33_patterns": {
+   "cifar100": {
+    "pattern": "CNd RECOMMENDED",
+    "failed": []
+   },
+   "mini_imagenet": {
+    "pattern": "CNd AS AN ALTERNATIVE",
+    "failed": [
+     "CA2",
+     "newest"
+    ]
+   }
+  }
+ },
+ "e33_regression": {
+  "run": true,
+  "dataset": "cifar100",
+  "split": {
+   "n_base": 60,
+   "way": 5,
+   "n_sessions": 8,
+   "n_classes": 100
+  },
+  "write_days": [
+   0,
+   7,
+   14,
+   21,
+   28,
+   35,
+   42,
+   49,
+   56
+  ],
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike",
+    "primary"
+   ],
+   [
+    "L2",
+    "PCMLike",
+    "native"
+   ],
+   [
+    "CL2N",
+    "Hermes",
+    "secondary"
+   ],
+   [
+    "L2",
+    "Hermes",
+    "secondary"
+   ]
+  ],
+  "source": "results/e33_cifar100_runs.npz (E3.3, valid, config ff9b6c47...)",
+  "what": "before the seed 10-19 runs of E3.4, the 4 plain CIFAR-100 runs of E3.3 (seeds 10-19, 17 policies) are recomputed with the E3.4 code path and compared array by array with the E3.3 result file: EXACT (all arrays equal) expected; WITHIN TOLERANCE accepted (as the E3.2 regression of E3.3: means and SEs of the accuracy arrays within 0.05 pp, single seeds within 1 pp, gain_group and wa_gamma within a relative 1e-9, integer arrays equal; and NaN at the same positions); otherwise FAILED, which makes the run INVALID. EXACT depends on the numerical environment (numpy, BLAS kernel, 1 BLAS thread); the E3.3 runs were made in the workspace where E3.4 will run (E3.3 recorded its environment in the header of its run logs); each E3.4 decision file records the environment (runtime)"
+ },
+ "scale_series": {
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike",
+    "primary"
+   ],
+   [
+    "L2",
+    "PCMLike",
+    "native"
+   ],
+   [
+    "CL2N",
+    "Hermes",
+    "secondary"
+   ],
+   [
+    "L2",
+    "Hermes",
+    "secondary"
+   ]
+  ],
+  "n_classes": {
+   "cifar100": 100,
+   "mini_imagenet": 100,
+   "cub200": 200,
+   "imagenet": 1000
+  },
+  "quantities": [
+   "G0-type effect (H - S1 base accuracy at 1 h, SAME)",
+   "removal by S2 (1 - r_max(S2 - Hs) / r_max(S1 - H))",
+   "S3 - S2 novel accuracy at 7 days",
+   "CNd - S2 all-class accuracy at 1 h",
+   "r_new of CNd and of S2",
+   "software all-class accuracy without PCM"
+  ],
+  "sources": "E3.3 runs (CIFAR-100, miniImageNet; seeds 10-19) and E3.4 runs (CUB-200, ImageNet), valid decision files only (e34_scale.py)",
+  "note": "descriptive only: no test across benchmarks and no statement about a trend with the number of classes; the benchmarks differ in backbone and feature dimension (CIFAR-100 ResNet-20 64-d; the others ResNet-18 512-d), number of writes (CUB-200 11, others 9), classes per write (5, 5, 10, 50), test images per class and base-vector images per class"
+ },
+ "predictions": {
+  "note": "written before any E3.4 number existed; they do not enter any verdict. The E3.2 / E3.3 numbers cited here were computed from results/E33_decision_cifar100.json, results/E33_decision_mini_imagenet.json (seeds 10-19) and e33_config.json parts.R.recorded_outcomes (E3.2, seeds 0-9) by the script that wrote this file",
+  "imagenet_R1": "PRESENT in all 4 settings (least certain: CL2N + PCMLike): the bias comes from the column-age dependence of the conductance gain, which does not depend on the data; 1000 classes in 512 dimensions leave smaller margins and the newest write holds 50 classes; E3.3 G0-type effects (seeds 10-19): CIFAR-100 +8.60 to +18.64 pp, miniImageNet +2.67 to +7.87 pp",
+  "imagenet_R2": "HOLDS in CL2N + PCMLike and L2 + PCMLike; no prediction for the Hermes settings (E3.2, seeds 0-9: DOES NOT HOLD in cifar100 CL2N Hermes)",
+  "imagenet_R3": "REVERSES in all 4 settings (E3.2: 8 of 8)",
+  "imagenet_R4": "no prediction",
+  "imagenet_R5": "RESIDUAL RECENCY in all 4 settings (E3.2: 8 of 8)",
+  "imagenet_C": "CA1 SUPERIOR in all 4 (E3.3: 8 of 8); CA2 NON-INFERIORITY NOT SHOWN in all 4 (E3.3: NON-INFERIOR in 1 of 8; miniImageNet, the other benchmark with 512-d ResNet-18 features: not shown in 4 of 4); CB1 AGE EFFECT REMOVED in all 4 (E3.3: 8 of 8); CB2 NEWEST-SESSION RESIDUAL (HIGHER) in all 4 (E3.3: 8 of 8); D pattern of the primary setting not CNd RECOMMENDED",
+  "imagenet_N2_M1": "N2 NOT EQUIVALENT in all 4 (E3.3: EQUIVALENT in 0 of 8); M1 PRESENT WITHOUT AGE DIFFERENCES in all 4 (E3.3: 8 of 8); no prediction for M2",
+  "cub200_R": "the E3.3 plan (e33_config.json predictions R1-R5, unchanged): R1 PRESENT in all 4 (least certain CL2N + PCMLike); R2 HOLDS in CL2N + PCMLike and L2 + PCMLike, no prediction for the Hermes settings; R3 REVERSES in all 4; R5 RESIDUAL RECENCY in all 4; no prediction for R4",
+  "cub200_C": "CA1 SUPERIOR in all 4 (as the E3.3 plan, which predicted SUPERIOR in all 12 plain settings including CUB-200, CUB-200 the least certain); new (E3.3 made none for CUB-200): CA2 NON-INFERIORITY NOT SHOWN in the 3 non-primary settings, no prediction for the primary; CB1 AGE EFFECT REMOVED in all 4; CB2 NEWEST-SESSION RESIDUAL (HIGHER) in all 4; no prediction for the D pattern",
+  "cub200_N2_M1": "new: N2 NOT EQUIVALENT in all 4; M1 PRESENT WITHOUT AGE DIFFERENCES in all 4; no prediction for M2"
+ },
+ "validity": {
+  "invalid_input": {
+   "imagenet": "INVALID-INPUT unless: the manifest e1_1_manifest_imagenet.json is next to the features and names the same array SHA-256 as computed from the file (extraction-script definition) and as pinned here; every manifest check in inputs.manifest_checks_true is true; the manifest names the pinned extraction script; the Top-1 / Top-5 recomputed from the stored predictions equal the manifest and lie within 0.5 pp of the torchvision metadata; the arrays have the pinned shapes (inputs.array_shapes); the WordNet ids are the official 1000; every label matches the folder of its image; no image is listed twice; the file-name -> WordNet-id mapping equals valprep.sh (label_mapping_sha256); the duplicate groups equal the pinned list; every class keeps >= 25 + 20 (base) or 25 + 5 (novel) images; the split equals split_sha256",
+   "cub200": "INVALID-INPUT unless (every check of E3.3 except the CEC Table 2 gate, e34_data.check_inputs_cub200_e34): the manifest is next to the features and names their array SHA-256, which equals the pinned one; the 4 manifest checks are true; the split lists equal the pinned ones; the Table 2 differences recorded in the manifest equal the E3.3 record; the array shapes are as pinned; the test images are in class-major order; the class-mean cosine accuracies recomputed from the features equal the manifest within 0.1 pp. The Table 2 differences themselves are reported (the limitation), not a gate"
+  },
+  "config_consistency": "the 5 earlier configurations must have the pinned SHA-256, the keys of common.must_equal_e33_config must equal e33_config.json, and the CUB-200 manifest checks must be those of E3.3 without the Table 2 check; otherwise the run stops",
+  "code_provenance": "the LF-normalized SHA-256 of every code file must equal depends_on.code_sha256_lf; otherwise the run stops",
+  "engine_identity": "at the start of every run: the 3 synthetic engine identity checks of E3.3 (e33_selftest.quick_checks) -> otherwise INVALID",
+  "task_structure": "every built task: class counts per session as the split, ordered by session, unit-norm class vectors (1e-9), every class in the test labels; W0 -> otherwise INVALID",
+  "e33_regression": "see e33_regression -> FAILED makes the run INVALID",
+  "identities": "S0/S1 prediction mismatches 0 in every run -> otherwise INVALID",
+  "order_of_checks": "configuration, code, inputs, engine identity, task structure and W0, E3.3 regression (itself a recomputation of the E3.3 CIFAR-100 runs), all before any seed 10-19 simulation on ImageNet or CUB-200. A configuration or code problem (or missing features) stops the run at once with a message in the log and no decision file; a failed input, engine, task-structure / W0 or regression check writes only E34_decision_<dataset>_invalid.txt / .json (a rerun after a documented fix stays blind)",
+  "outputs": "a valid run writes E34_decision_<dataset>.txt / .json, e34_<dataset>_runs.npz and e34_<dataset>_summary.csv; an invalid run writes *_invalid files and a code test *_codetest or *_codetest_invalid files, never over a valid decision file, and prints and stores no rule outcome (every outcome label replaced by withheld); code tests (--code_test) use synthetic features, synthetic E3.3 runs and a test configuration, and refuse the real ImageNet, CUB-200 and CIFAR-100 feature files (path, link or a copy with the same arrays)",
+  "clipping": "clip counts are reported; clipping is part of the E1 mapping and does not invalidate a run",
+  "tolerances": {
+   "static_identity": 1e-09,
+   "regression_pp": 0.05,
+   "regression_seed_pp": 1.0
+  }
+ },
+ "not_included": {
+  "teen": "no TEEN-calibrated class vectors (R6, part T) in E3.4",
+  "fscil_accuracy": "no FSCIL accuracy is claimed for ImageNet: the backbone saw all 1000 classes in training",
+  "imagenet_train_images": "the ImageNet training set is not used (shots and base vectors come from validation images)",
+  "open_loop_and_variants": "no open loop (R7), mechanism variants, floor mapping or interval / classes-per-session points",
+  "hardware_cost": "E4",
+  "temperature": "not modelled",
+  "rewriting": "E5"
+ },
+ "claims_allowed": {
+  "imagenet": "a result of E1-E3.2 may be stated \"at ImageNet scale (1000 classes)\" only if the ImageNet outcome of the rule in the primary setting equals the good outcome (R1 PRESENT, R2 HOLDS with r_max(S2 - Hs) and its Q1 label, R3 REVERSES, R5 RESIDUAL RECENCY with the failing directions; R4 reported with its direction); \"in all tested settings\" only if all 4 settings agree. Every such sentence calls it a stress evaluation of the memory with a backbone trained on all 1000 classes, never an FSCIL benchmark or FSCIL accuracy",
+  "cub200": "a CUB-200 outcome may be stated only together with the limitation (the features did not reproduce CEC Table 2 within 1 pp in two sessions); \"on the three FSCIL benchmarks\" only if the CUB-200 primary outcome equals the recorded CIFAR-100 and miniImageNet outcomes (e33_config.json parts.R.recorded_outcomes), and the same sentence names the limitation",
+  "cnd": "CNd outcomes on ImageNet and CUB-200 are reported per benchmark as in the E3.3 results record (with the largest base-accuracy loss and its offset, the newest-session residual next to any age-effect statement, and \"prototype class vectors\"); the D pattern of each benchmark is reported; the recommendation of contribution 3 stays S2 (E3.3 decision D)",
+  "scale": "the scale series is described, not tested: no statement that an effect grows or shrinks with the number of classes"
+ },
+ "not_allowed": [
+  "running E3.4 on real features (any drift simulation on ImageNet or CUB-200) before KID confirms this file",
+  "changing this file or the pinned code after E3.4 has produced any number on real features",
+  "changing the split seed, the split rule, the exclusion list, the settings, policies, rules, margins or seeds after seeing results; computing the split of the real features for another seed",
+  "using any E3.4 result to change decision D of E3.3 or to recommend CNd in contribution 3",
+  "describing ImageNet results as FSCIL results or comparing them with FSCIL accuracies of other methods",
+  "stating a CUB-200 result without its limitation",
+  "statements about hardware cost from E3.4 (E4 decides)",
+  "code tests (--code_test) on the real feature files (the code refuses them)"
+ ]
+}

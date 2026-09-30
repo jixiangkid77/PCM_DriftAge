@@ -1,0 +1,120 @@
+# runstamp: 2026-09-25 13:22:17 JST
+# env: python 3.11.15 | numpy 2.4.4 | scikit-learn 1.8.0 | Pillow 12.2.0
+# script: e0_2_drift_age_probe.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+embedding file: embed_mlp.npz
+
+=== centered (bipolar) embedding | mu_nu=0.05, sd_nu=0.02 | 5 seeds, % ===
+no drift (programming noise only): base  63.0±1.3  novel  53.0±4.8  all  59.0±1.6
+after newest write | policy                             |  base acc | novel acc |   all acc | base->newest
+             1 min | S0 no compensation                 |  47.4±3.5 |  49.4±4.6 |  48.2±3.5 |     24.0±5.2
+             1 min | S1 global GDC                      |  47.4±3.5 |  49.4±4.6 |  48.2±3.5 |     24.0±5.2
+             1 min | S2 per-session, recal at eval      |  61.7±1.3 |  52.7±4.4 |  58.1±1.8 |      1.5±0.4
+             1 min | S2c per-column, recal at eval      |  62.0±1.5 |  53.0±4.5 |  58.4±1.9 |      1.6±0.5
+             1 min | S3 recal once 60 s after write     |  61.7±1.3 |  52.7±4.4 |  58.1±1.8 |      1.5±0.4
+             1 min | H  P1 world (all day 0) + GDC      |  61.7±1.6 |  52.9±4.4 |  58.2±1.6 |      1.7±0.5
+               1 h | S0 no compensation                 |  54.3±2.7 |  54.6±4.2 |  54.4±2.4 |     12.0±3.3
+               1 h | S1 global GDC                      |  54.3±2.7 |  54.6±4.2 |  54.4±2.4 |     12.0±3.3
+               1 h | S2 per-session, recal at eval      |  61.6±1.2 |  52.9±4.3 |  58.1±1.8 |      1.5±0.5
+               1 h | S2c per-column, recal at eval      |  62.0±1.5 |  53.0±4.5 |  58.4±1.9 |      1.6±0.5
+               1 h | S3 recal once 60 s after write     |  62.0±1.3 |  50.0±4.0 |  57.2±1.6 |      0.2±0.2
+               1 h | H  P1 world (all day 0) + GDC      |  61.7±1.6 |  52.9±4.4 |  58.2±1.6 |      1.7±0.5
+             1 day | S0 no compensation                 |  57.2±2.1 |  56.1±4.3 |  56.8±2.2 |      6.1±2.0
+             1 day | S1 global GDC                      |  57.2±2.1 |  56.1±4.3 |  56.8±2.2 |      6.1±2.0
+             1 day | S2 per-session, recal at eval      |  61.6±1.2 |  52.9±4.3 |  58.1±1.7 |      1.6±0.5
+             1 day | S2c per-column, recal at eval      |  62.0±1.4 |  53.0±4.5 |  58.4±1.9 |      1.7±0.4
+             1 day | S3 recal once 60 s after write     |  62.1±1.2 |  48.4±4.4 |  56.6±1.7 |      0.1±0.1
+             1 day | H  P1 world (all day 0) + GDC      |  61.7±1.6 |  52.9±4.4 |  58.2±1.6 |      1.7±0.5
+            7 days | S0 no compensation                 |  58.7±2.1 |  55.2±4.1 |  57.3±2.0 |      3.4±1.0
+            7 days | S1 global GDC                      |  58.7±2.1 |  55.2±4.1 |  57.3±2.0 |      3.4±1.0
+            7 days | S2 per-session, recal at eval      |  61.6±1.2 |  52.8±4.2 |  58.1±1.7 |      1.6±0.4
+            7 days | S2c per-column, recal at eval      |  61.9±1.4 |  53.1±4.4 |  58.4±1.8 |      1.7±0.4
+            7 days | S3 recal once 60 s after write     |  62.3±0.9 |  47.0±4.8 |  56.2±1.8 |      0.0±0.0
+            7 days | H  P1 world (all day 0) + GDC      |  61.6±1.6 |  52.9±4.3 |  58.1±1.6 |      1.7±0.5
+
+=== centered (bipolar) embedding | mu_nu=0.1, sd_nu=0.03 | 5 seeds, % ===
+no drift (programming noise only): base  63.0±1.3  novel  53.0±4.8  all  59.0±1.6
+after newest write | policy                             |  base acc | novel acc |   all acc | base->newest
+             1 min | S0 no compensation                 |  26.4±2.2 |  34.2±2.8 |  29.5±2.2 |     56.2±2.5
+             1 min | S1 global GDC                      |  26.4±2.2 |  34.2±2.8 |  29.5±2.2 |     56.2±2.5
+             1 min | S2 per-session, recal at eval      |  60.4±1.7 |  51.9±4.4 |  57.0±2.2 |      1.3±0.6
+             1 min | S2c per-column, recal at eval      |  61.3±1.3 |  52.5±4.2 |  57.8±1.6 |      1.5±0.4
+             1 min | S3 recal once 60 s after write     |  60.4±1.7 |  51.9±4.4 |  57.0±2.2 |      1.3±0.6
+             1 min | H  P1 world (all day 0) + GDC      |  60.2±2.2 |  51.6±4.2 |  56.8±2.1 |      1.8±0.4
+               1 h | S0 no compensation                 |  40.3±3.0 |  46.6±4.6 |  42.8±3.1 |     31.9±4.7
+               1 h | S1 global GDC                      |  40.3±3.0 |  46.6±4.6 |  42.8±3.1 |     31.9±4.7
+               1 h | S2 per-session, recal at eval      |  60.4±1.7 |  52.1±4.5 |  57.1±2.2 |      1.4±0.5
+               1 h | S2c per-column, recal at eval      |  61.3±1.3 |  52.6±4.3 |  57.8±1.6 |      1.5±0.5
+               1 h | S3 recal once 60 s after write     |  60.8±1.6 |  47.2±4.9 |  55.4±2.3 |      0.0±0.1
+               1 h | H  P1 world (all day 0) + GDC      |  60.2±2.2 |  51.6±4.2 |  56.8±2.1 |      1.8±0.4
+             1 day | S0 no compensation                 |  50.0±3.4 |  54.8±4.5 |  51.9±3.0 |     13.3±3.4
+             1 day | S1 global GDC                      |  50.0±3.4 |  54.8±4.5 |  51.9±3.0 |     13.3±3.4
+             1 day | S2 per-session, recal at eval      |  60.4±1.6 |  52.2±4.1 |  57.1±2.0 |      1.5±0.4
+             1 day | S2c per-column, recal at eval      |  61.3±1.2 |  52.8±4.1 |  57.9±1.6 |      1.6±0.4
+             1 day | S3 recal once 60 s after write     |  60.8±1.6 |  45.5±4.9 |  54.7±2.4 |      0.0±0.0
+             1 day | H  P1 world (all day 0) + GDC      |  60.2±2.2 |  51.6±4.1 |  56.8±2.1 |      1.8±0.4
+            7 days | S0 no compensation                 |  54.6±3.3 |  56.5±4.9 |  55.4±2.8 |      6.2±1.9
+            7 days | S1 global GDC                      |  54.6±3.3 |  56.5±4.9 |  55.4±2.8 |      6.2±1.9
+            7 days | S2 per-session, recal at eval      |  60.3±1.6 |  51.8±3.9 |  56.9±2.0 |      1.6±0.3
+            7 days | S2c per-column, recal at eval      |  61.3±1.2 |  52.6±4.2 |  57.8±1.6 |      1.6±0.3
+            7 days | S3 recal once 60 s after write     |  61.5±1.5 |  44.6±5.3 |  54.7±2.5 |      0.0±0.0
+            7 days | H  P1 world (all day 0) + GDC      |  60.3±2.2 |  51.6±4.1 |  56.8±2.1 |      1.8±0.4
+
+=== raw ReLU (unipolar) embedding | mu_nu=0.05, sd_nu=0.02 | 5 seeds, % ===
+no drift (programming noise only): base  62.7±0.8  novel  51.7±4.8  all  58.3±1.5
+after newest write | policy                             |  base acc | novel acc |   all acc | base->newest
+             1 min | S0 no compensation                 |   0.4±0.6 |  12.1±1.8 |   5.1±1.1 |     98.7±1.9
+             1 min | S1 global GDC                      |   0.4±0.6 |  12.1±1.8 |   5.1±1.1 |     98.7±1.9
+             1 min | S2 per-session, recal at eval      |  56.4±2.1 |  46.7±4.8 |  52.5±3.0 |      1.5±0.5
+             1 min | S2c per-column, recal at eval      |  59.3±1.1 |  49.3±4.4 |  55.3±1.6 |      1.5±0.4
+             1 min | S3 recal once 60 s after write     |  56.4±2.1 |  46.7±4.8 |  52.5±3.0 |      1.5±0.5
+             1 min | H  P1 world (all day 0) + GDC      |  56.1±2.7 |  45.5±5.0 |  51.9±2.9 |      1.9±0.6
+               1 h | S0 no compensation                 |  10.4±2.4 |  24.8±2.8 |  16.2±1.8 |     81.5±4.1
+               1 h | S1 global GDC                      |  10.4±2.4 |  24.8±2.8 |  16.2±1.8 |     81.5±4.1
+               1 h | S2 per-session, recal at eval      |  56.5±2.1 |  46.6±4.7 |  52.5±2.9 |      1.5±0.4
+               1 h | S2c per-column, recal at eval      |  59.2±1.1 |  49.5±4.5 |  55.3±1.7 |      1.6±0.3
+               1 h | S3 recal once 60 s after write     |  56.7±2.0 |  41.3±5.4 |  50.6±3.1 |      0.0±0.0
+               1 h | H  P1 world (all day 0) + GDC      |  56.1±2.7 |  45.5±5.0 |  51.9±2.9 |      1.9±0.6
+             1 day | S0 no compensation                 |  34.1±3.7 |  46.0±5.3 |  38.8±2.8 |     35.6±3.8
+             1 day | S1 global GDC                      |  34.1±3.7 |  46.0±5.3 |  38.8±2.8 |     35.6±3.8
+             1 day | S2 per-session, recal at eval      |  56.4±2.1 |  46.4±4.9 |  52.4±3.0 |      1.6±0.5
+             1 day | S2c per-column, recal at eval      |  59.2±1.1 |  49.4±4.3 |  55.3±1.6 |      1.6±0.4
+             1 day | S3 recal once 60 s after write     |  56.8±1.9 |  40.8±5.5 |  50.4±3.1 |      0.0±0.0
+             1 day | H  P1 world (all day 0) + GDC      |  56.1±2.7 |  45.5±5.0 |  51.8±2.9 |      1.9±0.6
+            7 days | S0 no compensation                 |  45.6±3.4 |  51.6±5.3 |  48.0±3.0 |     12.0±2.5
+            7 days | S1 global GDC                      |  45.6±3.4 |  51.6±5.3 |  48.0±3.0 |     12.0±2.5
+            7 days | S2 per-session, recal at eval      |  56.2±2.2 |  46.2±4.9 |  52.2±3.1 |      1.7±0.5
+            7 days | S2c per-column, recal at eval      |  59.1±1.1 |  49.4±4.1 |  55.2±1.5 |      1.7±0.4
+            7 days | S3 recal once 60 s after write     |  57.2±1.7 |  38.8±5.0 |  49.8±2.8 |      0.0±0.0
+            7 days | H  P1 world (all day 0) + GDC      |  55.9±2.8 |  45.4±5.0 |  51.7±3.0 |      1.9±0.6
+
+=== raw ReLU (unipolar) embedding | mu_nu=0.1, sd_nu=0.03 | 5 seeds, % ===
+no drift (programming noise only): base  62.7±0.8  novel  51.7±4.8  all  58.3±1.5
+after newest write | policy                             |  base acc | novel acc |   all acc | base->newest
+             1 min | S0 no compensation                 |   0.0±0.0 |  11.1±0.7 |   4.4±0.3 |    100.0±0.0
+             1 min | S1 global GDC                      |   0.0±0.0 |  11.1±0.7 |   4.4±0.3 |    100.0±0.0
+             1 min | S2 per-session, recal at eval      |  49.9±2.5 |  41.2±5.3 |  46.4±3.4 |      1.1±0.3
+             1 min | S2c per-column, recal at eval      |  57.2±1.1 |  47.0±3.8 |  53.1±1.3 |      1.4±0.2
+             1 min | S3 recal once 60 s after write     |  49.9±2.5 |  41.2±5.3 |  46.4±3.4 |      1.1±0.3
+             1 min | H  P1 world (all day 0) + GDC      |  49.1±3.4 |  39.5±5.7 |  45.3±3.2 |      1.9±1.0
+               1 h | S0 no compensation                 |   0.0±0.0 |  11.1±1.1 |   4.4±0.4 |     99.7±0.5
+               1 h | S1 global GDC                      |   0.0±0.0 |  11.1±1.1 |   4.4±0.4 |     99.7±0.5
+               1 h | S2 per-session, recal at eval      |  49.8±2.6 |  41.3±5.4 |  46.4±3.4 |      1.4±0.4
+               1 h | S2c per-column, recal at eval      |  57.2±1.0 |  47.0±3.6 |  53.1±1.3 |      1.5±0.4
+               1 h | S3 recal once 60 s after write     |  50.1±2.5 |  36.4±6.0 |  44.6±3.7 |      0.0±0.0
+               1 h | H  P1 world (all day 0) + GDC      |  49.1±3.4 |  39.5±5.7 |  45.3±3.2 |      1.9±1.0
+             1 day | S0 no compensation                 |   6.3±2.1 |  24.9±2.6 |  13.7±1.7 |     80.5±4.9
+             1 day | S1 global GDC                      |   6.3±2.1 |  24.9±2.6 |  13.7±1.7 |     80.5±4.9
+             1 day | S2 per-session, recal at eval      |  49.8±2.5 |  41.5±5.6 |  46.5±3.5 |      1.6±0.5
+             1 day | S2c per-column, recal at eval      |  57.1±1.0 |  47.0±3.5 |  53.0±1.2 |      1.7±0.5
+             1 day | S3 recal once 60 s after write     |  50.4±2.4 |  35.5±5.9 |  44.5±3.6 |      0.0±0.0
+             1 day | H  P1 world (all day 0) + GDC      |  49.1±3.4 |  39.5±5.7 |  45.3±3.2 |      1.9±1.0
+            7 days | S0 no compensation                 |  25.9±4.1 |  43.8±4.3 |  33.0±2.6 |     33.6±6.1
+            7 days | S1 global GDC                      |  25.9±4.1 |  43.8±4.3 |  33.0±2.6 |     33.6±6.1
+            7 days | S2 per-session, recal at eval      |  49.5±2.4 |  40.9±5.7 |  46.0±3.5 |      1.8±0.6
+            7 days | S2c per-column, recal at eval      |  57.0±1.0 |  46.8±3.6 |  52.9±1.3 |      1.8±0.5
+            7 days | S3 recal once 60 s after write     |  51.2±2.0 |  32.1±5.9 |  43.5±3.4 |      0.0±0.0
+            7 days | H  P1 world (all day 0) + GDC      |  48.9±3.3 |  39.4±5.6 |  45.1±3.1 |      1.9±1.1
+
+# exit status: 0 | wall time: 4 s

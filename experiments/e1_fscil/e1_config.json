@@ -1,0 +1,56 @@
+{
+  "name": "PCM_DriftAge E1 (G0) pre-registration",
+  "version": "v1",
+  "frozen": "2026-09-25 JST, before any E1 result existed; changing any value changes the SHA-256 printed in every E1.2 log",
+  "primary": {
+    "dataset": "cifar100",
+    "split": "standard FSCIL split: 60 base classes (all 500 training images each) + 8 sessions x 5 classes x 5 shots (CEC index lists); test = 100 images per seen class",
+    "backbone": "ResNet-20 trained on the 60 base classes and released by the CEC authors (file session0_max_acc7455_cos.pth, the starting point of CEC training), used frozen; 64-d features. The CEC graph module and CEC fine-tuning are not used.",
+    "classifier": "one class vector per class, stored in one column; prediction = column with the largest output (dot product with the normalized query)",
+    "representation": "CL2N",
+    "representation_note": "CL2N: subtract the mean feature of the 30,000 base training images, L2-normalize every feature; class vector = normalized mean of its CL2N features (bipolar). L2 (secondary): class vector = normalized mean of the raw features, query = raw feature / norm, i.e. the class-mean cosine classifier of the CEC base stage (non-negative vectors). CL2N is the primary because centering reduced the effect in E0.2 and E0.4 (conservative choice).",
+    "device_model": "PCMLike",
+    "device_params": {"g_max": 25.0, "t_0": 20.0, "t_read": 2.5e-07, "prog_noise_scale": 1.0, "read_noise_scale": 1.0, "drift_scale": 1.0},
+    "mapping": "one differential pair (G+, G-) per weight, g_min = 0; scale = g_max / (largest |w| among the 60 base class vectors), fixed at the base write; weights of later classes are clipped to the same range (clip count reported)",
+    "periphery": "ideal (no input/output quantization, no output noise)",
+    "array": "all class vectors in one array (one tile): d rows x 100 columns, so the global compensation has exactly one factor",
+    "write_days": [0, 7, 14, 21, 28, 35, 42, 49, 56],
+    "eval_offsets_s": [60, 600, 3600, 21600, 86400, 259200, 604799],
+    "eval_offset_names": ["1 min", "10 min", "1 h", "6 h", "1 day", "3 days", "7 days"],
+    "decision_point": {"session": 8, "offset_s": 3600, "note": "1 h after the 9th write (day 56)"},
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "seed_note": "device randomness only (programming noise, drift exponents, read noise); data split, shots, test set and backbone are fixed, so the SE covers device randomness only; 95 % intervals from resampling test images and test classes are printed as context, not used in the rule",
+    "metric": "base-class test accuracy (60 base classes x 100 test images)",
+    "contrast": "H minus S1, paired by seed (identical devices; only the write times differ)"
+  },
+  "g0_rule": {
+    "delta": "mean over the 10 seeds of (accuracy_H - accuracy_S1), percentage points; SE = sample standard deviation / sqrt(10)",
+    "capture": "share of base-class test images predicted as one of the 5 newest classes; capture_diff = capture_S1 - capture_H (paired, pp) with its SE",
+    "thresholds_pp": {"pass": 2.0, "gray_low": 1.0},
+    "se_multiplier": 2.0,
+    "input_check": "a verdict is issued only if the E1.1 manifest is present, the features match its hash and all its checks pass (official CIFAR-100 md5, base set equals the session_1 list, session classes as expected) and the backbone is plausibly loaded (software accuracy of the class-mean classifier on the 60 base classes, no PCM, at least 60 %; CEC reports 74.55 % for this model)",
+    "invalid_input": "an input check failed -> fix the inputs (rerun E1.1); no verdict",
+    "invalid": "any prediction differs between S0 and S1 anywhere in the run (one positive global factor cannot change a ranking) -> code problem: fix, rerun, report both",
+    "interpretation": "with ideal periphery S1 makes exactly the predictions of S0 by construction, and the global factor of H changes nothing either; G0 therefore measures the effect of the write-time heterogeneity itself (staggered vs simultaneous writes), and the failure of global compensation is a mathematical property, not an experimental finding",
+    "pass": "delta >= 2.0 and delta > 2*SE and capture_diff > 2*SE_capture -> continue to E2",
+    "hold": "delta >= 2.0 and delta > 2*SE but capture_diff <= 2*SE_capture -> the loss is not explained by recency capture; investigate before any decision",
+    "gray": "1.0 <= delta < 2.0 with delta > 2*SE, or delta >= 2.0 with delta <= 2*SE -> bring the data to Prof. Namba before deciding",
+    "stop": "all other cases -> stop this direction (stop-loss rule, handover section 6) and move to the fallback"
+  },
+  "secondary_same_run": [
+    "representation L2 (class-mean cosine classifier of the CEC base stage) with PCMLike",
+    "HermesNoiseModel (2 devices, g_max 20.7 uS, t_0 300 s) with CL2N and with L2",
+    "miniImageNet with the CEC ResNet-18 (512-d), same four combinations, when its features exist",
+    "policies S0, S2, S2c, S3, Hc, F; every session and every offset; margins and session-to-session prediction matrix at the decision point"
+  ],
+  "later_sensitivity_E3": [
+    "drift_scale 0.5 / 1.5 / 2.0", "session interval 1 day and 30 days", "1 or 10 classes per session",
+    "aihwkit default periphery (7-bit input, 9-bit output, output noise 0.06)", "mapping headroom 1.25x",
+    "more device seeds", "a second backbone (e.g. C-FSCIL), only after G0 passes"
+  ],
+  "not_allowed": [
+    "changing this file after E1.2 has produced any number for the primary setting",
+    "using secondary settings, miniImageNet, other offsets or extra metrics to overturn the G0 outcome",
+    "rerunning with other seeds or a modified pipeline to obtain a different verdict (a rerun after a documented fix of an INVALID or INVALID-INPUT outcome is allowed)"
+  ]
+}

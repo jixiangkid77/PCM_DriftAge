@@ -1,0 +1,90 @@
+{
+ "copies": 13,
+ "period_ns": 3.73,
+ "level": [
+  20,
+  0.3
+ ],
+ "instances": 15691,
+ "wall_s": 1423.4,
+ "attempts": [
+  {
+   "utilization_percent": 20,
+   "target_density": 0.3,
+   "target_density_logged": [
+    0.3
+   ],
+   "target_density_routability_max": null,
+   "accepted": true,
+   "failure": null,
+   "warnings": {
+    "IFP-0028": 1,
+    "RSZ-0062": 2,
+    "RSZ-0064": 2,
+    "RSZ-0073": 598,
+    "RSZ-0075": 598,
+    "DRT-0349": 10,
+    "DRT-0120": 17,
+    "DRT-0290": 1
+   },
+   "seconds": 1377.5,
+   "peak_rss_mb": 1499.2
+  }
+ ],
+ "session_seconds": {
+  "pnr": 1377.5,
+  "tt_spef": 8.0,
+  "ss": 8.3,
+  "equivalence": 24.1
+ },
+ "peak_rss_mb": {
+  "pnr": 1499.2,
+  "tt_spef": 249.0,
+  "ss": 248.3
+ },
+ "stages_s": [
+  [
+   "netlist",
+   0.7
+  ],
+  [
+   "floorplan",
+   3.6
+  ],
+  [
+   "global_placement",
+   21.6
+  ],
+  [
+   "repair_design",
+   23.9
+  ],
+  [
+   "detailed_placement",
+   25.2
+  ],
+  [
+   "clock_tree",
+   31.9
+  ],
+  [
+   "repair_after_clock_tree",
+   82.0
+  ],
+  [
+   "global_route",
+   87.9
+  ],
+  [
+   "global_route_after_repair",
+   130.3
+  ],
+  [
+   "extracted",
+   1350.5
+  ]
+ ],
+ "impl_valid": true,
+ "tool_failure": false,
+ "problems": []
+}

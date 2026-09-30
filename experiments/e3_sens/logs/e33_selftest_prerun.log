@@ -1,0 +1,177 @@
+# started: 2026-09-28 18:52:15 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e33_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+1. engine: identity with the E3.2 engine (synthetic tasks, 2 seeds)
+  PASS  60/5 split, PCMLikeNoiseModel: simulate_last33 = simulate_last32 for the 15 E3.2 policies (every array)
+  PASS  60/5 split, PCMLikeNoiseModel: with all 17 policies the 15 E3.2 policies are unchanged
+  PASS  60/5 split, PCMLikeNoiseModel: S0/S1 prediction mismatches 0
+  PASS  PCMLikeNoiseModel: reversed policy order gives the same numbers
+  PASS  PCMLikeNoiseModel: a subset (CNs, S1, HCNs, CNd) gives the same numbers
+  PASS  60/5 split, HermesNoiseModel: simulate_last33 = simulate_last32 for the 15 E3.2 policies (every array)
+  PASS  60/5 split, HermesNoiseModel: with all 17 policies the 15 E3.2 policies are unchanged
+  PASS  60/5 split, HermesNoiseModel: S0/S1 prediction mismatches 0
+  PASS  HermesNoiseModel: reversed policy order gives the same numbers
+  PASS  HermesNoiseModel: a subset (CNs, S1, HCNs, CNd) gives the same numbers
+  PASS  CUB-200 split 100/10, PCMLikeNoiseModel: simulate_last33 = simulate_last32 for the 15 E3.2 policies (every array)
+  PASS  CUB-200 split 100/10, PCMLikeNoiseModel: with all 17 policies the 15 E3.2 policies are unchanged
+  PASS  CUB-200 split 100/10, PCMLikeNoiseModel: S0/S1 prediction mismatches 0
+  PASS  CUB-200 split 100/10, HermesNoiseModel: simulate_last33 = simulate_last32 for the 15 E3.2 policies (every array)
+  PASS  CUB-200 split 100/10, HermesNoiseModel: with all 17 policies the 15 E3.2 policies are unchanged
+  PASS  CUB-200 split 100/10, HermesNoiseModel: S0/S1 prediction mismatches 0
+  PASS  CUB-200 split: acc_sess has 11 sessions and the newest (session 10) is the last entry
+  PASS  write times that do not match the sessions are refused
+  PASS  quick_checks (run before every real run) all pass
+2. CNs / HCNs: independent recomputation and idealized identities
+  PASS  PCMLikeNoiseModel: CNs and HCNs recomputed from explicit reads (both read models, 3 offsets) give the same accuracy
+  PASS  HermesNoiseModel: CNs and HCNs recomputed from explicit reads (both read models, 3 offsets) give the same accuracy
+  PASS  PCMLike idealized (one exponent, no noise, unit norms): CNs = S2 in every metric, both read models
+  PASS  PCMLike idealized (one exponent, no noise, unit norms): HCNs = Hs in every metric, both read models
+  PASS  PCMLike idealized (one exponent, no noise, unit norms): CNd = S2c in every metric, both read models
+  PASS  PCMLike idealized (one exponent, no noise, unit norms): HCNd = Hc in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, unit norms): CNs = S2 in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, unit norms): HCNs = Hs in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, unit norms): CNd = S2c in every metric, both read models
+  PASS  Hermes idealized (one exponent, no noise, unit norms): HCNd = Hc in every metric, both read models
+  PASS  cos_session_gain: 1 / session mean of the L2 norms (hand example)
+  PASS  with the full PCMLike model (noise, exponent spread) CNs and S2 are different policies
+3. build_task_general
+  PASS  16-d synthetic features: build_task_general(60, 5) = e12.build_task bit for bit (both representations)
+  PASS  64-d synthetic features: build_task_general(60, 5) = e12.build_task bit for bit (both representations)
+  PASS  CUB-200 split (CL2N): 100 + 10 x 10 classes, ordered, unit norm, all 200 test classes; class vectors = normalized class means (independent loop, 1e-12)  ({'n_classes': 200, 'class_counts_per_session': [100, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 1.0007550343971161e-12, 'test_classes_present': 200, 'n_test': 5794, 'ok': True})
+  PASS  CUB-200 split (L2): 100 + 10 x 10 classes, ordered, unit norm, all 200 test classes; class vectors = normalized class means (independent loop, 1e-12)  ({'n_classes': 200, 'class_counts_per_session': [100, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 4.451994328746878e-14, 'test_classes_present': 200, 'n_test': 5794, 'ok': True})
+  PASS  build_task_general refuses session labels outside the expected classes
+  PASS  check_task_structure detects a wrong split (60/5 expected for a 100/10 task)
+  PASS  check_task_structure detects a class missing from the test labels
+4. CUB-200 input checks
+  PASS  synthetic CUB-200 file built to reproduce CEC Table 2 passes every input check  (61.07, 57.11, 55.62, 53.73, 52.19, 51.18, 49.54], minus CEC Table 2 [0.24, 0.25, 0.25, 0.23, 0.21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23] | all input checks passed)
+  PASS  the recomputed differences to Table 2 are within 1 pp in sessions 2-11 (constructed to be within 0.5)  ([0.24, 0.25, 0.25, 0.23, 0.21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23])
+  PASS  CUB-200 input check fails when: missing manifest  (CUB-200 manifest e1_1_manifest_cub200.json not found next to the features)
+  PASS  CUB-200 input check fails when: features hash differs from the manifest  (2 [0.24, 0.25, 0.25, 0.23, 0.21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23] | PROBLEMS: features do not match the manifest hash)
+  PASS  CUB-200 input check fails when: a required check is false  (.24, 0.25, 0.25, 0.23, 0.21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23] | PROBLEMS: counts_as_official_cub_200_2011 is not true)
+  PASS  CUB-200 input check fails when: Table 2 flag of the manifest false  (, 0.23, 0.21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23] | PROBLEMS: matches_cec_table2_sessions_2_to_11_within_1pp is not true)
+  PASS  CUB-200 input check fails when: split list hash differs  (21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23] | PROBLEMS: split lists differ from the standard lists pinned in e33_config.json)
+  PASS  CUB-200 input check fails when: manifest accuracies differ from the recomputed ones by 0.2 pp  (ec_style_batch100_per_session recomputed from the features differs from the manifest by more than 0.1 pp (or is missing))
+  PASS  CUB-200 input check fails when an array has another shape (ckpt_fc 100 x 512)
+  PASS  CUB-200 input check fails when one session (5) differs from Table 2 by more than 1 pp  (m CEC Table 2 by more than 1.0 pp in sessions 2-11 ([0.24, 0.25, 0.25, 0.23, -1.29, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23]))
+  PASS  session 1 is not compared with Table 2 (a 3 pp difference there passes)
+  PASS  a difference of 0.05 pp between manifest and recomputed accuracies (BLAS rounding) is accepted
+  PASS  a difference of exactly 0.10 pp (2-decimal values) is accepted at every session (rounded before the comparison)
+  PASS  test labels not in class-major order: reported as a failed input check (no crash)  (0.23, 0.21, 0.23, 0.22, 0.24, 0.25, 0.25, 0.23] | PROBLEMS: test images are not in class-major order)
+  PASS  train_base_labels of the wrong length: failed input check (no crash)  ( 0.22, 0.24, 0.25, 0.25, 0.23] | PROBLEMS: array train_base_labels has shape [2999], expected [3000])
+5. decision logic on constructed arrays
+  PASS  no differences (bias present): CA1 NO CLEAR DIFFERENCE, CA2 NON-INFERIOR, CB1 AGE EFFECT REMOVED, CB2 NO NEWEST-SESSION RESIDUAL, age and newest not worse than S2
+  PASS  no drift-age bias in the run: CB1 and CB2 NOT EVALUATED, age / newest criteria false, CA1 and CA2 still evaluated
+  PASS  no drift-age bias: N1 NOT EVALUATED; N2 (two staggered policies) and N3 evaluated
+  PASS  CNd all-class accuracy +1 pp at every offset: CA1 SUPERIOR, superior at every offset
+  PASS  +1 pp at 1 h only: CA1 SUPERIOR, not at every offset
+  PASS  S2 higher: CA1 INFERIOR
+  PASS  small mean with large seed spread: CA1 NO CLEAR DIFFERENCE
+  PASS  CNd base accuracy -1.2 pp at 1 min only: CA2 NON-INFERIORITY NOT SHOWN, failing offset 1 min, non-inferior at 1 h
+  PASS  CNd base accuracy -0.95 pp everywhere (tiny spread): NON-INFERIOR (lower end just above -1)  (-0.9500)
+  PASS  -2 pp at 1 h: CA2 fails, also at 1 h
+  PASS  CNd base -2 pp and capture +2 pp at 1 min against HCNd: CB1 RESIDUAL RECENCY; S2 - Hs equivalent -> age worse than S2
+  PASS  CB1 residual r_max 2 but S2 - Hs residual r_max 3: age not worse than S2
+  PASS  CNd novel -2 pp at 10 min: CB1 OTHER RESIDUAL (OVER-CORRECTION)
+  PASS  CNd base +2 pp at 6 h: CB1 OTHER RESIDUAL (YOUTH BENEFIT), which passes the age criterion (E2: bias removed)
+  PASS  CNd newest +2 pp at 1 min: CB2 NEWEST-SESSION RESIDUAL (HIGHER), r_new 2 at 1 min; S2 none -> newest worse than S2
+  PASS  CNd newest +2, S2 newest -3: S2 comparator LOWER with r_new 3; newest not worse than S2
+  PASS  CNd within +-1 pp (r_new 0.6) and S2 r_new 0.5: NO NEWEST-SESSION RESIDUAL, so newest not worse than S2
+  PASS  CNd newest +3 at 1 min and -2 at 7 days: CB2 HIGHER (largest failing mean), 7 days reported as opposite offset
+  PASS  an imprecise failing offset with mean 0 (wide CI) neither sets the direction nor counts as opposite
+  PASS  only an imprecise failing offset: NEWEST-SESSION RESIDUAL (DIRECTION UNCLEAR)
+  PASS  CNd newest -2 at 6 h only: CB2 NEWEST-SESSION RESIDUAL (LOWER)
+  PASS  read model SAME is evaluated separately (same construction applied to both)
+  PASS  a difference in SAME only does not change the IND outcome
+  PASS  N: no differences -> N1 AGE EFFECT REMOVED, N2 EQUIVALENT, N3 NO CLEAR DIFFERENCE
+  PASS  CNs base -2, capture +2 at 1 min: N1 RESIDUAL RECENCY and N2 NOT EQUIVALENT (RESIDUAL RECENCY)
+  PASS  CNd +1 pp all-class accuracy over CNs: N3 SUPERIOR
+  PASS  S2 novel -2 at 1 min: N2 CNs - S2 NOT EQUIVALENT (YOUTH BENEFIT)  (NOT EQUIVALENT (YOUTH BENEFIT))
+  PASS  CNd and HCNd both +1 pp: M1 PRESENT WITHOUT AGE DIFFERENCES, M2 MOSTLY STATIC (share 100 %)
+  PASS  CNd +1.5 pp, HCNd +0: M1 NOT SHOWN, M2 MOSTLY AGE-DEPENDENT
+  PASS  share about one half with seed spread: M2 NOT DETERMINED
+  PASS  CNd below S2 (-0.5 pp) with HCNd above Hs: M2 NOT EVALUATED (no advantage to split), M1 still PRESENT
+  PASS  CNd and HCNd both -1 pp: M2 NOT EVALUATED (not MOSTLY AGE-DEPENDENT)
+  PASS  R: bias +5 pp, removal 97.5 %, S3 -2 pp, S1 all-class -2 pp, HM up, WAd capture +3 -> PRESENT, HOLDS, REVERSES, LOWERS, RAISES, RESIDUAL RECENCY  (PRESENT HOLDS 0.975 REVERSES LOWERS RAISES RESIDUAL RECENCY)
+  PASS  bias +1.5 pp: R1 BELOW THE THRESHOLD and R2 NOT EVALUATED
+  PASS  removal 85 %: R2 DOES NOT HOLD; S3 -0.5 pp: R3 DOES NOT REVERSE
+  PASS  R6 = e32_rules.t_point with the E3.2 configuration (same outcomes and numbers)
+  PASS  D: all four criteria on the three primary settings -> CNd RECOMMENDED
+  PASS  D: newest criterion fails on miniImageNet primary -> CNd AS AN ALTERNATIVE, failed criterion named
+  PASS  D: CA2 fails on CUB-200 primary -> CNd AS AN ALTERNATIVE
+  PASS  D: CA1 fails on CUB-200 primary -> S2 KEPT
+  PASS  D: age criterion fails on CIFAR-100 primary -> S2 KEPT
+  PASS  D: no drift-age bias on CUB-200 (CB1 NOT EVALUATED) -> S2 KEPT
+  PASS  D: failures in native and Hermes settings do not change D (CNd RECOMMENDED)
+  PASS  D uses plain class vectors only (teen_code failures do not change it)
+  PASS  D is pending when a benchmark is missing
+  PASS  claims: CA2 holds on the three primary settings but not in all 12 (Hermes exceptions named, 6 of them)
+  PASS  claims: TEEN statement fails when teen_code CB1 has a residual in one native setting; plain statements unaffected
+  PASS  claims: YOUTH BENEFIT on CUB-200 primary -> "removes the age effect" NO, "removed or youth benefit" flag YES
+  PASS  claims: M sentence 2 needs M_both on all three primary settings (NO when miniImageNet is NOT DETERMINED)
+  PASS  claims: pending (None) when a benchmark is missing
+  PASS  claims R: CUB-200 agrees everywhere -> R1 all three primary YES; R2 all 12 NO (recorded CIFAR-100 CL2N + Hermes DOES NOT HOLD)
+  PASS  claims R: CUB-200 primary does not reverse -> R3 three benchmarks NO, exception named
+  PASS  claims R: TEEN T1 fails in CUB-200 native only -> primary YES, native NO
+  PASS  claims R: a statement without CUB-200 outcome is pending
+6. E3.2 regression check
+  PASS  regression: recomputation of the synthetic E3.2 file is EXACT (12 runs)  ({'status': 'EXACT', 'source': 'e32_cifar100_T.npz', 'runs': 12, 'values': 389640, 'max_abs_diff_pp': 0.0, 'max_abs_diff_single_seed_pp': 0.0, 'other_arrays_ok': True, 'teen_vectors_max_abs_diff': 0.0})
+  PASS  regression: one value changed by 1 pp -> FAILED
+  PASS  regression: a difference of 1e-4 pp -> WITHIN TOLERANCE
+  PASS  regression: seeds permuted within one cell (means and SEs unchanged) -> FAILED by the single-seed bound  (spread 3.75 pp)
+  PASS  regression: an integer array differs -> FAILED
+  PASS  regression: gain_group differs by a relative 1e-12 -> WITHIN TOLERANCE
+  PASS  regression: gain_group differs by a relative 1e-6 -> FAILED
+  PASS  regression: TEEN vectors differ by 1e-13 -> WITHIN TOLERANCE
+  PASS  regression: TEEN vectors differ by 1e-9 -> FAILED
+  PASS  regression: E3.2 file of another configuration -> FAILED
+  PASS  regression: E3.2 file made from other features -> FAILED
+  PASS  regression: missing file -> SKIPPED
+  PASS  regression: E3.2 file with seeds 1-10 in the meta -> FAILED
+  PASS  regression: E3.2 file with a key missing -> FAILED
+  PASS  regression: E3.2 file with an array of another shape -> FAILED
+7. configuration
+  PASS  SHA-256 of e1/e2/e3/e32_config.json equal depends_on
+  PASS  keys of common.must_equal_e32_config equal e32_config.json  ([])
+  PASS  the 12 E1-E3.2 code files have the pins of e32_config.json
+  PASS  policies run = the 15 E3.2 policies + CNs, HCNs
+  PASS  seeds: confirmation 10-19, regression 0-9 (= E3.2)
+  PASS  write days: CIFAR-100 / miniImageNet as E3.2; CUB-200 weekly, 11 writes
+  PASS  CUB-200 split-list hashes in the configuration = the bundled lists (hashed as the extraction script does)
+  PASS  CEC Table 2 row and tolerance in the configuration = the extraction script
+  PASS  every manifest check required by the configuration is written by the extraction script
+  PASS  TEEN CUB-200: code weight 0.5 (shift_weight), paper alpha 0.5, softmax_t 16
+  PASS  TEEN_REPO: scripts/cub.sh passes -softmax_t 16 -shift_weight 0.5
+  PASS  recorded outcomes R1-R5 and T1-T3 equal the E3.2 decision files (72 entries compared when present)
+8. end to end on synthetic features (three layouts)
+  PASS  cifar100: valid full run  (valid: input checks passed; problems: none | IFFERENCE   DECISION D (contribution 3): pending: the primary setting of every benchmark is needed   note: E33_decision_mini_imagenet.json not found   note: E33_decision_cub200.json not found   config SHA-256 : ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd   E3.3 finished (11 s). )
+  PASS  cifar100: E3.2 regression EXACT in the decision text
+  PASS  mini_imagenet: valid full run  (valid: input checks passed; problems: none | FFERENCE; cifar100 L2 Hermes teen_code: NO CLEAR DIFFERENCE   DECISION D (contribution 3): pending: the primary setting of every benchmark is needed   note: E33_decision_cub200.json not found   config SHA-256 : ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd   E3.3 finished (11 s). )
+  PASS  mini_imagenet: E3.2 regression EXACT in the decision text
+  PASS  cub200: valid full run  (valid: input checks passed; problems: none |  L2 Hermes DOES NOT REVERSE | exceptions: cub200 CL2N PCMLike: DOES NOT REVERSE; cub200 L2 PCMLike: DOES NOT REVERSE; cub200 CL2N Hermes: DOES NOT REVERSE; cub200 L2 Hermes: DOES NOT REVERSE   config SHA-256 : ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd   E3.3 finished (189 s). )
+  PASS  the last run prints the three-benchmark claims and decision D (not pending)  ( NO; all 12 settings: NO | CUB-200: CL2N PCMLike DOES NOT REVERSE, L2 PCMLike DOES NOT REVERSE, CL2N Hermes DOES NOT REVERSE, L2 Hermes DOES NOT REVERSE | exceptions: cub200 CL2N PCMLike: DOES NOT REVERSE; cub200 L2 PCMLike: DOES NOT REVERSE; cub200 CL2N Hermes: DOES NOT REVERSE; cub200 L2 Hermes: DOES NOT REVERSE
+  config SHA-256 : ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd
+)
+  PASS  the CUB-200 run prints part R with R1-R6 and the part-R claims
+  PASS  the first run (CIFAR-100) prints D as pending
+  PASS  decision json: 12 C rows (4 settings x 3 variants) and 4 R rows for CUB-200; D present
+  PASS  runs npz: seeds 10-19, 17 policies, CUB-200 write days, TEEN vectors stored
+  PASS  summary csv has HM and newest-session rows
+  PASS  combination: files of another configuration, other code or without verdicts are excluded (3 notes)  (['E33_decision_cifar100.json was made with another configuration', 'E33_decision_mini_imagenet.json was made with other code', 'E33_decision_cub200.json has no valid verdicts'])
+  PASS  missing E3.2 file: INVALID, regression SKIPPED, stopped before the seed 10-19 runs, no outcome and no confirmation numbers  ([])
+  PASS  the invalid run wrote *_invalid files and left the valid decision file unchanged
+  PASS  CUB-200 with a failed input check: INVALID-INPUT, stopped early, no rule outcome, no runs npz  ([])
+  PASS  engine identity failure: INVALID, stopped before any simulation
+  PASS  task structure failure: INVALID, stopped early
+  PASS  TEEN check failure: INVALID, stopped early
+  PASS  S0/S1 mismatch after the runs: INVALID, outcomes withheld in text and json (numbers kept), *_invalid files
+  PASS  code test (--parts C,N): no rule outcome, *_subset files with the variants run (plain), the full decision files untouched  ([])
+  PASS  code-test guard: refuses the real file, a link to it and a copy with the same arrays; accepts other features
+  PASS  a code test that fails a pre-run check writes *_subset_invalid files
+  PASS  a code file that differs from its pin is detected
+
+E3.3 self-test: 157 of 157 checks passed
+
+# finished: 2026-09-28 18:56:37 JST
+# exit status: 0 | wall time: 262 s

@@ -1,0 +1,222 @@
+{
+ "config_sha256": "ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd",
+ "e32_config_sha256": "8e5e7c9237dee797a73d0945da40da1db84fb4dc1489c41b1d1c18522a45f580",
+ "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+ "e2_config_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5",
+ "e1_config_sha256": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9",
+ "code_sha256": {
+  "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+  "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+  "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+  "e1_fscil/e1_1_extract_features_cub200.py": "7fa18c14d6e8bfed47afae6dfe2bbe8203f480a7760ab3e6386712d40b91bb6f",
+  "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+  "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+  "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+  "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+  "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+  "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+  "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+  "e3_sens/e32_simulation.py": "bd1d198a6e2b052138fedb553924ba2ca8b3dfabaf6c6d2e66c8ad6733741613",
+  "e3_sens/e32_selftest.py": "b78ceefe9dc4d2c50378a27448d1fbbfae3bed64a40475474f8dd5ce59aae207",
+  "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+  "e3_sens/e33_rules.py": "e559f8d4b2a16dc8c01ce82edfdc35a368124c64fe8804d9f6b72f11ed2c120d",
+  "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+  "e3_sens/e33_selftest.py": "55e1f531629c75e93256ee7e1839c178da9f36ea1657a11398c574f8f1b04876"
+ },
+ "code_sha256_lf": {
+  "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+  "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+  "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+  "e1_fscil/e1_1_extract_features_cub200.py": "7fa18c14d6e8bfed47afae6dfe2bbe8203f480a7760ab3e6386712d40b91bb6f",
+  "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+  "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+  "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+  "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+  "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+  "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+  "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+  "e3_sens/e32_simulation.py": "bd1d198a6e2b052138fedb553924ba2ca8b3dfabaf6c6d2e66c8ad6733741613",
+  "e3_sens/e32_selftest.py": "b78ceefe9dc4d2c50378a27448d1fbbfae3bed64a40475474f8dd5ce59aae207",
+  "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+  "e3_sens/e33_rules.py": "e559f8d4b2a16dc8c01ce82edfdc35a368124c64fe8804d9f6b72f11ed2c120d",
+  "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+  "e3_sens/e33_selftest.py": "55e1f531629c75e93256ee7e1839c178da9f36ea1657a11398c574f8f1b04876"
+ },
+ "features_sha256": "525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058",
+ "inputs_info": "CUB-200 manifest: checkpoint session0_max_acc7552_cos.pth (SHA-256 5fa428674b56d02c...), counts {'n_images': 11788, 'n_train': 5994, 'n_test': 5794, 'n_classes': 200}, fc shape [200, 512], CEC-style accuracy per session [75.4, 71.2, 67.0, 62.01, 60.94, 57.2, 56.41, 54.23, 53.34, 51.4, 49.75], minus CEC Table 2 [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44] | PROBLEMS: matches_cec_table2_sessions_2_to_11_within_1pp is not true; class-mean cosine accuracy differs from CEC Table 2 by more than 1.0 pp in sessions 2-11 ([-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44])",
+ "input_details": {
+  "manifest_checks": {
+   "base_set_equals_session_1_list": true,
+   "session_classes_as_expected": true,
+   "counts_as_official_cub_200_2011": true,
+   "ckpt_fc_shape_as_cec_cub200": true,
+   "matches_cec_table2_sessions_2_to_11_within_1pp": false
+  },
+  "array_shapes": {
+   "train_base_feats": [
+    3000,
+    512
+   ],
+   "train_base_labels": [
+    3000
+   ],
+   "session_feats": [
+    10,
+    50,
+    512
+   ],
+   "session_labels": [
+    10,
+    50
+   ],
+   "test_feats": [
+    5794,
+    512
+   ],
+   "test_labels": [
+    5794
+   ],
+   "ckpt_fc": [
+    200,
+    512
+   ]
+  },
+  "recomputed": {
+   "software_acc_class_mean_cosine_per_session": [
+    75.24,
+    71.27,
+    67.35,
+    62.93,
+    60.75,
+    58.04,
+    56.39,
+    54.39,
+    52.5,
+    51.4,
+    49.78
+   ],
+   "software_acc_cec_style_batch100_per_session": [
+    75.4,
+    71.2,
+    67.0,
+    62.01,
+    60.94,
+    57.2,
+    56.41,
+    54.23,
+    53.34,
+    51.4,
+    49.75
+   ],
+   "cec_table2_decoupled_cosine": [
+    75.52,
+    70.95,
+    66.46,
+    61.2,
+    60.86,
+    56.88,
+    55.4,
+    53.49,
+    51.94,
+    50.93,
+    49.31
+   ],
+   "cec_style_minus_table2_pp": [
+    -0.12,
+    0.25,
+    0.54,
+    0.81,
+    0.08,
+    0.32,
+    1.01,
+    0.74,
+    1.4,
+    0.47,
+    0.44
+   ],
+   "matches_cec_table2_sessions_2_to_11_within_1pp": false,
+   "base_test_acc_with_ckpt_fc": 75.56,
+   "cos_ckpt_fc_vs_class_means_min_mean": [
+    0.7216,
+    0.7612
+   ],
+   "ckpt_fc_rows_equal_class_means": false,
+   "minus_table2_of_e33_config_pp": [
+    -0.12,
+    0.25,
+    0.54,
+    0.81,
+    0.08,
+    0.32,
+    1.01,
+    0.74,
+    1.4,
+    0.47,
+    0.44
+   ]
+  },
+  "ckpt": "session0_max_acc7552_cos.pth",
+  "ckpt_sha256": "5fa428674b56d02cbcd679839b988d0c2ceec4f901c669b9c9435baa28ee8a6b",
+  "source_archive": {
+   "archive": "CUB_200_2011.tgz",
+   "bytes": 1150585339,
+   "md5": "97eceeb196236b17998738112f37df78",
+   "md5_equals_official_caltech_archive": true
+  },
+  "versions": {
+   "python": "3.10.20",
+   "torch": "2.5.1",
+   "torchvision": "0.20.1",
+   "numpy": "2.0.1",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "device": "cpu"
+  },
+  "run": {
+   "batch": 200,
+   "cudnn_allow_tf32": true,
+   "cuda_matmul_allow_tf32": false
+  },
+  "cos_ckpt_fc_vs_class_means_min_mean": [
+   0.7216,
+   0.7612
+  ]
+ },
+ "engine_identity_checks": [
+  {
+   "name": "simulate_last33 = e32_sim.simulate_last32 for the 15 E3.2 policies (every array)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "idealized identities CNs = S2, HCNs = Hs (one exponent, no noise, unit-norm class vectors)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "build_task_general(60, 5) = e1_2_g0_simulation.build_task (synthetic features, both representations)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "dataset": "cub200",
+ "verdict_summary": null,
+ "results": null,
+ "numbers_without_verdict": null,
+ "validity": {
+  "summary": "INVALID-INPUT: input checks FAILED; problems: input checks failed",
+  "verdicts_allowed": false,
+  "problems": [
+   "input checks failed"
+  ],
+  "parts_run": [
+   "C",
+   "N",
+   "M",
+   "T",
+   "R"
+  ],
+  "stopped_before_confirmation_runs": true
+ },
+ "regression": null,
+ "class_vectors": null
+}

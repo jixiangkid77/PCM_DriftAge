@@ -1,0 +1,220 @@
+key,value,source
+W.c,0.52,"E2 CIFAR abstract_numbers.W_pp (S2 - Hs, base, largest |90% end|)"
+W.m,0.30,"E2 mini abstract_numbers.W_pp (S2r1.2, four phases, - Hs)"
+Ws2.m,0.20,E2 mini Q1 tests acc_base largest |90% end| (S2 - Hs)
+all1h.c,2.89,e2 npz acc_all H - S1 1 h (c)
+all1h.m,0.53,e2 npz acc_all H - S1 1 h (m)
+cal.delay,60,e2_config.json (reference read and first calibration 60 s after programming)
+cap.h.c,2.05,E1 capture_H mean
+cap.s1.c,17.78,E1 capture_S1 mean
+capd.c,15.73,E1 capture_diff_pp
+capdse.c,0.40,E1 capture_se_pp
+cappred.c,29.3,E2 CIFAR R2 capture_predicted_last_session 1 min
+capsim.c,26.0,E2 CIFAR R2 capture_simulated_S1_last_session 1 min
+clock.day1,40,rule: ages 60 s x 1.2^m within the first day
+clock.day2,4,rule: ages on the second day
+clock.horizon,63,write_days[-1] + last offset (7 days)
+clock.max,64,"e2 npz meta counts (S2r1.2, all phases and sessions, both datasets)"
+clock.p0,63,"e2 npz meta counts S2r1.2_p0, base session"
+clock.ps,"0, 0.25, 0.5, 0.75",e2 npz meta phases
+clock.r,1.2,rule ratio (e4_config.json rule.clock_ratio)
+clock.rs,"1.2, 1.5, 2, 3, 5, 10, 100",e2 npz meta ratios
+cnd.base.max,3.31,"E3.3 C CA2 largest mean base-class loss (CIFAR-100, L2, Hermes, 10 min)"
+cnd.base.mp,0.85,E3.3 miniImageNet primary largest mean base-class loss
+cnd.base.mpoff,10~min,offset of that loss
+cnd.ca1.hi,\ensuremath{+}1.63,"E3.3 C CA1 at 1 h, max"
+cnd.ca1.lo,\ensuremath{+}0.43,"E3.3 C CA1 at 1 h, min over 8 settings (prototype class vectors)"
+cnd.rnew.hi,3.96,E3.3 CB2 r_new max
+cnd.rnew.lo,1.12,E3.3 CB2 r_new min (CNd newest higher)
+cnd.rnew.mp,3.96,E3.3 miniImageNet primary CNd r_new
+cnd.s2new.hi,16.60,E3.3 S2_newest r_new max
+cnd.s2new.lo,2.24,E3.3 S2_newest r_new min (S2 newest lower)
+cnd.s2new.mp,2.24,E3.3 miniImageNet primary S2 r_new
+cnd.teen.c,4,"E3.3 teen_code CA1 SUPERIOR count, CIFAR-100 (of 4)"
+cnd.teen.cw,all four,cnd.teen.c = 4 of 4 (words)
+cnd.teen.m,0,"E3.3 teen_code CA1 SUPERIOR count, miniImageNet (of 4)"
+cnd.teen.mw,none of the four,cnd.teen.m = 0 of 4 (words)
+colfail.c,\ensuremath{-}1.01,"E2 CIFAR Q2 column level worst_age (capture, 1 min)"
+colfail.n,4,E2 CIFAR Q2 column level age_tests not equivalent (count)
+cub.g0hi,37.86,E3.4 cub R1 g0 max
+cub.g0lo,5.76,E3.4 cub R1 g0 min
+cub.maxdev,1.40,e1_1_manifest_cub200.json
+cub.nfail,2,"e1_1_manifest_cub200.json cec_style_minus_table2_pp, sessions 2-11"
+cub.ninc,10,CUB-200 incremental sessions
+cub.remhi,98.5,E3.4 cub R2 removal max
+cub.remlo,97.9,E3.4 cub R2 removal min
+cub.rmax.l2,1.18 and 1.48,E3.4 CUB-200 L2 settings S2_Hs r_max
+dp.day,56,e2 npz meta write_days
+dp.offset,1~h,e2 npz meta decision_point
+e31.r2,0.31,e31_floor_results.json variant 2 (spread 0) r_max (exploratory)
+e42.dens,0.60,E43 reporting.e42.target_density (first layout run)
+e42.util,40,E43 reporting.e42.records.B5.utilization_percent
+e5.acc.c,0.91,E5 A cifar100 F - S2r1.2_p0 acc_all
+e5.acc.m,0.32,E5 A mini_imagenet F - S2r1.2_p0 acc_all
+e5.days.b,77,E5 cub200 E.horizon_days
+e5.days.c,63,E5 cifar100 E.horizon_days
+e5.endu.hi,$10^{9}$,E5 endurance_cycles
+e5.endu.lo,$10^{6}$,E5 endurance_cycles (Zheng 2025 quoted range)
+e5.minint,5.43,E5 L limits 1e6 min_interval_s_pulse_counted / 3600
+e5.nses.c,nine,E5 cifar100 N_S (sessions)
+e5.ratio.b,8.25,E5 cub200 W.ratio
+e5.ratio.c,7.2,E5 cifar100 W.ratio
+e5.vpg.hi,75.8,"E5 M3 S_nv supply_v_rule_wins, max over the four datasets"
+e5.vpg.lo,11.8,"E5 M3 S_nv supply_v_rule_wins, min over the four datasets (Table 6 row)"
+eq.margin,1,e2_config.json rules.equivalence_margin_pp
+fine.c,0.94,E2 Q2 session level abs_tests: largest upper 90% bound (c)
+fine.m,0.47,E2 Q2 session level abs_tests: largest upper 90% bound (m)
+fineherm.c,0.99,"e2_cifar100_*_Hermes.npz decisions Q2 session level, S2c - S2 acc_base, largest mean"
+fineherm.up,1.56,"same test, upper 90% bound"
+floor.a0.c,45.04,E3 CIFAR F accuracy_1h default S2
+floor.a1.c,40.89,E3 CIFAR F accuracy_1h floor S2
+floor.gb,0.2046,"E3 CIFAR F g_b (floor, relative to g_max)"
+floor.r0.c,0.69,E3 CIFAR F CL2N S2_Hs_default r_max
+floor.r1.c,2.86,E3 CIFAR F CL2N S2_Hs_floor r_max
+g0.c,8.36,E1_G0_decision_cifar100.json delta_pp
+g0.m,2.85,E2_replication_mini_imagenet.json G0_recomputed
+g0cls.m,1.66,"E2 mini bootstrap_context S1 - H acc_base 1 h classes_95 (upper end, sign flipped)"
+g0min.c,6.97,E1 per_seed_delta_pp min
+g0se.c,0.24,E1 se_pp
+g0se.m,0.08,E2 mini G0_recomputed se
+g0t1.c,12.14,"e2_cifar100 npz acc_base H - S1, ninth session, 1 min"
+g0t7.c,2.67,"e2_cifar100 npz acc_base H - S1, ninth session, 7 days"
+herm.gmax,20.7,pcm_model.py HermesModel.g_max
+herm.t0,300,pcm_model.py HermesModel.t_0
+hm.c,5.22,"e2 npz HM(S1) - HM(H) per seed, 1 h (c)"
+hm.m,3.91,"e2 npz HM(S1) - HM(H) per seed, 1 h (m)"
+hw.A1,"83,096",E41_results.json A.X_um2_one_lane
+hw.A8,"6,962",E41_results.json A.Y_um2_per_additional_lane
+hw.P1,"93,314",E43 B1 cell_area_um2
+hw.P8,"7,791",E43 (B2 - B1) / 7
+hw.a1m,0.2,e4_config.json part_a.margin_A1_pp
+hw.a2m,0.5,e4_config.json part_a.margin_A2_pp
+hw.drv.b1,109 and 12,"E43 B1 tt drv_violations (max slew, max capacitance)"
+hw.drv.b2,143 and 13,"E43 B2 tt drv_violations (max slew, max capacitance)"
+hw.e.hi,2.04,E43 B1 compare.energy_per_cycle_ratio max
+hw.e.lo,1.91,E43 B1 compare.energy_per_cycle_ratio min
+hw.f.b6,89.5,E41 B6 f_max_mhz (tt)
+hw.fpost.b6,86.5,E43 B6 tt f_max_mhz
+hw.fseq,"14, 12, 10, and 8","E4_partA_decision.json A1.sequence (all tested, all passed)"
+hw.fstar,8,E4_partA_decision.json A1.F_star
+hw.hold,\ensuremath{-}0.017,E43 B2 tt worst_hold_slack_ns (in2reg class)
+hw.ig,3,e4_config.json rtl.I_G
+hw.leak,1.15,E43 B1 compare.leakage_ratio
+hw.lut,86,e4_config.json rule.clock_entries
+hw.lut.yr,10.2,"e4_config rule: last clock-table instant delay_s x clock_ratio^(entries - 1), years"
+hw.met.pre,five,E41 runs timing_met (B1-B5)
+hw.ng,16,E41 params N_G B1
+hw.ng.b5,8,E41 params N_G B5
+hw.ng.b6,32,E41 params N_G B6
+hw.ss.hi,60.2,E41 ss f_max max
+hw.ss.lo,42.9,E41 ss f_max min
+hw.util.b1,35.5,E43 B1 utilization_final
+hw.ws,8,E41 B1 params W_S
+in.g0hi,58.79,E3.4 in R1 g0 max
+in.g0lo,9.63,E3.4 in R1 g0 min
+in.nclass,"1,000",e34_config.json datasets.imagenet.split.n_classes
+in.remhi,98.3,E3.4 in R2 removal max
+in.remlo,96.0,E3.4 in R2 removal min
+in.rmaxhi,2.49,E3.4 ImageNet S2_Hs r_max max
+in.rmaxlo,0.96,E3.4 ImageNet S2_Hs r_max min
+in.s3hi,8.33,E3.4 ImageNet R3 max
+in.s3lo,5.48,E3.4 ImageNet R3 min
+inp.cifar,0.01,"e1_1_manifest_cifar100.json vs published_baselines.json, sessions 2-9"
+inp.mini,0.04,"e1_1_manifest_mini_imagenet.json vs published_baselines.json, sessions 2-9"
+mueff.c,0.0557,E2 CIFAR R2 mu_eff
+mueff.m,0.0581,E2 mini R2 mu_eff
+newest.c,46.36,E2 reallocation.newest (c)
+newest.m,22.10,E2 reallocation.newest (m)
+nov1h.c,5.33,e2 npz acc_novel S1 - H 1 h (c)
+nov1h.m,2.94,e2 npz acc_novel S1 - H 1 h (m)
+nseeds,10,e2 npz meta seeds
+ntests,28,E2_decision_cifar100.json Q1 tests
+o1.all.c,\ensuremath{-}0.05,E3 CIFAR O ref OL2_minus_S2_acc_all_mean_pp
+o1.nf.c,3,E3 CIFAR O ref OL2_S2 n_failing
+o3.c,\ensuremath{+}0.95,O3 worst hi90 max over scales (c)
+o3.m,\ensuremath{+}0.46,O3 worst hi90 max over scales (m)
+offsets,"1~min, 10~min, 1~h, 6~h, 1~day, 3~days, and 7~days",e2 npz meta dt_names
+ol.dev.hi,25,E3 O drift_scale 1.25 (+25%)
+ol.dev.lo,20,E3 O drift_scale 0.8 (-20%)
+ol.nf.c,"28, 16, 23, and 28","E3/E3.2 O parts OL2 - OL2t n_failing at 0.5, 0.8, 1.25, 2 (c)"
+ol.nf.m,"18, 7, 10, and 26","E3/E3.2 O parts OL2 - OL2t n_failing at 0.5, 0.8, 1.25, 2 (m)"
+older.c,\ensuremath{-}0.54,E2 reallocation.older_mean (c)
+older.cabs,0.54,"E2 CIFAR reallocation.older_mean (loss, sign flipped)"
+older.m,\ensuremath{+}0.21,E2 reallocation.older_mean (m)
+olderci.c,"[\ensuremath{-}0.97, \ensuremath{-}0.11]",E2 reallocation.older_mean 95% CI
+p.thresh,0.5,e3_config.json parts.M.thresholds.precondition_min_pp
+p1.hi,11.1,E3 M confirmation settings ratios[4] max
+p1.lo,1.5,E3 M confirmation settings ratios[4] min
+pcm.flat,0.2045,pcm_model.py: conductance (relative to g_max) below which the mean exponent rises
+pcm.gmax,25,e1_fscil/pcm_model.py PCMLikeModel.g_max
+pcm.muhi,0.1,pcm_model.py nu_params at small conductance (clip ceiling)
+pcm.mulo,0.049,pcm_model.py nu_params at g_max (clip floor)
+pcm.t0,20,pcm_model.py PCMLikeModel.t_0
+q1exc.c,0.011,E2 CIFAR Q1 failing test: |lo90| - margin (exceedance)
+q1fail.c,0.69,"E2 CIFAR Q1 failing test (newest-session misassignment, 1 min), magnitude"
+q1failci.c,"[\ensuremath{-}1.01, \ensuremath{-}0.36]",E2 CIFAR Q1 failing test 90% CI
+q1near.m,\ensuremath{-}0.50,E2 mini Q1 tests: CI end nearest to the margin
+r.cal.c,530,E5 cifar100 R.calibrations
+r.reads.c,"33,920",E5 cifar100 R.row_reads
+r15.m,\ensuremath{-}1.06,E2 mini Q3 r=1.5 worst test mean
+r15ci.m,"[\ensuremath{-}1.26, \ensuremath{-}0.87]",E2 mini Q3 r=1.5 worst test 90% CI
+r15off.m,10~min,E2 mini Q3 r=1.5 worst test offset
+r15ph.m,0.75,E2 mini Q3 r=1.5 worst test contrast phase
+r2.max.c,2.90,E2 CIFAR R2 max_abs_resid
+r2.max.m,1.03,E2 mini R2 max_abs_resid
+r2.max.mh,4.66,e2_mini_imagenet_CL2N_Hermes.npz decisions R2 max_abs_resid
+r2.pts,56,E2 R2 resid (8 sessions x 7 offsets)
+r2.seeds,200,E2 R2 n_device_seeds
+r2.tol,2,E2 R2 tolerance
+rem.about,97,rounded removal on both benchmarks (97.1% and 97.3%)
+rem.c,97.1,1 - rmax(S2-Hs)/rmax(S1-H) (c)
+rem.m,97.3,1 - rmax(S2-Hs)/rmax(S1-H) (m)
+resn.c,2.02,E3 M CL2N PCMLike session8_IND 1 h (sign flipped) (c)
+resn.l2h.c,10.50,E3 CIFAR M L2 Hermes session8_IND 1 h
+resn.l2h7.c,5.20,E3 CIFAR M L2 Hermes session8_IND 7 days
+resn.m,1.26,E3 M CL2N PCMLike session8_IND 1 h (sign flipped) (m)
+rmax.s1.c,23.86,E2 Q2 global age_tests max |mean| (c)
+rmax.s1.m,16.11,E2 Q2 global age_tests max |mean| (m)
+rmax.s2.c,0.69,E2 Q2 session age_tests max |mean| (c)
+rmax.s2.m,0.43,E2 Q2 session age_tests max |mean| (m)
+s0.c,4.07 to 14.68,O parts static S0 - H base 1 h over five scales (c)
+s0.m,1.11 to 6.55,O parts static S0 - H base 1 h over five scales (m)
+s0s1.mis,0,"sum of S0/S1 prediction mismatches over the E2 npz, E3 M and S parts, and E3.4 records"
+s2n.c,3.14,E2 Q2 newest level: largest later-session misassignment difference (c)
+s2n.m,2.64,E2 Q2 newest level: largest later-session misassignment difference (m)
+s3.c,2.02,E2 S3_reversal mean (sign flipped: amount below S2) (c)
+s3.m,2.37,E2 S3_reversal mean (sign flipped: amount below S2) (m)
+s3ci.c,"[\ensuremath{-}2.63, \ensuremath{-}1.42]",E2 S3_reversal 95% CI (c)
+s3ci.m,"[\ensuremath{-}2.60, \ensuremath{-}2.14]",E2 S3_reversal 95% CI (m)
+s3r.c,1.84 to 2.20,O parts static S3 - S2 novel 7 days over five scales (c)
+s3r.m,1.77 to 2.80,O parts static S3 - S2 novel 7 days over five scales (m)
+sen.g0hi,14.68,E3 CIFAR S g0 max
+sen.g0lo,3.53,E3 CIFAR S g0 min over nine conditions
+sen.remhi,97.6,E3 CIFAR S removal max
+sen.remlo,96.7,E3 CIFAR S removal min
+senm.g0hi,6.55,E3.2 mini O sensitivity g0 max
+senm.g0lo,1.11,E3.2 mini O sensitivity g0 min
+senm.nabove,four,E3.2 mini O sensitivity SE1 count (of five)
+senm.remhi,98.3,E3.2 mini O sensitivity removal max
+senm.remlo,95.5,E3.2 mini O sensitivity removal min
+slope.c,4.32,E2 reallocation.trend_slope (c)
+slope.m,2.34,E2 reallocation.trend_slope (m)
+sp.hi,1.51,"E3 M ratios 3 and 5, evaluated settings, max"
+sp.lo,0.93,"E3 M ratios 3 (no spread) and 5 (no read noise), evaluated settings, min"
+teen.pd.hi,\ensuremath{+}7.97,E3.2 T1 change_vs_plain max (16)
+teen.pd.lo,\ensuremath{+}0.36,E3.2 T1 change_vs_plain min (16)
+teen.rem.hi,96.9,E3.2 teen_code primary+native T2 removal max
+teen.rem.lo,95.9,E3.2 teen_code primary+native T2 removal min
+teen.rmax.hi,1.725,E3.2 teen_code primary+native S2_Hs r_max max
+teen.rmax.lo,0.825,E3.2 teen_code primary+native S2_Hs r_max min
+uni.n,$3.4\times10^{5}$,calibrations of a uniform clock over the horizon
+uni.p,16,"(r - 1) x (calibration delay + PCM-like t_0), s"
+wa.hi,88,E3.2 plain W1 removal max
+wa.lo,80,"E3.2 plain W1 block r_max / S1_H_r_max, removal min"
+wge.12.c,1.02,E2 Q3 row r=1.2 analytic_worst_gain_error
+wge.12.cl2,0.99,e2_cifar100_L2_PCMLike.npz decisions Q3 r=1.2
+wge.12.m,1.07,E2 Q3 row r=1.2 analytic_worst_gain_error
+wge.15.c,2.28,E2 Q3 row r=1.5 analytic_worst_gain_error
+wge.15.m,2.39,E2 Q3 row r=1.5 analytic_worst_gain_error
+wge.2.m,4.11,E2 Q3 row r=2 analytic_worst_gain_error
+zheng.confined,$1.1\times10^{11}$,published_baselines.json literature (Zheng 2025 main result)

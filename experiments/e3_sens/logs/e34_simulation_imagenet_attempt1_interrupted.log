@@ -1,0 +1,21 @@
+# started: 2026-09-29 11:41:04 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e34_simulation.py --dataset imagenet
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e34_config.json: PCM_DriftAge E3.4 frozen plan v1 | SHA-256 (canonical) b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef
+e33/e32/e3/e2/e1_config.json: e33 ff9b6c475ce94959..., e32 8e5e7c9237dee797..., e3 696945a70a89821e..., e2 9366857abc08896a..., e1 5da30b7fb6aea8dc...
+code SHA-256: e1_fscil/pcm_model.py 594b6008b58d, e1_fscil/fscil_sim.py 2700f1dfd64e, e1_fscil/e1_2_g0_simulation.py 6b1a3758943b, e1_fscil/e1_1_extract_features_cub200.py 7fa18c14d6e8, e2_comp/e2_sim.py 071bf52b1b9f, e2_comp/e2_rules.py 53af99278f92, e3_sens/e3_sim.py e86bcaf7ebbc, e3_sens/e3_rules.py 5effef4f956e, e3_sens/e3_simulation.py 0dd054a3c9b5, e3_sens/e32_sim.py 0f3e225c617b, e3_sens/e32_rules.py 1d2ab7774465, e3_sens/e32_simulation.py bd1d198a6e2b, e3_sens/e32_selftest.py b78ceefe9dc4, e3_sens/e33_sim.py 073d79411031, e3_sens/e33_rules.py e559f8d4b2a1, e3_sens/e33_simulation.py f0780a925772, e3_sens/e33_selftest.py 55e1f531629c, e1_fscil/e1_1_extract_features_imagenet.py 53e482474fdb, e3_sens/e34_data.py 3acc7af12dee, e3_sens/e34_rules.py 95a1f0ba67dc, e3_sens/e34_simulation.py 8a9f1470d94f, e3_sens/e34_selftest.py dfe14724f21f, e3_sens/e34_scale.py f9ca375e24ff
+features: features_imagenet_val_r18.npz | SHA-256 of arrays e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0
+ImageNet manifest: weights resnet18-f37072fd.pth (SHA-256 f37072fd47e89c5e...), 50000 images in 1000 classes, backbone Top-1/Top-5 69.76/89.082 % (torchvision 69.758/89.078), duplicate groups 29, split 0f56a61181452d71... | all input checks passed
+engine identity checks on a synthetic task: 3 of 3 passed
+class vectors: structure {'CL2N': {'n_classes': 1000, 'class_counts_per_session': [600, 50, 50, 50, 50, 50, 50, 50, 50], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 2.6647573037053007e-12, 'test_classes_present': 1000, 'n_test': 25000, 'ok': True, 'test_images_per_class_min_max': [25, 25]}, 'L2': {'n_classes': 1000, 'class_counts_per_session': [600, 50, 50, 50, 50, 50, 50, 50, 50], 'counts_ok': True, 'ordered_by_session': True, 'max_unit_norm_dev': 5.295763827461997e-14, 'test_classes_present': 1000, 'n_test': 25000, 'ok': True, 'test_images_per_class_min_max': [25, 25]}} | problems: none
+E3.3 regression (CIFAR-100, plain, seeds 10-19, 17 policies): EXACT (146680 values; 32 s)
+
+--- imagenet | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: primary
+  done (375 s)
+
+--- imagenet | L2 | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: native
+  done (377 s)
+
+--- imagenet | CL2N | HermesNoiseModel(num_devices=2, g_max=20.7, t_0=300.0, t_read=5.12e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | role: secondary

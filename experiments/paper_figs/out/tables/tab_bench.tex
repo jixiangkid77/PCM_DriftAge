@@ -1,0 +1,12 @@
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{@{}llllll l@{}}
+\hline
+Benchmark & Classes & \begin{tabular}[c]{@{}l@{}}Images per class\\vector (base, novel)\end{tabular} & Backbone (feature dim.) & Test images & \begin{tabular}[c]{@{}l@{}}Programming\\days\end{tabular} & Role\\
+\hline
+CIFAR-100 & 60 + 8 $\times$ 5 & 500, 5 & ResNet-20 (64), CEC & 100 per class & 0, 7, \dots, 56 & primary\\
+miniImageNet & 60 + 8 $\times$ 5 & 500, 5 & ResNet-18 (512), CEC & 100 per class & 0, 7, \dots, 56 & replication\\
+CUB-200 & 100 + 10 $\times$ 10 & 30, 5 & ResNet-18 (512), CEC & 11 to 30 per class & 0, 7, \dots, 70 & supporting$^{\dagger}$\\
+ImageNet & 600 + 8 $\times$ 50 & 20, 5 & ResNet-18 (512), torchvision & 25 per class & 0, 7, \dots, 56 & stress test$^{\ddagger}$\\
+\hline
+\end{tabular}

@@ -1,0 +1,9 @@
+# runstamp: 2026-09-25 13:20:30 JST
+# env: python 3.11.15 | numpy 2.4.4 | scikit-learn 1.8.0 | Pillow 12.2.0
+# script: e0_2_prep_omniglot.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+background (19280, 784) 964 classes; evaluation (13180, 784) 659 classes
+images per class (bg): 20 20
+
+# exit status: 0 | wall time: 5 s

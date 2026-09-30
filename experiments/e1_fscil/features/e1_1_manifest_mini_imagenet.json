@@ -1,0 +1,54 @@
+{
+  "dataset": "mini_imagenet",
+  "ckpt": "session0_max_acc70367_cos.pth",
+  "ckpt_sha256": "24dbc2cb612fa62205218ac06ca70871ac276f6ce6c94d583c7d3574275c6fdc",
+  "index_list_sha256": {
+    "session_1.txt": "d4f06b587b73319c0617dc429d390bbdb768d233adb52cbdce626bd374e3e9bd",
+    "session_2.txt": "35a276f4c95becb9076a2fbc6c3293c53b6dac35fc47c716227ddba34f3a0699",
+    "session_3.txt": "44cbc7c5c449318824f3021107426881777261cc69a7916bf83c7649f2104480",
+    "session_4.txt": "ced9d2367bf60f32530d03101634d8cdee519b16e25cf1b6237f0941ed49a70a",
+    "session_5.txt": "812af6859f4f865109739df2590ed58868154002d6371a319a04ddb05fab36f3",
+    "session_6.txt": "95a6a0bd08513a79a047f23db6000b645329e2a5baa9035cef65e7459529bf5f",
+    "session_7.txt": "0bedc2922de715cd13e0644b8fa3404df96721e3dcde2c16e73d9293a8218bf9",
+    "session_8.txt": "117b4a22dceea59be36786153e4e488ae0de9bbe2ffd571eed508233891e4f86",
+    "session_9.txt": "3d5d5c14a8a197e0b701c886eab55f76cef1a8fdc343847bd76047f90b7a2762"
+  },
+  "versions": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "device": "NVIDIA L4"
+  },
+  "data_md5": {
+    "split/train.csv": "f4d601b472316a7f9a4d6c6194680aff",
+    "split/test.csv": "6cc86bc117a8a316c435bc83e0d2c391"
+  },
+  "sanity_checks": {
+    "base_set_equals_session_1_list": true,
+    "session_classes_as_expected": true,
+    "n_train_base": 30000,
+    "n_test": 10000,
+    "feature_min": 0.0,
+    "software_acc_class_mean_cosine_per_session": [
+      70.07,
+      65.42,
+      61.37,
+      57.97,
+      54.79,
+      51.86,
+      49.07,
+      47.25,
+      45.61
+    ],
+    "base_test_acc_with_ckpt_fc": 70.05,
+    "cos_ckpt_fc_vs_class_means_min_mean": [
+      1.0,
+      1.0
+    ]
+  },
+  "features_file": "features_mini_imagenet_cec.npz",
+  "features_sha256_of_arrays": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c",
+  "wall_time_s": 143.9
+}

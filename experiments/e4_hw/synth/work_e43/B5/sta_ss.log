@@ -1,0 +1,99 @@
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+STA_JSON {"worst_setup_slack_ns": -7.7960384814446115, "tns_ns": -919.2293077830982, "worst_hold_slack_ns": 0.2432312129485581, "drv_violations": {"max_slew": 572, "max_capacitance": 64, "max_fanout": 0}, "classes": {"reg2reg_max": -7.796039, "reg2reg_min": 0.946633, "in2reg_max": -7.367802, "in2reg_min": 0.243231, "reg2out_max": 3.679842, "reg2out_min": 1.859153, "in2out_max": 2.750031, "in2out_min": 1.230364, "async_max": 4.707963, "async_min": 0.954696}, "regs": {"all": 947, "rise": 947, "fall": 0}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}}
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _9775_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   0.000    0.000 ^ input external delay
+   0.000    0.000 ^ rst_n (in)
+   1.013    1.013 ^ hold12/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   1.224    2.236 ^ hold10/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.278    2.515 ^ hold9/X (sky130_fd_sc_hd__buf_16)
+   0.467    2.982 ^ load_slew8/X (sky130_fd_sc_hd__buf_16)
+   0.679    3.661 ^ load_slew7/X (sky130_fd_sc_hd__buf_16)
+   0.859    4.520 ^ load_slew6/X (sky130_fd_sc_hd__buf_16)
+   1.055    5.575 ^ load_slew3/X (sky130_fd_sc_hd__buf_16)
+   0.995    6.570 ^ load_slew2/X (sky130_fd_sc_hd__buf_16)
+   0.133    6.703 ^ _9775_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+            6.703   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   1.216   11.216   clock network delay (propagated)
+   0.000   11.216   clock reconvergence pessimism
+           11.216 ^ _9775_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.194   11.411   library recovery time
+           11.411   data required time
+-----------------------------------------------------------
+           11.411   data required time
+           -6.703   data arrival time
+-----------------------------------------------------------
+            4.708   slack (MET)
+
+
+Startpoint: _9615_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _9746_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   1.224    1.224   clock network delay (propagated)
+   0.000    1.224 ^ _9615_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.792    2.016 ^ _9615_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.157    2.172 v _6975_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.775    2.947 v _6976_/X (sky130_fd_sc_hd__maj3_1)
+   0.614    3.561 ^ _6980_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.318    3.880 v _6982_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.355    4.235 ^ _6985_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.449    4.684 v _6993_/Y (sky130_fd_sc_hd__a32oi_1)
+   0.613    5.297 ^ _6999_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.389    5.686 v _7063_/Y (sky130_fd_sc_hd__a41oi_1)
+   0.683    6.369 ^ _7064_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.675    7.044 ^ _7065_/X (sky130_fd_sc_hd__a21o_1)
+   0.531    7.575 ^ _7066_/X (sky130_fd_sc_hd__clkbuf_2)
+   0.517    8.092 ^ _7067_/X (sky130_fd_sc_hd__clkbuf_2)
+   0.322    8.414 v _7294_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.885    9.299 ^ _7298_/Y (sky130_fd_sc_hd__a211oi_4)
+   0.525    9.824 v _7490_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.924   10.748 v _7499_/X (sky130_fd_sc_hd__maj3_1)
+   0.385   11.133 v _7503_/X (sky130_fd_sc_hd__xor2_1)
+   0.387   11.520 ^ _7504_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.597   12.117 v _7553_/X (sky130_fd_sc_hd__xnor3_1)
+   0.293   12.410 v _7554_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.665   13.075 ^ _7559_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.885   13.961 v _7562_/X (sky130_fd_sc_hd__xnor3_1)
+   0.508   14.469 ^ _7563_/Y (sky130_fd_sc_hd__nor3_1)
+   0.408   14.877 v _7568_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.417   15.294 v _7570_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.399   15.694 ^ _7572_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.374   16.068 v _7574_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.493   16.560 v _7576_/X (sky130_fd_sc_hd__a21bo_2)
+   0.298   16.858 ^ _7578_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.334   17.192 v _7580_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.449   17.641 v _7583_/X (sky130_fd_sc_hd__a21o_1)
+   0.432   18.072 ^ _7585_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.227   18.299 v _8861_/Y (sky130_fd_sc_hd__nand2_1)
+   0.463   18.763 v _8863_/X (sky130_fd_sc_hd__a31o_2)
+   0.000   18.763 v _9746_/D (sky130_fd_sc_hd__dfrtp_1)
+           18.763   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   1.235   11.235   clock network delay (propagated)
+   0.000   11.235   clock reconvergence pessimism
+           11.235 ^ _9746_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.268   10.967   library setup time
+           10.967   data required time
+-----------------------------------------------------------
+           10.967   data required time
+          -18.763   data arrival time
+-----------------------------------------------------------
+           -7.796   slack (VIOLATED)
+
+

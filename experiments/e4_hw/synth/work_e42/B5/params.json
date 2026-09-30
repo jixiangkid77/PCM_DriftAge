@@ -1,0 +1,33 @@
+{
+ "site": "unithd",
+ "aspect_ratio": 1.0,
+ "core_margin_um": 5.0,
+ "io_horizontal_layer": "met3",
+ "io_vertical_layer": "met2",
+ "tap_master": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+ "tap_distance_um": 14.0,
+ "target_density": 0.6,
+ "threads": 1,
+ "cts_buffers": [
+  "sky130_fd_sc_hd__clkbuf_4",
+  "sky130_fd_sc_hd__clkbuf_8"
+ ],
+ "cts_root_buffer": "sky130_fd_sc_hd__clkbuf_16",
+ "hold_margin_ns": 0.02,
+ "signal_layers": [
+  "met1",
+  "met5"
+ ],
+ "clock_layers": [
+  "met3",
+  "met5"
+ ],
+ "routing_adjustment": 0.5,
+ "congestion_iterations": 30,
+ "route_threads": 2,
+ "utilization_percent": 40,
+ "async_pins": [
+  "RESET_B",
+  "SET_B"
+ ]
+}

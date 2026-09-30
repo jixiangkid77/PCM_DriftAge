@@ -1,0 +1,87 @@
+{
+  "verdict": "PASS",
+  "verdict_rule": "delta >= 2.0 and delta > 2*SE and capture_diff > 2*SE_capture -> continue to E2",
+  "delta_pp": 8.36,
+  "se_pp": 0.236423976,
+  "capture_diff_pp": 15.726666667,
+  "capture_se_pp": 0.403014873,
+  "s0_s1_mismatches": 0,
+  "n_seeds": 10,
+  "per_seed_delta_pp": [
+    8.067,
+    8.2,
+    8.883,
+    9.45,
+    9.233,
+    7.533,
+    8.35,
+    8.3,
+    8.617,
+    6.967
+  ],
+  "acc_H": [
+    62.967,
+    64.417,
+    66.583,
+    64.017,
+    63.533,
+    64.267,
+    65.3,
+    65.333,
+    62.95,
+    64.783
+  ],
+  "acc_S1": [
+    54.9,
+    56.217,
+    57.7,
+    54.567,
+    54.3,
+    56.733,
+    56.95,
+    57.033,
+    54.333,
+    57.817
+  ],
+  "capture_S1": [
+    17.633,
+    16.867,
+    18.133,
+    17.433,
+    19.317,
+    17.817,
+    19.167,
+    18.333,
+    18.867,
+    14.25
+  ],
+  "capture_H": [
+    1.083,
+    1.5,
+    1.45,
+    0.667,
+    2.233,
+    3.633,
+    2.15,
+    2.8,
+    4.5,
+    0.533
+  ],
+  "input_checks": "E1.1 manifest: checkpoint session0_max_acc7455_cos.pth (SHA-256 7329a7b568fe1983...), software accuracy per session (L2, no PCM): [71.82, 67.43, 63.63, 59.55, 56.11, 53.8, 51.67, 49.66, 47.67], base-test accuracy with the checkpoint classifier: 74.55 | all input checks passed",
+  "context_only_bootstrap": {
+    "delta_from_margins_pp": 8.36,
+    "ci95_images_pp": [
+      7.851625,
+      8.870166666666666
+    ],
+    "ci95_classes_pp": [
+      5.337958333333334,
+      11.79758333333333
+    ]
+  },
+  "config_sha256": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9",
+  "features_sha256": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "setting": "cifar100_CL2N_PCMLike",
+  "decision_point": "1 h after write 9 (day 56)",
+  "device_model": "PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0)"
+}

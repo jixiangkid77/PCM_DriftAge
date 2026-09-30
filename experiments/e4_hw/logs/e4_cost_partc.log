@@ -1,0 +1,16 @@
+# started: 2026-09-29 22:18:07 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: sim/e4_cost.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E4 PART C (analytic) | e4_config.json SHA-256 af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22 | F* = 8
+[A] area: 80356 um2 for one lane (one column output per cycle) + 6471 um2 per additional lane (B2), pre-layout, sky130 tt 25 C 1.80 V; the cost of the log-clock rule (per-evaluation recalibration would reuse the datapath with an external trigger, not implemented; its reads are C2)
+B1: 1670 flip-flops, sequential area 41811.4 um2 -> 25.04 um2 per register bit (flip-flops only: a lower bound for the state of the alternatives)
+cifar100: C1 reads per session until 7 days after the last write [63, 62, 62, 61, 60, 59, 57, 55, 51] (total 530); array reads 33920 per-weight / 530 one-read | C2 64 array reads per evaluation | state bits (implemented / minimal): rule 810 / 693, per-column 4723 / 2923 (~118249 / 73182 um2), CNd factors 1100 (~27540 um2) + 64 array reads per evaluation | minimal reference widths: 14 bits per column, 19 bits per group (largest session 60), implemented 32
+mini_imagenet: C1 reads per session until 7 days after the last write [63, 62, 62, 61, 60, 59, 57, 55, 51] (total 530); array reads 271360 per-weight / 530 one-read | C2 512 array reads per evaluation | state bits (implemented / minimal): rule 810 / 720, per-column 4723 / 3223 (~118249 / 80693 um2), CNd factors 1100 (~27540 um2) + 512 array reads per evaluation | minimal reference widths: 17 bits per column, 22 bits per group (largest session 60), implemented 32
+cub200: C1 reads per session until 7 days after the last write [64, 64, 63, 62, 62, 61, 60, 59, 57, 55, 51] (total 658); array reads 336896 per-weight / 658 one-read | C2 512 array reads per evaluation | state bits (implemented / minimal): rule 990 / 891, per-column 9117 / 6117 (~228260 / 153150 um2), CNd factors 2200 (~55081 um2) + 512 array reads per evaluation | minimal reference widths: 17 bits per column, 23 bits per group (largest session 100), implemented 32
+imagenet: C1 reads per session until 7 days after the last write [63, 62, 62, 61, 60, 59, 57, 55, 51] (total 530); array reads 271360 per-weight / 530 one-read | C2 512 array reads per evaluation | state bits (implemented / minimal): rule 810 / 756, per-column 43423 / 28423 (~1087170 / 711619 um2), CNd factors 11000 (~275404 um2) + 512 array reads per evaluation | minimal reference widths: 17 bits per column, 26 bits per group (largest session 600), implemented 32
+
+
+# finished: 2026-09-29 22:18:08 JST
+# exit status: 0 | wall time: 0 s

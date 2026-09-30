@@ -1,0 +1,10 @@
+# runstamp: 2026-09-26 02:20:33 JST (started 2026-09-26 02:17:55)
+# env: python 3.10.20 | Windows AMD64 | numpy 2.0.1 | matplotlib 3.10.8 | torch 2.5.1 | torchvision 0.20.1 | BLAS mkl-sdl 2023.1
+# script: e0_4_train_embeddings.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+embed_mlp.npz: 19280 images, trained in 89 s, final train loss 0.047, train acc 0.995
+embed_mlp_heldout15.npz: 14460 images, trained in 66 s, final train loss 0.022, train acc 0.998
+held-out images of the same 964 classes (5 per class): 964-way accuracy 0.453
+
+# exit status: 0 | wall time: 158 s

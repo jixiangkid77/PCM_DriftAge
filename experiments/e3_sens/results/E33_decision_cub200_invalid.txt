@@ -1,0 +1,6 @@
+E3.3 VALIDITY RECORD (stopped before any seed 10-19 simulation) | dataset cub200
+  validity       : INVALID-INPUT: input checks FAILED; problems: input checks failed
+  inputs         : CUB-200 manifest: checkpoint session0_max_acc7552_cos.pth (SHA-256 5fa428674b56d02c...), counts {'n_images': 11788, 'n_train': 5994, 'n_test': 5794, 'n_classes': 200}, fc shape [200, 512], CEC-style accuracy per session [75.4, 71.2, 67.0, 62.01, 60.94, 57.2, 56.41, 54.23, 53.34, 51.4, 49.75], minus CEC Table 2 [-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44] | PROBLEMS: matches_cec_table2_sessions_2_to_11_within_1pp is not true; class-mean cosine accuracy differs from CEC Table 2 by more than 1.0 pp in sessions 2-11 ([-0.12, 0.25, 0.54, 0.81, 0.08, 0.32, 1.01, 0.74, 1.4, 0.47, 0.44])
+  engine checks  : 3 of 3 passed
+  no rule outcome and no number of the confirmation runs exists for this run
+  config SHA-256 : ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd

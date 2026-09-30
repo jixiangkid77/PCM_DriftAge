@@ -1,0 +1,47 @@
+# started: 2026-09-29 19:21:34 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: sim/e4_selftest_rtl.py --yosys /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/yowasp-yosys --liberty /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E4 RTL self-test (fake data only)
+e4_config.json SHA-256 (canonical) af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22 | code and configuration pins: all as frozen
+  [PASS] rtl/swr_lut.v generated from e4_config.json | T_0..T_4 = [60, 72, 86, 104, 124], last 322520381 s
+  [PASS] clock table = independent decimal computation of round(60 s * 1.2^m), half up | 86 entries
+  [PASS] divide_gain = min(floor(ref * 2^F / now + 1/2), 2^(I_G+F) - 1), all candidate F | 12664 vectors, 0 differ
+  [PASS] apply_gain = floor(score * gain / 2^F + 1/2); every result fits in W_S + I_G signed bits | 891072 vectors, 0 differ
+  [PASS] swr_div W_A=32 F=8 | 3166 vectors, 0 mismatches
+  [PASS] swr_div W_A=32 F=10 | 3166 vectors, 0 mismatches
+  [PASS] swr_div W_A=32 F=12 | 3166 vectors, 0 mismatches
+  [PASS] swr_div W_A=32 F=14 | 3166 vectors, 0 mismatches
+  [PASS] swr_lane W_S=6 F=8 | 10432 vectors, 0 mismatches
+  [PASS] swr_lane W_S=6 F=10 | 10624 vectors, 0 mismatches
+  [PASS] swr_lane W_S=6 F=12 | 10688 vectors, 0 mismatches
+  [PASS] swr_lane W_S=6 F=14 | 10688 vectors, 0 mismatches
+  [PASS] swr_lane W_S=8 F=8 | 41728 vectors, 0 mismatches
+  [PASS] swr_lane W_S=8 F=10 | 42496 vectors, 0 mismatches
+  [PASS] swr_lane W_S=8 F=12 | 42752 vectors, 0 mismatches
+  [PASS] swr_lane W_S=8 F=14 | 42752 vectors, 0 mismatches
+  [PASS] swr_lane W_S=10 F=8 | 166912 vectors, 0 mismatches
+  [PASS] swr_lane W_S=10 F=10 | 169984 vectors, 0 mismatches
+  [PASS] swr_lane W_S=10 F=12 | 171008 vectors, 0 mismatches
+  [PASS] swr_lane W_S=10 F=14 | 171008 vectors, 0 mismatches
+  [PASS] swr_unit N_G=16 P=1 W_S=8 F_G=8 | 2085/2085 outputs, 1376/1376 calibrations (saturated 171, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=1 W_S=8 F_G=10 | 2085/2085 outputs, 1376/1376 calibrations (saturated 171, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=1 W_S=8 F_G=12 | 2085/2085 outputs, 1376/1376 calibrations (saturated 171, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=1 W_S=8 F_G=14 | 2085/2085 outputs, 1376/1376 calibrations (saturated 171, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=4 W_S=8 F_G=14 | 2085/2085 outputs, 1376/1376 calibrations (saturated 164, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=8 W_S=8 F_G=8 | 2085/2085 outputs, 1376/1376 calibrations (saturated 139, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=1 P=1 W_S=8 F_G=14 | 270/270 outputs, 86/86 calibrations (saturated 11, zero read-outs 8, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=1 W_S=6 F_G=14 | 2085/2085 outputs, 1376/1376 calibrations (saturated 158, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=16 P=1 W_S=10 F_G=14 | 2085/2085 outputs, 1376/1376 calibrations (saturated 172, zero read-outs 124, highest clock index 85) 
+  [PASS] swr_unit N_G=32 P=1 W_S=8 F_G=14 | 4047/4047 outputs, 2752/2752 calibrations (saturated 330, zero read-outs 250, highest clock index 85) 
+  [PASS] swr_unit programming during calibration N_G=16 P=1 F_G=14 | 14 aborts (9 during the read-out, 5 during the division; phases ['div0', 'divdone', 'divmid', 'last', 'mid', 'pre']), all group states right after the abort as the new session: True; discarded division results differing from 1: 5; 2 programmings of another group during a calibration; programs during S_ABORT 1; timeouts 0; later: 1356/1356 outputs, 1597/1597 calibrations as the golden model
+  [PASS] swr_unit programming during calibration N_G=16 P=4 F_G=8 | 14 aborts (9 during the read-out, 5 during the division; phases ['div0', 'divdone', 'divmid', 'last', 'mid', 'pre']), all group states right after the abort as the new session: True; discarded division results differing from 1: 2; 2 programmings of another group during a calibration; programs during S_ABORT 1; timeouts 0; later: 1356/1356 outputs, 1597/1597 calibrations as the golden model
+  [PASS] swr_unit programming during calibration N_G=32 P=1 F_G=12 | 20 aborts (12 during the read-out, 8 during the division; phases ['div0', 'divdone', 'divmid', 'last', 'mid', 'pre']), all group states right after the abort as the new session: True; discarded division results differing from 1: 8; 2 programmings of another group during a calibration; programs during S_ABORT 1; timeouts 0; later: 2664/2664 outputs, 3007/3007 calibrations as the golden model
+  [PASS] the abort test fails on each of 7 deliberately broken copies of swr_unit.v | no abort during the read-out: caught; no abort during the division: caught; no wait for the divider: caught; no drain of the stream: caught; abort on any programming: caught; drain flag always set: caught; division result before the abort: caught
+  [PASS] toy configuration synthesizes with the sky130 cells (no latches, check -assert)
+
+E4 RTL self-test: ALL PASSED
+
+# finished: 2026-09-29 19:22:06 JST
+# exit status: 0 | wall time: 31 s

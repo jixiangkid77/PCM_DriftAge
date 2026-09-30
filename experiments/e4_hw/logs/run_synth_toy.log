@@ -1,0 +1,14 @@
+# started: 2026-09-29 19:22:20 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: synth/run_synth.py --toy --yosys /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/yowasp-yosys --openroad_python /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/venv_eda/bin/python --pdk /tmp/claude-0/-home-claude/f4bc320d-4268-5a76-86c6-3e7cc8e9e740/scratchpad/eda/pdk
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e4_config.json SHA-256 (canonical) af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22
+PDK files: sky130_fd_sc_hd__tt_025C_1v80.lib ec0e1067a35c8bf2..., sky130_fd_sc_hd.tlef 8e99b4e8b016db07..., sky130_fd_sc_hd_merged.lef 44180aaa0068b1fc..., sky130_fd_sc_hd__ss_100C_1v60.lib 9b24f0db3967ac67... (as frozen)
+Yosys: Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0) -> 0.69 9f75ca1f9 (frozen: 0.69 9f75ca1f9)
+Timing and area qualifiers: sky130_fd_sc_hd; netlist mapped with the tt library; timing at the tt corner (25 C, 1.80 V; the timing statement) and the ss corner (100 C, 1.60 V; report only); pre-layout (no placement, routing or clock tree); ideal clock; no wire parasitics; area = sum of standard-cell areas (lower bound)
+checks of the validity helpers: PASS | liberty ff and latch groups (dfxtp_1 ff, dlxtp_1 latch, and2_1 neither; 45 flip-flop cells and 18 latch cells in the library); a dont_use cell in a netlist is found; Yosys version string parsed
+TOY flow (not a result): PASS | Yosys and STA (tt and ss corners) ran; no latch, no dont_use cell; netlist cells = Yosys statistics; cell-area sum = Yosys chip area; flip-flops from the liberty ff groups (195); design-rule violation counts tt {'max_slew': 0, 'max_capacitance': 0, 'max_fanout': 0}, ss {'max_slew': 61, 'max_capacitance': 2, 'max_fanout': 0}; library copy deleted | OpenSTA 2.7.0, OpenROAD HDL-HEAD (bazel-build), openroad wheel 0.0.1
+
+# finished: 2026-09-29 19:22:27 JST
+# exit status: 0 | wall time: 7 s

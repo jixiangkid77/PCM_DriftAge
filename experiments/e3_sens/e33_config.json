@@ -1,0 +1,1034 @@
+{
+ "name": "PCM_DriftAge E3.3 pre-registration",
+ "version": "v1",
+ "frozen": "2026-09-28 JST, before E3.3 had produced any number on real features. Already known when this file was written: E1, E2, E2.1, E3, E3.1 and E3.2 on CIFAR-100 and miniImageNet with device seeds 0-9, including the post-hoc observations on CNd in the E3.2 results record (section 7) that motivated E3.3. The numbers in known_before_freezing were computed from the E3.2 result files only (no new simulation). Nothing had been computed with device seeds 10-19, nothing about CNs / HCNs on real features, and no drift simulation of any kind on CUB-200. CUB-200 features (extracted by KID on Colab with e1_1_extract_features_cub200.py): not yet received from KID when this file was frozen. The code was tested on synthetic data only.",
+ "purpose": "Pending decision 25 of the handover (KID 2026-09-28 14:17: A; 14:37: A2, add CUB-200). E3.2 found post hoc that normalizing every column to unit length at read time (CNd, dynamic cosine normalization) gave higher all-class accuracy than session-wise recalibration (S2) in all 8 settings, passed the 28 age-effect tests, but left the newest session above its simultaneous-write control and lowered base accuracy at 1 h in 6 of 8 settings. Contribution 3 cannot recommend CNd on a post-hoc comparison. E3.3 confirms or refutes the comparison with pre-registered tests on new device seeds (10-19) on CIFAR-100 and miniImageNet and on a third benchmark never used before (CUB-200), adds the per-session variant CNs (reference-free, one gain per session) to locate the source of the advantage, repeats the tests on TEEN-calibrated class vectors, replicates the core results of E1-E3.2 on CUB-200 (part R), and fixes in advance which calibration contribution 3 recommends (decision D).",
+ "depends_on": {
+  "e1_config_sha256": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9",
+  "e2_config_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5",
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e32_config_sha256": "8e5e7c9237dee797a73d0945da40da1db84fb4dc1489c41b1d1c18522a45f580",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e1_fscil/e1_1_extract_features_cub200.py": "7fa18c14d6e8bfed47afae6dfe2bbe8203f480a7760ab3e6386712d40b91bb6f",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+   "e3_sens/e32_simulation.py": "bd1d198a6e2b052138fedb553924ba2ca8b3dfabaf6c6d2e66c8ad6733741613",
+   "e3_sens/e32_selftest.py": "b78ceefe9dc4d2c50378a27448d1fbbfae3bed64a40475474f8dd5ce59aae207",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_rules.py": "e559f8d4b2a16dc8c01ce82edfdc35a368124c64fe8804d9f6b72f11ed2c120d",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e33_selftest.py": "55e1f531629c75e93256ee7e1839c178da9f36ea1657a11398c574f8f1b04876"
+  },
+  "code_note": "SHA-256 of every code file used, with CRLF line ends normalized to LF; e33_simulation.py stops if any file differs. The 12 E1-E3.2 files are unchanged (their pins equal e32_config.json). e1_1_extract_features_cub200.py is pinned because its software_checks() recomputes the CUB-200 input check. A code change needs a new version of this file (see not_allowed)",
+  "cnd_origin": "E3.2 results record v1 (claude/drift-age-e32-results.md), section 7: post-hoc comparison of CNd with S2 on the E3.2 runs (seeds 0-9). E3.3 does not reuse those runs for any verdict: seeds 0-9 appear only in the regression check against the E3.2 result files",
+  "teen_source": "as e32_config.json teen (github.com/wangkiw/TEEN, commit 2ba51650cbd94629ea2c6ae3afa0f4ea1cb9026a, models/teen/Network.py MYNET.soft_calibration, transcribed in e32_sim.teen_calibrate, unchanged). CUB-200: scripts/cub.sh passes -softmax_t 16 -shift_weight 0.5 (read on 2026-09-28 at that commit); the paper states \"alpha = 0.5, tau = 16 for miniImageNet and CUB200\" (e32_config.json depends_on.teen_source.paper; to be checked against the PDF before submission; that check cannot change this file)",
+  "cub_source": {
+   "benchmark": "CUB-200-2011 (Wah et al., Caltech technical report CNS-TR-2011-001): 200 bird species, 11,788 images (5,994 train, 5,794 test). FSCIL split of TOPIC (Tao et al., CVPR 2020) as released in the CEC repository: 100 base classes (all 3,000 training images) + 10 sessions x 10 classes x 5 shots; test = all test images of the seen classes",
+   "backbone": "CEC (Zhang et al., CVPR 2021; github.com/icoz69/CEC-CVPR2021, MIT licence) params/cub200/session0_max_acc7552_cos.pth: ResNet-18, ImageNet-pretrained, trained on the 100 base classes, 512-d features, used frozen; test transform Resize(256), CenterCrop(224), ImageNet normalization",
+   "split_lists": "CEC repository commit 3a5d335, data/index_list/cub200/session_1.txt ... session_11.txt (bundled unchanged in e1_fscil/index_list/cub200/)",
+   "software_reference": "CEC Table 2 (arXiv 2104.03047), row Decoupled-Cosine: 75.52, 70.95, 66.46, 61.20, 60.86, 56.88, 55.40, 53.49, 51.94, 50.93, 49.31 (sessions 1-11); session 1 is not compared (the table value is recorded during base training; the miniImageNet check of E1.1 differed there by 0.30 pp and by 0.02-0.04 pp in sessions 2-9)",
+   "extraction": "e1_fscil/e1_1_extract_features_cub200.py (pinned) on Google Colab; outputs features_cub200_cec.npz and e1_1_manifest_cub200.json"
+  }
+ },
+ "common": {
+  "eval_offsets_s": [
+   60,
+   600,
+   3600,
+   21600,
+   86400,
+   259200,
+   604799
+  ],
+  "eval_offset_names": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "decision_offset_s": 3600,
+  "device_params": {
+   "PCMLike": {
+    "g_max": 25.0,
+    "t_0": 20.0,
+    "t_read": 2.5e-07,
+    "prog_noise_scale": 1.0,
+    "read_noise_scale": 1.0,
+    "drift_scale": 1.0
+   },
+   "Hermes": {}
+  },
+  "representations": [
+   "CL2N",
+   "L2"
+  ],
+  "read_models": [
+   "IND",
+   "SAME"
+  ],
+  "primary_read_model": "IND",
+  "seeds_confirmation": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "seeds_regression": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "seeds_note": "every verdict of E3.3 uses device seeds 10-19, which no earlier experiment used, on all three benchmarks. Seeds 0-9 (those of E2-E3.2, on which the CNd observation was made) are used only to reproduce the E3.2 result files bit for bit (validity). On CIFAR-100 and miniImageNet the test images and classes are those of E3.2, so the confirmation there covers new device draws, not new data; CUB-200 is new data and new draws",
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike",
+    "primary"
+   ],
+   [
+    "L2",
+    "PCMLike",
+    "native"
+   ],
+   [
+    "CL2N",
+    "Hermes",
+    "secondary"
+   ],
+   [
+    "L2",
+    "Hermes",
+    "secondary"
+   ]
+  ],
+  "roles": {
+   "primary": "the paper's primary setting (CL2N + PCMLike); decides the main statements and decision D",
+   "native": "TEEN's own geometry (L2 + PCMLike); decides the 'also in TEEN's own geometry' statements",
+   "secondary": "Hermes device model; same rules; counted only in the 'all settings' statements; never overturns a primary statement"
+  },
+  "evaluation": "as E3/E3.2: every run is evaluated only after its last write (CIFAR-100 and miniImageNet: the 9th write, session 8; CUB-200: the 11th write, session 10), at the 7 offsets, with the random streams of E2-E3.2 (keyed by seed, purpose, session index and offset index)",
+  "mapping_periphery_array": "as E1-E3.2: one differential pair per weight, scale fixed at the base write (largest |w| of the base class vectors; TEEN does not change them), ideal periphery, all class vectors in one array; weights of later classes beyond the base maximum are clipped (clip count reported)",
+  "must_equal_e32_config": {
+   "common.eval_offsets_s": "common.eval_offsets_s",
+   "common.eval_offset_names": "common.eval_offset_names",
+   "common.decision_offset_s": "common.decision_offset_s",
+   "common.device_params": "common.device_params",
+   "common.representations": "common.representations",
+   "common.read_models": "common.read_models",
+   "common.primary_read_model": "common.primary_read_model",
+   "common.seeds_regression": "common.seeds",
+   "datasets.cifar100.write_days": "common.write_days",
+   "datasets.mini_imagenet.write_days": "common.write_days",
+   "calibration_delay_s": "calibration_delay_s",
+   "rules.equivalence_margin_pp": "rules.equivalence_margin_pp",
+   "rules.t_quantiles_df9": "rules.t_quantiles_df9",
+   "rules.effect_present": "rules.effect_present",
+   "parts.R.removal_threshold": "parts.T.removal_threshold",
+   "teen.hyperparameters.cifar100": "teen.hyperparameters.cifar100",
+   "teen.hyperparameters.mini_imagenet": "teen.hyperparameters.mini_imagenet",
+   "datasets.cifar100.settings": "parts.T.settings.cifar100",
+   "datasets.mini_imagenet.settings": "parts.T.settings.mini_imagenet"
+  },
+  "must_equal_note": "dotted paths from the root of e33_config.json (keys) and of e32_config.json (values)"
+ },
+ "calibration_delay_s": 60,
+ "datasets": {
+  "cifar100": {
+   "split": {
+    "n_base": 60,
+    "way": 5,
+    "n_sessions": 8,
+    "n_classes": 100
+   },
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike",
+     "primary"
+    ],
+    [
+     "L2",
+     "PCMLike",
+     "native"
+    ],
+    [
+     "CL2N",
+     "Hermes",
+     "secondary"
+    ],
+    [
+     "L2",
+     "Hermes",
+     "secondary"
+    ]
+   ],
+   "parts": [
+    "C",
+    "N",
+    "M",
+    "T"
+   ],
+   "e32_regression": true,
+   "input_checks": "the E1.1 manifest (e1_2_g0_simulation.check_inputs, unchanged, as E2-E3.2)",
+   "newest_session": "session 8: 5 classes, 500 test images"
+  },
+  "mini_imagenet": {
+   "split": {
+    "n_base": 60,
+    "way": 5,
+    "n_sessions": 8,
+    "n_classes": 100
+   },
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike",
+     "primary"
+    ],
+    [
+     "L2",
+     "PCMLike",
+     "native"
+    ],
+    [
+     "CL2N",
+     "Hermes",
+     "secondary"
+    ],
+    [
+     "L2",
+     "Hermes",
+     "secondary"
+    ]
+   ],
+   "parts": [
+    "C",
+    "N",
+    "M",
+    "T"
+   ],
+   "e32_regression": true,
+   "input_checks": "the E1.1 manifest (e1_2_g0_simulation.check_inputs, unchanged, as E2-E3.2)",
+   "newest_session": "session 8: 5 classes, 500 test images"
+  },
+  "cub200": {
+   "split": {
+    "n_base": 100,
+    "way": 10,
+    "n_sessions": 10,
+    "n_classes": 200
+   },
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56,
+    63,
+    70
+   ],
+   "write_days_note": "the weekly interval of E1-E3.2; 11 writes because the standard split has 10 incremental sessions",
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike",
+     "primary"
+    ],
+    [
+     "L2",
+     "PCMLike",
+     "native"
+    ],
+    [
+     "CL2N",
+     "Hermes",
+     "secondary"
+    ],
+    [
+     "L2",
+     "Hermes",
+     "secondary"
+    ]
+   ],
+   "parts": [
+    "C",
+    "N",
+    "M",
+    "T",
+    "R"
+   ],
+   "e32_regression": false,
+   "input_checks": "validity.invalid_input.cub200 (e33_sim.check_inputs_cub200)",
+   "newest_session": "session 10: 10 classes, about 300 test images (all test images of classes 190-199)",
+   "manifest_checks_true": [
+    "base_set_equals_session_1_list",
+    "session_classes_as_expected",
+    "counts_as_official_cub_200_2011",
+    "ckpt_fc_shape_as_cec_cub200",
+    "matches_cec_table2_sessions_2_to_11_within_1pp"
+   ],
+   "index_list_sha256": {
+    "session_1.txt": "8ff06fb1d506efa57189f841414c68d0c9ab69b824787ef4fff246a44ad65ebf",
+    "session_2.txt": "2873ab4cf7acd513150a6aa7b2d704e857dbe24ddd0212401ddf969df1f0434d",
+    "session_3.txt": "80f7bf4bb6eaea6e14873ef268ed5a9dfaea44c32c2a97553d4fe4a1b2bdb27b",
+    "session_4.txt": "36324270d6b8476d655d3879bc2d61bcd5975e33cdc4c65224ed58d0c801a9f0",
+    "session_5.txt": "a0ebf6aa3e7ac6a0d7c1c0f6e16ef14fbd4c9b8a83ddfddaaf197fa7fa59cf88",
+    "session_6.txt": "5fdcc751f3ad85393547e0818abec483eee5b62a74e387ed4895417cf6aa9563",
+    "session_7.txt": "4eb4c5ef46aa39b010a48b647040ff5cde6bbdc0cdd055785d33f38f939f0f0c",
+    "session_8.txt": "24ebf17528cb58c131c4ca6bc238bab1616632b2afd20505402aed1d13916ef0",
+    "session_9.txt": "d6f93d9d189da8a839a7d0b0c26301f108e6235dac5a251dc7a89a45d38e074b",
+    "session_10.txt": "18b0c14c5da5c12c45bd7dae0a0bfc3bcd51a38865cb336d660af30f3acdd667",
+    "session_11.txt": "7503528e1a58c93aaaebbcb1ff4f1e4088e7b270983ecbdff8b08f09b42a65b4"
+   },
+   "array_shapes": {
+    "train_base_feats": [
+     3000,
+     512
+    ],
+    "train_base_labels": [
+     3000
+    ],
+    "session_feats": [
+     10,
+     50,
+     512
+    ],
+    "session_labels": [
+     10,
+     50
+    ],
+    "test_feats": [
+     5794,
+     512
+    ],
+    "test_labels": [
+     5794
+    ],
+    "ckpt_fc": [
+     200,
+     512
+    ]
+   },
+   "cec_table2_decoupled_cosine": [
+    75.52,
+    70.95,
+    66.46,
+    61.2,
+    60.86,
+    56.88,
+    55.4,
+    53.49,
+    51.94,
+    50.93,
+    49.31
+   ],
+   "table2_tolerance_pp": 1.0,
+   "recompute_tolerance_pp": 0.1
+  }
+ },
+ "teen": {
+  "what": "TEEN's training-free prototype calibration as in E3.2 (e32_config.json teen; e32_sim.teen_calibrate, unchanged), applied to the class vectors before they are programmed; variants plain (no calibration), teen_code (official code and script hyperparameters; primary TEEN variant) and teen_paper (paper Eq. 7 and the values stated in the paper; secondary)",
+  "variants": [
+   "plain",
+   "teen_code",
+   "teen_paper"
+  ],
+  "hyperparameters": {
+   "cifar100": {
+    "teen_code": {
+     "formula": "code",
+     "weight": 0.1,
+     "softmax_t": 16.0
+    },
+    "teen_paper": {
+     "formula": "paper",
+     "weight": 0.1,
+     "softmax_t": 16.0
+    }
+   },
+   "mini_imagenet": {
+    "teen_code": {
+     "formula": "code",
+     "weight": 0.5,
+     "softmax_t": 16.0
+    },
+    "teen_paper": {
+     "formula": "paper",
+     "weight": 0.5,
+     "softmax_t": 16.0
+    }
+   },
+   "cub200": {
+    "teen_code": {
+     "formula": "code",
+     "weight": 0.5,
+     "softmax_t": 16.0
+    },
+    "teen_paper": {
+     "formula": "paper",
+     "weight": 0.5,
+     "softmax_t": 16.0
+    }
+   }
+  },
+  "cub200_note": "both formulas mix half and half on CUB-200 (as on miniImageNet); they differ only in the normalization of the softmax-weighted mixture of base vectors. Base vectors = the 100 base class vectors"
+ },
+ "policies": {
+  "as_e32": "S0, S1, S2n, S2, S2c, S3, H, H2n, Hs, Hc, F, WAd, HWAd, CNd, HCNd exactly as e32_config.json policies (e32_sim expressions, reused unchanged in e33_sim.simulate_last33)",
+  "CNd": "staggered, per-column length normalization re-applied at every evaluation (E3.2 \"dynamic cosine normalization\"): every column gets 1 / (L2 norm of the column read at the evaluation time); no reference value",
+  "CNs": "NEW. Staggered, per-session length normalization re-applied at every evaluation: every column of write session s gets 1 / (mean L2 norm of the columns of session s read at the evaluation time); one gain per session like S2. It differs from S2 in two ways: no stored reference (it normalizes to the common target length of the unit-norm class vectors, whereas S2 takes the ratio to a reference: in IND a read 60 s after each write, in SAME the programmed weights), and the L2 norm instead of the mean |w| (with conductance-dependent drift and read noise the two statistics evolve differently)",
+  "HCNs": "NEW. CNs on the simultaneous-write control H (base columns: staggered read; novel columns read at their H age with the same draws, as Hs, Hc, HCNd)",
+  "reads": "CNd, HCNd, CNs and HCNs use the read of the calibration-read model: IND = the separate calibration read at the evaluation time (the read S2 and S2c use in IND); SAME = the inference read. No random draw is added",
+  "policies_run": [
+   "S0",
+   "S1",
+   "S2n",
+   "S2",
+   "S2c",
+   "S3",
+   "H",
+   "H2n",
+   "Hs",
+   "Hc",
+   "F",
+   "WAd",
+   "HWAd",
+   "CNd",
+   "HCNd",
+   "CNs",
+   "HCNs"
+  ],
+  "idealized_identities": "with one drift exponent, no read noise, no programming noise and unit-norm class vectors without clipping, CNs gives the predictions of S2, HCNs those of Hs, CNd those of S2c and HCNd those of Hc (each gain differs from the referenced one by a factor common to all columns)",
+  "decomposition": "CNd - S2 = (CNd - CNs) + (CNs - S2): per-column versus per-session normalization, and (reference-free L2 normalization) versus (ratio of mean |w| to a stored reference); the second difference combines the two changes of policies.CNs and does not separate them. HCNd - Hs is the same comparison without differences in the times since programming"
+ },
+ "metrics": {
+  "acc_base, acc_novel, acc_all, capture, old_to_new, to_younger, acc_sess, HM": "as E3.2 (e32_config.json metrics)",
+  "newest_session_accuracy": "acc_sess of the newest session (the last write): CIFAR-100 and miniImageNet session 8, CUB-200 session 10",
+  "r_new": "largest absolute mean over the 7 offsets of the newest-session accuracy difference to the simultaneous-write control (CNd - HCNd, or S2 - Hs for S2), pp"
+ },
+ "statistics": {
+  "paired": "every comparison is paired over the 10 device seeds 10-19 (same devices and draws for all policies of a run; TEEN variants differ only in the novel class vectors); pp; SE = sd / sqrt(10); 90 % CI = mean +- t(0.95, 9) SE; 95 % CI = mean +- t(0.975, 9) SE",
+  "superiority": "lower end of the 95 % CI > 0 (as the RAISES category of E3.2 T4)",
+  "non_inferiority": "lower end of the 90 % CI > -1 pp (one-sided 5 %, as E3 O3 with the opposite sign)",
+  "equivalence": "90 % CI inside (-1, +1) pp (two one-sided tests at 5 %, as E2 Q1)",
+  "q1_tests": "the 28 tests of the E2 Q1 form (acc_base, acc_novel, capture, to_younger x 7 offsets); a NOT EQUIVALENT contrast is read with the E2 rule (RESIDUAL RECENCY, OVER-CORRECTION, YOUTH BENEFIT); r_max = largest absolute mean of the 28 tests",
+  "multiplicity": "no correction; a rule over several tests passes only if every test passes (intersection-union, as E2-E3.2)",
+  "scope_of_uncertainty": "the SE and CIs cover the device seeds only; test images and classes are fixed. On CIFAR-100 and miniImageNet the features are those on which the CNd observation was made, so a pass there shows that the observation is not an artefact of seeds 0-9, not that it holds on other data; CUB-200 is the independent data"
+ },
+ "rules": {
+  "equivalence_margin_pp": 1.0,
+  "t_quantiles_df9": {
+   "0.95": 1.8331129326536335,
+   "0.975": 2.2621571627409915
+  },
+  "effect_present": {
+   "min_effect_pp": 2.0,
+   "se_multiplier": 2.0
+  }
+ },
+ "parts": {
+  "C": {
+   "question": "does CNd give higher all-class accuracy than S2 without lowering base accuracy by more than 1 pp, does it remove the drift-age effect, and how large is its newest-session residual compared with that of S2?",
+   "runs": "plain class vectors, all 4 settings of all 3 benchmarks, seeds 10-19, the 17 policies of policies.policies_run",
+   "rules": {
+    "CA1": "all-class accuracy: CNd - S2 (acc_all, IND) at 1 h: lower end of the 95 % CI > 0 -> SUPERIOR; upper end < 0 -> INFERIOR; otherwise NO CLEAR DIFFERENCE. Reported with it: whether the lower end is > 0 at all 7 offsets (\"superior at every offset\")",
+    "CA2": "base-class accuracy: CNd - S2 (acc_base, IND): lower end of the 90 % CI > -1 pp at every one of the 7 offsets -> NON-INFERIOR; otherwise NON-INFERIORITY NOT SHOWN (the failing offsets and the lowest lower end are reported, and whether it holds at 1 h). Every offset, because a recommendation must not trade base accuracy, the quantity the drift-age bias harms, beyond the margin at any tested time",
+    "precondition": "CB1 and CB2 (and N1) compare a staggered policy with its simultaneous-write control, so they are evaluated only if the G0-type effect is present in the same run: H - S1 base accuracy at 1 h (SAME) >= 2.0 pp and > 2 SE (e3_rules.g0_effect, the precondition of the E2 equivalence questions; for TEEN runs, the same effect in the TEEN run = E3.2 T1). Otherwise they are NOT EVALUATED (no drift-age bias to remove; an equivalence would hold trivially); their numbers are still reported",
+    "CB1": "drift-age effect: Q1-form test of CNd - HCNd (28 tests, IND): EQUIVALENT -> AGE EFFECT REMOVED; NOT EQUIVALENT with reading RESIDUAL RECENCY -> RESIDUAL RECENCY; another reading -> OTHER RESIDUAL (<reading>) (the E3.2 rule C1). E2 pre-registered the reading YOUTH BENEFIT as \"the bias is removed and the staggered array is better\"",
+    "CB2": "newest session: CNd - HCNd newest-session accuracy (IND) at the 7 offsets: every 90 % CI inside +-1 pp -> NO NEWEST-SESSION RESIDUAL; otherwise the direction is taken from the failing offsets whose 90 % CI excludes 0: NEWEST-SESSION RESIDUAL (HIGHER) if the one with the largest absolute mean is > 0, (LOWER) if < 0; if no failing offset excludes 0, NEWEST-SESSION RESIDUAL (DIRECTION UNCLEAR). Failing offsets whose CI lies entirely on the other side of 0 are reported (opposite_offsets)",
+    "comparisons_with_S2": "used by decision D, computed with the same tests on S2: age_not_worse_than_S2 = CB1 is AGE EFFECT REMOVED or OTHER RESIDUAL (YOUTH BENEFIT), or r_max(CNd - HCNd) <= r_max(S2 - Hs); newest_not_worse_than_S2 = CB2 is NO NEWEST-SESSION RESIDUAL, or r_new(CNd) <= r_new(S2). Both are false when CB1 / CB2 are NOT EVALUATED. The r_max and r_new comparisons are point comparisons of two largest absolute means (like the removal ratio of E3.2 T2), a decision rule rather than a test; the profiles of both policies are reported with their 90 % CIs"
+   },
+   "reported": "the same four rules with read model SAME; S2 - Hs (28 tests) and the newest-session profile S2 - Hs; the G0-type effect of the run; CNd - S2 for HM and novel accuracy (95 % CI, 7 offsets); acc_base, acc_novel, acc_all, HM of every policy at the 7 offsets; the failing directions of CB1"
+  },
+  "N": {
+   "question": "does a per-session normalization without a stored reference (CNs, L2 norm) behave like S2, and does per-column normalization add accuracy over per-session normalization? (source of the CNd advantage, and a possible simplification of the hardware). CNs differs from S2 in two ways (policies.CNs); an equivalence N2 shows that the combination can replace S2, a non-equivalence does not show which of the two changes matters",
+   "runs": "the plain-vector runs of part C",
+   "rules": {
+    "N1": "CNs - HCNs (28 tests, IND), classified as CB1: AGE EFFECT REMOVED / RESIDUAL RECENCY / OTHER RESIDUAL (<reading>); precondition as CB1",
+    "N2": "CNs - S2 (28 tests, IND): EQUIVALENT -> EQUIVALENT (the reference-free per-session L2 normalization behaves like S2 within +-1 pp); otherwise NOT EQUIVALENT (<reading>) (two staggered policies: no precondition)",
+    "N3": "CNd - CNs all-class accuracy at 1 h (IND), categories of CA1: SUPERIOR / NO CLEAR DIFFERENCE / INFERIOR"
+   },
+   "reported": "the same with SAME; the newest-session profile CNs - HCNs"
+  },
+  "M": {
+   "question": "is the all-class accuracy advantage of CNd present without differences in the times since programming?",
+   "runs": "the plain-vector runs of part C",
+   "rules": {
+    "M1": "HCNd - Hs all-class accuracy at 1 h (IND): lower end of the 95 % CI > 0 -> PRESENT WITHOUT AGE DIFFERENCES; otherwise NOT SHOWN WITHOUT AGE DIFFERENCES",
+    "M2": "static share above one half, evaluated only if CNd - S2 is SUPERIOR at 1 h (CA1; the share of an advantage that does not exist has no meaning, otherwise NOT EVALUATED): the paired contrast (CNd - S2) - 2 (HCNd - Hs) of all-class accuracy at 1 h (IND): upper end of the 95 % CI < 0 -> MOSTLY STATIC (the part of the advantage present without age differences is larger than the part that depends on the programming times; shares above 100 % included); lower end > 0 -> MOSTLY AGE-DEPENDENT; otherwise NOT DETERMINED. A linear contrast, so no ratio of noisy means is tested; the share (HCNd - Hs) / (CNd - S2) of the means is reported. (An equivalence of the age-dependent part within +-1 pp was considered and rejected: the whole advantage is 0.5-1.8 pp, so it could not fail)"
+   },
+   "reported": "M1 and M2 at the 7 offsets; CNd - S2, HCNd - Hs and the age-dependent part (CNd - S2) - (HCNd - Hs) at 1 h with 95 % CIs"
+  },
+  "T": {
+   "question": "do the part-C results hold when the class vectors are TEEN-calibrated before programming?",
+   "runs": "teen_code and teen_paper class vectors, all 4 settings of all 3 benchmarks, seeds 10-19, the same 17 policies",
+   "rules": "CA1, CA2, CB1, CB2 exactly as part C, on the TEEN runs (teen_code primary, teen_paper secondary)",
+   "reported": "the same with SAME; TEEN checks (as E3.2); the calibrated class vectors and softmax weights (npz)"
+  },
+  "R": {
+   "question": "do the core results of E1-E3.2 hold on CUB-200: the drift-age bias, its removal by session-wise recalibration, the reversal by write-time calibration, the effect on all-class accuracy and HM, the residual of dynamic weight aligning, and the persistence with TEEN-calibrated class vectors?",
+   "runs": "CUB-200 only: the plain and TEEN runs of parts C and T",
+   "rules": {
+    "R1": "G0-type effect: H - S1 base accuracy at 1 h (SAME, as E2-E3.2) >= 2.0 pp and > 2 SE -> PRESENT, otherwise BELOW THE THRESHOLD (e3_rules.g0_effect)",
+    "R2": "session-wise recalibration: removal = 1 - r_max(S2 - Hs) / r_max(S1 - H) (28 tests each, IND) >= 0.9 -> HOLDS, otherwise DOES NOT HOLD; NOT EVALUATED if R1 is BELOW THE THRESHOLD (E3 part S rule SE2, E3.2 T2). Reported: the Q1-form verdict and reading of S2 - Hs and the newest-session S2 - Hs at 1 h",
+    "R3": "write-time calibration: S3 - S2 novel accuracy 7 days after the last write (IND): mean <= -1.0 pp and upper end of the 95 % CI < 0 -> REVERSES, otherwise DOES NOT REVERSE",
+    "R4": "S1 - H of acc_all and of HM at 1 h (IND), each by its 95 % CI: upper end < 0 -> LOWERS, lower end > 0 -> RAISES, otherwise NO CLEAR CHANGE (E3.2 T4 on plain vectors)",
+    "R5": "dynamic weight aligning: WAd - HWAd (28 tests, IND) -> RESIDUAL RECENCY / AGE EFFECT REMOVED / OTHER RESIDUAL (<reading>) (E3.2 W1)",
+    "R6": "TEEN: the E3.2 rules T0-T4 (e32_rules.t_point, unchanged) for teen_code and teen_paper against plain on CUB-200"
+   },
+   "removal_threshold": 0.9,
+   "recorded_outcomes": {
+    "R1": {
+     "cifar100": {
+      "CL2N PCMLike": "PRESENT",
+      "L2 PCMLike": "PRESENT",
+      "CL2N Hermes": "PRESENT",
+      "L2 Hermes": "PRESENT"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "PRESENT",
+      "L2 PCMLike": "PRESENT",
+      "CL2N Hermes": "PRESENT",
+      "L2 Hermes": "PRESENT"
+     }
+    },
+    "R2": {
+     "cifar100": {
+      "CL2N PCMLike": "HOLDS",
+      "L2 PCMLike": "HOLDS",
+      "CL2N Hermes": "DOES NOT HOLD",
+      "L2 Hermes": "HOLDS"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "HOLDS",
+      "L2 PCMLike": "HOLDS",
+      "CL2N Hermes": "HOLDS",
+      "L2 Hermes": "HOLDS"
+     }
+    },
+    "R3": {
+     "cifar100": {
+      "CL2N PCMLike": "REVERSES",
+      "L2 PCMLike": "REVERSES",
+      "CL2N Hermes": "REVERSES",
+      "L2 Hermes": "REVERSES"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "REVERSES",
+      "L2 PCMLike": "REVERSES",
+      "CL2N Hermes": "REVERSES",
+      "L2 Hermes": "REVERSES"
+     }
+    },
+    "R4_acc_all": {
+     "cifar100": {
+      "CL2N PCMLike": "LOWERS",
+      "L2 PCMLike": "LOWERS",
+      "CL2N Hermes": "LOWERS",
+      "L2 Hermes": "LOWERS"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "LOWERS",
+      "L2 PCMLike": "LOWERS",
+      "CL2N Hermes": "LOWERS",
+      "L2 Hermes": "LOWERS"
+     }
+    },
+    "R4_HM": {
+     "cifar100": {
+      "CL2N PCMLike": "RAISES",
+      "L2 PCMLike": "RAISES",
+      "CL2N Hermes": "RAISES",
+      "L2 Hermes": "RAISES"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "RAISES",
+      "L2 PCMLike": "RAISES",
+      "CL2N Hermes": "RAISES",
+      "L2 Hermes": "RAISES"
+     }
+    },
+    "R5": {
+     "cifar100": {
+      "CL2N PCMLike": "RESIDUAL RECENCY",
+      "L2 PCMLike": "RESIDUAL RECENCY",
+      "CL2N Hermes": "RESIDUAL RECENCY",
+      "L2 Hermes": "RESIDUAL RECENCY"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "RESIDUAL RECENCY",
+      "L2 PCMLike": "RESIDUAL RECENCY",
+      "CL2N Hermes": "RESIDUAL RECENCY",
+      "L2 Hermes": "RESIDUAL RECENCY"
+     }
+    },
+    "T1": {
+     "cifar100": {
+      "CL2N PCMLike": "PERSISTS",
+      "L2 PCMLike": "PERSISTS",
+      "CL2N Hermes": "PERSISTS",
+      "L2 Hermes": "PERSISTS"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "PERSISTS",
+      "L2 PCMLike": "PERSISTS",
+      "CL2N Hermes": "PERSISTS",
+      "L2 Hermes": "PERSISTS"
+     }
+    },
+    "T2": {
+     "cifar100": {
+      "CL2N PCMLike": "HOLDS",
+      "L2 PCMLike": "HOLDS",
+      "CL2N Hermes": "DOES NOT HOLD",
+      "L2 Hermes": "HOLDS"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "HOLDS",
+      "L2 PCMLike": "HOLDS",
+      "CL2N Hermes": "HOLDS",
+      "L2 Hermes": "HOLDS"
+     }
+    },
+    "T3": {
+     "cifar100": {
+      "CL2N PCMLike": "REVERSES",
+      "L2 PCMLike": "REVERSES",
+      "CL2N Hermes": "REVERSES",
+      "L2 Hermes": "REVERSES"
+     },
+     "mini_imagenet": {
+      "CL2N PCMLike": "REVERSES",
+      "L2 PCMLike": "REVERSES",
+      "CL2N Hermes": "REVERSES",
+      "L2 Hermes": "REVERSES"
+     }
+    }
+   },
+   "recorded_source": "CIFAR-100 and miniImageNet outcomes of the same rules applied to the valid E3.2 decision files (config 8e5e7c92...; seeds 0-9): R1-R4 from the plain-vector quantities of every setting (identical to the E2 result files, E2 regression EXACT), R5 = E3.2 W1, T1-T3 = E3.2 T1-T3 of teen_code. They were pre-registered verdicts only for: R1 in the two primary settings (E1 G0 on CIFAR-100; E2 replication criterion 1 on miniImageNet), R2 in CIFAR-100 CL2N + PCMLike (E3 part S rule SE2 at ref), R3 in CIFAR-100 CL2N + PCMLike (E2 S3 reversal; on miniImageNet the same quantity was reported by the E2 replication run, not one of its five criteria), R5 in all 8 (E3.2 W1) and T1-T3 in all 8 (E3.2). The other entries are these rules applied now to known seed 0-9 numbers and are reported as such. E3.3 does not re-evaluate CIFAR-100 and miniImageNet with seeds 10-19 for part R",
+   "recorded_numbers": {
+    "cifar100 | CL2N PCMLike": "G0-type +8.36 (SE 0.24); removal 97.1 %; S3 - S2 novel 7 days -2.02 [-2.63, -1.42]; S1 - H at 1 h: all -2.89 [-3.27, -2.50], HM +5.22 [+4.40, +6.05]",
+    "cifar100 | L2 PCMLike": "G0-type +16.06 (SE 0.36); removal 97.2 %; S3 - S2 novel 7 days -2.13 [-2.69, -1.58]; S1 - H at 1 h: all -7.57 [-8.24, -6.90], HM +3.53 [+2.49, +4.58]",
+    "cifar100 | CL2N Hermes": "G0-type +8.77 (SE 0.26); removal 89.8 %; S3 - S2 novel 7 days -2.28 [-2.75, -1.81]; S1 - H at 1 h: all -2.95 [-3.36, -2.55], HM +6.79 [+5.72, +7.86]",
+    "cifar100 | L2 Hermes": "G0-type +17.38 (SE 0.49); removal 93.1 %; S3 - S2 novel 7 days -2.32 [-2.84, -1.80]; S1 - H at 1 h: all -7.86 [-8.60, -7.11], HM +6.82 [+5.64, +8.00]",
+    "mini_imagenet | CL2N PCMLike": "G0-type +2.85 (SE 0.08); removal 97.3 %; S3 - S2 novel 7 days -2.37 [-2.60, -2.14]; S1 - H at 1 h: all -0.53 [-0.71, -0.35], HM +3.91 [+3.55, +4.27]",
+    "mini_imagenet | L2 PCMLike": "G0-type +4.92 (SE 0.14); removal 97.6 %; S3 - S2 novel 7 days -2.38 [-2.68, -2.08]; S1 - H at 1 h: all -1.15 [-1.44, -0.86], HM +5.60 [+5.06, +6.14]",
+    "mini_imagenet | CL2N Hermes": "G0-type +4.13 (SE 0.07); removal 96.4 %; S3 - S2 novel 7 days -2.08 [-2.27, -1.89]; S1 - H at 1 h: all -1.28 [-1.41, -1.15], HM +3.95 [+3.48, +4.42]",
+    "mini_imagenet | L2 Hermes": "G0-type +7.90 (SE 0.21); removal 97.0 %; S3 - S2 novel 7 days -2.19 [-2.40, -1.97]; S1 - H at 1 h: all -2.94 [-3.25, -2.63], HM +5.66 [+5.20, +6.11]"
+   },
+   "reported": "software accuracies without PCM, clip counts, capture at 1 min, and the numbers behind every outcome"
+  }
+ },
+ "decision_D": {
+  "question": "which calibration does contribution 3 recommend?",
+  "input": "the plain-vector primary setting (CL2N + PCMLike) of each of the three benchmarks; IND",
+  "criteria": {
+   "CA1": "CA1 SUPERIOR",
+   "CA2": "CA2 NON-INFERIOR (every offset)",
+   "age": "age_not_worse_than_S2 (parts.C.rules.comparisons_with_S2)",
+   "newest": "newest_not_worse_than_S2"
+  },
+  "rule": "CNd RECOMMENDED if all four criteria hold on all three benchmarks. CNd AS AN ALTERNATIVE if CA1 and age hold on all three but CA2 or newest fails on at least one (the failed criteria are listed). S2 KEPT otherwise, including when CB1 is NOT EVALUATED on a benchmark (no drift-age bias there). Pending (no outcome) until the three decision files exist, are valid and were made with this configuration and the same code",
+  "rationale": "the burden of proof is on the change: CNd must be better in all-class accuracy (CA1), must not lower base accuracy by more than the margin at any offset (CA2), and its age residuals must be no larger than those of S2, the current recommendation (age, newest). The age criteria compare CNd with S2 instead of requiring CNd to pass tests that S2 itself fails (S2 - Hs was NOT EQUIVALENT, OVER-CORRECTION, in CIFAR-100 CL2N + PCMLike)",
+  "fallback": "if no valid CUB-200 run exists after one documented fix (of a failed input check or of any other INVALID outcome), CUB-200 is not used in E3.3: no part R, no three-benchmark statement, and D = S2 KEPT; the CNd outcomes on CIFAR-100 and miniImageNet are then reported as new device seeds on the same features. The code keeps printing D as pending; the fallback is applied and recorded by hand in the E3.3 results record",
+  "consequence": {
+   "CNd RECOMMENDED": "contribution 3 recommends read-time per-column length normalization (CNd) as the calibration and presents S2 as the session-level scheme with a stored reference; the native and Hermes outcomes are named",
+   "CNd AS AN ALTERNATIVE": "contribution 3 keeps S2 as the recommended rule; CNd is presented as a reference-free alternative with higher all-class accuracy and the failed criteria stated as its cost (e.g. \"but the newest session stays x pp above simultaneous programming\" or \"but base accuracy falls by up to y pp at <offset>\")",
+   "S2 KEPT": "contribution 3 keeps S2; CNd appears only in the discussion, with the E3.3 outcomes"
+  },
+  "not_decided_here": "hardware cost (E4) and the logarithmic schedule; the recommendation is about accuracy and the drift-age effect under the tested model. N2 (CNs) is reported next to D but does not enter it"
+ },
+ "known_before_freezing": {
+  "source": "the E3.2 result files results/e32_<dataset>_T.npz and E32_decision_<dataset>.json (seeds 0-9; the runs on which the CNd observation was made); statistics with e2_rules.paired and e3_rules.q1_block as in the rules above; computed on 2026-09-28 before this file was frozen",
+  "plain_class_vectors_IND_unless_stated": {
+   "cifar100 | CL2N | PCMLike": {
+    "role": "primary",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.05 [+0.68, +1.42]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.17 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "+0.26 [-0.34, +0.85]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-0.97 at 6 h (non-inferior at every offset: yes)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.40, acc_novel 1 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+2.26 +2.06 +1.68 +1.46 +1.24 +0.88 +0.50 (90 % CI outside +-1 pp at 6 of 7 offsets; r_new 2.26)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-4.16 -2.70 -2.02 -1.22 -1.24 -1.14 -0.72 (outside +-1 pp at 6 of 7; r_new 4.16)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+1.02 [+0.61, +1.42]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "+0.03 [-0.07, +0.13]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-0.99 [-1.45, -0.53]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "97 %",
+    "HM_CNd_minus_S2_1h_95ci": "+2.96 [+1.83, +4.09]",
+    "SAME_CA1_1h_95ci": "+1.58 [+1.16, +2.00]",
+    "SAME_CA2_lowest_lower_end_90ci": "-0.11",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.45)",
+    "SAME_newest_r_new_CNd_S2": "2.38 / 4.34"
+   },
+   "cifar100 | L2 | PCMLike": {
+    "role": "native",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.26 [+0.85, +1.67]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.11 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "+0.37 [-0.52, +1.26]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-1.48 at 10 min (non-inferior at every offset: no)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.59, acc_novel 1 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+3.50 +3.26 +2.80 +1.86 +1.16 +0.74 +0.60 (90 % CI outside +-1 pp at 6 of 7 offsets; r_new 3.50)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-7.22 -5.80 -3.62 -2.96 -2.28 -1.96 -1.14 (outside +-1 pp at 7 of 7; r_new 7.22)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+1.30 [+0.91, +1.70]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "-0.04 [-0.13, +0.05]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-1.35 [-1.75, -0.94]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "103 %",
+    "HM_CNd_minus_S2_1h_95ci": "+3.40 [+1.67, +5.13]",
+    "SAME_CA1_1h_95ci": "+2.76 [+2.29, +3.24]",
+    "SAME_CA2_lowest_lower_end_90ci": "+0.73",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.77)",
+    "SAME_newest_r_new_CNd_S2": "3.92 / 7.28"
+   },
+   "cifar100 | CL2N | Hermes": {
+    "role": "secondary",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.64 [+1.17, +2.10]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.81 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "-1.32 [-1.90, -0.75]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-2.48 at 10 min (non-inferior at every offset: no)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.23, acc_novel 6 h)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+0.98 +0.72 -0.06 +1.10 +0.76 +0.30 +0.26 (90 % CI outside +-1 pp at 5 of 7 offsets; r_new 1.10)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-11.94 -12.54 -8.66 -8.12 -5.36 -4.06 -3.86 (outside +-1 pp at 7 of 7; r_new 12.54)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+1.61 [+1.12, +2.09]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "+0.03 [-0.21, +0.27]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-1.58 [-2.19, -0.96]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "98 %",
+    "HM_CNd_minus_S2_1h_95ci": "+8.09 [+6.69, +9.49]",
+    "SAME_CA1_1h_95ci": "+2.54 [+2.11, +2.98]",
+    "SAME_CA2_lowest_lower_end_90ci": "-0.52",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.20)",
+    "SAME_newest_r_new_CNd_S2": "1.22 / 12.70"
+   },
+   "cifar100 | L2 | Hermes": {
+    "role": "secondary",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.76 [+1.19, +2.34]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.43 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "-2.75 [-3.74, -1.76]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-4.32 at 10 min (non-inferior at every offset: no)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.61, capture 10 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+2.12 +2.54 +1.26 +1.20 +1.12 +0.92 +0.52 (90 % CI outside +-1 pp at 6 of 7 offsets; r_new 2.54)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-14.78 -16.74 -10.50 -9.40 -7.62 -6.24 -5.20 (outside +-1 pp at 7 of 7; r_new 16.74)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+1.83 [+1.26, +2.41]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "-0.07 [-0.27, +0.14]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-1.90 [-2.54, -1.25]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "104 %",
+    "HM_CNd_minus_S2_1h_95ci": "+11.37 [+9.60, +13.14]",
+    "SAME_CA1_1h_95ci": "+3.91 [+3.44, +4.38]",
+    "SAME_CA2_lowest_lower_end_90ci": "-0.97",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.82)",
+    "SAME_newest_r_new_CNd_S2": "3.18 / 15.90"
+   },
+   "mini_imagenet | CL2N | PCMLike": {
+    "role": "primary",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.48 [+0.33, +0.64]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.14 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "-0.64 [-0.79, -0.49]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-0.94 at 6 h (non-inferior at every offset: yes)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.78, to_younger 1 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+3.20 +3.08 +2.80 +2.58 +1.42 +1.48 +1.12 (90 % CI outside +-1 pp at 7 of 7 offsets; r_new 3.20)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-2.38 -1.50 -1.26 -0.50 -0.52 -0.42 -0.04 (outside +-1 pp at 3 of 7; r_new 2.38)",
+    "newest_r_new_CNd_not_larger_than_S2": "no",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+0.35 [+0.17, +0.52]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "+0.14 [+0.09, +0.19]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-0.21 [-0.41, -0.00]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "71 %",
+    "HM_CNd_minus_S2_1h_95ci": "+3.10 [+2.50, +3.71]",
+    "SAME_CA1_1h_95ci": "+0.47 [+0.34, +0.60]",
+    "SAME_CA2_lowest_lower_end_90ci": "-0.65",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.80)",
+    "SAME_newest_r_new_CNd_S2": "3.60 / 2.10"
+   },
+   "mini_imagenet | L2 | PCMLike": {
+    "role": "native",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.49 [+0.26, +0.71]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.14 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "-0.60 [-0.78, -0.43]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-1.12 at 3 days (non-inferior at every offset: no)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.72, to_younger 1 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+2.48 +2.12 +2.00 +1.68 +1.12 +0.96 +0.64 (90 % CI outside +-1 pp at 6 of 7 offsets; r_new 2.48)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-4.32 -3.30 -2.10 -1.48 -1.06 -0.42 -0.38 (outside +-1 pp at 5 of 7; r_new 4.32)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+0.22 [+0.00, +0.44]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "+0.27 [+0.21, +0.33]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "+0.05 [-0.17, +0.26]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "45 %",
+    "HM_CNd_minus_S2_1h_95ci": "+3.02 [+2.10, +3.94]",
+    "SAME_CA1_1h_95ci": "+0.52 [+0.33, +0.72]",
+    "SAME_CA2_lowest_lower_end_90ci": "-0.65",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.69)",
+    "SAME_newest_r_new_CNd_S2": "2.60 / 4.18"
+   },
+   "mini_imagenet | CL2N | Hermes": {
+    "role": "secondary",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.19 [+1.03, +1.34]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.91 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "-1.54 [-1.68, -1.40]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-2.07 at 3 days (non-inferior at every offset: no)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.46, to_younger 10 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+1.98 +1.60 +1.60 +1.42 +0.70 +0.72 +1.00 (90 % CI outside +-1 pp at 6 of 7 offsets; r_new 1.98)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-3.68 -3.16 -1.84 -1.84 -1.16 -0.92 -0.48 (outside +-1 pp at 6 of 7; r_new 3.68)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+1.04 [+0.88, +1.20]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "+0.15 [+0.07, +0.22]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-0.90 [-1.08, -0.71]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "88 %",
+    "HM_CNd_minus_S2_1h_95ci": "+7.70 [+7.12, +8.28]",
+    "SAME_CA1_1h_95ci": "+1.32 [+1.17, +1.47]",
+    "SAME_CA2_lowest_lower_end_90ci": "-1.58",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.47)",
+    "SAME_newest_r_new_CNd_S2": "1.68 / 3.66"
+   },
+   "mini_imagenet | L2 | Hermes": {
+    "role": "secondary",
+    "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.15 [+1.00, +1.31]",
+    "CA1_lowest_lower_end_95ci_over_7_offsets": "+0.63 (superior at every offset: yes)",
+    "CA2_CNd_minus_S2_acc_base_1h_90ci": "-1.80 [-1.95, -1.64]",
+    "CA2_lowest_lower_end_90ci_over_7_offsets": "-2.59 at 3 days (non-inferior at every offset: no)",
+    "CB1_CNd_minus_HCNd": "AGE EFFECT REMOVED (r_max 0.66, to_younger 10 min)",
+    "CB2_newest_CNd_minus_HCNd_7_offsets": "+1.60 +1.62 +1.26 +1.24 +0.90 +0.76 +0.42 (90 % CI outside +-1 pp at 5 of 7 offsets; r_new 1.62)",
+    "S2_newest_S2_minus_Hs_7_offsets": "-5.46 -5.10 -4.52 -2.94 -1.90 -1.58 -0.96 (outside +-1 pp at 7 of 7; r_new 5.46)",
+    "newest_r_new_CNd_not_larger_than_S2": "yes",
+    "M1_HCNd_minus_Hs_acc_all_1h_95ci": "+0.80 [+0.60, +1.00]",
+    "age_dependent_part_CNd_minus_S2_minus_HCNd_minus_Hs_1h_95ci": "+0.35 [+0.27, +0.44]",
+    "M2_share_contrast_CNd_minus_S2_minus_2_HCNd_minus_Hs_1h_95ci": "-0.45 [-0.72, -0.18]",
+    "static_share_HCNd_minus_Hs_over_CNd_minus_S2_1h": "69 %",
+    "HM_CNd_minus_S2_1h_95ci": "+8.15 [+7.32, +8.98]",
+    "SAME_CA1_1h_95ci": "+1.32 [+1.16, +1.48]",
+    "SAME_CA2_lowest_lower_end_90ci": "-1.85",
+    "SAME_CB1": "AGE EFFECT REMOVED (r_max 0.68)",
+    "SAME_newest_r_new_CNd_S2": "1.72 / 5.38"
+   }
+  },
+  "teen_class_vectors_IND": {
+   "cifar100 | CL2N | PCMLike": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.05 [+0.72, +1.39]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.49, acc_novel 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 2.84
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.10 [-0.30, +0.49]",
+     "CB1": "RESIDUAL RECENCY (r_max 0.95, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 4.0
+    }
+   },
+   "cifar100 | L2 | PCMLike": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.20 [+0.80, +1.60]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.67, to_younger 10 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 3.42
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.44 [-0.31, +1.20]",
+     "CB1": "RESIDUAL RECENCY (r_max 0.91, to_younger 1 h)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 4.32
+    }
+   },
+   "cifar100 | CL2N | Hermes": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.54 [+1.13, +1.95]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.24, acc_novel 6 h)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 1.08
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "-0.70 [-1.26, -0.13]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.53, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 2.1
+    }
+   },
+   "cifar100 | L2 | Hermes": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+1.49 [+0.89, +2.08]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.62, capture 10 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 2.52
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "-0.94 [-1.65, -0.24]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.48, capture 10 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 2.02
+    }
+   },
+   "mini_imagenet | CL2N | PCMLike": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "-0.02 [-0.28, +0.25]",
+     "CB1": "RESIDUAL RECENCY (r_max 1.10, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 2.82
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.06 [-0.18, +0.30]",
+     "CB1": "RESIDUAL RECENCY (r_max 0.96, to_younger 10 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 3.22
+    }
+   },
+   "mini_imagenet | L2 | PCMLike": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.08 [-0.08, +0.24]",
+     "CB1": "RESIDUAL RECENCY (r_max 1.49, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 4.42
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.19 [+0.00, +0.37]",
+     "CB1": "RESIDUAL RECENCY (r_max 1.27, to_younger 10 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 4.52
+    }
+   },
+   "mini_imagenet | CL2N | Hermes": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "-0.12 [-0.41, +0.18]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.64, to_younger 10 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 1.78
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.24 [-0.02, +0.49]",
+     "CB1": "AGE EFFECT REMOVED (r_max 0.60, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 1.74
+    }
+   },
+   "mini_imagenet | L2 | Hermes": {
+    "teen_code": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.12 [-0.16, +0.41]",
+     "CB1": "RESIDUAL RECENCY (r_max 1.13, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 2.72
+    },
+    "teen_paper": {
+     "CA1_CNd_minus_S2_acc_all_1h_95ci": "+0.36 [+0.11, +0.61]",
+     "CB1": "RESIDUAL RECENCY (r_max 1.03, to_younger 1 min)",
+     "CB2_newest_CNd_minus_HCNd_r_new": 3.04
+    }
+   }
+  },
+  "not_known": "CNs and HCNs had never been simulated on real features; nothing with seeds 10-19; nothing on CUB-200 except what its manifest reports once the features are received (input checks only)",
+  "observation": "on seeds 0-9, CNd was superior to S2 in all-class accuracy at 1 h in all 8 settings; CA2 at every offset would have passed only in the two primary settings, narrowly (lowest lower ends -0.97 and -0.94); r_new(CNd) was smaller than r_new(S2) in 7 of 8 settings, larger in miniImageNet CL2N + PCMLike (3.20 against 2.38)"
+ },
+ "predictions": {
+  "CA1": "SUPERIOR in all 12 plain settings (E3.2: 8 of 8, lower ends of the 95 % CI at 1 h +0.26 to +1.19). CUB-200 is the least certain: in E3.2 a large part of the advantage was present without age differences (HCNd - Hs was 97-104 % of CNd - S2 on CIFAR-100, 45-88 % on miniImageNet), which suggests a source that does not depend on the dataset, but its size varied 0.48-1.76 pp between the settings",
+  "CA2": "NON-INFERIOR in the primary settings of CIFAR-100 and miniImageNet (least certain: E3.2 lowest lower ends -0.97 and -0.94); NON-INFERIORITY NOT SHOWN in their native settings (-1.48, -1.12) and in the four Hermes settings (-2.07 to -4.32); no prediction for CUB-200",
+  "CB1": "AGE EFFECT REMOVED in the 8 CIFAR-100 and miniImageNet settings (E3.2: 8 of 8; the precondition holds there, G0-type effects +2.85 pp or more); age_not_worse_than_S2 in all 8; no prediction for CUB-200",
+  "CB2": "NEWEST-SESSION RESIDUAL (HIGHER) in the 8 CIFAR-100 and miniImageNet settings (E3.2: all 8 outside +-1 pp at 5 to 7 of the 7 offsets, the largest failing mean > 0 in all 8); newest_not_worse_than_S2 in 7 of these 8, not in miniImageNet CL2N + PCMLike; no prediction for CUB-200",
+  "N1": "no prediction (CNs has not been simulated)",
+  "N2": "no prediction",
+  "N3": "no prediction",
+  "M1": "PRESENT WITHOUT AGE DIFFERENCES in the 8 CIFAR-100 and miniImageNet settings (E3.2 lower ends of the 95 % CI +0.00 to +1.26; least certain miniImageNet L2 + PCMLike, where the lower end was +0.00); no prediction for CUB-200",
+  "M2": "MOSTLY STATIC in the 7 settings where it held in E3.2 (CIFAR-100 CL2N + PCMLike, CIFAR-100 L2 + PCMLike, CIFAR-100 CL2N + Hermes, CIFAR-100 L2 + Hermes, miniImageNet CL2N + PCMLike, miniImageNet CL2N + Hermes, miniImageNet L2 + Hermes; least certain miniImageNet CL2N + PCMLike, whose upper end was -0.003); NOT DETERMINED in miniImageNet L2 + PCMLike (E3.2: +0.05 [-0.17, +0.26]); no prediction for CUB-200",
+  "T": "with teen_code class vectors CB1 as in E3.2: AGE EFFECT REMOVED in the 4 CIFAR-100 settings and miniImageNet CL2N + Hermes, RESIDUAL RECENCY in the other 3 miniImageNet settings; so the statement \"also with TEEN-calibrated class vectors\" is predicted NOT to be allowed. CA1 with teen_code vectors as in E3.2: SUPERIOR in the 4 CIFAR-100 settings, NO CLEAR DIFFERENCE in the 4 miniImageNet settings (with TEEN-calibrated vectors the advantage of CNd disappeared there). No prediction for CUB-200, for CA2 or for teen_paper",
+  "R1": "PRESENT in all 4 CUB-200 settings: the bias comes from the column-age dependence of the conductance gain, which does not depend on the dataset; CUB-200 classes are fine-grained, so the margins are small. Least certain: CL2N + PCMLike (the smallest effect so far was miniImageNet CL2N + PCMLike, +2.85)",
+  "R2": "HOLDS in CUB-200 CL2N + PCMLike and L2 + PCMLike (CIFAR-100 and miniImageNet primary and native: 97.1-97.6 %); no prediction for the Hermes settings",
+  "R3": "REVERSES in all 4 CUB-200 settings (8 of 8 before, -2.02 to -2.38 pp)",
+  "R4": "no prediction (8 of 8 before: acc_all LOWERS, HM RAISES)",
+  "R5": "RESIDUAL RECENCY in all 4 CUB-200 settings (8 of 8 before)",
+  "R6": "T1 PERSISTS for both variants in all 4 settings; T2 HOLDS in the primary and native settings; T3 REVERSES in all 4; no prediction for T0 and T4",
+  "D": "CNd AS AN ALTERNATIVE: on seeds 0-9 the newest-session residual of CNd was larger than that of S2 in the miniImageNet primary setting (3.20 against 2.38), and CA2 passed in the primary settings only narrowly"
+ },
+ "validity": {
+  "invalid_input": {
+   "cifar100_mini_imagenet": "the E1.1 manifest is missing, does not match the features or reports a failed check -> INVALID-INPUT (e1_2_g0_simulation.check_inputs, as E2-E3.2)",
+   "cub200": "INVALID-INPUT unless: the manifest e1_1_manifest_cub200.json exists next to the features and its features_sha256_of_arrays equals the SHA-256 of the arrays; every key of datasets.cub200.manifest_checks_true is true; the manifest lists the pinned split files (index_list_sha256); the arrays have the shapes of datasets.cub200.array_shapes; the class-mean cosine accuracies recomputed from the feature file with e1_1_extract_features_cub200.software_checks equal those of the manifest within 0.1 pp; and the recomputed CEC-style accuracy differs from CEC Table 2 by at most 1.0 pp in sessions 2-11. A failed CUB-200 input check gives no CUB-200 verdict; the three-benchmark statements and decision D stay pending until a valid CUB-200 run exists. A re-extraction after a documented fix is allowed (a change of the pinned extraction code needs a new version of this file; the rules stay unchanged); if it also fails, decision_D.fallback applies"
+  },
+  "config_consistency": "e1_config.json, e2_config.json, e3_config.json and e32_config.json must have the SHA-256 in depends_on, and the keys in common.must_equal_e32_config must equal e32_config.json -> otherwise stop",
+  "code_provenance": "the SHA-256 of the 17 code files is printed and stored in the decision file; the LF-normalized SHA-256 must equal depends_on.code_sha256_lf, otherwise the run stops",
+  "engine_identity": "at the start of every run, on a small synthetic task: simulate_last33 equals e32_sim.simulate_last32 bit for bit for the 15 E3.2 policies (every array); with one drift exponent, no noise and unit-norm class vectors CNs = S2 and HCNs = Hs in every metric; build_task_general equals e1_2_g0_simulation.build_task on synthetic features of the CIFAR-100 layout -> otherwise INVALID",
+  "build_task_identity": "CIFAR-100 and miniImageNet: build_task_general(features, representation, 60, 5) must equal e1_2_g0_simulation.build_task bit for bit (both representations) -> otherwise INVALID",
+  "task_structure": "every built task: class counts per session as datasets.<dataset>.split, ordered by session, unit-norm class vectors (|deviation| <= 1e-9), every class present in the test labels -> otherwise INVALID",
+  "e32_regression": "CIFAR-100 and miniImageNet: every run of E3.2 (4 settings x 3 variants, the 15 E3.2 policies, seeds 0-9) is recomputed with the E3.3 code and compared with results/e32_<dataset>_T.npz, whose meta must name the E3.2 configuration (8e5e7c92...), the 15 policies, seeds 0-9 and the SHA-256 of the same features. EXACT (every array equal) expected; WITHIN TOLERANCE (a run on another platform) if the means and SEs over seeds of the 6 metrics, acc_sess and acc_nodrift differ by <= 0.05 pp and no single seed value by more than 1 pp, gain_group and wa_gamma agree within a relative 1e-9, n_clipped and s0_s1_pred_mismatch are equal, and the TEEN class vectors and softmax weights agree within 1e-12. FAILED or SKIPPED (file missing) -> INVALID",
+  "teen_checks": "as E3.2: base class vectors bit-identical to plain; calibrated vectors of unit norm (1e-12); softmax weights sum to 1 (1e-12) -> otherwise INVALID",
+  "identities": "S0/S1 prediction mismatches 0 in every run; W0 (E3.2) on every variant -> otherwise INVALID",
+  "order_of_checks": "every check that does not need the seed 10-19 runs is made first: inputs, engine identity, class vectors (task structure, build_task identity, TEEN checks, W0) and the E3.2 regression. If any fails, the run stops before any seed 10-19 simulation and writes only a validity record (E33_decision_<dataset>_invalid.txt / .json, no numbers of the confirmation runs), so that a rerun after a documented fix is still made blind",
+  "outputs_of_invalid_runs": "a run found INVALID after the confirmation runs (S0/S1 mismatch) and a code test (--parts) print and store no rule outcome: every outcome label, every list or count of failing tests or offsets and every failing direction is replaced by \"withheld\" (means, SEs and CIs remain for diagnosis). Invalid full runs write *_invalid files, code tests *_subset (or *_subset_invalid) files; none ever overwrites the decision files of a valid full run",
+  "provenance_limits": "the CEC CUB-200 checkpoint has no published checksum and the manifest does not record the hash of the extraction script run on Colab; the checkpoint SHA-256 from the manifest is recorded, and the features are verified functionally (split lists, counts, classifier shape, recomputed accuracies, CEC Table 2)",
+  "combination": "the three-benchmark statements and decision D combine the decision files results/E33_decision_<dataset>.json of the three benchmarks only if all are valid full runs made with this configuration and the same code (LF-normalized SHA-256); otherwise they are printed as pending. Part R combines the CUB-200 outcomes with parts.R.recorded_outcomes",
+  "clipping": "clip counts are reported for every run; clipping is part of the E1 mapping and does not invalidate a run",
+  "tolerances": {
+   "e32_regression_pp": 0.05,
+   "e32_regression_seed_pp": 1.0,
+   "teen_vectors": 1e-12,
+   "unit_norm": 1e-12,
+   "softmax_sum": 1e-12,
+   "static_identity": 1e-09,
+   "task_unit_norm": 1e-09
+  }
+ },
+ "not_included": {
+  "log_clock_for_CNd": "CNd on a logarithmic recalibration schedule (E2 part Q3 style); CNd is evaluated re-applied at every evaluation, the idealized version",
+  "hardware_cost": "number of coefficients, arithmetic, reference storage and energy of S2, S2c, CNs and CNd: E4",
+  "cub200_parts_O_M_F_S": "open versus closed loop (R7), the mechanism variants, the floor mapping and the interval / classes-per-session points are not run on CUB-200 (R7 stays a two-benchmark result)",
+  "other_backbones": "second backbone (pending decision 14)",
+  "temperature": "not modelled (as E3)",
+  "rewriting": "E5"
+ },
+ "claims_allowed": {
+  "C": "\"normalizing every column to unit length at read time (CNd) gives higher all-class accuracy than session-wise recalibration (S2) one hour after the latest session, on all three benchmarks\" only if CA1 is SUPERIOR in the primary setting of all three (quoting the three differences with their 95 % CIs); \"in all tested settings\" only if in all 12; \"at every tested time\" only for the settings where the lower end is > 0 at all 7 offsets. Every such sentence states the base-accuracy change next to it (CA2: \"without lowering base accuracy by more than 1 pp at any tested time\" only if NON-INFERIOR in the settings named; otherwise the largest loss and its offset). \"CNd removes the drift-age effect in the 28 tests\" only if CB1 is AGE EFFECT REMOVED in the primary setting of all three (OTHER RESIDUAL (YOUTH BENEFIT): \"removes the bias; the remaining differences favour the staggered array\"), always with the CB2 outcome in the same sentence (e.g. \"but the newest session stays up to x pp above simultaneous programming\"; for DIRECTION UNCLEAR: \"the newest session differs from simultaneous programming by up to x pp, direction not resolved\") and with the S2 comparators. Nothing is claimed about CB1 or CB2 on a benchmark where they are NOT EVALUATED. The CIFAR-100 and miniImageNet outcomes are described as \"with new device seeds on the same features\"; only CUB-200 is independent data. Exceptions in the native and Hermes settings are named",
+  "N": "\"normalizing each session's mean column length at read time (CNs, no stored reference) is equivalent to S2 within +-1 pp in the 28 tests\" only if N2 is EQUIVALENT in the primary setting of all three benchmarks; \"per-column normalization adds all-class accuracy over per-session normalization\" only if N3 is SUPERIOR there; N1 is reported with its category",
+  "M": "\"the advantage of CNd is also present when all columns are programmed at the same time\" only if CA1 is SUPERIOR and M1 is PRESENT WITHOUT AGE DIFFERENCES in the primary setting of all three benchmarks (flag M1_with_CA1; quoting HCNd - Hs and CNd - S2); \"most of the advantage does not depend on the programming times\" only if, in addition, M2 is MOSTLY STATIC there (flag M_both; quoting the shares). Not allowed: \"the advantage is unrelated to drift\" or \"comes only from static errors\"",
+  "T": "\"CNd also removes the drift-age effect with TEEN-calibrated class vectors\" only if CB1 is AGE EFFECT REMOVED for teen_code in the primary and native settings of all three benchmarks; otherwise any CNd statement says it was confirmed for prototype class vectors and names the TEEN settings with a residual. A teen_paper outcome may be added only where it equals the teen_code one",
+  "R": "a statement of E1-E3.2 may be extended to \"on all three benchmarks\" only if the CUB-200 outcome of the corresponding rule in the primary setting equals the recorded outcome (parts.R.recorded_outcomes: PRESENT, HOLDS, REVERSES, LOWERS / RAISES, RESIDUAL RECENCY, PERSISTS, HOLDS, REVERSES), and \"also in TEEN's own geometry\" / \"in all tested settings\" only if the native / all 12 settings agree; otherwise the CUB-200 outcome is reported as a difference, not hidden. The CUB-200 numbers are reported next to the existing ones",
+  "D": "the recommendation sentence of contribution 3 follows decision_D.consequence for the outcome obtained, with the criteria that failed"
+ },
+ "not_allowed": [
+  "changing this file or the pinned code after E3.3 has produced any number on real features",
+  "running E3.3 on real features (including any drift simulation on CUB-200) before this configuration is confirmed by KID",
+  "changing the settings, policies, rules, margins, seeds or TEEN hyperparameters after seeing results; choosing seeds",
+  "using seeds 0-9 or the E3.2 runs in any E3.3 verdict, or pooling them with seeds 10-19",
+  "rerunning with other seeds or a modified pipeline to obtain a different verdict (a rerun after a documented fix of an INVALID or INVALID-INPUT outcome is allowed; a code or configuration change needs a new version of this file)",
+  "letting a native or Hermes setting, or teen_paper, overturn a statement of the primary settings",
+  "describing the CIFAR-100 and miniImageNet outcomes of E3.3 as confirmation on independent data",
+  "stating that CNd removes the drift-age effect without the newest-session outcome (CB2) in the same sentence",
+  "presenting a rise of HM or of novel accuracy as removal of the bias",
+  "recommending CNd in contribution 3 other than by decision D",
+  "combining decision files made with different configurations or code into one statement",
+  "statements about hardware cost from E3.3 (E4 decides)",
+  "code tests (--parts) on real features (the code refuses --parts without a --features file other than the real one)"
+ ]
+}

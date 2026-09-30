@@ -1,0 +1,9 @@
+E2 REPLICATION ON miniImageNet (pre-registered criteria in e2_config.json; never changes a CIFAR-100 verdict)
+  setting        : mini_imagenet | CL2N | PCMLikeNoiseModel(g_max=25.0, t_0=20.0, t_read=2.5e-07, prog_noise_scale=1.0, read_noise_scale=1.0, drift_scale=1.0) | 10 device seeds | primary read model IND
+  validity       : input checks passed | S0/S1 mismatches 0 | E1 regression EXACT | R2 gains consistent True
+  1 G0-type effect (>= 2.0 pp and > 2 SE) : REPLICATED  (+2.85 pp (SE 0.08))
+  2 Q1 EQUIVALENT                         : REPLICATED  (EQUIVALENT)
+  3 CIFAR-100 g* passes                   : NOT EVALUATED  (NOT EVALUATED: CIFAR-100 g* is NONE)
+  4 CIFAR-100 r* passes                   : NOT EVALUATED  (NOT EVALUATED: CIFAR-100 r* is NONE)
+  5 R2 PASS                               : REPLICATED  (mu_eff 0.0581, max |law/sim - 1| 1.03 %)
+  config SHA-256 : 9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5

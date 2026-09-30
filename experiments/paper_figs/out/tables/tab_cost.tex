@@ -1,0 +1,32 @@
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{@{}l rrrr@{}}
+\hline
+ & CIFAR-100 & miniImageNet & CUB-200 & ImageNet\\
+\hline
+Sessions & 9 & 9 & 11 & 9\\
+Weight programmings, F / rule & 46,080 / 6,400 & 368,640 / 51,200 & 844,800 / 102,400 & 3,686,400 / 512,000\\
+Ratio F / rule & 7.2 & 7.2 & 8.25 & 7.2\\
+Copy of the class vectors (8-bit), bits & 51,200 & 409,600 & 819,200 & 4,096,000\\
+State of the rule (implemented), bits & 810 & 810 & 990 & 810\\
+Copy as flip-flops / $A_{\mathrm{B1}}$ & 12.3 & 98.7 & 197.4 & 986.8\\
+Copy as SRAM macros / $A_{\mathrm{B1}}$ & 13.7 & 85.6 & 171.2 & 856.1\\
+Serial pulse time of F, last session (s) & 0.391 & 3.13 & 6.26 & 31.3\\
+Rule: calibrations / single-row reads & 530 / 33,920 & 530 / 271,360 & 658 / 336,896 & 530 / 271,360\\
+\hline
+\multicolumn{5}{@{}l}{\textit{Energy, unit always clocked (a reference)}}\\
+\quad Copy on chip: $E^{*}$ & 1.18~J & 148~mJ & 77.1~mJ & 14.7~mJ\\
+\quad Copy not counted: $E^{*}$ & 1.18~J & 148~mJ & 77.1~mJ & 14.8~mJ\\
+\multicolumn{5}{@{}l}{\textit{Energy, unit clock-gated when idle}}\\
+\quad Copy on chip: margin & 1.68~J & 14.8~J & 34.2~J & 150~J\\
+\quad Copy not counted: $E^{*}$ & 5.04~$\upmu$J & 677~nJ & 355~nJ & 70.6~nJ\\
+\multicolumn{5}{@{}l}{\textit{Energy, unit power-gated between calibrations (a lower bound)}}\\
+\quad Copy on chip: margin & 1.88~J & 15~J & 34.5~J & 150~J\\
+\quad Copy not counted: $E^{*}$ & 53.4~nJ & 53.3~nJ & 28.8~nJ & 8.29~nJ\\
+\quad Copy not counted: supply above which the rule wins & 75.8~V & 75.6~V & 40.8~V & 11.8~V\\
+\multicolumn{5}{@{}l}{\textit{Sensitivities}}\\
+\quad $E^{*}$: rise per $\upmu$W of uncounted always-on power & 137~$\upmu$J & 17.1~$\upmu$J & 8.96~$\upmu$J & 1.71~$\upmu$J\\
+\quad $E^{*}$: rise per query & 381~fJ & 47.7~fJ & 40.8~fJ & 47.7~fJ\\
+\quad Margin: energy of one query of the unit (one lane) & 15.1~nJ & 15.1~nJ & 30.3~nJ & 151~nJ\\
+\hline
+\end{tabular}

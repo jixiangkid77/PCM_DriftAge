@@ -1,0 +1,19 @@
+# started: 2026-09-27 05:07:37 JST
+# env: python 3.11.15 | Linux x86_64 | numpy 2.4.4 | matplotlib 3.10.9 | BLAS scipy-openblas 0.3.31.188.0
+# script: e31b_pair.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e3_config.json SHA-256 (canonical) 696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141 (common settings and floor level of E3)
+features: /home/claude/e21/e1_fscil/features/features_cifar100_cec.npz | SHA-256 of arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35
+E1.1 manifest: checkpoint session0_max_acc7455_cos.pth (SHA-256 7329a7b568fe1983...), software accuracy per session (L2, no PCM): [71.82, 67.43, 63.63, 59.55, 56.11, 53.8, 51.67, 49.66, 47.67], base-test accuracy with the checkpoint classifier: 74.55 | all input checks passed
+run 1 (floor mapping as is (E3.1 variant 1)): S2 - Hs r_max 2.857 (capture 1 min, 25 of 28 outside +-1 pp, RESIDUAL RECENCY) | capture 1 min +2.86 [+2.05, +3.67] | all-class 1 h S0/S2/H/Hs 39.49/40.89/41.40/40.97 | gain newest/base 1 h 1.2277 (sd 0.0318) | same r_max as E3.1: True | 3 s
+run 2 (floor mapping, spread 0 (E3.1 variant 2)): S2 - Hs r_max 0.310 (acc_novel 1 min, 0 of 28 outside +-1 pp) | capture 1 min +0.31 [+0.18, +0.43] | all-class 1 h S0/S2/H/Hs 41.29/43.92/44.02/43.90 | gain newest/base 1 h 1.3605 (sd 0.0276) | same r_max as E3.1: True | 3 s
+run 5 (floor mapping, spread 0, no read noise (E3.1 variant 5)): S2 - Hs r_max 0.000 (acc_base 1 min, 0 of 28 outside +-1 pp) | capture 1 min +0.00 [+0.00, +0.00] | all-class 1 h S0/S2/H/Hs 42.47/45.62/45.62/45.62 | gain newest/base 1 h 1.4229 (sd 0.0000) | same r_max as E3.1: True | 3 s
+run 6 (floor mapping, same exponent draw for both devices of a pair): S2 - Hs r_max 0.347 (acc_novel 1 min, 0 of 28 outside +-1 pp) | capture 1 min +0.18 [-0.04, +0.39] | all-class 1 h S0/S2/H/Hs 41.06/43.56/43.65/43.53 | gain newest/base 1 h 1.3560 (sd 0.0260) | 3 s
+run 6d (default mapping, same exponent draw for both devices of a pair): S2 - Hs r_max 0.668 (capture 1 min, 0 of 28 outside +-1 pp) | capture 1 min -0.67 [-0.90, -0.44] | all-class 1 h S0/S2/H/Hs 42.30/45.20/45.18/45.16 | gain newest/base 1 h 1.4844 (sd 0.0141) | 3 s
+run d (default mapping as is): S2 - Hs r_max 0.687 (capture 1 min, 1 of 28 outside +-1 pp, OVER-CORRECTION) | capture 1 min -0.69 [-1.01, -0.36] | all-class 1 h S0/S2/H/Hs 42.23/45.04/45.12/45.00 | gain newest/base 1 h 1.4808 (sd 0.0228) | 3 s
+reading (post hoc): the random difference within a pair is the main cause (r_max run 6 0.347 vs 1/3 of run 1 0.952)
+written /home/claude/e21/e3_sens/results/e31b_pair_results.json
+
+# finished: 2026-09-27 05:07:56 JST
+# exit status: 0 | wall time: 19 s
