@@ -1,0 +1,337 @@
+{
+ "name": "PCM_DriftAge E3.6 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-24 JST, before E3.6 had produced any number for the added policies or conditions on device seeds 10-19. The code was tested on synthetic features; on the real features only the two regression checks were tried, on two seeds each (see known_before_freezing).",
+ "purpose": "Descriptive additions asked for in the review of the submitted manuscript: (T) the policy the rule and the scheduler actually implement (session-wise recalibration on the logarithmic clock, S2r1.2_p0) and per-column normalization held on the same clock (CNdr1.2_p0) on the device seeds of E3.3, so that one table can list every policy on the same seeds with the same references; (D) how the bias and the residual shrink when the drift exponents are scaled down, as device-level drift mitigation would do; (I) sessions written hours apart instead of weeks; (W) columns of one session written one after another instead of at one instant. E3.6 gives no verdict and changes no earlier verdict.",
+ "depends_on": {
+  "e2_config_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5",
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e33_config_sha256": "ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e33_selftest.py": "55e1f531629c75e93256ee7e1839c178da9f36ea1657a11398c574f8f1b04876",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e3_sens/e36_selftest.py": "ab5a273ca095bcf393d902a9fff819a152822f54ff581beb837e030118ce0eba",
+   "e3_sens/e36_simulation.py": "8999a64f558ce9fb2f2bb3fac2a7a9d0338264dc20904cae078e3b80ced2fe0a"
+  },
+  "code_note": "SHA-256 of every code file used, CRLF normalized to LF; e36_simulation.py stops if any file differs. The 12 files of E1-E3.3 are unchanged (their pins equal e33_config.json)",
+  "statistics": "e3_config.json rules (t quantiles for 10 seeds, margin 1 pp) through e2_rules.paired and e3_rules.q1_block, unchanged"
+ },
+ "features_sha256": {
+  "cifar100": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "mini_imagenet": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c"
+ },
+ "common": {
+  "eval_offsets_s": [
+   60,
+   600,
+   3600,
+   21600,
+   86400,
+   259200,
+   604799
+  ],
+  "eval_offset_names": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "decision_offset_s": 3600,
+  "device_params": {
+   "PCMLike": {
+    "g_max": 25.0,
+    "t_0": 20.0,
+    "t_read": 2.5e-07,
+    "prog_noise_scale": 1.0,
+    "read_noise_scale": 1.0,
+    "drift_scale": 1.0
+   },
+   "Hermes": {}
+  },
+  "representations": [
+   "CL2N",
+   "L2"
+  ],
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike",
+    "primary"
+   ],
+   [
+    "L2",
+    "PCMLike",
+    "native"
+   ],
+   [
+    "CL2N",
+    "Hermes",
+    "secondary"
+   ],
+   [
+    "L2",
+    "Hermes",
+    "secondary"
+   ]
+  ],
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "seeds_regression": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "seeds_note": "all new numbers use device seeds 10-19 (those of E3.3). Seeds 0-9 are run only for the regression check R1; their arrays are saved under R0_ and are not used for any reported number",
+  "evaluation": "as E3-E3.3: only after the last write (session 8), at the 7 offsets, plain class vectors, ideal periphery, random streams of E2-E3.3",
+  "datasets": [
+   "cifar100",
+   "mini_imagenet"
+  ]
+ },
+ "policies": {
+  "as_e33": "the 17 policies of e33_config.json policies.policies_run, expressions unchanged",
+  "S2r1.2_p0": "session-wise gain (mean |w| against the reference, as S2) measured for session j at age 60 s and at ages 60 s x 1.2^m and held in between; the reads and random streams of e2_sim.simulate. Control: Hs",
+  "CNdr1.2_p0": "per-column 1 / L2 norm taken from the same clock reads and held in between. Listed under not_included in e33_config.json; added here as a description. Control: HCNd (re-applied at every evaluation, because a simultaneous-write array has no per-session clock)",
+  "policies_run": [
+   "S0",
+   "S1",
+   "S2n",
+   "S2",
+   "S2c",
+   "S3",
+   "H",
+   "H2n",
+   "Hs",
+   "Hc",
+   "F",
+   "WAd",
+   "HWAd",
+   "CNd",
+   "HCNd",
+   "CNs",
+   "HCNs",
+   "S2r1.2_p0",
+   "CNdr1.2_p0"
+  ]
+ },
+ "runs": {
+  "T": {
+   "what": "the 4 settings of E3.3, weekly writes",
+   "write_days": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ]
+  },
+  "D": {
+   "what": "drift exponents multiplied by a constant (device-model parameter drift_scale); weekly writes",
+   "drift_scales": [
+    0.05,
+    0.1,
+    0.25,
+    0.5
+   ],
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike"
+    ],
+    [
+     "CL2N",
+     "Hermes"
+    ]
+   ],
+   "note": "extends the E3 scan (0.5 to 2, CIFAR-100, seeds 0-9) downwards; 0.5 is repeated here on seeds 10-19 so that the series is on one set of seeds; scale 1 is run T"
+  },
+  "I": {
+   "what": "write interval shortened; 9 writes at multiples of the interval",
+   "interval_hours": [
+    1,
+    24
+   ],
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike"
+    ],
+    [
+     "CL2N",
+     "Hermes"
+    ]
+   ],
+   "note": "the evaluation offsets stay 1 min to 7 days after the last write; with 1 h the whole write history spans 8 h"
+  },
+  "W": {
+   "what": "inside every session the last column is written at the session's write time and each earlier column col_step_s seconds before the next one; clocks start at the session's write time; the IND reference read is 60 s after each column's own write; the simultaneous-write controls keep the same column offsets",
+   "col_step_s": [
+    1,
+    6,
+    60
+   ],
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike"
+    ],
+    [
+     "CL2N",
+     "Hermes"
+    ]
+   ],
+   "note": "the base session has 60 columns, so the three values spread its writes over 59 s, 354 s and 59 min; a later session (5 columns) over 4 s, 24 s and 4 min"
+  }
+ },
+ "reported": {
+  "level_policies": [
+   "S0",
+   "S1",
+   "S2",
+   "S2r1.2_p0",
+   "S2c",
+   "S3",
+   "CNs",
+   "CNd",
+   "CNdr1.2_p0",
+   "H",
+   "Hs",
+   "HCNd",
+   "F"
+  ],
+  "level_metrics": [
+   "acc_all",
+   "acc_base",
+   "acc_novel",
+   "newest"
+  ],
+  "control_pairs": [
+   [
+    "S1",
+    "H"
+   ],
+   [
+    "S2",
+    "Hs"
+   ],
+   [
+    "S2r1.2_p0",
+    "Hs"
+   ],
+   [
+    "S2c",
+    "Hc"
+   ],
+   [
+    "S3",
+    "Hs"
+   ],
+   [
+    "CNs",
+    "HCNs"
+   ],
+   [
+    "CNd",
+    "HCNd"
+   ],
+   [
+    "CNdr1.2_p0",
+    "HCNd"
+   ]
+  ],
+  "policy_pairs": [
+   [
+    "S2r1.2_p0",
+    "S2"
+   ],
+   [
+    "CNd",
+    "S2"
+   ],
+   [
+    "CNdr1.2_p0",
+    "S2r1.2_p0"
+   ],
+   [
+    "CNdr1.2_p0",
+    "CNd"
+   ],
+   [
+    "CNs",
+    "S2"
+   ],
+   [
+    "F",
+    "S2"
+   ],
+   [
+    "F",
+    "CNd"
+   ]
+  ],
+  "numbers": "per run: software accuracy; mean of every level metric for every level policy at the 7 offsets (IND); H - S1 base accuracy at the 7 offsets (IND and SAME) with SE, 90 % and 95 % intervals; for every control pair the 28 paired differences of the E2 Q1 form, the count of 90 % intervals inside +-1 pp, the largest absolute mean and the newest-session difference; for every policy pair the paired difference of the level metrics; the error of a held clock gain against a fresh one. Runs D, I and W also give the paired difference to run T of the same setting",
+  "newest": "accuracy on the test images of the classes of the last write (session 8: 5 classes, 500 images)",
+  "all_arrays_saved": "every per-seed array is saved, so any other descriptive table can be derived without a new run"
+ },
+ "regression": {
+  "R1": "seeds 0-9, 4 settings: S2r1.2_p0 (6 metrics and the per-session accuracy, both read models, 7 offsets) equals the E2 result file e2_<dataset>_<repr>_<model>.npz at the last session, bit for bit",
+  "R2": "seeds 10-19, 4 settings, run T: the 17 policies of E3.3 equal e33_<dataset>_runs.npz (plain class vectors), bit for bit",
+  "rule": "if any check differs, or an engine identity check on synthetic data fails, the script stops and writes no new number"
+ },
+ "known_before_freezing": {
+  "published": "all results of E1-E5 (seeds 0-9: E2 including S2r1.2_p0; seeds 10-19: the 17 policies of E3.3)",
+  "pilot_drift_scale": "exploratory, CIFAR-100, CL2N + PCMLike, seeds 0-9, 1 h after the 9th write: S1 - H base accuracy -0.26 pp at scale 0.05, -0.56 at 0.1, -1.67 at 0.25 (-4.07 at 0.5 and -8.36 at 1 are published); S2 newest-session difference -0.18, -0.44, -0.80",
+  "pilot_interval": "exploratory, same setting and seeds, hourly writes: bias 7.94 pp at 1 min and 2.66 pp at 1 h after the last write",
+  "within_session_estimate": "an estimate made in a review of the plan, not a simulation: at age 60 s a 30 s difference in write time corresponds to about 2 % difference in gain",
+  "while_testing_the_code": "CIFAR-100, seeds 0 and 1 only: all-class accuracy at 1 h (IND) of S2 / S2r1.2_p0 / CNd / CNdr1.2_p0 was 45.39 / 45.36 / 46.23 / 46.24 (CL2N + PCMLike), 44.11 / 44.09 / 45.18 / 45.30 (L2 + PCMLike), 44.09 / 44.16 / 45.58 / 45.34 (CL2N + Hermes), 42.84 / 42.86 / 44.11 / 43.75 (L2 + Hermes); largest held-clock gain error 2.4 to 5.4 %. In the same test seeds 10 and 11 were simulated on CIFAR-100 to try R2 (identical); the numbers of the two added policies on those seeds were not printed or inspected",
+  "nothing_else": "no number of runs D, I, W on seeds 10-19, nothing of the added policies on miniImageNet"
+ },
+ "statements_allowed": "descriptions with their intervals over the 10 device seeds; counts of the 28 Q1-form intervals inside the margin, named as counts. The pre-specified verdicts of E2 and E3.3 stay as they are",
+ "not_allowed": [
+  "calling any E3.6 result a pre-specified test or a confirmation",
+  "replacing a verdict of E2 or E3.3 by an E3.6 number",
+  "choosing which drift scales, intervals or column steps to report after seeing the results: all points are reported",
+  "changing this file or the pinned code after the first run on the real features; a change needs a new version and is listed as a deviation"
+ ],
+ "not_included": {
+  "cub200_imagenet": "the log-clock policies were never run there (E2 covers CIFAR-100 and miniImageNet only); run T is limited to the two benchmarks where R1 is possible",
+  "teen_vectors": "plain class vectors only",
+  "periphery_temperature_refresh": "E8, E6, E5.1",
+  "analysis_of_existing_files": "tables that only re-read published result files (per-write deficits, three-way session metrics, harmonic-mean decomposition) need no simulation and are produced by a separate reporting script"
+ }
+}

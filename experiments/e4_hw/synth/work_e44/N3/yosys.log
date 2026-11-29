@@ -1,0 +1,1897 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing Verilog-2005 frontend: swr_div.v
+Parsing SystemVerilog input from `swr_div.v' to AST representation.
+Generating RTLIL representation for module `\swr_div'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: swr_lane.v
+Parsing SystemVerilog input from `swr_lane.v' to AST representation.
+Generating RTLIL representation for module `\swr_lane'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: swr_isqrt.v
+Parsing SystemVerilog input from `swr_isqrt.v' to AST representation.
+Generating RTLIL representation for module `\swr_isqrt'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: swr_cnd_lane.v
+Parsing SystemVerilog input from `swr_cnd_lane.v' to AST representation.
+Generating RTLIL representation for module `\swr_cnd_lane'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: swr_cnd.v
+Parsing SystemVerilog input from `swr_cnd.v' to AST representation.
+Generating RTLIL representation for module `\swr_cnd'.
+Successfully finished Verilog frontend.
+
+6. Executing Liberty frontend: cells.lib
+Imported 428 cell types from liberty file.
+Parameter \C_F = 1024
+Parameter \P = 1
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F_G = 8
+Parameter \W_A = 32
+Parameter \X_N = 8
+
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_cnd'.
+Parameter \C_F = 1024
+Parameter \P = 1
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F_G = 8
+Parameter \W_A = 32
+Parameter \X_N = 8
+Generating RTLIL representation for module `$paramod$62c1ca1db619b62eee8caef673b2613e86dff1fc\swr_cnd'.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     \swr_isqrt
+Used module:     \swr_div
+Used module:     \swr_cnd_lane
+Used module:         \swr_lane
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F = 8
+
+8.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_lane'.
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F = 8
+Generating RTLIL representation for module `$paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane'.
+Parameter \W_R = 24
+
+8.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_isqrt'.
+Parameter \W_R = 24
+Generating RTLIL representation for module `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000'.
+Parameter \W_A = 32
+Parameter \F = 8
+Parameter \W_G = 11
+
+8.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_div'.
+Parameter \W_A = 32
+Parameter \F = 8
+Parameter \W_G = 11
+Generating RTLIL representation for module `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div'.
+Parameter \W_S = 8
+Parameter \W_Q = 32
+Parameter \I_G = 3
+Parameter \F = 8
+
+8.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_cnd_lane'.
+Parameter \W_S = 8
+Parameter \W_Q = 32
+Parameter \I_G = 3
+Parameter \F = 8
+Generating RTLIL representation for module `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane'.
+
+8.1.6. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000
+Used module:     $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div
+Used module:     $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane
+Used module:         \swr_lane
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F = 8
+Found cached RTLIL representation for module `$paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane'.
+
+8.1.7. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000
+Used module:     $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div
+Used module:     $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane
+Used module:         $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane
+
+8.1.8. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000
+Used module:     $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div
+Used module:     $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane
+Used module:         $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane
+Removing unused module `\swr_cnd_lane'.
+Removing unused module `\swr_isqrt'.
+Removing unused module `\swr_lane'.
+Removing unused module `\swr_div'.
+Removed 4 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$swr_cnd.v:105$95 in module swr_cnd.
+Marked 1 switch rules as full_case in process $proc$swr_cnd.v:157$120 in module swr_cnd.
+Marked 2 switch rules as full_case in process $proc$swr_cnd_lane.v:26$156 in module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.
+Marked 2 switch rules as full_case in process $proc$swr_div.v:40$145 in module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.
+Marked 2 switch rules as full_case in process $proc$swr_isqrt.v:30$134 in module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 3 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\swr_cnd.$proc$swr_cnd.v:105$95'.
+Found async reset \rst_n in `\swr_cnd.$proc$swr_cnd.v:157$120'.
+Found async reset \rst_n in `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+Found async reset \rst_n in `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+Found async reset \rst_n in `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+     1/16: $3$lookahead\factor_f$94[11263:0]$108
+     2/16: $3$bitselwrite$pos$swr_cnd.v:143$80[31:0]$107
+     3/16: $2$lookahead\factor_f$94[11263:0]$102
+     4/16: $2$bitselwrite$pos$swr_cnd.v:143$80[31:0]$101
+     5/16: $1$lookahead\factor_f$94[11263:0]$100
+     6/16: $1$bitselwrite$pos$swr_cnd.v:143$80[31:0]$99
+     7/16: $0\div_start[0:0]
+     8/16: $0\sq_start[0:0]
+     9/16: $0\li[0:0]
+    10/16: $0\col[10:0]
+    11/16: $0\kq[31:0]
+    12/16: $0\ncols[10:0]
+    13/16: $0\nst[2:0]
+    14/16: $0\nrm_col0[9:0]
+    15/16: $0\nrm_req[0:0]
+    16/16: $0\nrm_busy[0:0]
+Creating decoders for process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+     1/3: $0\out_valid[0:0]
+     2/3: $0\out_scores[10:0]
+     3/3: $0\out_col0[9:0]
+Creating decoders for process `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+     1/1: $0\acc[31:0]
+Creating decoders for process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+     1/10: $0\done[0:0]
+     2/10: $0\cnt[5:0]
+     3/10: $0\dz[0:0]
+     4/10: $0\ovf[0:0]
+     5/10: $0\quo[11:0]
+     6/10: $0\dsr[31:0]
+     7/10: $0\rem[32:0]
+     8/10: $0\dvd[40:0]
+     9/10: $0\q[10:0]
+    10/10: $0\busy[0:0]
+Creating decoders for process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+     1/7: $0\done[0:0]
+     2/7: $0\x[47:0]
+     3/7: $0\root[23:0]
+     4/7: $0\cnt[4:0]
+     5/7: $0\rem[25:0]
+     6/7: $0\q[23:0]
+     7/7: $0\busy[0:0]
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\swr_cnd.\nrm_busy' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$396' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\nrm_req' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$401' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\nrm_col0' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$406' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\nst' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$411' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\ncols' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$416' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\kq' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$421' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\col' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$426' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\li' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$431' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\sq_start' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$436' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\div_start' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$441' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\factor_f' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$446' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.$bitselwrite$pos$swr_cnd.v:143$80' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$451' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.$lookahead\factor_f$94' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$456' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\out_valid' using process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+  created $adff cell `$procdff$461' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\out_col0' using process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+  created $adff cell `$procdff$466' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\out_scores' using process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+  created $adff cell `$procdff$471' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.\acc' using process `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+  created $adff cell `$procdff$476' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\busy' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$481' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\done' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$486' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\q' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$491' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\dvd' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$496' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\rem' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$501' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\dsr' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$506' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\quo' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$511' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\ovf' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$516' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\dz' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$521' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\cnt' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$526' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\busy' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$531' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\done' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$536' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\q' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$541' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\rem' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$546' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\cnt' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$551' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\root' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$556' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\x' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$561' with positive edge clock and positive level reset.
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\swr_cnd.$proc$swr_cnd.v:105$95'.
+Removing empty process `swr_cnd.$proc$swr_cnd.v:105$95'.
+Found and cleaned up 1 empty switch in `\swr_cnd.$proc$swr_cnd.v:157$120'.
+Removing empty process `swr_cnd.$proc$swr_cnd.v:157$120'.
+Found and cleaned up 2 empty switches in `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+Removing empty process `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+Found and cleaned up 3 empty switches in `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+Removing empty process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+Found and cleaned up 3 empty switches in `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+Removing empty process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+Cleaned up 16 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~38 debug messages>
+Optimizing module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.
+<suppressed ~21 debug messages>
+Optimizing module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.
+<suppressed ~14 debug messages>
+Optimizing module $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane.
+<suppressed ~1 debug messages>
+
+8.3. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Checking module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane...
+Checking module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div...
+Checking module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000...
+Checking module $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane...
+Found and reported 0 problems.
+
+8.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.
+Deleting now unused module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.
+Deleting now unused module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.
+Deleting now unused module $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane.
+<suppressed ~4 debug messages>
+
+8.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~6 debug messages>
+
+8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 46 unused cells and 205 unused wires.
+<suppressed ~51 debug messages>
+
+8.7. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+8.8. Executing OPT pass (performing simple optimizations).
+
+8.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 185 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 166 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+8.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_div.$procmux$346: \u_div.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_div.$procmux$344: \u_div.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_sqrt.$procmux$387: \u_sqrt.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_sqrt.$procmux$385: \u_sqrt.busy -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$163.
+Removed 1 multiplexer ports.
+<suppressed ~112 debug messages>
+
+8.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 165 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+8.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+8.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 165 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.9. Executing FSM pass (extract and optimize FSM).
+
+8.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register swr_cnd.nst.
+
+8.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\nst' from module `\swr_cnd'.
+  found $adff cell for state register: $procdff$411
+  root of input selection tree: $0\nst[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $procmux$164_CMP
+  found ctrl input: $procmux$182_CMP
+  found ctrl input: $procmux$187_CMP
+  found ctrl input: $eq$swr_cnd.v:76$84_Y
+  found ctrl input: $eq$swr_cnd.v:75$81_Y
+  found ctrl input: $procmux$211_CMP
+  found ctrl input: \u_div.done
+  found ctrl input: \last_ln
+  found state code: 3'011
+  found state code: 3'001
+  found ctrl input: \u_sqrt.done
+  found state code: 3'101
+  found state code: 3'100
+  found ctrl input: $logic_and$swr_cnd.v:129$106_Y
+  found ctrl input: $lt$swr_cnd.v:121$105_Y
+  found state code: 3'010
+  found ctrl input: \nrm_start
+  found ctrl output: $procmux$164_CMP
+  found ctrl output: $procmux$182_CMP
+  found ctrl output: $procmux$187_CMP
+  found ctrl output: $eq$swr_cnd.v:76$84_Y
+  found ctrl output: $eq$swr_cnd.v:75$81_Y
+  found ctrl output: $procmux$211_CMP
+  ctrl inputs: { \u_sqrt.done \u_div.done $logic_and$swr_cnd.v:129$106_Y $lt$swr_cnd.v:121$105_Y \last_ln \nrm_start }
+  ctrl outputs: { $procmux$211_CMP $procmux$187_CMP $procmux$182_CMP $procmux$164_CMP $eq$swr_cnd.v:76$84_Y $eq$swr_cnd.v:75$81_Y $0\nst[2:0] }
+  transition:      3'000 6'-----0 ->      3'000 9'100000000
+  transition:      3'000 6'-----1 ->      3'001 9'100000001
+  transition:      3'100 6'0----- ->      3'100 9'001000100
+  transition:      3'100 6'1----- ->      3'101 9'001000101
+  transition:      3'010 6'--0--- ->      3'010 9'000010010
+  transition:      3'010 6'--1--- ->      3'011 9'000010011
+  transition:      3'001 6'---0-- ->      3'000 9'000001000
+  transition:      3'001 6'---1-- ->      3'010 9'000001010
+  transition:      3'101 6'-0---- ->      3'101 9'000100101
+  transition:      3'101 6'-1--0- ->      3'011 9'000100011
+  transition:      3'101 6'-1--1- ->      3'001 9'000100001
+  transition:      3'011 6'------ ->      3'100 9'010000100
+
+8.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\nst$566' from module `\swr_cnd'.
+
+8.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~15 debug messages>
+
+8.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\nst$566' from module `\swr_cnd'.
+  Removing unused output signal $0\nst[2:0] [0].
+  Removing unused output signal $0\nst[2:0] [1].
+  Removing unused output signal $0\nst[2:0] [2].
+
+8.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\nst$566' from module `\swr_cnd' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -----1
+  100 -> ----1-
+  010 -> ---1--
+  001 -> --1---
+  101 -> -1----
+  011 -> 1-----
+
+8.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\nst$566' from module `swr_cnd':
+-------------------------------------
+
+  Information on FSM $fsm$\nst$566 (\nst):
+
+  Number of input signals:    6
+  Number of output signals:   6
+  Number of state bits:       6
+
+  Input signals:
+    0: \nrm_start
+    1: \last_ln
+    2: $lt$swr_cnd.v:121$105_Y
+    3: $logic_and$swr_cnd.v:129$106_Y
+    4: \u_div.done
+    5: \u_sqrt.done
+
+  Output signals:
+    0: $eq$swr_cnd.v:75$81_Y
+    1: $eq$swr_cnd.v:76$84_Y
+    2: $procmux$164_CMP
+    3: $procmux$182_CMP
+    4: $procmux$187_CMP
+    5: $procmux$211_CMP
+
+  State encoding:
+    0:   6'-----1  <RESET STATE>
+    1:   6'----1-
+    2:   6'---1--
+    3:   6'--1---
+    4:   6'-1----
+    5:   6'1-----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-----0   ->     0 6'100000
+      1:     0 6'-----1   ->     3 6'100000
+      2:     1 6'0-----   ->     1 6'001000
+      3:     1 6'1-----   ->     4 6'001000
+      4:     2 6'--0---   ->     2 6'000010
+      5:     2 6'--1---   ->     5 6'000010
+      6:     3 6'---0--   ->     0 6'000001
+      7:     3 6'---1--   ->     2 6'000001
+      8:     4 6'-1--1-   ->     3 6'000100
+      9:     4 6'-0----   ->     4 6'000100
+     10:     4 6'-1--0-   ->     5 6'000100
+     11:     5 6'------   ->     1 6'010000
+
+-------------------------------------
+
+8.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\nst$566' from module `\swr_cnd'.
+
+8.10. Executing OPT pass (performing simple optimizations).
+
+8.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~9 debug messages>
+
+8.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 176 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+8.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 176 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_sqrt.$procdff$551 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\cnt[4:0], Q = \u_sqrt.cnt).
+Adding EN signal on $flatten\u_div.$procdff$511 ($adff) from module swr_cnd (D = $flatten\u_div.$0\quo[11:0], Q = \u_div.quo).
+Adding EN signal on $flatten\u_div.$procdff$491 ($adff) from module swr_cnd (D = $flatten\u_div.$ternary$swr_div.v:65$154_Y, Q = \u_div.q).
+Adding EN signal on $procdff$446 ($adff) from module swr_cnd (D = $or$swr_cnd.v:143$117_Y, Q = \factor_f).
+Adding EN signal on $procdff$396 ($adff) from module swr_cnd (D = $0\nrm_busy[0:0], Q = \nrm_busy).
+Adding EN signal on $procdff$401 ($adff) from module swr_cnd (D = $0\nrm_req[0:0], Q = \nrm_req).
+Adding EN signal on $procdff$471 ($adff) from module swr_cnd (D = \LANE[0].u_lane.u_out.rnd [18:8], Q = \out_scores).
+Adding EN signal on $procdff$406 ($adff) from module swr_cnd (D = \col [9:0], Q = \nrm_col0).
+Adding EN signal on $flatten\u_sqrt.$procdff$546 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\rem[25:0], Q = \u_sqrt.rem).
+Adding EN signal on $procdff$416 ($adff) from module swr_cnd (D = $ternary$swr_cnd.v:115$104_Y, Q = \ncols).
+Adding EN signal on $procdff$466 ($adff) from module swr_cnd (D = \inf_col0, Q = \out_col0).
+Adding EN signal on $procdff$421 ($adff) from module swr_cnd (D = \nrm_k, Q = \kq).
+Adding EN signal on $procdff$426 ($adff) from module swr_cnd (D = $0\col[10:0], Q = \col).
+Adding EN signal on $procdff$431 ($adff) from module swr_cnd (D = $0\li[0:0], Q = \li).
+Adding EN signal on $flatten\LANE[0].u_lane.$procdff$476 ($adff) from module swr_cnd (D = $flatten\LANE[0].u_lane.$0\acc[31:0], Q = \LANE[0].u_lane.acc).
+Adding EN signal on $flatten\u_div.$procdff$521 ($adff) from module swr_cnd (D = $flatten\u_div.$eq$swr_div.v:51$149_Y, Q = \u_div.dz).
+Adding EN signal on $flatten\u_sqrt.$procdff$561 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\x[47:0], Q = \u_sqrt.x).
+Adding EN signal on $flatten\u_div.$procdff$506 ($adff) from module swr_cnd (D = { 8'00000000 \u_sqrt.root }, Q = \u_div.dsr).
+Adding EN signal on $flatten\u_div.$procdff$526 ($adff) from module swr_cnd (D = $flatten\u_div.$0\cnt[5:0], Q = \u_div.cnt).
+Adding EN signal on $flatten\u_sqrt.$procdff$541 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\q[23:0], Q = \u_sqrt.q).
+Adding EN signal on $flatten\u_div.$procdff$501 ($adff) from module swr_cnd (D = $flatten\u_div.$0\rem[32:0], Q = \u_div.rem).
+Adding EN signal on $flatten\u_sqrt.$procdff$556 ($adff) from module swr_cnd (D = { \u_sqrt.q [22:0] \u_sqrt.ge }, Q = \u_sqrt.root).
+Adding EN signal on $flatten\u_div.$procdff$496 ($adff) from module swr_cnd (D = $flatten\u_div.$0\dvd[40:0], Q = \u_div.dvd).
+Adding EN signal on $flatten\u_div.$procdff$516 ($adff) from module swr_cnd (D = $flatten\u_div.$0\ovf[0:0], Q = \u_div.ovf).
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+
+8.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 18 unused cells and 31 unused wires.
+<suppressed ~19 debug messages>
+
+8.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~14 debug messages>
+
+8.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~77 debug messages>
+
+8.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 194 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+8.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+8.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~79 debug messages>
+
+8.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+8.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 33) from FF cell swr_cnd.$auto$ff.cc:337:slice$710 ($adffe).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$682 ($ne).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$680 ($ne).
+Removed top 2 bits (of 26) from FF cell swr_cnd.$auto$ff.cc:337:slice$664 ($adffe).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$657 ($ne).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$655 ($ne).
+Removed top 25 bits (of 32) from port B of cell swr_cnd.$shiftx$swr_cnd.v:90$88 ($shiftx).
+Removed top 1 bits (of 12) from port B of cell swr_cnd.$ge$swr_cnd.v:103$92 ($ge).
+Removed top 28 bits (of 32) from port B of cell swr_cnd.$mul$swr_cnd.v:143$109 ($mul).
+Removed top 18 bits (of 32) from port Y of cell swr_cnd.$mul$swr_cnd.v:143$109 ($mul).
+Removed top 18 bits (of 33) from port A of cell swr_cnd.$neg$swr_cnd.v:143$111 ($neg).
+Converting cell swr_cnd.$neg$swr_cnd.v:143$111 ($neg) from signed to unsigned.
+Removed top 1 bits (of 15) from port A of cell swr_cnd.$neg$swr_cnd.v:143$111 ($neg).
+Removed top 31 bits (of 32) from port B of cell swr_cnd.$add$swr_cnd.v:145$118 ($add).
+Removed top 21 bits (of 32) from port Y of cell swr_cnd.$add$swr_cnd.v:145$118 ($add).
+Removed top 1 bits (of 11) from port A of cell swr_cnd.$lt$swr_cnd.v:81$123 ($lt).
+Removed top 28 bits (of 32) from port B of cell swr_cnd.$mul$swr_cnd.v:81$124 ($mul).
+Removed top 18 bits (of 32) from port Y of cell swr_cnd.$mul$swr_cnd.v:81$124 ($mul).
+Removed top 17 bits (of 32) from port B of cell swr_cnd.$shiftx$swr_cnd.v:81$126 ($shiftx).
+Removed top 11 bits (of 20) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+Removed top 1 bits (of 20) from port Y of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+Removed top 1 bits (of 20) from port A of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+Converting cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul) from unsigned to signed.
+Removed top 12 bits (of 20) from port A of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+Removed top 8 bits (of 20) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+Removed top 1 bits (of 20) from port Y of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+Removed top 16 bits (of 32) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158 ($add).
+Converting cell swr_cnd.$flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell swr_cnd.$flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul).
+Removed top 8 bits (of 16) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul).
+Removed top 1 bits (of 33) from mux cell swr_cnd.$flatten\u_div.$procmux$330 ($mux).
+Removed top 1 bits (of 33) from mux cell swr_cnd.$flatten\u_div.$procmux$327 ($mux).
+Removed top 5 bits (of 6) from port B of cell swr_cnd.$flatten\u_div.$eq$swr_div.v:62$151 ($eq).
+Removed top 1 bits (of 13) from port A of cell swr_cnd.$flatten\u_div.$add$swr_div.v:38$144 ($add).
+Removed top 12 bits (of 13) from port B of cell swr_cnd.$flatten\u_div.$add$swr_div.v:38$144 ($add).
+Removed top 1 bits (of 33) from mux cell swr_cnd.$flatten\u_div.$ternary$swr_div.v:35$142 ($mux).
+Removed top 9 bits (of 33) from port B of cell swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+Removed top 1 bits (of 33) from port Y of cell swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+Removed top 1 bits (of 33) from port A of cell swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+Removed top 9 bits (of 33) from port B of cell swr_cnd.$flatten\u_div.$ge$swr_div.v:34$140 ($ge).
+Removed top 2 bits (of 26) from mux cell swr_cnd.$flatten\u_sqrt.$procmux$378 ($mux).
+Removed top 2 bits (of 26) from mux cell swr_cnd.$flatten\u_sqrt.$procmux$375 ($mux).
+Removed top 4 bits (of 5) from port B of cell swr_cnd.$flatten\u_sqrt.$eq$swr_isqrt.v:47$139 ($eq).
+Removed top 2 bits (of 26) from mux cell swr_cnd.$flatten\u_sqrt.$ternary$swr_isqrt.v:27$133 ($mux).
+Removed top 2 bits (of 26) from port Y of cell swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+Removed top 2 bits (of 26) from port A of cell swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+Removed top 2 bits (of 26) from port B of cell swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+Removed top 1 bits (of 33) from wire swr_cnd.$flatten\u_div.$procmux$327_Y.
+Removed top 1 bits (of 33) from wire swr_cnd.$flatten\u_div.$0\rem[32:0].
+Removed top 2 bits (of 26) from wire swr_cnd.$flatten\u_sqrt.$procmux$375_Y.
+Removed top 2 bits (of 26) from wire swr_cnd.$flatten\u_sqrt.$0\rem[25:0].
+Removed top 1 bits (of 33) from wire swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141_Y.
+Removed top 2 bits (of 26) from wire swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132_Y.
+Removed top 18 bits (of 32) from wire swr_cnd.$add$swr_cnd.v:143$110_Y.
+Removed top 21 bits (of 32) from wire swr_cnd.$add$swr_cnd.v:145$118_Y.
+Removed top 18 bits (of 32) from wire swr_cnd.$add$swr_cnd.v:81$125_Y.
+
+8.12. Executing PEEPOPT pass (run peephole optimizers).
+right shiftmul pattern in swr_cnd: shift=$shiftx$swr_cnd.v:81$126, mul=$mul$swr_cnd.v:81$124
+left shiftmul pattern in swr_cnd: shift=$shift$swr_cnd.v:143$112, mul=$mul$swr_cnd.v:143$109
+left shiftmul pattern in swr_cnd: shift=$shift$swr_cnd.v:143$116, mul=$mul$swr_cnd.v:143$109
+shiftpow2 pattern in swr_cnd: shift=$shiftx$swr_cnd.v:90$88, index=\li, stride=32, width=32, ways=2
+shiftpow2 pattern in swr_cnd: shift=$shiftx$swr_cnd.v:81$126, index=\inf_col0, stride=16, width=11, ways=1024
+
+8.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 3 unused cells and 12 unused wires.
+<suppressed ~4 debug messages>
+
+8.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module swr_cnd:
+  creating $macc model for $flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158 ($add).
+  creating $macc model for $flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+  creating $macc model for $flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+  creating $macc model for $flatten\u_sqrt.$sub$swr_isqrt.v:46$138 ($sub).
+  creating $macc model for $flatten\u_div.$sub$swr_div.v:61$150 ($sub).
+  creating $macc model for $flatten\u_div.$add$swr_div.v:38$144 ($add).
+  creating $macc model for $flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+  creating $macc model for $flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+  creating $macc model for $add$swr_cnd.v:102$89 ($add).
+  creating $macc model for $add$swr_cnd.v:103$91 ($add).
+  creating $macc model for $auto$peepopt_pm.h:1040:block_9$739 ($neg).
+  creating $macc model for $auto$peepopt_pm.h:1040:block_9$736 ($neg).
+  creating $macc model for $add$swr_cnd.v:145$118 ($add).
+  creating $macc model for $add$swr_cnd.v:148$119 ($add).
+  creating $macc model for $flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul).
+  merging $macc model for $flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 into $flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129.
+  creating $alu model for $macc $add$swr_cnd.v:148$119.
+  creating $alu model for $macc $add$swr_cnd.v:145$118.
+  creating $alu model for $macc $auto$peepopt_pm.h:1040:block_9$736.
+  creating $alu model for $macc $auto$peepopt_pm.h:1040:block_9$739.
+  creating $alu model for $macc $add$swr_cnd.v:103$91.
+  creating $alu model for $macc $add$swr_cnd.v:102$89.
+  creating $alu model for $macc $flatten\u_sqrt.$sub$swr_isqrt.v:27$132.
+  creating $alu model for $macc $flatten\u_div.$sub$swr_div.v:35$141.
+  creating $alu model for $macc $flatten\u_div.$add$swr_div.v:38$144.
+  creating $alu model for $macc $flatten\u_div.$sub$swr_div.v:61$150.
+  creating $alu model for $macc $flatten\u_sqrt.$sub$swr_isqrt.v:46$138.
+  creating $alu model for $macc $flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158.
+  creating $macc cell for $flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155: $auto$alumacc.cc:399:replace_macc$742
+  creating $macc cell for $flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129: $auto$alumacc.cc:399:replace_macc$743
+  creating $alu model for $lt$swr_cnd.v:75$82 ($lt): new $alu
+  creating $alu model for $flatten\u_sqrt.$ge$swr_isqrt.v:26$131 ($ge): new $alu
+  creating $alu model for $flatten\u_div.$ge$swr_div.v:34$140 ($ge): new $alu
+  creating $alu model for $ge$swr_cnd.v:103$92 ($ge): new $alu
+  creating $alu model for $gt$swr_cnd.v:115$103 ($gt): new $alu
+  creating $alu model for $lt$swr_cnd.v:81$123 ($lt): new $alu
+  creating $alu model for $flatten\u_sqrt.$eq$swr_isqrt.v:47$139 ($eq): merged with $flatten\u_sqrt.$sub$swr_isqrt.v:46$138.
+  creating $alu model for $flatten\u_div.$eq$swr_div.v:62$151 ($eq): merged with $flatten\u_div.$sub$swr_div.v:61$150.
+  creating $alu cell for $lt$swr_cnd.v:81$123: $auto$alumacc.cc:548:replace_alu$750
+  creating $alu cell for $gt$swr_cnd.v:115$103: $auto$alumacc.cc:548:replace_alu$755
+  creating $alu cell for $ge$swr_cnd.v:103$92: $auto$alumacc.cc:548:replace_alu$766
+  creating $alu cell for $flatten\u_div.$ge$swr_div.v:34$140: $auto$alumacc.cc:548:replace_alu$779
+  creating $alu cell for $flatten\u_sqrt.$ge$swr_isqrt.v:26$131: $auto$alumacc.cc:548:replace_alu$792
+  creating $alu cell for $lt$swr_cnd.v:75$82: $auto$alumacc.cc:548:replace_alu$805
+  creating $alu cell for $flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158: $auto$alumacc.cc:548:replace_alu$810
+  creating $alu cell for $flatten\u_sqrt.$sub$swr_isqrt.v:46$138, $flatten\u_sqrt.$eq$swr_isqrt.v:47$139: $auto$alumacc.cc:548:replace_alu$813
+  creating $alu cell for $flatten\u_div.$sub$swr_div.v:61$150, $flatten\u_div.$eq$swr_div.v:62$151: $auto$alumacc.cc:548:replace_alu$818
+  creating $alu cell for $flatten\u_div.$add$swr_div.v:38$144: $auto$alumacc.cc:548:replace_alu$823
+  creating $alu cell for $flatten\u_div.$sub$swr_div.v:35$141: $auto$alumacc.cc:548:replace_alu$826
+  creating $alu cell for $flatten\u_sqrt.$sub$swr_isqrt.v:27$132: $auto$alumacc.cc:548:replace_alu$829
+  creating $alu cell for $add$swr_cnd.v:102$89: $auto$alumacc.cc:548:replace_alu$832
+  creating $alu cell for $add$swr_cnd.v:103$91: $auto$alumacc.cc:548:replace_alu$835
+  creating $alu cell for $auto$peepopt_pm.h:1040:block_9$739: $auto$alumacc.cc:548:replace_alu$838
+  creating $alu cell for $auto$peepopt_pm.h:1040:block_9$736: $auto$alumacc.cc:548:replace_alu$841
+  creating $alu cell for $add$swr_cnd.v:145$118: $auto$alumacc.cc:548:replace_alu$844
+  creating $alu cell for $add$swr_cnd.v:148$119: $auto$alumacc.cc:548:replace_alu$847
+  created 18 $alu and 2 $macc cells.
+
+8.15. Executing SHARE pass (SAT-based resource sharing).
+
+8.16. Executing OPT pass (performing simple optimizations).
+
+8.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~5 debug messages>
+
+8.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 201 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 200 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~5 debug messages>
+Removed a total of 1 cells.
+
+8.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~79 debug messages>
+
+8.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$717: { \u_sqrt.busy $auto$rtlil.cc:3251:Not$715 $auto$alumacc.cc:564:replace_alu$814 }
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$638: { \u_div.busy $auto$rtlil.cc:3251:Not$636 $auto$alumacc.cc:564:replace_alu$819 }
+  Optimizing cells in module \swr_cnd.
+Performed a total of 3 changes.
+
+8.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 200 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 3 unused cells and 15 unused wires.
+<suppressed ~5 debug messages>
+
+8.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+8.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 197 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.17. Executing MEMORY pass.
+
+8.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.19. Executing OPT pass (performing simple optimizations).
+
+8.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~44 debug messages>
+
+8.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 193 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 192 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 10 unused cells and 44 unused wires.
+<suppressed ~11 debug messages>
+
+8.19.5. Finished fast OPT passes.
+
+8.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.21. Executing OPT pass (performing simple optimizations).
+
+8.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~3 debug messages>
+
+8.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:0] 2'00 }, B={ \LANE[0].u_lane.acc 16'0000000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0]
+      New ports: A=\u_sqrt.x [45:0], B={ \LANE[0].u_lane.acc 14'00000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:2]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:0] 1'0 }, B={ \kq 9'000000000 }, Y=$flatten\u_div.$0\dvd[40:0]
+      New ports: A=\u_div.dvd [39:0], B={ \kq 8'00000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:1]
+      New connections: $flatten\u_div.$0\dvd[40:0] [0] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.6. Executing OPT_SHARE pass.
+
+8.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$718 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$700 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$700 ($adffe) from module swr_cnd.
+
+8.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:2] 2'00 }, B={ \LANE[0].u_lane.acc 14'00000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:2]
+      New ports: A=\u_sqrt.x [45:2], B={ \LANE[0].u_lane.acc 12'000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:4]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:1] 1'0 }, B={ \kq 8'00000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:1]
+      New ports: A=\u_div.dvd [39:1], B={ \kq 7'0000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:2]
+      New connections: $flatten\u_div.$0\dvd[40:0] [1] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.14. Executing OPT_SHARE pass.
+
+8.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$891 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$890 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$890 ($adffe) from module swr_cnd.
+
+8.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:4] 2'00 }, B={ \LANE[0].u_lane.acc 12'000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:4]
+      New ports: A=\u_sqrt.x [45:4], B={ \LANE[0].u_lane.acc 10'0000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:6]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [5:4] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:2] 1'0 }, B={ \kq 7'0000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:2]
+      New ports: A=\u_div.dvd [39:2], B={ \kq 6'000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:3]
+      New connections: $flatten\u_div.$0\dvd[40:0] [2] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.22. Executing OPT_SHARE pass.
+
+8.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$893 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$892 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$892 ($adffe) from module swr_cnd.
+
+8.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:6] 2'00 }, B={ \LANE[0].u_lane.acc 10'0000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:6]
+      New ports: A=\u_sqrt.x [45:6], B={ \LANE[0].u_lane.acc 8'00000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:8]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:3] 1'0 }, B={ \kq 6'000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:3]
+      New ports: A=\u_div.dvd [39:3], B={ \kq 5'00000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:4]
+      New connections: $flatten\u_div.$0\dvd[40:0] [3] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.30. Executing OPT_SHARE pass.
+
+8.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$895 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$894 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$894 ($adffe) from module swr_cnd.
+
+8.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.34. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.35. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.36. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:8] 2'00 }, B={ \LANE[0].u_lane.acc 8'00000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:8]
+      New ports: A=\u_sqrt.x [45:8], B={ \LANE[0].u_lane.acc 6'000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:10]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [9:8] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:4] 1'0 }, B={ \kq 5'00000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:4]
+      New ports: A=\u_div.dvd [39:4], B={ \kq 4'0000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:5]
+      New connections: $flatten\u_div.$0\dvd[40:0] [4] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.38. Executing OPT_SHARE pass.
+
+8.21.39. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$897 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$896 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$896 ($adffe) from module swr_cnd.
+
+8.21.40. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.42. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.43. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.44. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:10] 2'00 }, B={ \LANE[0].u_lane.acc 6'000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:10]
+      New ports: A=\u_sqrt.x [45:10], B={ \LANE[0].u_lane.acc 4'0000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:12]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [11:10] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:5] 1'0 }, B={ \kq 4'0000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:5]
+      New ports: A=\u_div.dvd [39:5], B={ \kq 3'000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:6]
+      New connections: $flatten\u_div.$0\dvd[40:0] [5] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.45. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.46. Executing OPT_SHARE pass.
+
+8.21.47. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$899 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$898 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$898 ($adffe) from module swr_cnd.
+
+8.21.48. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.49. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.50. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.51. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.52. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:12] 2'00 }, B={ \LANE[0].u_lane.acc 4'0000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:12]
+      New ports: A=\u_sqrt.x [45:12], B={ \LANE[0].u_lane.acc 2'00 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:14]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [13:12] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:6] 1'0 }, B={ \kq 3'000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:6]
+      New ports: A=\u_div.dvd [39:6], B={ \kq 2'00 }, Y=$flatten\u_div.$0\dvd[40:0] [40:7]
+      New connections: $flatten\u_div.$0\dvd[40:0] [6] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.53. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.54. Executing OPT_SHARE pass.
+
+8.21.55. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$901 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$900 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$900 ($adffe) from module swr_cnd.
+
+8.21.56. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.57. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.58. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.59. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.60. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:14] 2'00 }, B={ \LANE[0].u_lane.acc 2'00 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:14]
+      New ports: A=\u_sqrt.x [45:14], B=\LANE[0].u_lane.acc, Y=$flatten\u_sqrt.$0\x[47:0] [47:16]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [15:14] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:7] 1'0 }, B={ \kq 2'00 }, Y=$flatten\u_div.$0\dvd[40:0] [40:7]
+      New ports: A=\u_div.dvd [39:7], B={ \kq 1'0 }, Y=$flatten\u_div.$0\dvd[40:0] [40:8]
+      New connections: $flatten\u_div.$0\dvd[40:0] [7] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.61. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.62. Executing OPT_SHARE pass.
+
+8.21.63. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$903 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$902 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$902 ($adffe) from module swr_cnd.
+
+8.21.64. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.65. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.66. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.67. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.68. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:8] 1'0 }, B={ \kq 1'0 }, Y=$flatten\u_div.$0\dvd[40:0] [40:8]
+      New ports: A=\u_div.dvd [39:8], B=\kq, Y=$flatten\u_div.$0\dvd[40:0] [40:9]
+      New connections: $flatten\u_div.$0\dvd[40:0] [8] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 1 changes.
+
+8.21.69. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.70. Executing OPT_SHARE pass.
+
+8.21.71. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$905 ($adffe) from module swr_cnd.
+
+8.21.72. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.73. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.74. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.75. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.76. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.21.77. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.78. Executing OPT_SHARE pass.
+
+8.21.79. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21.80. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.81. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.82. Finished fast OPT passes. (There is nothing left to do.)
+
+8.22. Executing TECHMAP pass (map to technology primitives).
+
+8.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$2f5fb04daf2da94d981bf9455fa4454c6ec8b705\_90_alu for cells of type $alu.
+Using template $paramod$92a1f7a016bf58d33db5a47145e66dde1cbc3210\_90_alu for cells of type $alu.
+Using template $paramod$19d75304bb02db68c9da552599e94da82b825a04\_90_alu for cells of type $alu.
+Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$bf20f0d9d6970e76e8696adf2070a12d95a8945b\_90_alu for cells of type $alu.
+Using template $paramod$d707f0beb0b2a210c8cf7f6f49d0e464a0d63ba8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$2bd81f420048247ff6903399c560fe0f8bd48ccc\_90_alu for cells of type $alu.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$7af98a8d3d01ff58dee4212ab52569c379e064a1\_90_alu for cells of type $alu.
+Using template $paramod$7df24b6923ebf0317038ba3e5eb00971639d3a2c\_90_alu for cells of type $alu.
+Using template $paramod$c28ee2be3bc0e7d385fb566edd796bc91d15f849\_90_alu for cells of type $alu.
+Using template $paramod$adbaf76fa5a3091a329503792521395f8ff4d1a4\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { 1'0 \LANE[0].u_lane.u_out.gain } * \inf_scores (12x8 bits, signed)
+  add 19'0000000000010000000 (19 bits, unsigned)
+  add \cal_samples * \cal_samples (8x8 bits, signed)
+Using extmapper simplemap for cells of type $bmux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:0b736cb515fdf952925e8c3d1566399bc774e04b$paramod$40b056246e1d0d8dee204fb1a9fcfe5cdb6c4126\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:84326bb6db5d30a392eaf6c258f796247aab6617$paramod$40b056246e1d0d8dee204fb1a9fcfe5cdb6c4126\_90_shift_shiftx'.
+
+8.22.40. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:84326bb6db5d30a392eaf6c258f796247aab6617$paramod$40b056246e1d0d8dee204fb1a9fcfe5cdb6c4126\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$24310.
+    dead port 2/2 on $mux $procmux$24316.
+    dead port 2/2 on $mux $procmux$24322.
+    dead port 2/2 on $mux $procmux$24328.
+    dead port 2/2 on $mux $procmux$24334.
+    dead port 2/2 on $mux $procmux$24340.
+    dead port 2/2 on $mux $procmux$24346.
+    dead port 2/2 on $mux $procmux$24352.
+    dead port 2/2 on $mux $procmux$24358.
+    dead port 2/2 on $mux $procmux$24364.
+    dead port 2/2 on $mux $procmux$24370.
+    dead port 2/2 on $mux $procmux$24376.
+    dead port 2/2 on $mux $procmux$24382.
+    dead port 2/2 on $mux $procmux$24388.
+Removed 14 multiplexer ports.
+<suppressed ~1024 debug messages>
+
+8.22.41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:84326bb6db5d30a392eaf6c258f796247aab6617$paramod$40b056246e1d0d8dee204fb1a9fcfe5cdb6c4126\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 19 unused wires.
+Using template $paramod$constmap:84326bb6db5d30a392eaf6c258f796247aab6617$paramod$40b056246e1d0d8dee204fb1a9fcfe5cdb6c4126\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010011 for cells of type $fa.
+Using template $paramod$4e6ee5eb737cf7428f8e246e911ae1dac9ae2979\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3020 debug messages>
+
+8.23. Executing OPT pass (performing simple optimizations).
+
+8.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~940253 debug messages>
+
+8.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 105113 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 104874 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 104675 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 104519 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 104304 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 103949 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 103273 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 101970 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 99383 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 94244 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 83973 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73721 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73698 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73686 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73667 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73659 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73647 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73643 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73638 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73637 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 73636 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~94431 debug messages>
+Removed a total of 31477 cells.
+
+8.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 205 unused cells and 1543 unused wires.
+<suppressed ~206 debug messages>
+
+8.23.5. Finished fast OPT passes.
+
+8.24. Executing ABC pass (technology mapping using ABC).
+
+8.24.1. Extracting gate netlist of module `\swr_cnd' to `<abc-temp-dir>/input.blif'..
+
+8.24.1.1. Executed ABC.
+Extracted 61802 gates and 73435 wires to a netlist network with 11631 inputs and 11537 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+8.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:    16961
+ABC RESULTS:            ANDNOT cells:      243
+ABC RESULTS:               BUF cells:        1
+ABC RESULTS:               MUX cells:     5656
+ABC RESULTS:              NAND cells:    41295
+ABC RESULTS:               NOR cells:       42
+ABC RESULTS:               NOT cells:       46
+ABC RESULTS:                OR cells:     2838
+ABC RESULTS:             ORNOT cells:     3161
+ABC RESULTS:              XNOR cells:      145
+ABC RESULTS:               XOR cells:      235
+ABC RESULTS:        internal signals:    50267
+ABC RESULTS:           input signals:    11631
+ABC RESULTS:          output signals:    11537
+Removing temp directory.
+Removing global temp directory.
+
+8.25. Executing OPT pass (performing simple optimizations).
+
+8.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~1049 debug messages>
+
+8.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 82251 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 82249 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 12306 unused wires.
+<suppressed ~11 debug messages>
+
+8.25.5. Finished fast OPT passes.
+
+8.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `swr_cnd'. Setting top module to swr_cnd.
+
+8.26.1. Analyzing design hierarchy..
+Top module:  \swr_cnd
+
+8.26.2. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Removed 0 unused modules.
+
+8.27. Printing statistics.
+
+=== swr_cnd ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    70681 wires
+    82937 wire bits
+       84 public wires
+    12330 public wire bits
+       17 ports
+      109 port bits
+    82249 cells
+      241   $_ANDNOT_
+    16961   $_AND_
+    10588   $_DFFE_PN0P_
+     1024   $_DFFE_PN1P_
+       12   $_DFF_PN0_
+        1   $_DFF_PN1_
+     5656   $_MUX_
+    41295   $_NAND_
+       42   $_NOR_
+       46   $_NOT_
+     3161   $_ORNOT_
+     2838   $_OR_
+      145   $_XNOR_
+      235   $_XOR_
+        4   $scopeinfo
+
+8.28. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 4 unused cells and 37 unused wires.
+<suppressed ~41 debug messages>
+
+11. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__dlxtp_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__dlxtp_1 _DLATCH_P_ (.D( D), .GATE( E), .Q( Q));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+11.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\swr_cnd':
+  mapped 10600 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 1025 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_1 cells.
+
+12. Executing ABC pass (technology mapping using ABC).
+
+12.1. Extracting gate netlist of module `\swr_cnd' to `<abc-temp-dir>/input.blif'..
+
+12.1.1. Executed ABC.
+Extracted 82232 gates and 93929 wires to a netlist network with 11697 inputs and 11623 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+12.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:       29
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       46
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:       40
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:     2261
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:      116
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:      219
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:     1854
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       80
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a311o_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:       56
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:      168
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:     1105
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:       74
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       54
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:      541
+ABC RESULTS:   sky130_fd_sc_hd__buf_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:     4604
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:      304
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:       70
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:      659
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:      885
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:     2110
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:    12244
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:      259
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      414
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:      333
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:     5417
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:      135
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:      287
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:      350
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       94
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:     7577
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:       58
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:      259
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:      140
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:      239
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__or2_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:       39
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:      210
+ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       92
+ABC RESULTS:   sky130_fd_sc_hd__xor3_1 cells:        3
+ABC RESULTS:        internal signals:    70609
+ABC RESULTS:           input signals:    11697
+ABC RESULTS:          output signals:    11623
+Removing temp directory.
+Removing global temp directory.
+
+13. Executing SETUNDEF pass (replace undef values with defined constants).
+
+14. Executing HILOMAP pass (mapping to constant drivers).
+
+15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 44 unused cells and 93953 unused wires.
+<suppressed ~48 debug messages>
+
+16. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+17. Printing statistics.
+
+=== swr_cnd ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    43918        - wires
+    55644        - wire bits
+       44        - public wires
+    11770        - public wire bits
+       17        - ports
+      109        - port bits
+    55499  5.5E+05 cells
+       29  253.994   sky130_fd_sc_hd__a211o_1
+       46  345.331   sky130_fd_sc_hd__a211oi_1
+       41  307.795   sky130_fd_sc_hd__a21boi_0
+       40  300.288   sky130_fd_sc_hd__a21o_1
+     2261 1.13E+04   sky130_fd_sc_hd__a21oi_1
+      116 1.16E+03   sky130_fd_sc_hd__a221o_1
+      219  1918.09   sky130_fd_sc_hd__a221oi_1
+       61  610.586   sky130_fd_sc_hd__a222oi_1
+     1854 1.62E+04   sky130_fd_sc_hd__a22o_1
+       80  600.576   sky130_fd_sc_hd__a22oi_1
+        4   35.034   sky130_fd_sc_hd__a2bb2oi_1
+       21  210.202   sky130_fd_sc_hd__a311o_1
+       56   490.47   sky130_fd_sc_hd__a311oi_1
+       12  105.101   sky130_fd_sc_hd__a31o_2
+      168 1.05E+03   sky130_fd_sc_hd__a31oi_1
+     1105 1.11E+04   sky130_fd_sc_hd__a32o_1
+       28  245.235   sky130_fd_sc_hd__a32oi_1
+       10    62.56   sky130_fd_sc_hd__and2_0
+       74  462.944   sky130_fd_sc_hd__and2_1
+       54  337.824   sky130_fd_sc_hd__and3_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+      541 2.03E+03   sky130_fd_sc_hd__buf_1
+        2    10.01   sky130_fd_sc_hd__buf_2
+     4604 1.73E+04   sky130_fd_sc_hd__clkbuf_1
+        2    7.507   sky130_fd_sc_hd__clkinv_1
+    10600 2.65E+05   sky130_fd_sc_hd__dfrtp_1
+     1025 2.69E+04   sky130_fd_sc_hd__dfstp_1
+      304 1.14E+03   sky130_fd_sc_hd__inv_1
+       70  700.672   sky130_fd_sc_hd__maj3_1
+      659 7.42E+03   sky130_fd_sc_hd__mux2_2
+      885 8.86E+03   sky130_fd_sc_hd__mux2i_1
+     2110 4.75E+04   sky130_fd_sc_hd__mux4_2
+    12244  4.6E+04   sky130_fd_sc_hd__nand2_1
+      259 1.62E+03   sky130_fd_sc_hd__nand2b_1
+      414 2.07E+03   sky130_fd_sc_hd__nand3_1
+        2   15.014   sky130_fd_sc_hd__nand3b_1
+      333 2.08E+03   sky130_fd_sc_hd__nand4_1
+     5417 2.03E+04   sky130_fd_sc_hd__nor2_1
+      135   844.56   sky130_fd_sc_hd__nor2b_1
+      287 1.44E+03   sky130_fd_sc_hd__nor3_1
+        2   15.014   sky130_fd_sc_hd__nor3b_1
+      350   2189.6   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__o2111ai_1
+        7   70.067   sky130_fd_sc_hd__o211a_1
+       94  705.677   sky130_fd_sc_hd__o211ai_1
+       61  457.939   sky130_fd_sc_hd__o21a_1
+     7577 3.79E+04   sky130_fd_sc_hd__o21ai_0
+        1    5.005   sky130_fd_sc_hd__o21ai_1
+       11   82.579   sky130_fd_sc_hd__o21bai_1
+       58  653.126   sky130_fd_sc_hd__o221a_2
+      259 2.27E+03   sky130_fd_sc_hd__o221ai_1
+       14  122.618   sky130_fd_sc_hd__o22a_1
+      140   875.84   sky130_fd_sc_hd__o22ai_1
+        6    52.55   sky130_fd_sc_hd__o2bb2ai_1
+       22  220.211   sky130_fd_sc_hd__o311a_1
+       44   385.37   sky130_fd_sc_hd__o311ai_0
+       13  113.859   sky130_fd_sc_hd__o31a_1
+      239 1.79E+03   sky130_fd_sc_hd__o31ai_1
+        4   40.038   sky130_fd_sc_hd__o32a_1
+       12  105.101   sky130_fd_sc_hd__o32ai_1
+        2   12.512   sky130_fd_sc_hd__or2_0
+       44  275.264   sky130_fd_sc_hd__or2_2
+       39  243.984   sky130_fd_sc_hd__or3_1
+        1    8.758   sky130_fd_sc_hd__or3b_2
+        3   22.522   sky130_fd_sc_hd__or4_1
+      210 1.84E+03   sky130_fd_sc_hd__xnor2_1
+       16  360.346   sky130_fd_sc_hd__xnor3_1
+       92  805.773   sky130_fd_sc_hd__xor2_1
+        3   71.318   sky130_fd_sc_hd__xor3_1
+
+   Chip area for module '\swr_cnd': 550379.107200
+     of which used for sequential elements: 292186.480000 (53.09%)
+
+Renaming module \swr_cnd to \swr_unit.
+
+18. Executing Verilog backend.
+
+18.1. Executing BMUXMAP pass.
+
+18.2. Executing DEMUXMAP pass.
+Dumping module `\swr_unit'.
+
+End of script. Logfile hash: deffbe4d80, time: 124.97s, user: 124.98s, system: 0.00s
+Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 45% 2x abc (57 sec), 16% 5x check (20 sec), ...

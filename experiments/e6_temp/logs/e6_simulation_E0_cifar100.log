@@ -1,0 +1,65 @@
+# runstamp: 2026-11-25 21:18:44 JST (started 2026-11-25 20:19:29)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e6_simulation.py --dataset cifar100 --part E
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e6_config.json: PCM_DriftAge E6 frozen plan v1 | SHA-256 (canonical) 0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad
+regression ('S ideal' of E8.1, CL2N + PCMLike, device seeds [50, 51]): IDENTICAL; clock phase 0 against S2r1.2_p0 of E3.6 (device seeds [10, 11]): IDENTICAL
+  episode 10: done
+  episode 20: done
+  episode 30: done
+  episode 40: done
+  episode 50: done
+identity checks of the temperature model: all passed (50 tasks)
+E6 cifar100, part E0 (CL2N + PCMLike) | config 0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad
+Device seeds 260-269; 89 cells; reference temperature 298.15 K.
+
+Reported with the rules of the plan (not a statement); decision offset 1 h.
+  T6.1 Rule within each recalibrated cell (S2 - Hs, 28 tests; bias = H - S1 base accuracy at the decision offset):
+    T0 trig                              RULE HOLDS: bias +5.56 [+5.21, +5.90], removal 97.5 %, 28/28 inside, newest S2 - Hs -1.32, S2 all-class 45.46
+    B none -10 trig                      RULE HOLDS: bias +5.82 [+5.47, +6.17], removal 97.5 %, 28/28 inside, newest S2 - Hs -1.36, S2 all-class 45.40
+    B none +5 trig                       RULE HOLDS: bias +5.43 [+5.09, +5.77], removal 97.5 %, 28/28 inside, newest S2 - Hs -1.30, S2 all-class 45.48
+    B none +10 trig                      RULE HOLDS: bias +5.31 [+4.97, +5.64], removal 97.5 %, 28/28 inside, newest S2 - Hs -1.29, S2 all-class 45.50
+    B none +20 trig                      RULE HOLDS: bias +5.07 [+4.75, +5.40], removal 97.4 %, 28/28 inside, newest S2 - Hs -1.26, S2 all-class 45.55
+    B ramp0.3-0.04 -10 trig              RULE HOLDS: bias +5.32 [+4.96, +5.68], removal 97.6 %, 28/28 inside, newest S2 - Hs -1.27, S2 all-class 45.06
+    B ramp0.3-0.04 +5 trig               RULE HOLDS: bias +5.67 [+5.33, +6.00], removal 97.4 %, 28/28 inside, newest S2 - Hs -1.37, S2 all-class 45.61
+    B ramp0.3-0.04 +10 trig              RULE HOLDS: bias +5.78 [+5.44, +6.11], removal 97.3 %, 28/28 inside, newest S2 - Hs -1.41, S2 all-class 45.73
+    B ramp0.3-0.04 +20 trig              RULE HOLDS: bias +5.96 [+5.64, +6.28], removal 97.1 %, 28/28 inside, newest S2 - Hs -1.48, S2 all-class 45.86
+    C lg2018 flat0.21 5 trig             RULE HOLDS: bias +6.15 [+3.61, +8.69], removal 97.4 %, 28/28 inside, newest S2 - Hs -1.33, S2 all-class 45.45
+    De0 1 day trig                       RULE HOLDS: bias +2.99 [+2.79, +3.19], removal 95.7 %, 28/28 inside, newest S2 - Hs -0.65, S2 all-class 45.45
+    De lg2018 flat0.21 +20 1 day trig    BIAS NOT PRESENT: bias +1.20 [+1.13, +1.28], removal 94.2 %, 28/28 inside, newest S2 - Hs -0.18, S2 all-class 45.39
+    De kim flat0.21 +20 1 day trig       RULE HOLDS: bias +2.64 [+2.47, +2.82], removal 95.4 %, 28/28 inside, newest S2 - Hs -0.56, S2 all-class 45.44
+  Baselines at constant temperature (the same modes and read instants): noise-free gain error E of each clock mode against recalibration before every evaluation (%, per phase; with read noise in brackets):
+    T0 clock                             E 0.92 (2.26), 0.73 (1.68), 0.71 (1.62), 0.62 (1.85)
+    T0 joint                             E 0.82 (1.64), 0.36 (1.80), 0.91 (1.76), 0.82 (2.25)
+    De0 1 day clock                      E 0.75 (2.01), 0.76 (1.80), 0.76 (1.80), 0.90 (1.88)
+    De0 1 day clocktrig                  E 0.66 (1.71), 0.65 (1.69), 0.72 (1.71), 0.59 (1.71)
+    De0 1 day joint                      E 0.73 (1.68), 0.57 (1.84), 0.76 (1.66), 0.50 (1.68)
+    De0 1 day restart                    E 0.42 (1.99), 0.27 (1.63), 0.17 (2.10), 0.44 (1.63)
+    De0 1 day jointrestart               E 0.38 (1.99), 0.27 (1.63), 0.17 (2.10), 0.09 (1.65)
+  Gain labels (noise-free; B hold: E <= budget; clock modes: largest elementwise excess of mean |error| over the same mode at constant temperature <= budget in every phase) and accuracy (reported):
+    B none -10 hold                      GAIN NOT ADEQUATE | E 1.98 (90 % bound 1.98, |mean| 1.98, with read noise 1.98), newest at the decision offset +1.28 | NOT ADEQUATE: accuracy 25/28, age 28/28, newest +1.12 [+1.00, +1.24], base -0.10, all-class +0.02, failing: newest 1 min, newest 10 min, newest 1 h
+    B none +5 hold                       GAIN NOT ADEQUATE | E 0.93 (90 % bound 0.93, |mean| 0.93, with read noise 0.93), newest at the decision offset -0.60 | ADEQUATE: accuracy 28/28, age 28/28, newest -0.51 [-0.55, -0.46], base +0.05, all-class -0.01
+    B none +10 hold                      GAIN NOT ADEQUATE | E 1.82 (90 % bound 1.83, |mean| 1.82, with read noise 1.82), newest at the decision offset -1.19 | NOT ADEQUATE: accuracy 25/28, age 28/28, newest -0.97 [-1.07, -0.88], base +0.10, all-class -0.01, failing: newest 1 min, newest 10 min, newest 1 h
+    B none +20 hold                      GAIN NOT ADEQUATE | E 3.51 (90 % bound 3.51, |mean| 3.51, with read noise 3.51), newest at the decision offset -2.29 | NOT ADEQUATE: accuracy 23/28, age 28/28, newest -1.89 [-2.08, -1.70], base +0.18, all-class -0.03, failing: newest 1 min, newest 10 min, newest 1 h, newest 6 h, newest 1 day
+    B ramp0.3-0.04 -10 hold              GAIN NOT ADEQUATE | E 1.73 (90 % bound 1.74, |mean| 1.73, with read noise 1.75), newest at the decision offset +1.05 | NOT ADEQUATE: accuracy 25/28, age 28/28, newest +0.94 [+0.82, +1.06], base -0.04, all-class +0.01, failing: newest 1 min, newest 10 min, newest 1 h
+    B ramp0.3-0.04 +5 hold               GAIN NOT ADEQUATE | E 0.95 (90 % bound 0.95, |mean| 0.95, with read noise 0.96), newest at the decision offset -0.62 | ADEQUATE: accuracy 28/28, age 28/28, newest -0.55 [-0.60, -0.49], base +0.06, all-class -0.01
+    B ramp0.3-0.04 +10 hold              GAIN NOT ADEQUATE | E 1.93 (90 % bound 1.94, |mean| 1.93, with read noise 1.96), newest at the decision offset -1.30 | NOT ADEQUATE: accuracy 25/28, age 28/28, newest -1.11 [-1.23, -0.99], base +0.15, all-class -0.01, failing: newest 1 min, newest 10 min, newest 1 h
+    B ramp0.3-0.04 +20 hold              GAIN NOT ADEQUATE | E 3.99 (90 % bound 4.00, |mean| 3.99, with read noise 4.05), newest at the decision offset -2.77 | NOT ADEQUATE: accuracy 21/28, age 28/28, newest -2.44 [-2.68, -2.20], base +0.44, all-class -0.01, failing: newest 1 min, newest 10 min, newest 1 h, newest 6 h, newest 1 day, newest 3 days ...
+    C lg2018 flat0.21 5 clock            GAIN NOT ADEQUATE | excess 14.17, 12.80, 13.58, 13.48 | E 14.44, 13.17, 13.76, 13.52 (baseline 0.92, 0.73, 0.71, 0.62; worst minus worst +13.53, +12.44, +13.05, +12.90; excess over the plain clock/joint 14.17, 12.80, 13.58, 13.48; with read noise E 15.06, 14.13, 14.29, 14.15) | newest at the decision offset +1.40, -1.31, -4.77, -2.59 | S2 against trig, accuracy/age inside per phase 0/2, 2/6, 0/6, 0/2 | accuracy DiD against the baseline inside 0, 2, 0, 0/28
+    C lg2018 flat0.21 5 joint            GAIN ADEQUATE | excess 0.13, 0.31, 0.11, 0.26 | E 0.83, 0.36, 0.91, 0.82 (baseline 0.82, 0.36, 0.91, 0.82; worst minus worst +0.01, -0.00, -0.00, -0.00; excess over the plain clock/joint 0.13, 0.31, 0.11, 0.26; with read noise E 1.64, 1.81, 1.77, 2.25) | newest at the decision offset -0.44, -0.20, -0.91, -0.67 | S2 against trig, accuracy/age inside per phase 24/28, 28/28, 26/28, 23/28 | accuracy DiD against the baseline inside 28, 28, 28, 28/28
+    De lg2018 flat0.21 +20 1 day clock   GAIN NOT ADEQUATE | excess 76.44, 43.20, 42.59, 43.48 | E 76.88, 43.50, 42.87, 43.72 (baseline 0.75, 0.76, 0.76, 0.90; worst minus worst +76.13, +42.74, +42.11, +42.82; excess over the plain clock/joint 76.44, 43.20, 42.59, 43.48; with read noise E 77.72, 43.54, 43.00, 43.54) | newest at the decision offset +1.51, +2.50, -41.37, -41.36 | S2 against trig, accuracy/age inside per phase 0/0, 4/7, 5/7, 7/8 | accuracy DiD against the baseline inside 0, 4, 4, 7/28
+    De lg2018 flat0.21 +20 1 day restart GAIN ADEQUATE | excess 0.00, 0.00, 0.00, 0.00 | E 0.05, 0.03, 0.02, 0.10 (baseline 0.42, 0.27, 0.17, 0.44; worst minus worst -0.37, -0.25, -0.15, -0.34; excess over the plain clock/joint 0.00, -0.03, -0.04, -0.05; with read noise E 2.00, 1.64, 2.11, 1.64) | newest at the decision offset -0.00, -0.00, -0.00, -0.00 | S2 against trig, accuracy/age inside per phase 27/28, 25/28, 27/28, 25/28 | accuracy DiD against the baseline inside 28, 28, 28, 28/28
+    De lg2018 flat0.21 +20 1 day joint   GAIN ADEQUATE | excess 0.39, 0.20, 0.19, 0.40 | E 0.43, 0.21, 0.21, 0.44 (baseline 0.73, 0.57, 0.76, 0.50; worst minus worst -0.30, -0.35, -0.55, -0.05; excess over the plain clock/joint 0.39, 0.20, 0.19, 0.40; with read noise E 1.73, 1.77, 1.70, 1.72) | newest at the decision offset +0.42, -0.00, +0.07, +0.44 | S2 against trig, accuracy/age inside per phase 22/28, 24/28, 27/28, 27/28 | accuracy DiD against the baseline inside 28, 28, 28, 28/28
+    De lg2018 flat0.21 +20 1 day jointrestart GAIN ADEQUATE | excess 0.00, 0.00, 0.00, 0.00 | E 0.05, 0.03, 0.01, 0.00 (baseline 0.38, 0.27, 0.17, 0.09; worst minus worst -0.32, -0.25, -0.16, -0.09; excess over the plain clock/joint -0.00, -0.00, -0.00, -0.00; with read noise E 2.00, 1.64, 2.11, 1.64) | newest at the decision offset -0.00, -0.00, -0.00, -0.00 | S2 against trig, accuracy/age inside per phase 26/28, 25/28, 27/28, 26/28 | accuracy DiD against the baseline inside 28, 28, 28, 28/28
+    De kim flat0.21 +20 1 day clock      GAIN NOT ADEQUATE | excess 74.64, 42.39, 42.21, 42.23 | E 75.24, 42.72, 42.76, 42.53 (baseline 0.75, 0.76, 0.76, 0.90; worst minus worst +74.49, +41.96, +42.00, +41.63; excess over the plain clock/joint 74.64, 42.39, 42.21, 42.23; with read noise E 76.08, 42.83, 42.88, 42.56) | newest at the decision offset +1.07, +0.86, -41.92, -41.92 | S2 against trig, accuracy/age inside per phase 0/0, 4/7, 5/8, 7/9 | accuracy DiD against the baseline inside 0, 4, 5, 9/28
+    De kim flat0.21 +20 1 day restart    GAIN ADEQUATE | excess 0.00, 0.00, 0.00, 0.00 | E 0.35, 0.20, 0.12, 0.40 (baseline 0.42, 0.27, 0.17, 0.44; worst minus worst -0.07, -0.08, -0.05, -0.04; excess over the plain clock/joint 0.16, -0.01, -0.03, 0.03; with read noise E 1.99, 1.63, 2.10, 1.63) | newest at the decision offset -0.01, -0.00, -0.02, -0.01 | S2 against trig, accuracy/age inside per phase 27/28, 25/28, 27/28, 25/28 | accuracy DiD against the baseline inside 28, 28, 28, 28/28
+    De kim flat0.21 +20 1 day joint      GAIN NOT ADEQUATE | excess 0.94, 0.54, 0.53, 0.98 | E 1.05, 0.61, 0.59, 1.07 (baseline 0.73, 0.57, 0.76, 0.50; worst minus worst +0.32, +0.05, -0.17, +0.57; excess over the plain clock/joint 0.94, 0.54, 0.53, 0.98; with read noise E 2.05, 1.76, 1.71, 1.85) | newest at the decision offset +0.93, -0.04, +0.47, +0.95 | S2 against trig, accuracy/age inside per phase 22/28, 23/28, 24/28, 24/28 | accuracy DiD against the baseline inside 26, 26, 26, 27/28
+    De kim flat0.21 +20 1 day jointrestart GAIN ADEQUATE | excess 0.00, 0.00, 0.00, 0.00 | E 0.27, 0.20, 0.12, 0.06 (baseline 0.38, 0.27, 0.17, 0.09; worst minus worst -0.11, -0.08, -0.05, -0.04; excess over the plain clock/joint -0.00, -0.00, -0.00, -0.00; with read noise E 1.99, 1.63, 2.10, 1.65) | newest at the decision offset -0.01, -0.00, -0.02, -0.01 | S2 against trig, accuracy/age inside per phase 26/28, 25/28, 27/28, 26/28 | accuracy DiD against the baseline inside 28, 28, 28, 28/28
+  Thresholds (K; adequate up to | first failing grid value): B none +: 0 | 5.0; B none -: 0 | 10.0; B ramp0.3-0.04 +: 0 | 5.0; B ramp0.3-0.04 -: 0 | 10.0; B overall (ramps) +: 0 | 5.0; B overall (ramps) -: 0 | 10.0; C lg2018 clock: 0 | 5.0; C lg2018 joint: 5 | None
+  Families (Ds, De): De lg2018 clock: 0/1; De lg2018 restart: 1/1; De lg2018 joint: 1/1; De lg2018 jointrestart: 1/1; De kim clock: 0/1; De kim restart: 1/1; De kim joint: 0/1; De kim jointrestart: 1/1
+  B hold, newest vs base gain error at the decision offset (%), first-order prediction (exponent term only) | simulated: none -10: +1.44 | +1.28; none +5: -0.68 | -0.60; none +10: -1.33 | -1.19; none +20: -2.56 | -2.29; ramp0.3-0.04 -10: +1.44 | +1.05; ramp0.3-0.04 +5: -0.68 | -0.62; ramp0.3-0.04 +10: -1.33 | -1.30; ramp0.3-0.04 +20: -2.56 | -2.77
+
+total wall time 3555 s
+
+# exit status: 0 | wall time: 3556 s

@@ -1,0 +1,111 @@
+# runstamp: 2026-11-28 06:13:48 JST (started 2026-11-28 05:59:58)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e84_simulation.py --dataset mini_imagenet
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e84_config.json: PCM_DriftAge E8.4 frozen plan v1 | SHA-256 (canonical) 7a9fbfc687e398409bc2954fef1c08f8985a23bb7cfcadb9e1542c8901ed5b53
+regression (cells of this plan against E8.2, device seeds [240, 241]: IDENTICAL; against E8.1, device seeds [50, 51]: IDENTICAL)
+  seed 320: done
+  seed 321: done
+  seed 322: done
+  seed 323: done
+  seed 324: done
+  seed 325: done
+  seed 326: done
+  seed 327: done
+  seed 328: done
+  seed 329: done
+identity of the extended calibration path (zero errors) with the plain read: C dev_9_0.5 extended path: IDENTICAL, C dev_10_0.5 extended path: IDENTICAL
+
+E8.4 mini_imagenet | config 7a9fbfc687e398409bc2954fef1c08f8985a23bb7cfcadb9e1542c8901ed5b53
+CL2N + PCMLike, device seeds 320-329, standard split, ideal score path; shifts of the current calibration read in steps (LSB) of the read
+
+[CL2N + PCMLike]
+  at 1 h: bias H - S1 base [95 %] | S2: removal, intervals inside (of 28), newest - control | CNd: same | all-class S2 / CNd | S2 gain error sd base / newest, mean base / newest (%) | S2 - reference per realization: all-class mean / 5th pct, newest mean / 5th pct | clipped
+  S ideal                       +2.89 [+2.76, +3.01] |  97.5 % 28  -1.18 |  94.6 % 28  +2.52 | 44.94 / 45.40 | 0.00 / 0.00, -0.00 / -0.00 | +0.00 / +0.00, +0.00 / +0.00 | 0.0e+00
+  C dev_9_0.5                   +2.89 [+2.76, +3.01] |  97.5 % 28  -1.00 |  94.5 % 28  +2.54 | 44.98 / 45.41 | 0.08 / 0.14, -0.65 / -0.07 | +0.05 / -0.01, +0.32 / +0.00 | 0.0e+00
+  C dev_10_0.5                  +2.89 [+2.76, +3.01] |  97.4 % 28  -1.09 |  94.6 % 28  +2.54 | 44.95 / 45.40 | 0.04 / 0.08, -0.23 / -0.02 | +0.01 / -0.01, +0.12 / +0.00 | 0.0e+00
+  C dev_9_0.5 extended path     +2.89 [+2.76, +3.01] |  97.5 % 28  -1.00 |  94.5 % 28  +2.54 | 44.98 / 45.41 | 0.08 / 0.14, -0.65 / -0.07 | +0.05 / -0.01, +0.32 / +0.00 | 0.0e+00
+  C shift dev_9_0.5 -0.5        +2.89 [+2.76, +3.01] |  99.0 % 28  -0.17 |  93.7 % 27  +3.08 | 45.12 / 45.38 | 0.07 / 0.53, -5.65 / -2.92 | +0.18 / +0.08, +1.59 / +1.20 | 0.0e+00
+  C shift dev_9_0.5 -0.3        +2.89 [+2.76, +3.01] |  98.3 % 28  -0.54 |  94.0 % 27  +2.88 | 45.06 / 45.40 | 0.07 / 0.35, -3.53 / -1.77 | +0.13 / +0.07, +0.95 / +0.40 | 0.0e+00
+  C shift dev_9_0.5 -0.25       +2.89 [+2.76, +3.01] |  98.2 % 28  -0.61 |  94.1 % 27  +2.78 | 45.05 / 45.39 | 0.07 / 0.31, -3.01 / -1.49 | +0.11 / +0.05, +0.81 / +0.19 | 0.0e+00
+  C shift dev_9_0.5 -0.2        +2.89 [+2.76, +3.01] |  98.0 % 28  -0.67 |  94.1 % 27  +2.77 | 45.04 / 45.40 | 0.07 / 0.27, -2.51 / -1.20 | +0.10 / +0.05, +0.72 / +0.00 | 0.0e+00
+  C shift dev_9_0.5 -0.15       +2.89 [+2.76, +3.01] |  97.8 % 28  -0.77 |  94.1 % 27  +2.73 | 45.02 / 45.41 | 0.07 / 0.24, -2.03 / -0.92 | +0.09 / +0.04, +0.60 / +0.00 | 0.0e+00
+  C shift dev_9_0.5 -0.1        +2.89 [+2.76, +3.01] |  97.7 % 28  -0.83 |  94.2 % 27  +2.62 | 45.02 / 45.41 | 0.07 / 0.20, -1.55 / -0.64 | +0.08 / +0.03, +0.52 / +0.00 | 0.0e+00
+  C shift dev_9_0.5 -0.05       +2.89 [+2.76, +3.01] |  97.7 % 28  -0.89 |  94.3 % 27  +2.58 | 45.00 / 45.41 | 0.07 / 0.17, -1.09 / -0.36 | +0.07 / +0.02, +0.43 / +0.00 | 0.0e+00
+  C shift dev_9_0.5 +0.05       +2.89 [+2.76, +3.01] |  97.3 % 28  -1.15 |  94.5 % 28  +2.52 | 44.97 / 45.41 | 0.07 / 0.14, -0.21 / +0.20 | +0.03 / +0.00, +0.16 / -0.20 | 0.0e+00
+  C shift dev_9_0.5 +0.1        +2.89 [+2.76, +3.01] |  97.3 % 28  -1.24 |  94.7 % 28  +2.46 | 44.96 / 45.41 | 0.07 / 0.16, +0.20 / +0.47 | +0.02 / -0.01, +0.08 / -0.20 | 0.0e+00
+  C shift dev_9_0.5 +0.15       +2.89 [+2.76, +3.01] |  97.2 % 28  -1.31 |  94.7 % 28  +2.42 | 44.95 / 45.41 | 0.07 / 0.17, +0.60 / +0.75 | +0.01 / -0.02, -0.00 / -0.40 | 0.0e+00
+  C shift dev_9_0.5 +0.2        +2.89 [+2.76, +3.01] |  97.2 % 28  -1.42 |  94.8 % 28  +2.37 | 44.94 / 45.41 | 0.07 / 0.20, +0.98 / +1.02 | +0.00 / -0.05, -0.11 / -0.60 | 0.0e+00
+  C shift dev_9_0.5 +0.25       +2.89 [+2.76, +3.01] |  97.1 % 28  -1.47 |  94.8 % 28  +2.31 | 44.93 / 45.41 | 0.07 / 0.24, +1.34 / +1.29 | -0.01 / -0.05, -0.15 / -0.60 | 0.0e+00
+  C shift dev_9_0.5 +0.3        +2.89 [+2.76, +3.01] |  97.0 % 28  -1.61 |  94.8 % 28  +2.30 | 44.92 / 45.41 | 0.08 / 0.27, +1.68 / +1.56 | -0.02 / -0.08, -0.27 / -1.00 | 0.0e+00
+  C shift dev_9_0.5 +0.5        +2.89 [+2.76, +3.01] |  96.5 % 28  -1.84 |  95.0 % 28  +2.17 | 44.91 / 45.43 | 0.08 / 0.43, +2.87 / +2.61 | -0.02 / -0.10, -0.42 / -1.20 | 0.0e+00
+  C shift10 dev_10_0.5 -1       +2.89 [+2.76, +3.01] |  98.9 % 28  -0.28 |  93.8 % 27  +3.02 | 45.12 / 45.37 | 0.05 / 0.51, -5.53 / -2.89 | +0.19 / +0.08, +1.51 / +1.00 | 0.0e+00
+  C shift10 dev_10_0.5 -0.6     +2.89 [+2.76, +3.01] |  98.4 % 28  -0.64 |  94.0 % 27  +2.78 | 45.05 / 45.39 | 0.05 / 0.31, -3.29 / -1.73 | +0.12 / +0.07, +0.84 / +0.00 | 0.0e+00
+  C shift10 dev_10_0.5 -0.5     +2.89 [+2.76, +3.01] |  98.2 % 28  -0.69 |  94.2 % 27  +2.69 | 45.04 / 45.39 | 0.04 / 0.26, -2.75 / -1.44 | +0.10 / +0.03, +0.73 / +0.00 | 0.0e+00
+  C shift10 dev_10_0.5 -0.4     +2.89 [+2.76, +3.01] |  98.0 % 28  -0.80 |  94.3 % 27  +2.73 | 45.02 / 45.40 | 0.04 / 0.21, -2.22 / -1.15 | +0.09 / +0.03, +0.59 / +0.00 | 0.0e+00
+  C shift10 dev_10_0.5 -0.3     +2.89 [+2.76, +3.01] |  97.9 % 28  -0.84 |  94.3 % 27  +2.62 | 45.01 / 45.41 | 0.04 / 0.17, -1.69 / -0.87 | +0.08 / +0.03, +0.51 / +0.00 | 0.0e+00
+  C shift10 dev_10_0.5 -0.2     +2.89 [+2.76, +3.01] |  97.7 % 28  -0.92 |  94.4 % 27  +2.61 | 44.99 / 45.41 | 0.04 / 0.13, -1.19 / -0.58 | +0.05 / +0.00, +0.38 / +0.00 | 0.0e+00
+  C shift10 dev_10_0.5 -0.1     +2.89 [+2.76, +3.01] |  97.5 % 28  -1.02 |  94.5 % 27  +2.56 | 44.97 / 45.41 | 0.04 / 0.10, -0.70 / -0.31 | +0.03 / -0.00, +0.23 / +0.00 | 0.0e+00
+  C shift10 dev_10_0.5 +0.1     +2.89 [+2.76, +3.01] |  97.4 % 28  -1.23 |  94.7 % 28  +2.52 | 44.94 / 45.41 | 0.04 / 0.09, +0.21 / +0.25 | +0.00 / -0.02, -0.04 / -0.21 | 0.0e+00
+  C shift10 dev_10_0.5 +0.2     +2.89 [+2.76, +3.01] |  97.4 % 28  -1.27 |  94.8 % 28  +2.46 | 44.93 / 45.41 | 0.04 / 0.11, +0.63 / +0.53 | -0.00 / -0.04, -0.09 / -0.41 | 0.0e+00
+  C shift10 dev_10_0.5 +0.3     +2.89 [+2.76, +3.01] |  97.3 % 28  -1.37 |  94.8 % 28  +2.40 | 44.92 / 45.41 | 0.04 / 0.15, +1.02 / +0.80 | -0.02 / -0.07, -0.18 / -0.60 | 0.0e+00
+  C shift10 dev_10_0.5 +0.4     +2.89 [+2.76, +3.01] |  97.2 % 28  -1.44 |  94.8 % 28  +2.38 | 44.91 / 45.41 | 0.05 / 0.19, +1.39 / +1.07 | -0.03 / -0.10, -0.25 / -0.60 | 0.0e+00
+  C shift10 dev_10_0.5 +0.5     +2.89 [+2.76, +3.01] |  97.1 % 28  -1.54 |  94.9 % 28  +2.32 | 44.90 / 45.41 | 0.04 / 0.23, +1.73 / +1.33 | -0.04 / -0.12, -0.34 / -0.81 | 0.0e+00
+  C shift10 dev_10_0.5 +0.6     +2.89 [+2.76, +3.01] |  96.9 % 28  -1.62 |  94.9 % 28  +2.24 | 44.90 / 45.41 | 0.04 / 0.27, +2.06 / +1.60 | -0.04 / -0.13, -0.41 / -1.00 | 0.0e+00
+  C shift10 dev_10_0.5 +1       +2.89 [+2.76, +3.01] |  96.5 % 28  -1.93 |  95.1 % 28  +2.14 | 44.88 / 45.42 | 0.06 / 0.42, +3.19 / +2.64 | -0.05 / -0.19, -0.59 / -1.40 | 0.0e+00
+  C dev_10_0.5 extended path    +2.89 [+2.76, +3.01] |  97.4 % 28  -1.09 |  94.6 % 28  +2.54 | 44.95 / 45.40 | 0.04 / 0.08, -0.23 / -0.02 | +0.01 / -0.01, +0.12 / +0.00 | 0.0e+00
+
+  T9 (statement): adequate by the rule of T5 of E8.2 (rule | newest within 2 pp | CNd)
+     C dev_9_0.5                    ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.5 %, newest widest [+0.15, +0.49], newest per device +0.32 (sd 0.28), all-class +0.05
+     C dev_10_0.5                   ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.4 %, newest widest [+0.03, +0.21], newest per device +0.12 (sd 0.16), all-class +0.01
+     C shift dev_9_0.5 -0.5         NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 17/28, age 28/28, removal 99.0 %, newest widest [+2.20, +2.75], newest per device +1.59 (sd 0.39), all-class +0.18
+     C shift dev_9_0.5 -0.3         NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 24/28, age 28/28, removal 98.3 %, newest widest [+1.19, +1.71], newest per device +0.95 (sd 0.43), all-class +0.13
+     C shift dev_9_0.5 -0.25        NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 25/28, age 28/28, removal 98.2 %, newest widest [+1.06, +1.54], newest per device +0.81 (sd 0.42), all-class +0.11
+     C shift dev_9_0.5 -0.2         NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 26/28, age 28/28, removal 98.0 %, newest widest [+0.87, +1.30], newest per device +0.72 (sd 0.40), all-class +0.10
+     C shift dev_9_0.5 -0.15        NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 97.8 %, newest widest [+0.63, +1.04], newest per device +0.60 (sd 0.37), all-class +0.09
+     C shift dev_9_0.5 -0.1         ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [+0.47, +0.83], newest per device +0.52 (sd 0.36), all-class +0.08
+     C shift dev_9_0.5 -0.05        ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [+0.23, +0.63], newest per device +0.43 (sd 0.34), all-class +0.07
+     C shift dev_9_0.5 +0.05        ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.3 %, newest widest [+0.15, +0.31], newest per device +0.16 (sd 0.15), all-class +0.03
+     C shift dev_9_0.5 +0.1         ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.3 %, newest widest [+0.11, +0.23], newest per device +0.08 (sd 0.14), all-class +0.02
+     C shift dev_9_0.5 +0.15        ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.2 %, newest widest [+0.07, +0.20], newest per device +0.00 (sd 0.13), all-class +0.01
+     C shift dev_9_0.5 +0.2         ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.2 %, newest widest [-0.39, -0.11], newest per device -0.11 (sd 0.16), all-class +0.00
+     C shift dev_9_0.5 +0.25        ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.1 %, newest widest [-0.55, -0.17], newest per device -0.15 (sd 0.19), all-class -0.01
+     C shift dev_9_0.5 +0.3         ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.0 %, newest widest [-0.69, -0.26], newest per device -0.27 (sd 0.30), all-class -0.02
+     C shift dev_9_0.5 +0.5         NOT ADEQUATE | ADEQUATE     | CNd NOT ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 96.5 %, newest widest [-1.21, -0.69], newest per device -0.41 (sd 0.40), all-class -0.02
+     C shift10 dev_10_0.5 -1        NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 18/28, age 28/28, removal 98.9 %, newest widest [+2.06, +2.66], newest per device +1.51 (sd 0.41), all-class +0.19
+     C shift10 dev_10_0.5 -0.6      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 25/28, age 28/28, removal 98.4 %, newest widest [+1.13, +1.65], newest per device +0.84 (sd 0.49), all-class +0.12
+     C shift10 dev_10_0.5 -0.5      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 26/28, age 28/28, removal 98.2 %, newest widest [+0.92, +1.37], newest per device +0.73 (sd 0.39), all-class +0.10
+     C shift10 dev_10_0.5 -0.4      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 98.0 %, newest widest [+0.72, +1.07], newest per device +0.60 (sd 0.41), all-class +0.09
+     C shift10 dev_10_0.5 -0.3      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.9 %, newest widest [+0.49, +0.82], newest per device +0.51 (sd 0.36), all-class +0.08
+     C shift10 dev_10_0.5 -0.2      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [+0.34, +0.57], newest per device +0.38 (sd 0.28), all-class +0.05
+     C shift10 dev_10_0.5 -0.1      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.5 %, newest widest [+0.12, +0.34], newest per device +0.23 (sd 0.18), all-class +0.03
+     C shift10 dev_10_0.5 +0.1      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.4 %, newest widest [+0.02, +0.12], newest per device -0.04 (sd 0.09), all-class +0.00
+     C shift10 dev_10_0.5 +0.2      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.4 %, newest widest [-0.27, -0.06], newest per device -0.09 (sd 0.14), all-class -0.00
+     C shift10 dev_10_0.5 +0.3      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.3 %, newest widest [-0.43, -0.14], newest per device -0.18 (sd 0.18), all-class -0.02
+     C shift10 dev_10_0.5 +0.4      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.2 %, newest widest [-0.65, -0.29], newest per device -0.25 (sd 0.20), all-class -0.03
+     C shift10 dev_10_0.5 +0.5      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.1 %, newest widest [-0.83, -0.40], newest per device -0.34 (sd 0.24), all-class -0.04
+     C shift10 dev_10_0.5 +0.6      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 96.9 %, newest widest [-0.95, -0.49], newest per device -0.41 (sd 0.27), all-class -0.04
+     C shift10 dev_10_0.5 +1        NOT ADEQUATE | ADEQUATE     | CNd NOT ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 96.5 %, newest widest [-1.30, -0.77], newest per device -0.58 (sd 0.41), all-class -0.05
+  T9 shift (dev_9_0.5, 1 step = 1 LSB = 0.3922 % of the full-scale weight): rule 0.1 step = 0.039 % FS, next 0.15 = 0.059 % FS not adequate | relaxed 0.3 step = 0.118 % FS, next 0.5 = 0.196 % FS not adequate | CNd 0.3 step = 0.118 % FS, next 0.5 = 0.196 % FS not adequate | one-sided (rule): negative 0.1, positive 0.3
+     stated with E8.2: 0.1 step = 0.039 % FS (grid index 2)
+     next level -0.15: NOT ADEQUATE; failing tests (metric offset side): newest 1 min +; removal 97.8 % (>= 0.9)
+     next level +0.15: ADEQUATE; failing tests (metric offset side): none; removal 97.2 % (>= 0.9)
+     non-monotone levels (both signs adequate above the next level; reported only): none
+     newest-session accuracy, S2 with the shifted read minus S2 with exact reads at 1 h (mean over devices, sd): -0.5 +1.59 (0.39), -0.3 +0.95 (0.43), -0.25 +0.81 (0.42), -0.2 +0.72 (0.40), -0.15 +0.60 (0.37), -0.1 +0.52 (0.36), -0.05 +0.43 (0.34), +0.05 +0.16 (0.15), +0.1 +0.08 (0.14), +0.15 +0.00 (0.13), +0.2 -0.11 (0.16), +0.25 -0.15 (0.19), +0.3 -0.27 (0.30), +0.5 -0.41 (0.40)
+     template: uncapped
+     sentence: On miniImageNet, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is tolerated up to 0.1 LSB of the 9-bit read (0.039 % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = 0.392 %) (E8.4, 10 new devices, CL2N + PCMLike, standard split, read noise 0.5 LSB rms; the largest level of the E8.4 grid (tested levels 0.05, 0.1, 0.15, 0.2, 0.25, 0.3 and 0.5 LSB, each with both signs) at which it and every smaller level are adequate with both signs); the next level of the grid, 0.15 LSB (0.059 %), failed (newest-session accuracy higher at -0.15 LSB).
+  T9 shift10 (dev_10_0.5, 1 step = 1 LSB = 0.1957 % of the full-scale weight): rule 0.3 step = 0.059 % FS, next 0.4 = 0.078 % FS not adequate | relaxed 0.6 step = 0.117 % FS, next 1 = 0.196 % FS not adequate | CNd 0.6 step = 0.117 % FS, next 1 = 0.196 % FS not adequate | one-sided (rule): negative 0.3, positive 0.6
+     stated with E8.2: 0.3 step = 0.059 % FS (grid index 3)
+     next level -0.4: NOT ADEQUATE; failing tests (metric offset side): newest 1 min +; removal 98.0 % (>= 0.9)
+     next level +0.4: ADEQUATE; failing tests (metric offset side): none; removal 97.2 % (>= 0.9)
+     non-monotone levels (both signs adequate above the next level; reported only): none
+     newest-session accuracy, S2 with the shifted read minus S2 with exact reads at 1 h (mean over devices, sd): -1 +1.51 (0.41), -0.6 +0.84 (0.49), -0.5 +0.73 (0.39), -0.4 +0.60 (0.41), -0.3 +0.51 (0.36), -0.2 +0.38 (0.28), -0.1 +0.23 (0.18), +0.1 -0.04 (0.09), +0.2 -0.09 (0.14), +0.3 -0.18 (0.18), +0.4 -0.25 (0.20), +0.5 -0.34 (0.24), +0.6 -0.41 (0.27), +1 -0.58 (0.41)
+     template: uncapped
+     sentence: On miniImageNet, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is tolerated up to 0.3 LSB of the 10-bit read (0.059 % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = 0.196 %) (E8.4, 10 new devices, CL2N + PCMLike, standard split, read noise 0.5 LSB rms; the largest level of the E8.4 grid (tested levels 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 and 1 LSB, each with both signs) at which it and every smaller level are adequate with both signs); the next level of the grid, 0.4 LSB (0.078 %), failed (newest-session accuracy higher at -0.4 LSB).
+  T9 9 against 10 bits by grid index: E8.4 levels (rule, no cap) 2 and 3, difference 1, about the same True | stated values 2 and 3, difference 1, about the same True | agree True, about the same in both True
+     template: comparison_same; sentence: On miniImageNet, the stated tolerances at 9 and 10 bits are about the same in % of the full-scale weight (9 bits: up to 0.039 % of the full-scale weight (0.1 LSB); 10 bits: up to 0.059 % of the full-scale weight (0.3 LSB); levels 2 and 3 of the common grid, which differ by at most one; the E8.4 levels without the cap of E8.2, levels 2 and 3, as well).
+
+E8.4 finished (830 s).
+
+# exit status: 0 | wall time: 830 s

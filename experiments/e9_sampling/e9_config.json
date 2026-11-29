@@ -1,0 +1,152 @@
+{
+ "name": "PCM_DriftAge E9 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-24 JST, before any drift simulation on a resampled episode and before any simulation with device seeds 20-29. The code was tested on synthetic features only; on the real features I built the class vectors of episodes 0 and 1 of CIFAR-100 once to test the builder (no simulation).",
+ "purpose": "The review asked how much of the uncertainty is covered by intervals over device seeds alone, since the classes of each session and the 5 support images per class are those of one fixed split. E9 redraws both (episodes) and crosses them with new device seeds, so that every reported effect gets an interval over both sources and a distribution over episodes. It is a robustness analysis fixed in advance; it does not replace or change the verdicts of E2 and E3.3, which stay tied to the standard split.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e9_sampling/e9_selftest.py": "dd1aca591dcb6a5e2f15c031d337a9eb5e6eed4404da491a2d396d9835e70899",
+   "e9_sampling/e9_simulation.py": "ed05d45802e6d798d692faa2645a37ab6980a0c681940cefd83a8766a6a39c2e"
+  },
+  "from_e36_config": "evaluation offsets, decision offset (1 h), device parameters, representations, the 4 settings, weekly write days, the 19 policies",
+  "statistics_constants": "e3_config.json rules: margin 1 pp, bias threshold 2 pp, t quantiles of 9 degrees of freedom"
+ },
+ "features_sha256": {
+  "cifar100": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "mini_imagenet": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c"
+ },
+ "novel_features_sha256": {
+  "cifar100": "a6a6be4439b898d375d72f8874aff825aa7dd000813461f3bc526c596393a197",
+  "mini_imagenet": "eea656bfd3195262554e435d369b8086f2cb6b164a3afc70199435fc28ecb8a5"
+ },
+ "novel_features_note": "E9.1: all 500 training images of each of the 40 novel classes, same frozen encoders and preprocessing as E1.1, extracted on another GPU and library version; the 5 standard support images agree with the published features within 6e-4 (CIFAR-100) and 2.4e-4 (miniImageNet). Episode 0 therefore uses the published support features; the effect of the difference on the accuracies is reported (reextraction_check)",
+ "common": {
+  "n_episodes": 50,
+  "episode_base_seed": 20261124,
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "episode": "episode 0 = the standard split: simulated on the same devices as a reference, never part of a mean, an interval or a count. Random episodes e = 1 .. 50: a random order of the 40 novel classes (5 per session, sessions 1-8) and, for every novel class, 5 support images drawn without replacement from its 500 training images. Base classes, base class vectors, test images and write times are those of the standard split. The draws depend only on (episode_base_seed, e) and are the same for all settings and devices",
+  "seeds_note": "device seeds 20-29 were never used before. Every episode is simulated on the same 10 devices (crossed design); device noise is keyed by seed and column position, so the base columns of one device are identical in all episodes",
+  "evaluation": "as E3-E3.6: after the last write (session 8), 7 offsets, plain class vectors, ideal periphery, e36_sim.simulate_last36 unchanged",
+  "datasets": [
+   "cifar100",
+   "mini_imagenet"
+  ],
+  "statement_settings": "the primary setting (CL2N + PCMLike) of each dataset; the other three settings are reported with the same numbers but carry no statement"
+ },
+ "statistics": {
+  "model": "y[episode, device] = mu + a_episode + b_device + residual (crossed random effects) over the 50 random episodes. Var(mean) = (MS_episode + MS_device - MS_residual) / (50 x 10), from the three mean squares; if not positive, the larger of MS_episode and MS_device alone",
+  "intervals": "mean +- t x SE with df = min(9, Satterthwaite df) rounded down, at least 1 (9 = devices - 1, the value of every earlier interval; the smaller value applies when both variance components are small). Both df values and the fallback flag are stored with every interval. No multiplicity correction; a statement over several tests holds only if every test holds (intersection-union)",
+  "interval_check": "an independent check before freezing, on synthetic crossed normal data with 50 x 10 cells and t(9): coverage of the 95 % interval 0.949-0.950 when devices dominate, 0.960 with both components, 0.972-0.978 when episodes dominate, and 0.940 when both components are zero, the case the min rule addresses. With the rule as frozen (3000 replications): 0.980 with both components zero, 0.969 with both small, 0.950 when devices dominate, 0.977 when episodes dominate",
+  "also_reported": "with every interval: the three standard deviations (episode, device, residual), the distribution of the episode means (min, quartiles, max), the value of the standard split on the same devices and the share of random episodes below it; for V1 the share of episode means at or above 2 pp; for every V3 test the share of episode means inside +-1 pp; the number of episodes in which the per-episode rule of E2/E3 holds (these counts depend on the power of 10 devices and are not independent across episodes, so they are descriptions)",
+  "scope": "an episode varies in which session each of the same 40 novel classes arrives and which 5 training images represent it; both are redrawn together, so their contributions are not separated. Which classes are base and which are novel, the backbone and the test images stay fixed: the intervals are conditional on them, and the text must say so"
+ },
+ "statements": {
+  "V1": {
+   "quantity": "H - S1 base accuracy 1 h after the last write (the G0-type effect of E2/E3). H and S1 each apply one positive gain to the whole array, so this difference is the same for both calibration-read models; the script asserts it",
+   "threshold_pp": 2.0,
+   "outcomes": "lower end of the two-way 95 % interval > 2 pp -> PRESENT ON AVERAGE; upper end < 2 pp -> BELOW THE THRESHOLD ON AVERAGE; otherwise NOT DECIDED"
+  },
+  "V2": {
+   "quantity": "number of episodes in which the per-episode rule e3_rules.g0_effect holds on the 10 devices (mean >= 2 pp and > 2 SE)",
+   "outcomes": "a count, no threshold"
+  },
+  "V3": {
+   "pairs": [
+    [
+     "S2",
+     "Hs"
+    ],
+    [
+     "S2r1.2_p0",
+     "Hs"
+    ]
+   ],
+   "quantity": "the 28 differences of the E2 Q1 form (acc_base, acc_novel, capture, to_younger x 7 offsets), IND, each with its two-way 90 % interval",
+   "outcomes": "each test is INSIDE (90 % interval inside +-1 pp), OUTSIDE (interval entirely beyond a margin) or INCONCLUSIVE. All 28 INSIDE -> EQUIVALENT ON AVERAGE; at least one OUTSIDE -> NOT EQUIVALENT ON AVERAGE; otherwise EQUIVALENCE NOT SHOWN; the tests that are not INSIDE are listed. An average can hide residuals of opposite sign in different episodes, so the standard deviation over episodes and the share of episode means inside the margin are reported for every test, with the newest-session difference at 1 h and the number of episodes in which the per-episode Q1 test is EQUIVALENT"
+  },
+  "V4": {
+   "pairs": [
+    [
+     "CNd",
+     "S2"
+    ],
+    [
+     "CNdr1.2_p0",
+     "S2r1.2_p0"
+    ]
+   ],
+   "quantity": "all-class accuracy difference at 1 h, IND",
+   "outcomes": "lower end of the two-way 95 % interval > 0 -> HIGHER ON AVERAGE; upper end < 0 -> LOWER ON AVERAGE; otherwise NO CLEAR DIFFERENCE"
+  },
+  "wording": {
+   "headline": "the abstract and the conclusion give the bias as the two-way mean at 1 h with its interval and the range of the episode means, and name the standard-split value as such; the largest value over the sessions of the standard split is no longer used as the headline number",
+   "V1_not_present": "if V1 is not PRESENT ON AVERAGE on a dataset, the text says for that dataset that the bias on the standard split does not hold on average over episodes at the 2 pp threshold",
+   "V3_not_equivalent": "unless V3 is EQUIVALENT ON AVERAGE, the text reports the tests that are not INSIDE and does not describe the residual as removed on average"
+  }
+ },
+ "reported": {
+  "level_policies": [
+   "S1",
+   "S2",
+   "S2r1.2_p0",
+   "CNd",
+   "CNdr1.2_p0",
+   "H",
+   "Hs",
+   "F"
+  ]
+ },
+ "regression": {
+  "reextraction_check": "the standard split with support features taken from the E9.1 file against the published ones, on the primary setting of each dataset and device seeds 20-29: largest mean accuracy difference, descriptive",
+  "R1": "episode 0 on device seeds 10-19, 4 settings, 19 policies: equal to e36_<dataset>_runs.npz (run T), bit for bit",
+  "R2": "the episode builder returns, for episode 0, the arrays of e1_2_g0_simulation.build_task (both representations)",
+  "rule": "if a check differs the script stops and writes no new number"
+ },
+ "known_before_freezing": {
+  "published": "E1-E5 on the standard split (device seeds 0-9 and 10-19)",
+  "e36": "E3.6 on device seeds 10-19, standard split: bias at 1 h 8.60 pp (CIFAR-100) and 2.67 pp (miniImageNet), IND; S2 - Hs inside the margin in 24 and 28 of 28 tests",
+  "per_session_deficits": "on the standard split the bias after earlier writes is smaller than after the last one (CIFAR-100: 3.17 to 8.36 pp over the 8 writes; miniImageNet 1.42 to 2.85), which suggests that a typical episode may give less than the standard split after the 9th write; for miniImageNet the mean may fall below 2 pp",
+  "builder_test": "class vectors of episodes 0 and 1 of CIFAR-100 were built once (cosine between a class vector from the standard and from redrawn support images of one class: 0.37); no accuracy and no drift result of any resampled episode has been computed",
+  "design_review": "the plan and the code were reviewed independently before freezing, without any run on the real features; the changes it led to: the standard split taken out of every mean, interval and count; df = min(9, Satterthwaite); three labels per equivalence test; per-test spread over episodes; the read-model assertion",
+  "nothing_else": "no simulation with device seeds 20-29; no episode of miniImageNet built"
+ },
+ "not_allowed": [
+  "changing the number of episodes, the seeds or the statements after the first run on the real features",
+  "dropping episodes",
+  "replacing a verdict of E2 or E3.3 by an E9 outcome",
+  "reporting only the settings or statements that come out favourably: all four settings and V1-V4 are reported"
+ ],
+ "not_included": {
+  "separating_order_from_support": "class order and support images are redrawn together",
+  "other_benchmarks": "CUB-200 and ImageNet",
+  "base_classes_and_backbone": "fixed (the backbone was trained on these base classes); a second backbone is E3.5",
+  "evaluation_after_every_write": "only after the last write, as E3-E3.6",
+  "teen_vectors": "plain class vectors only"
+ }
+}

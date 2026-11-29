@@ -1,0 +1,13 @@
+E8.1 cifar100, episodes | config f8c7c5c341769013ce7b8575680720dead63bb9499632c02aad1e7052d24cc4f
+
+Device seeds 50-59; intervals over the devices (part E: over episodes and devices).
+
+
+
+[E] CL2N + PCMLike, random episodes 1-50 of E9 (reads: 1-10), 1 noise stream, two-way intervals over episodes and devices
+  S ideal                bias at 1 h +5.57 [+5.21, +5.93] (episode means +3.80 to +8.13) | S2 removal 97.5 %, intervals inside 28 of 28, newest S2 - Hs -1.29 [-1.50, -1.08]
+  S A                    bias at 1 h +4.97 [+4.66, +5.27] (episode means +3.42 to +7.03), minus ideal -0.61 [-0.69, -0.52] | S2 removal 96.6 %, intervals inside 28 of 28, newest S2 - Hs -1.48 [-1.73, -1.22]
+  S B                    bias at 1 h +6.21 [+5.86, +6.57] (episode means +4.39 to +8.30), minus ideal +0.64 [+0.49, +0.79] | S2 removal 98.1 %, intervals inside 28 of 28, newest S2 - Hs -1.01 [-1.38, -0.64]
+  C ideal dev_8_0.64     S2 with the read minus S2 with exact reads: intervals inside +-1 pp 28 of 28 | newest +0.37 [+0.16, +0.57], all-class +0.01 [-0.01, +0.03]
+  C ideal dev_10_0.5     S2 with the read minus S2 with exact reads: intervals inside +-1 pp 28 of 28 | newest +0.04 [-0.02, +0.10], all-class -0.00 [-0.01, +0.01]
+  T4 bias on average over the episodes under the converters: {'S A': 'PERSISTS AND IS REMOVED', 'S B': 'PERSISTS AND IS REMOVED'} (ideal on these devices present: True) | reads with all intervals inside: {'C ideal dev_8_0.64': True, 'C ideal dev_10_0.5': True}

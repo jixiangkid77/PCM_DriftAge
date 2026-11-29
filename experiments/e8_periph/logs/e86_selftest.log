@@ -1,0 +1,22 @@
+# runstamp: 2026-11-29 02:49:44 JST (started 2026-11-29 02:47:14)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e86_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  the plan copies E8.1 word for word; seeds 440-449 are new and not retired; pins of E3.5.1 / E3.6
+PASS  cells in the blocks of the plan, merged = one run (bit for bit); missing and doubled blocks refused ( ['missing', 'doubled'])
+PASS  part E in two blocks of episodes, merged and evaluated = e81_simulation.episodes_part (arrays, description, T4)
+PASS  T4 on constructed arrays (every label of T4 and both read outcomes): the blocked path = e81_simulation.episodes_part; the read controls of part E ( seen ['DOES NOT PERSIST', 'False', 'INCONCLUSIVE', 'NOT EVALUATED', 'PERSISTS AND IS REMOVED', 'PERSISTS, NOT REMOVED', 'True'])
+PASS  relative(): E3.6R relative_difference (rel_diff and an independent formula) with the 90 % interval ({'mean': -8.75, 'lo95': -17.5, 'hi95': 1.25, 'margin_pct': 12.5, 'lo90': -15.0, 'hi90': -1.25})
+PASS  the E8.1 labels quoted next to E8.6 are those printed in the E8.1 result files
+PASS  feature selection: the plan paths, the hash rules for real runs and code tests, the pinned result files
+PASS  draws: recorded draws accepted, a changed order / support image / base seed detected; the episodes of E8.1
+PASS  regressions R1-R4 and D pass on synthetic references of the published engines and fail on one changed value or other seeds (R1 CL2N PCMLike ok, R1 CL2N Hermes ok, R2 CL2N PCMLike ok, R2 CL2N Hermes ok, R3 CL2N PCMLike ok, R3 CL2N Hermes ok, R4 CL2N PCMLike ok, R4 CL2N Hermes ok, D draws ok [True, True, True, True, True, True, True, True])
+PASS  refusals: real features under DRAFT, pinned (real) features in a code test, outputs already written, a block call while the outputs exist, block already written, a dependency that is not the pinned file, a number of blocks other than the plan, device seeds overlapping the code-test seeds, a regression that is not identical (nothing written), an unblocked call while block files exist, retired seeds in the plan, with seeds_retired, retired seeds in the plan, without seeds_retired, a seed of seeds_retired in the plan, a block written under another plan
+PASS  small end-to-end code test: part E and the cells in the blocks of the plan and merged = one run (a block with other cells refused); seeds 900-909; row 0 of S ideal, S B, R B 2 sd and of S B on episode 1 recomputed directly; every side-by-side field; the aggregate
+PASS  label_tests reproduce e81_simulation.against_reference for every cell and family
+PASS  FLOOR: boundary at the level, the mark text, marks of T1, T3 and the T4 reads recomputed from the arrays at levels 10, 0, 100
+PASS  T1 marks by score path (a level that separates the paths), quote rows and summaries; T3 as written and its "up to" levels on constructed statements (single_chip_ok without age_ok; a summary at the smallest level)
+14 of 14 checks passed (150 s)
+
+# exit status: 0 | wall time: 150 s

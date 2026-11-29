@@ -1,0 +1,18 @@
+# started: 2026-11-29 00:43:40 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e38_simulation.py --dataset cifar100 --plan_sha256 efa2a748b8a95ea661e23872fb4b964d6403a759a32183b0105c5659730cb09e --regressions_only
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e38_config.json: PCM_DriftAge E3.8 plan (mapping headroom 1.25x and drift_scale 1.5) draft 4 | SHA-256 (canonical) efa2a748b8a95ea661e23872fb4b964d6403a759a32183b0105c5659730cb09e | frozen: DRAFT 4: not frozen. Drivers refuse a run on the real features while this field starts with DRAFT; only the regression checks R1-R3 and the quoted cells (published device seeds 0 and 9, published cells) may run on them.
+features: features_cifar100_cec.npz | SHA-256 of arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35 | the published features
+R1 E3 part S ref (cifar100): device seeds 0, 9, 5355 values against the published file: IDENTICAL (2 s)
+R2 E2 CL2N PCMLike (cifar100): device seeds 0, 9, 3906 values against the published file: IDENTICAL (1 s)
+R3 E3 part S d1.25 (cifar100): device seeds 0, 9, 5355 values against the published file: IDENTICAL (1 s)
+R3 E3 part S d2 (cifar100): device seeds 0, 9, 5355 values against the published file: IDENTICAL (2 s)
+quoted cell d1.25 (E3 part S, cell d1.25 (results/e3_cifar100_S.npz, E3_decision_cifar100.json); device seeds 0-9): H - S1 base 1 h +10.03 [+9.59, +10.47], r_max S2 - Hs 0.872, removal 97.0 %, newest S2 - Hs 1 h -2.50 [-3.53, -1.47]
+quoted cell d2 (E3 part S, cell d2 (results/e3_cifar100_S.npz, E3_decision_cifar100.json); device seeds 0-9): H - S1 base 1 h +14.68 [+14.15, +15.20], r_max S2 - Hs 1.317, removal 97.1 %, newest S2 - Hs 1 h -2.12 [-3.42, -0.82]
+quoted cell ref (E3 part S, cell ref (results/e3_cifar100_S.npz, E3_decision_cifar100.json); device seeds 0-9): H - S1 base 1 h +8.36 [+7.93, +8.79], r_max S2 - Hs 0.687, removal 97.1 %, newest S2 - Hs 1 h -2.02 [-2.95, -1.09]
+regressions only: nothing written (7 s).
+
+# finished: 2026-11-29 00:43:47 JST
+# exit status: 0 | wall time: 7 s

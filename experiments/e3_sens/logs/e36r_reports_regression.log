@@ -1,0 +1,142 @@
+# started: 2026-11-27 12:10:42 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_reports.py --regression-only
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e36r_config.json: PCM_DriftAge E3.6R frozen plan v1 | SHA-256 (canonical) a31a94492ccccc2b5ae24d15c14c540084038e9a4ecb22b67cf1556f14f7cb1e | frozen: DRAFT (not frozen)
+pins: 13 configs, 26 code files, 47 input files as in the plan
+session sizes (test queries; recovered from the arrays and checked): cifar100 [6000, 500, 500, 500, 500, 500, 500, 500, 500] ok; mini_imagenet [6000, 500, 500, 500, 500, 500, 500, 500, 500] ok; cub200 [2864, 279, 287, 298, 300, 298, 288, 297, 295, 288, 300] ok; imagenet [15000, 1250, 1250, 1250, 1250, 1250, 1250, 1250, 1250] ok; e9_cifar100_first_episodes [6000, 500, 500, 500, 500, 500, 500, 500, 500] ok
+  regression IDENTICAL: E2 cifar100: the 28 Q1 tests (S2 - Hs, IND) after the last write
+  regression IDENTICAL: E2 cifar100: G0 (H - S1 base accuracy at 1 h)
+  regression IDENTICAL: E2 cifar100: S1 - H per session (reallocation; the polyfit trend to 1e-12)
+  regression IDENTICAL: E2 cifar100: test queries per session (q_sessions) equal the sizes recovered from the E3.6 arrays
+  regression IDENTICAL: E2 mini_imagenet: the 28 Q1 tests (S2 - Hs, IND) after the last write
+  regression IDENTICAL: E2 mini_imagenet: G0 (H - S1 base accuracy at 1 h)
+  regression IDENTICAL: E2 mini_imagenet: S1 - H per session (reallocation; the polyfit trend to 1e-12)
+  regression IDENTICAL: E2 mini_imagenet: test queries per session (q_sessions) equal the sizes recovered from the E3.6 arrays
+  regression IDENTICAL: E3.6 cifar100: every run of the summary from the arrays (e36_simulation.describe)
+  regression IDENTICAL: E3.6 mini_imagenet: every run of the summary from the arrays (e36_simulation.describe)
+  regression IDENTICAL: E3.5: every setting of the summary from the arrays (e36_simulation.describe)
+  regression IDENTICAL: E3.4 cub200: base, novel, all-class and newest-session means at 1 h of the decision file
+  regression IDENTICAL: E3.4 imagenet: base, novel, all-class and newest-session means at 1 h of the decision file
+  regression IDENTICAL: E9 cifar100: levels at 1 h and software (two-way intervals) of the summary
+  regression IDENTICAL: E9 mini_imagenet: levels at 1 h and software (two-way intervals) of the summary
+  regression IDENTICAL: E5.1 cifar100: newest session minus control (writes 2-9 and last) of the summary
+  regression IDENTICAL: E5.1 cifar100: S2, CNd, their controls and full/global (= F) after the 9th write equal E3.6 run T (same devices and draws)
+  regression IDENTICAL: E5.1 mini_imagenet: newest session minus control (writes 2-9 and last) of the summary
+  regression IDENTICAL: E5.1 mini_imagenet: S2, CNd, their controls and full/global (= F) after the 9th write equal E3.6 run T (same devices and draws)
+  regression IDENTICAL: E7 cifar100: software base, novel, all-class of the standard split equal E3.6 (to 1e-12)
+  regression IDENTICAL: E7 cifar100: E7 part E holds the episodes 1-50 of E9, and its software means equal those of E9 (0 episodes with a clipped weight; novel identical, base and all-class within 1e-12; largest difference 1.67e-16)
+  regression IDENTICAL: E7 mini_imagenet: software base, novel, all-class of the standard split equal E3.6 (to 1e-12)
+  regression IDENTICAL: E7 mini_imagenet: E7 part E holds the episodes 1-50 of E9, and its software means equal those of E9 (1 episodes with a clipped weight; novel identical, base and all-class within 0.0001; largest difference 1.33e-05)
+  regression IDENTICAL: E7.1 cifar100_cec: spread, spread0 and errors of the summary
+  regression IDENTICAL: E7.1 mini_imagenet_cec: spread, spread0 and errors of the summary
+  regression IDENTICAL: E7.1 cifar100_cfscil: spread, spread0 and errors of the summary
+  regression IDENTICAL: E3.7.2 A cifar100_cec: trajectories of the summary (within the 2-decimal rounding of the summary and the float32 storage)
+  regression IDENTICAL: E3.7.2 A mini_imagenet_cec: trajectories of the summary (within the 2-decimal rounding of the summary and the float32 storage)
+  regression IDENTICAL: E3.7.2 A cifar100_cfscil: trajectories of the summary (within the 2-decimal rounding of the summary and the float32 storage)
+  regression IDENTICAL: E3.7.2 E cifar100_cec: trajectories of the summary (within the 2-decimal rounding of the summary and the float32 storage)
+  regression IDENTICAL: E3.7.2 E mini_imagenet_cec: trajectories of the summary (within the 2-decimal rounding of the summary and the float32 storage)
+  regression IDENTICAL: E3.7.2: per-session table (S2 with a table of pairs minus S1) of E372_per_session.json
+  regression IDENTICAL: E4 part C: clock reads per session equal the E2 calibration counts of S2r1.2_p0; array reads = reads x rows
+  regression IDENTICAL: E3.7.1 / E3.7.2 (CIFAR-100, CEC): devices 80-89 and 70-79 are disjoint sets of 10 (part A and part E), and part E of both holds the same 50 episodes (E3.7.1 meta = e372_config.json parts.E.episodes)
+  quoted number reproduced: Z5 cifar100 write 2: H - S1 base: quoted 4.11, recomputed 4.11
+  quoted number reproduced: Z5 cifar100 write 2: S2 - Hs newest: quoted -0.74, recomputed -0.74
+  quoted number reproduced: Z5 cifar100 write 3: H - S1 base: quoted 3.17, recomputed 3.17
+  quoted number reproduced: Z5 cifar100 write 3: S2 - Hs newest: quoted -1.18, recomputed -1.18
+  quoted number reproduced: Z5 cifar100 write 4: H - S1 base: quoted 5.34, recomputed 5.34
+  quoted number reproduced: Z5 cifar100 write 4: S2 - Hs newest: quoted -0.4, recomputed -0.4
+  quoted number reproduced: Z5 cifar100 write 5: H - S1 base: quoted 3.98, recomputed 3.98
+  quoted number reproduced: Z5 cifar100 write 5: S2 - Hs newest: quoted -0.52, recomputed -0.52
+  quoted number reproduced: Z5 cifar100 write 6: H - S1 base: quoted 6.16, recomputed 6.16
+  quoted number reproduced: Z5 cifar100 write 6: S2 - Hs newest: quoted -1.42, recomputed -1.42
+  quoted number reproduced: Z5 cifar100 write 7: H - S1 base: quoted 4.98, recomputed 4.98
+  quoted number reproduced: Z5 cifar100 write 7: S2 - Hs newest: quoted -1.38, recomputed -1.38
+  quoted number reproduced: Z5 cifar100 write 8: H - S1 base: quoted 4.07, recomputed 4.07
+  quoted number reproduced: Z5 cifar100 write 8: S2 - Hs newest: quoted -1.12, recomputed -1.12
+  quoted number reproduced: Z5 cifar100 write 9: H - S1 base: quoted 8.36, recomputed 8.36
+  quoted number reproduced: Z5 cifar100 write 9: S2 - Hs newest: quoted -2.02, recomputed -2.02
+  quoted number reproduced: Z5 cifar100: all 28 tests inside after writes 2..9: quoted nnYYYYYn, recomputed nnYYYYYn
+  quoted number reproduced: Z5 mini_imagenet write 2: H - S1 base: quoted 1.42, recomputed 1.42
+  quoted number reproduced: Z5 mini_imagenet write 2: S2 - Hs newest: quoted -0.86, recomputed -0.86
+  quoted number reproduced: Z5 mini_imagenet write 3: H - S1 base: quoted 2.33, recomputed 2.33
+  quoted number reproduced: Z5 mini_imagenet write 3: S2 - Hs newest: quoted -1.4, recomputed -1.4
+  quoted number reproduced: Z5 mini_imagenet write 4: H - S1 base: quoted 2.35, recomputed 2.35
+  quoted number reproduced: Z5 mini_imagenet write 4: S2 - Hs newest: quoted -1.74, recomputed -1.74
+  quoted number reproduced: Z5 mini_imagenet write 5: H - S1 base: quoted 1.99, recomputed 1.99
+  quoted number reproduced: Z5 mini_imagenet write 5: S2 - Hs newest: quoted -1.28, recomputed -1.28
+  quoted number reproduced: Z5 mini_imagenet write 6: H - S1 base: quoted 2.65, recomputed 2.65
+  quoted number reproduced: Z5 mini_imagenet write 6: S2 - Hs newest: quoted -1.36, recomputed -1.36
+  quoted number reproduced: Z5 mini_imagenet write 7: H - S1 base: quoted 2.64, recomputed 2.64
+  quoted number reproduced: Z5 mini_imagenet write 7: S2 - Hs newest: quoted -0.7, recomputed -0.7
+  quoted number reproduced: Z5 mini_imagenet write 8: H - S1 base: quoted 2.75, recomputed 2.75
+  quoted number reproduced: Z5 mini_imagenet write 8: S2 - Hs newest: quoted -4.58, recomputed -4.58
+  quoted number reproduced: Z5 mini_imagenet write 8: S2 - Hs newest, lower 95 %: quoted -6.3, recomputed -6.3
+  quoted number reproduced: Z5 mini_imagenet write 8: S2 - Hs newest, upper 95 %: quoted -2.86, recomputed -2.86
+  quoted number reproduced: Z5 mini_imagenet write 9: H - S1 base: quoted 2.85, recomputed 2.85
+  quoted number reproduced: Z5 mini_imagenet write 9: S2 - Hs newest: quoted -1.26, recomputed -1.26
+  quoted number reproduced: Z5 mini_imagenet: all 28 tests inside after writes 2..9: quoted nnnYYYnY, recomputed nnnYYYnY
+  quoted number reproduced: R1Q3d cifar100: S1 - H base: quoted -8.36, recomputed -8.36
+  quoted number reproduced: R1Q3d cifar100: S1 - H novel: quoted 5.33, recomputed 5.33
+  quoted number reproduced: R1Q3d cifar100: S1 - H newest: quoted 46.36, recomputed 46.36
+  quoted number reproduced: R1Q3d cifar100: S1 - H older novel (query-weighted): quoted -0.54, recomputed -0.54
+  quoted number reproduced: R1Q3d cifar100: S1 - H older novel (plain mean over sessions): quoted -0.54, recomputed -0.54
+  quoted number reproduced: R1Q3d cifar100: S1 - H HM (mean of the per-device HM): quoted 5.22, recomputed 5.22
+  quoted number reproduced: R1Q3d cifar100: S1 - H HM (HM of the mean accuracies): quoted 5.22, recomputed 5.22
+  quoted number reproduced: R1Q3d cifar100: share of older-novel queries predicted into the newest session, S1: quoted 18.1, recomputed 18.1
+  quoted number reproduced: R1Q3d cifar100: dHM_dbase at the means of H: quoted 0.081, recomputed 0.081
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H base: quoted -2.85, recomputed -2.85
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H novel: quoted 2.94, recomputed 2.94
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H newest: quoted 22.1, recomputed 22.1
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H older novel (query-weighted): quoted 0.21, recomputed 0.21
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H older novel (plain mean over sessions): quoted 0.21, recomputed 0.21
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H HM (mean of the per-device HM): quoted 3.91, recomputed 3.91
+  quoted number reproduced: R1Q3d mini_imagenet: S1 - H HM (HM of the mean accuracies): quoted 3.91, recomputed 3.91
+  quoted number reproduced: R1Q3d cub200: S1 - H base: quoted -5.76, recomputed -5.76
+  quoted number reproduced: R1Q3d cub200: S1 - H novel: quoted -7.84, recomputed -7.84
+  quoted number reproduced: R1Q3d cub200: S1 - H newest: quoted 27.57, recomputed 27.57
+  quoted number reproduced: R1Q3d cub200: S1 - H older novel (query-weighted): quoted -11.88, recomputed -11.88
+  quoted number DIFFERS: R1Q3d cub200: S1 - H older novel (plain mean over sessions): quoted -11.88, recomputed -11.86
+  quoted number reproduced: R1Q3d cub200: S1 - H HM (mean of the per-device HM): quoted -9.56, recomputed -9.56
+  quoted number reproduced: R1Q3d cub200: S1 - H HM (HM of the mean accuracies): quoted -9.56, recomputed -9.56
+  quoted number reproduced: R1Q3d cub200: share of older-novel queries predicted into the newest session, S1: quoted 59.5, recomputed 59.5
+  quoted number reproduced: R1Q3d imagenet: S1 - H base: quoted -9.63, recomputed -9.63
+  quoted number reproduced: R1Q3d imagenet: S1 - H novel: quoted 1.72, recomputed 1.72
+  quoted number reproduced: R1Q3d imagenet: S1 - H newest: quoted 30.18, recomputed 30.18
+  quoted number reproduced: R1Q3d imagenet: S1 - H older novel (query-weighted): quoted -2.35, recomputed -2.35
+  quoted number reproduced: R1Q3d imagenet: S1 - H older novel (plain mean over sessions): quoted -2.35, recomputed -2.35
+  quoted number reproduced: R1Q3d imagenet: S1 - H HM (mean of the per-device HM): quoted -2.77, recomputed -2.77
+  quoted number reproduced: R1Q3d imagenet: S1 - H HM (HM of the mean accuracies): quoted -2.77, recomputed -2.77
+  quoted number reproduced: R1Q3d imagenet: dHM_dbase at the means of H: quoted 0.354, recomputed 0.354
+  quoted number reproduced: R1Q3d imagenet: dHM_dnovel at the means of H: quoted 0.671, recomputed 0.671
+  quoted number reproduced: R1Q3d imagenet: base accuracy of H: quoted 63.0, recomputed 63.0
+  quoted number reproduced: R1Q3d imagenet: novel accuracy of H: quoted 45.8, recomputed 45.8
+  quoted number reproduced: R1Q3d imagenet: HM change from the base (Shapley per device, mean: definitions.shapley2): quoted -3.82, recomputed -3.82
+  quoted number reproduced: R1Q3d imagenet: HM change from the novel classes (Shapley per device, mean: definitions.shapley2): quoted 1.06, recomputed 1.06
+  quoted number reproduced: R1Q3d imagenet: HM change from the base (Shapley of the means): quoted -3.82, recomputed -3.82
+  quoted number DIFFERS: R1Q3d imagenet: HM change from the novel classes (Shapley of the means): quoted 1.06, recomputed 1.05
+  quoted number DIFFERS: R1Q3d imagenet: HM change from the base (base first): quoted -3.82, recomputed -3.74
+  quoted number DIFFERS: R1Q3d imagenet: HM change from the novel classes (base first): quoted 1.06, recomputed 0.98
+  quoted number DIFFERS: R1Q3d imagenet: HM change from the base (novel first): quoted -3.82, recomputed -3.9
+  quoted number DIFFERS: R1Q3d imagenet: HM change from the novel classes (novel first): quoted 1.06, recomputed 1.13
+  quoted number reproduced: R1Q3d imagenet: linear HM change from the base: quoted -3.41, recomputed -3.41
+  quoted number reproduced: R1Q3d imagenet: linear HM change from the novel classes: quoted 1.15, recomputed 1.15
+  quoted number reproduced: E35 CL2N_PCMLike: S1 - H all-class at 1 h: quoted -0.54, recomputed -0.54
+  quoted number reproduced: E35 CL2N_PCMLike: HM of S1 (mean of the per-device HM): quoted 20.4, recomputed 20.4
+  quoted number reproduced: E35 CL2N_PCMLike: HM of S1 (HM of the mean accuracies): quoted 20.4, recomputed 20.4
+  quoted number reproduced: E35 CL2N_PCMLike: HM of H (mean of the per-device HM): quoted 12.8, recomputed 12.8
+  quoted number reproduced: E35 CL2N_PCMLike: HM of H (HM of the mean accuracies): quoted 12.8, recomputed 12.8
+  quoted number reproduced: E35 CL2N_PCMLike: HM of S2 (mean of the per-device HM): quoted 12.7, recomputed 12.7
+  quoted number reproduced: E35 CL2N_PCMLike: HM of S2 (HM of the mean accuracies): quoted 12.7, recomputed 12.7
+  quoted number reproduced: E35 CL2N_Hermes: S2 - Hs newest at 1 h: quoted -3.04, recomputed -3.04
+  quoted number reproduced: E35 L2_Hermes: S2 - Hs newest at 1 h: quoted -3.76, recomputed -3.76
+  quoted number reproduced: E35: 84.8 % of novel queries into base classes (not in the E3.5 files; E7.1, C-FSCIL features, 1 h: newest-session queries that are wrong and predicted into a base class, in % of all newest-session queries): quoted 84.8, recomputed score0 S 84.79; colscore0 S 84.84; colscore0 H 84.79
+  quoted number reproduced: E37 A cifar100_cec: table minus S1, newest at 7 days: quoted -2.16, recomputed -2.16
+  quoted number reproduced: E37 A cifar100_cec: lower 95 %: quoted -3.86, recomputed -3.86
+  quoted number reproduced: E37 A cifar100_cec: upper 95 %: quoted -0.46, recomputed -0.46
+  quoted number reproduced: E37 E cifar100_cec: table minus S1, newest at 7 days: quoted -1.16, recomputed -1.16
+regression: 34 of 34 checks identical; quoted numbers: 89 of 95 reproduced
+regression only: no table computed, nothing written.
+
+# finished: 2026-11-27 12:10:50 JST
+# exit status: 0 | wall time: 8 s

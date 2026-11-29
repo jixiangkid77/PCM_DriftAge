@@ -1,0 +1,20 @@
+E8.3 cifar100, part E | config 614087f989285ac34ff9de5241235b05cca2e29e87f4e2bc112fe2edc6eead19
+CL2N + PCMLike, device seeds 250-259, episodes 1-50 (two-way intervals); exact calibration reads
+
+  S ideal      bias +5.68 [+5.33, +6.04] | S2 removal 97.4 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.51 / 65.66 / 13.42
+  Q ideal      bias +5.69 [+5.33, +6.04] | S2 removal 97.4 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.51 / 65.66 / 13.41
+  P0           bias +5.26 [+4.93, +5.59] | S2 removal 98.7 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.40 / 65.25 / 14.35
+  IR015        bias +5.21 [+4.89, +5.54] | S2 removal 98.7 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.40 / 65.29 / 14.19
+  IR060        bias +5.07 [+4.75, +5.40] | S2 removal 98.2 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.39 / 65.40 / 13.61
+  P0 vs Q ideal              S2 accuracy 25/28 inside (widest [+1.08, +1.34]), all-class -0.11 [-0.21, -0.02]; age effect 28/28 inside (widest [+0.42, +0.55])
+  Q ideal vs S ideal         S2 accuracy 28/28 inside (widest [-0.08, -0.02]), all-class +0.00 [-0.01, +0.02]; age effect 28/28 inside (widest [-0.01, +0.02])
+  IR015 vs P0                S2 accuracy 28/28 inside (widest [-0.33, -0.24]), all-class +0.00 [-0.03, +0.03]; age effect 28/28 inside (widest [-0.06, -0.04])
+  IR060 vs P0                S2 accuracy 27/28 inside (widest [-1.28, -1.00]), all-class -0.01 [-0.05, +0.04]; age effect 28/28 inside (widest [-0.21, -0.17])
+  IR015 vs Q ideal           S2 accuracy 27/28 inside (widest [+0.83, +1.02]), all-class -0.11 [-0.22, -0.00]; age effect 28/28 inside (widest [+0.38, +0.53])
+  IR060 vs Q ideal           S2 accuracy 28/28 inside (widest [-0.40, -0.14]), all-class -0.12 [-0.21, -0.02]; age effect 28/28 inside (widest [+0.30, +0.46])
+  age-dependent gain of the wire at 1 h (true-class score per session, staggered), sessions 0..8: IR015 / P0 0.9973 0.9963 0.9962 0.9962 0.9962 0.9960 0.9960 0.9959 0.9946 | IR060 / P0 0.9890 0.9851 0.9850 0.9849 0.9848 0.9842 0.9842 0.9835 0.9785
+  largest |tile output| for weights scaled to max |w| = 1 (aihwkit out_bound 12): P0 5.545, IR015 5.545, IR060 5.393
+  identity checks of the tile: all passed (largest: half step 2.2e-13, superposition 4.9e-15, loop 2.3e-14)
+  T8 (reported with the rule): IR015 against P0: PRESENT, REMOVED, NO ADDED AGE EFFECT
+  T8_tile (reported with the rule): IR015 against Q ideal: PRESENT, REMOVED, NO ADDED AGE EFFECT
+  T8_stress (reported with the rule): IR060 against P0: PRESENT, REMOVED, NO ADDED AGE EFFECT

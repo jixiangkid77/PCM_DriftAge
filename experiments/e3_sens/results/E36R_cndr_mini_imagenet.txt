@@ -1,0 +1,47 @@
+E3.6R CNdr_run mini_imagenet | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb
+device seeds 300-309; 28 tests of the E2 Q1 form (IND, 90 % intervals inside +-1 pp); newest session at 1 h with 90 % interval
+
+[CL2N + PCMLike] (primary)
+  E3.6 (devices 10-19, published, not pooled): CNdr1.2_p0 - HCNd 23 of 28 inside, CNd - HCNd 28 of 28 inside, S2r1.2_p0 - Hs 28 of 28 inside, S2 - Hs 28 of 28 inside
+  CNdr1.2_p0 - HCNdr1.2_p0: 27 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 1.13 (to_younger 1 min); newest at 1 h +2.86 [+2.59, +3.13]; outside: to_younger 1 min (+1.13)
+  S2r1.2_p0 - Hsr1.2_p0: ALL 28 INSIDE, largest |mean| 0.41 (to_younger 1 day); newest at 1 h -0.90 [-1.29, -0.51]
+  CNdr1.2_p0 - HCNd: 24 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 1.08 (to_younger 1 min); newest at 1 h +3.20 [+2.62, +3.78]; outside: acc_novel 1 min (+0.54), to_younger 1 min (+1.08), to_younger 10 min (+0.90), to_younger 1 h (+0.89)
+  S2r1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.34 (to_younger 3 days); newest at 1 h -0.62 [-1.18, -0.06]
+  CNd - HCNd: ALL 28 INSIDE, largest |mean| 0.87 (to_younger 1 min); newest at 1 h +3.06 [+2.54, +3.58]
+  S2 - Hs: ALL 28 INSIDE, largest |mean| 0.39 (to_younger 1 min); newest at 1 h -0.84 [-1.00, -0.68]
+  HCNdr1.2_p0 - HCNd: ALL 28 INSIDE, largest |mean| 0.14 (to_younger 7 days); newest at 1 h +0.34 [-0.14, +0.82]
+  Hsr1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.12 (to_younger 1 day); newest at 1 h +0.28 [-0.26, +0.82]
+  S1 - H: 0 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 16.10 (to_younger 1 min); newest at 1 h +22.30 [+21.53, +23.07]; outside: acc_base 1 min (-4.58), acc_base 10 min (-3.49), acc_base 1 h (-2.58), acc_base 6 h (-2.00), acc_base 1 day (-1.61), acc_base 3 days (-1.16)
+[L2 + PCMLike] (native)
+  E3.6 (devices 10-19, published, not pooled): CNdr1.2_p0 - HCNd 19 of 28 inside, CNd - HCNd 28 of 28 inside, S2r1.2_p0 - Hs 27 of 28 inside, S2 - Hs 28 of 28 inside
+  CNdr1.2_p0 - HCNdr1.2_p0: 25 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 1.06 (to_younger 1 min); newest at 1 h +2.38 [+2.14, +2.62]; outside: acc_novel 1 min (+0.90), to_younger 1 min (+1.06), to_younger 10 min (+0.95)
+  S2r1.2_p0 - Hsr1.2_p0: ALL 28 INSIDE, largest |mean| 0.81 (to_younger 1 day); newest at 1 h -2.08 [-2.67, -1.49]
+  CNdr1.2_p0 - HCNd: 20 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 1.19 (to_younger 1 min); newest at 1 h +2.50 [+1.57, +3.43]; outside: acc_novel 1 min (+0.96), acc_novel 10 min (+0.76), acc_novel 1 h (+1.00), acc_novel 6 h (+0.76), to_younger 1 min (+1.19), to_younger 10 min (+1.08)
+  S2r1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.58 (to_younger 3 days); newest at 1 h -2.26 [-3.07, -1.45]
+  CNd - HCNd: ALL 28 INSIDE, largest |mean| 0.72 (to_younger 1 min); newest at 1 h +2.58 [+2.14, +3.02]
+  S2 - Hs: ALL 28 INSIDE, largest |mean| 0.73 (to_younger 1 min); newest at 1 h -2.16 [-2.71, -1.61]
+  HCNdr1.2_p0 - HCNd: ALL 28 INSIDE, largest |mean| 0.30 (acc_novel 3 days); newest at 1 h +0.12 [-0.71, +0.95]
+  Hsr1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.25 (to_younger 1 day); newest at 1 h -0.18 [-0.77, +0.41]
+  S1 - H: 0 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 32.22 (to_younger 1 min); newest at 1 h +34.76 [+33.88, +35.64]; outside: acc_base 1 min (-11.53), acc_base 10 min (-7.18), acc_base 1 h (-4.49), acc_base 6 h (-3.18), acc_base 1 day (-2.37), acc_base 3 days (-1.90)
+[CL2N + Hermes] (secondary)
+  E3.6 (devices 10-19, published, not pooled): CNdr1.2_p0 - HCNd 25 of 28 inside, CNd - HCNd 28 of 28 inside, S2r1.2_p0 - Hs 28 of 28 inside, S2 - Hs 28 of 28 inside
+  CNdr1.2_p0 - HCNdr1.2_p0: ALL 28 INSIDE, largest |mean| 0.81 (to_younger 1 min); newest at 1 h +1.84 [+1.37, +2.31]
+  S2r1.2_p0 - Hsr1.2_p0: ALL 28 INSIDE, largest |mean| 0.65 (acc_novel 1 day); newest at 1 h -1.98 [-2.46, -1.50]
+  CNdr1.2_p0 - HCNd: 27 OF 28 INSIDE (YOUTH BENEFIT), largest |mean| 0.65 (to_younger 1 min); newest at 1 h +2.04 [+1.58, +2.50]; outside: acc_novel 1 min (+0.47)
+  S2r1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.60 (acc_novel 1 day); newest at 1 h -1.90 [-2.38, -1.42]
+  CNd - HCNd: ALL 28 INSIDE, largest |mean| 0.52 (to_younger 1 min); newest at 1 h +1.80 [+1.53, +2.07]
+  S2 - Hs: ALL 28 INSIDE, largest |mean| 0.64 (to_younger 1 min); newest at 1 h -2.08 [-2.56, -1.60]
+  HCNdr1.2_p0 - HCNd: ALL 28 INSIDE, largest |mean| 0.21 (acc_base 7 days); newest at 1 h +0.20 [-0.13, +0.53]
+  Hsr1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.08 (to_younger 7 days); newest at 1 h +0.08 [-0.04, +0.20]
+  S1 - H: 0 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 18.96 (to_younger 1 min); newest at 1 h +26.44 [+25.50, +27.38]; outside: acc_base 1 min (-5.77), acc_base 10 min (-5.03), acc_base 1 h (-3.81), acc_base 6 h (-2.85), acc_base 1 day (-2.16), acc_base 3 days (-1.71)
+[L2 + Hermes] (secondary)
+  E3.6 (devices 10-19, published, not pooled): CNdr1.2_p0 - HCNd 19 of 28 inside, CNd - HCNd 28 of 28 inside, S2r1.2_p0 - Hs 24 of 28 inside, S2 - Hs 22 of 28 inside
+  CNdr1.2_p0 - HCNdr1.2_p0: 25 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 1.17 (to_younger 1 min); newest at 1 h +2.20 [+1.81, +2.59]; outside: to_younger 1 min (+1.17), to_younger 10 min (+1.10), to_younger 1 h (+0.99)
+  S2r1.2_p0 - Hsr1.2_p0: 26 OF 28 INSIDE (OVER-CORRECTION), largest |mean| 1.01 (to_younger 1 day); newest at 1 h -3.04 [-3.62, -2.46]; outside: acc_novel 1 day (-0.93), to_younger 1 day (-1.01)
+  CNdr1.2_p0 - HCNd: 20 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 1.06 (to_younger 10 min); newest at 1 h +1.78 [+1.05, +2.51]; outside: acc_novel 1 min (+0.74), acc_novel 10 min (+0.66), acc_novel 1 h (+0.77), acc_novel 3 days (-0.57), to_younger 1 min (+1.03), to_younger 10 min (+1.06)
+  S2r1.2_p0 - Hs: 25 OF 28 INSIDE (OVER-CORRECTION), largest |mean| 0.89 (to_younger 1 day); newest at 1 h -3.32 [-4.01, -2.63]; outside: acc_novel 1 day (-0.83), acc_novel 3 days (-0.88), to_younger 1 day (-0.89)
+  CNd - HCNd: ALL 28 INSIDE, largest |mean| 0.70 (to_younger 1 min); newest at 1 h +1.78 [+1.35, +2.21]
+  S2 - Hs: 24 OF 28 INSIDE (OVER-CORRECTION), largest |mean| 0.96 (acc_novel 10 min); newest at 1 h -3.50 [-4.10, -2.90]; outside: acc_novel 1 min (-0.94), acc_novel 10 min (-0.96), acc_novel 1 h (-0.84), to_younger 1 min (-0.94)
+  HCNdr1.2_p0 - HCNd: ALL 28 INSIDE, largest |mean| 0.43 (acc_novel 3 days); newest at 1 h -0.42 [-1.16, +0.32]
+  Hsr1.2_p0 - Hs: ALL 28 INSIDE, largest |mean| 0.12 (to_younger 1 day); newest at 1 h -0.28 [-0.62, +0.06]
+  S1 - H: 0 OF 28 INSIDE (RESIDUAL RECENCY), largest |mean| 39.95 (to_younger 1 min); newest at 1 h +42.24 [+41.13, +43.35]; outside: acc_base 1 min (-15.40), acc_base 10 min (-12.07), acc_base 1 h (-7.73), acc_base 6 h (-4.60), acc_base 1 day (-3.13), acc_base 3 days (-2.49)

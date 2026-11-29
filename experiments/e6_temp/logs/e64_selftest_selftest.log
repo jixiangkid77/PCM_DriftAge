@@ -1,0 +1,26 @@
+# runstamp: 2026-11-29 15:22:07 JST (started 2026-11-29 15:20:27)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e64_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  1 D intervals = independent paired t intervals (10 and 30 devices, every mode, phase, metric, instant); non-finite stops
+PASS  2 label rule at the boundaries (touching +-1 is neither inside nor outside) and the counts
+PASS  3 scopes = independent rule and the secondary instants E6.3 stored (4 records)  88 scenarios
+PASS  4 cells64 / cal64 / groups64 = the plan written out by hand; the baseline group dropped
+PASS  5a every E6.3 cell inside the E6.4 group = the E6.3 cell bit for bit (small task, +40 K step, seeds 900-901)  merged reads [0, 0.0]
+PASS  5b regression63: IDENTICAL on its own arrays; DIFFERENT for one value changed by 1e-12, other rows, other instants; a missing array fails
+PASS  6 run_statements / run_summary = independent recomputation (both label rules, counts, A, extremes, instants, N, transient; both scopes; ties)  labels seen ['EQUIVALENCE NOT SHOWN', 'EQUIVALENT', 'NOT EQUIVALENT']; average labels seen ['EQUIVALENT ON AVERAGE', 'NOT EQUIVALENT ON AVERAGE']
+PASS  6b the scenario average A: device mean first (narrow interval where the instants spread), scope, phases, the df of 10 and 30 devices; the transient
+PASS  7 combined_label for the nine pairs of each label rule
+PASS  8a f2 / fsec / dur at their edges = independent formatting
+PASS  8b the 22 scenario phrases and 5 mode phrases = tables written by hand
+PASS  8c the sentence, the table and the text lines = independent rebuilds (both conclusion branches, code test and real, the age clause)
+PASS  9 labels of a code test and of a real run (wording label, header, counts_as_statement); no SYNTHETIC in a real label
+PASS  10 main() end to end (stand-in engine): arrays, records, summaries, text and statement = independent rebuilds; blocked = unblocked; second call refused  labels seen ['EQUIVALENCE NOT SHOWN', 'EQUIVALENT', 'NOT EQUIVALENT']
+PASS  10b the path of a real run (frozen copy of the plan, inputs mapped to synthetic files): real labels, counts_as_statement, no SYNTHETIC
+PASS  11 refusals (hash, DRAFT before any load, outputs, pins, plan against E6.3, seeds, real features in a code test, references, failed regression, foreign blocks and records)
+PASS  12 the plan: seeds 460-489 in no other plan; frozen field a DRAFT or a freezing time; the known combined counts = recomputation from the published E6.3 arrays  []
+
+ALL CHECKS PASSED
+
+# exit status: 0 | wall time: 101 s

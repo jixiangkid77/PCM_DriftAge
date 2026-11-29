@@ -23,6 +23,9 @@ experiments/e1_fscil/results_pc/
 # Larger than the 100 MiB file limit: attached to the release data-v1
 experiments/e1_fscil/features/features_imagenet_val_r18.npz
 
+# Arrays of the single blocks of the long steps: attached to the release data-v2 (the merged *_runs.npz are tracked)
+*_block[0-9]*of[0-9]*.npz
+
 # Third-party EDA files (sources and SHA-256 in the plans)
 *.lib
 *.lef

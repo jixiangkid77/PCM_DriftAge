@@ -1,0 +1,1866 @@
+{
+ "config_sha256": "ad58a5c388ebc1f99d2d14eccd12b572e68c40f0f329e75da0c296c320fe5b59",
+ "code_sha256_lf": {
+  "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+  "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+  "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+  "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+  "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+  "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+  "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+  "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+  "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+  "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+  "e5_cost/e51_sim.py": "acbf8187571f52a2395fce21396f84d3c27a5a5678c48941aeb655c71350cd40",
+  "e5_cost/e51_simulation.py": "0174041d0ee6a9470334716b12be976760a79b4c7ce8c5bbf4370321edbe8266"
+ },
+ "features_sha256": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+ "dataset": "cifar100",
+ "code_test": false,
+ "regression": {
+  "CL2N PCMLike": {
+   "ok": true,
+   "mismatching": []
+  },
+  "CL2N Hermes": {
+   "ok": true,
+   "mismatching": []
+  }
+ },
+ "valid": true,
+ "problem": null,
+ "settings": {
+  "CL2N_PCMLike": {
+   "representation": "CL2N",
+   "device_model": "PCMLike",
+   "programmed_weights_by_write": {
+    "none": [
+     3840,
+     4160,
+     4480,
+     4800,
+     5120,
+     5440,
+     5760,
+     6080,
+     6400
+    ],
+    "age28": [
+     3840,
+     4160,
+     4480,
+     4800,
+     8960,
+     9600,
+     10240,
+     10880,
+     15360
+    ],
+    "every4": [
+     3840,
+     4160,
+     4480,
+     4800,
+     9920,
+     10240,
+     10560,
+     10880,
+     17280
+    ],
+    "every2": [
+     3840,
+     4160,
+     8640,
+     8960,
+     14080,
+     14400,
+     20160,
+     20480,
+     26880
+    ],
+    "base": [
+     3840,
+     8000,
+     12160,
+     16320,
+     20480,
+     24640,
+     28800,
+     32960,
+     37120
+    ],
+    "full": [
+     3840,
+     8000,
+     12480,
+     17280,
+     22400,
+     27840,
+     33600,
+     39680,
+     46080
+    ]
+   },
+   "rows": {
+    "none/S2": {
+     "programmed_weights": 6400,
+     "programmed_relative_to_none": 1.0,
+     "acc_all": {
+      "writes": 54.125,
+      "last": 45.48
+     },
+     "acc_base": {
+      "writes": 67.22,
+      "last": 65.805
+     },
+     "acc_novel": {
+      "writes": 16.945,
+      "last": 14.993
+     },
+     "newest": {
+      "writes": 15.488,
+      "last": 13.6
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -1.36,
+       "se": 0.1241,
+       "lo95": -1.6408,
+       "hi95": -1.0792
+      },
+      "last": {
+       "mean": -3.26,
+       "se": 0.6634,
+       "lo95": -4.7606,
+       "hi95": -1.7594
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     }
+    },
+    "none/CNd": {
+     "programmed_weights": 6400,
+     "programmed_relative_to_none": 1.0,
+     "acc_all": {
+      "writes": 54.617,
+      "last": 45.977
+     },
+     "acc_base": {
+      "writes": 67.291,
+      "last": 65.657
+     },
+     "acc_novel": {
+      "writes": 18.625,
+      "last": 16.457
+     },
+     "newest": {
+      "writes": 18.965,
+      "last": 18.42
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 1.4575,
+       "se": 0.0771,
+       "lo95": 1.2831,
+       "hi95": 1.6319
+      },
+      "last": {
+       "mean": 2.22,
+       "se": 0.3176,
+       "lo95": 1.5016,
+       "hi95": 2.9384
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     }
+    },
+    "age28/S2": {
+     "programmed_weights": 15360,
+     "programmed_relative_to_none": 2.4,
+     "acc_all": {
+      "writes": 54.338,
+      "last": 46.153
+     },
+     "acc_base": {
+      "writes": 67.371,
+      "last": 66.003
+     },
+     "acc_novel": {
+      "writes": 17.273,
+      "last": 16.378
+     },
+     "newest": {
+      "writes": 16.015,
+      "last": 15.9
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.8325,
+       "se": 0.156,
+       "lo95": -1.1855,
+       "hi95": -0.4795
+      },
+      "last": {
+       "mean": -0.96,
+       "se": 0.7048,
+       "lo95": -2.5543,
+       "hi95": 0.6343
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.213,
+       "se": 0.0195,
+       "lo95": 0.1688,
+       "hi95": 0.2572
+      },
+      "last": {
+       "mean": 0.673,
+       "se": 0.0718,
+       "lo95": 0.5105,
+       "hi95": 0.8355
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.1515,
+       "se": 0.0276,
+       "lo95": 0.089,
+       "hi95": 0.2139
+      },
+      "last": {
+       "mean": 0.1983,
+       "se": 0.123,
+       "lo95": -0.08,
+       "hi95": 0.4767
+      }
+     }
+    },
+    "age28/CNd": {
+     "programmed_weights": 15360,
+     "programmed_relative_to_none": 2.4,
+     "acc_all": {
+      "writes": 54.751,
+      "last": 46.322
+     },
+     "acc_base": {
+      "writes": 67.567,
+      "last": 66.678
+     },
+     "acc_novel": {
+      "writes": 18.459,
+      "last": 15.787
+     },
+     "newest": {
+      "writes": 18.593,
+      "last": 16.7
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 1.085,
+       "se": 0.0665,
+       "lo95": 0.9346,
+       "hi95": 1.2354
+      },
+      "last": {
+       "mean": 0.5,
+       "se": 0.2216,
+       "lo95": -0.0013,
+       "hi95": 1.0013
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.1335,
+       "se": 0.0151,
+       "lo95": 0.0995,
+       "hi95": 0.1676
+      },
+      "last": {
+       "mean": 0.345,
+       "se": 0.0729,
+       "lo95": 0.1802,
+       "hi95": 0.5098
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2758,
+       "se": 0.0186,
+       "lo95": 0.2337,
+       "hi95": 0.318
+      },
+      "last": {
+       "mean": 1.0217,
+       "se": 0.0949,
+       "lo95": 0.8069,
+       "hi95": 1.2364
+      }
+     }
+    },
+    "every4/S2": {
+     "programmed_weights": 17280,
+     "programmed_relative_to_none": 2.7,
+     "acc_all": {
+      "writes": 54.355,
+      "last": 46.259
+     },
+     "acc_base": {
+      "writes": 67.436,
+      "last": 66.493
+     },
+     "acc_novel": {
+      "writes": 17.194,
+      "last": 15.907
+     },
+     "newest": {
+      "writes": 16.077,
+      "last": 16.34
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.77,
+       "se": 0.1555,
+       "lo95": -1.1218,
+       "hi95": -0.4182
+      },
+      "last": {
+       "mean": -0.52,
+       "se": 0.6767,
+       "lo95": -2.0509,
+       "hi95": 1.0109
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2295,
+       "se": 0.0207,
+       "lo95": 0.1826,
+       "hi95": 0.2765
+      },
+      "last": {
+       "mean": 0.779,
+       "se": 0.0798,
+       "lo95": 0.5986,
+       "hi95": 0.9594
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.216,
+       "se": 0.0265,
+       "lo95": 0.156,
+       "hi95": 0.2761
+      },
+      "last": {
+       "mean": 0.6883,
+       "se": 0.1201,
+       "lo95": 0.4166,
+       "hi95": 0.96
+      }
+     }
+    },
+    "every4/CNd": {
+     "programmed_weights": 17280,
+     "programmed_relative_to_none": 2.7,
+     "acc_all": {
+      "writes": 54.754,
+      "last": 46.373
+     },
+     "acc_base": {
+      "writes": 67.532,
+      "last": 66.435
+     },
+     "acc_novel": {
+      "writes": 18.547,
+      "last": 16.28
+     },
+     "newest": {
+      "writes": 18.515,
+      "last": 16.48
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 1.0075,
+       "se": 0.0683,
+       "lo95": 0.853,
+       "hi95": 1.162
+      },
+      "last": {
+       "mean": 0.28,
+       "se": 0.1843,
+       "lo95": -0.1368,
+       "hi95": 0.6968
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.1367,
+       "se": 0.0143,
+       "lo95": 0.1044,
+       "hi95": 0.1691
+      },
+      "last": {
+       "mean": 0.396,
+       "se": 0.0663,
+       "lo95": 0.2459,
+       "hi95": 0.5461
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2406,
+       "se": 0.0167,
+       "lo95": 0.2029,
+       "hi95": 0.2783
+      },
+      "last": {
+       "mean": 0.7783,
+       "se": 0.0956,
+       "lo95": 0.562,
+       "hi95": 0.9947
+      }
+     }
+    },
+    "every2/S2": {
+     "programmed_weights": 26880,
+     "programmed_relative_to_none": 4.2,
+     "acc_all": {
+      "writes": 54.56,
+      "last": 46.259
+     },
+     "acc_base": {
+      "writes": 67.634,
+      "last": 66.493
+     },
+     "acc_novel": {
+      "writes": 17.433,
+      "last": 15.907
+     },
+     "newest": {
+      "writes": 16.495,
+      "last": 16.34
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.3525,
+       "se": 0.1614,
+       "lo95": -0.7175,
+       "hi95": 0.0125
+      },
+      "last": {
+       "mean": -0.52,
+       "se": 0.6767,
+       "lo95": -2.0509,
+       "hi95": 1.0109
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.4347,
+       "se": 0.0232,
+       "lo95": 0.3822,
+       "hi95": 0.4872
+      },
+      "last": {
+       "mean": 0.779,
+       "se": 0.0798,
+       "lo95": 0.5986,
+       "hi95": 0.9594
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.4148,
+       "se": 0.0357,
+       "lo95": 0.3341,
+       "hi95": 0.4955
+      },
+      "last": {
+       "mean": 0.6883,
+       "se": 0.1201,
+       "lo95": 0.4166,
+       "hi95": 0.96
+      }
+     }
+    },
+    "every2/CNd": {
+     "programmed_weights": 26880,
+     "programmed_relative_to_none": 4.2,
+     "acc_all": {
+      "writes": 54.854,
+      "last": 46.373
+     },
+     "acc_base": {
+      "writes": 67.69,
+      "last": 66.435
+     },
+     "acc_novel": {
+      "writes": 18.448,
+      "last": 16.28
+     },
+     "newest": {
+      "writes": 18.182,
+      "last": 16.48
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.675,
+       "se": 0.0548,
+       "lo95": 0.5511,
+       "hi95": 0.7989
+      },
+      "last": {
+       "mean": 0.28,
+       "se": 0.1843,
+       "lo95": -0.1368,
+       "hi95": 0.6968
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2367,
+       "se": 0.0157,
+       "lo95": 0.2012,
+       "hi95": 0.2721
+      },
+      "last": {
+       "mean": 0.396,
+       "se": 0.0663,
+       "lo95": 0.2459,
+       "hi95": 0.5461
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.399,
+       "se": 0.0215,
+       "lo95": 0.3503,
+       "hi95": 0.4476
+      },
+      "last": {
+       "mean": 0.7783,
+       "se": 0.0956,
+       "lo95": 0.562,
+       "hi95": 0.9947
+      }
+     }
+    },
+    "base/S2": {
+     "programmed_weights": 37120,
+     "programmed_relative_to_none": 5.8,
+     "acc_all": {
+      "writes": 54.759,
+      "last": 46.114
+     },
+     "acc_base": {
+      "writes": 67.566,
+      "last": 65.885
+     },
+     "acc_novel": {
+      "writes": 18.356,
+      "last": 16.457
+     },
+     "newest": {
+      "writes": 16.918,
+      "last": 15.84
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.07,
+       "se": 0.2269,
+       "lo95": -0.4432,
+       "hi95": 0.5832
+      },
+      "last": {
+       "mean": -1.02,
+       "se": 0.7102,
+       "lo95": -2.6266,
+       "hi95": 0.5866
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.6339,
+       "se": 0.0532,
+       "lo95": 0.5135,
+       "hi95": 0.7543
+      },
+      "last": {
+       "mean": 0.634,
+       "se": 0.0675,
+       "lo95": 0.4812,
+       "hi95": 0.7868
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.3467,
+       "se": 0.0668,
+       "lo95": 0.1955,
+       "hi95": 0.4978
+      },
+      "last": {
+       "mean": 0.08,
+       "se": 0.1173,
+       "lo95": -0.1855,
+       "hi95": 0.3455
+      }
+     }
+    },
+    "base/CNd": {
+     "programmed_weights": 37120,
+     "programmed_relative_to_none": 5.8,
+     "acc_all": {
+      "writes": 54.955,
+      "last": 46.303
+     },
+     "acc_base": {
+      "writes": 68.071,
+      "last": 66.755
+     },
+     "acc_novel": {
+      "writes": 17.782,
+      "last": 15.625
+     },
+     "newest": {
+      "writes": 17.97,
+      "last": 16.74
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.4625,
+       "se": 0.0476,
+       "lo95": 0.3548,
+       "hi95": 0.5702
+      },
+      "last": {
+       "mean": 0.54,
+       "se": 0.2495,
+       "lo95": -0.0245,
+       "hi95": 1.1045
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.3375,
+       "se": 0.0245,
+       "lo95": 0.2821,
+       "hi95": 0.3929
+      },
+      "last": {
+       "mean": 0.326,
+       "se": 0.0732,
+       "lo95": 0.1604,
+       "hi95": 0.4916
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.7796,
+       "se": 0.029,
+       "lo95": 0.7141,
+       "hi95": 0.8451
+      },
+      "last": {
+       "mean": 1.0983,
+       "se": 0.1033,
+       "lo95": 0.8647,
+       "hi95": 1.3319
+      }
+     }
+    },
+    "full/S2": {
+     "programmed_weights": 46080,
+     "programmed_relative_to_none": 7.2,
+     "acc_all": {
+      "writes": 54.828,
+      "last": 46.259
+     },
+     "acc_base": {
+      "writes": 67.882,
+      "last": 66.493
+     },
+     "acc_novel": {
+      "writes": 17.84,
+      "last": 15.907
+     },
+     "newest": {
+      "writes": 17.255,
+      "last": 16.34
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.4075,
+       "se": 0.2095,
+       "lo95": -0.0664,
+       "hi95": 0.8814
+      },
+      "last": {
+       "mean": -0.52,
+       "se": 0.6767,
+       "lo95": -2.0509,
+       "hi95": 1.0109
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.7025,
+       "se": 0.0317,
+       "lo95": 0.6308,
+       "hi95": 0.7742
+      },
+      "last": {
+       "mean": 0.779,
+       "se": 0.0798,
+       "lo95": 0.5986,
+       "hi95": 0.9594
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.6627,
+       "se": 0.0535,
+       "lo95": 0.5416,
+       "hi95": 0.7838
+      },
+      "last": {
+       "mean": 0.6883,
+       "se": 0.1201,
+       "lo95": 0.4166,
+       "hi95": 0.96
+      }
+     }
+    },
+    "full/CNd": {
+     "programmed_weights": 46080,
+     "programmed_relative_to_none": 7.2,
+     "acc_all": {
+      "writes": 55.011,
+      "last": 46.373
+     },
+     "acc_base": {
+      "writes": 67.917,
+      "last": 66.435
+     },
+     "acc_novel": {
+      "writes": 18.317,
+      "last": 16.28
+     },
+     "newest": {
+      "writes": 17.705,
+      "last": 16.48
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.1975,
+       "se": 0.0622,
+       "lo95": 0.0568,
+       "hi95": 0.3382
+      },
+      "last": {
+       "mean": 0.28,
+       "se": 0.1843,
+       "lo95": -0.1368,
+       "hi95": 0.6968
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.3939,
+       "se": 0.027,
+       "lo95": 0.3329,
+       "hi95": 0.4549
+      },
+      "last": {
+       "mean": 0.396,
+       "se": 0.0663,
+       "lo95": 0.2459,
+       "hi95": 0.5461
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.6258,
+       "se": 0.0333,
+       "lo95": 0.5505,
+       "hi95": 0.7012
+      },
+      "last": {
+       "mean": 0.7783,
+       "se": 0.0956,
+       "lo95": 0.562,
+       "hi95": 0.9947
+      }
+     }
+    },
+    "full/global": {
+     "programmed_weights": 46080,
+     "programmed_relative_to_none": 7.2,
+     "acc_all": {
+      "writes": 54.827,
+      "last": 46.245
+     },
+     "acc_base": {
+      "writes": 67.701,
+      "last": 66.21
+     },
+     "acc_novel": {
+      "writes": 18.379,
+      "last": 16.297
+     },
+     "newest": {
+      "writes": 17.845,
+      "last": 16.7
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.9975,
+       "se": 0.2664,
+       "lo95": 0.3948,
+       "hi95": 1.6002
+      },
+      "last": {
+       "mean": -0.16,
+       "se": 1.007,
+       "lo95": -2.438,
+       "hi95": 2.118
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.7013,
+       "se": 0.0277,
+       "lo95": 0.6387,
+       "hi95": 0.764
+      },
+      "last": {
+       "mean": 0.765,
+       "se": 0.0805,
+       "lo95": 0.583,
+       "hi95": 0.947
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.4819,
+       "se": 0.0748,
+       "lo95": 0.3128,
+       "hi95": 0.651
+      },
+      "last": {
+       "mean": 0.405,
+       "se": 0.2093,
+       "lo95": -0.0685,
+       "hi95": 0.8785
+      }
+     }
+    },
+    "control/S2": {
+     "acc_all": {
+      "writes": 54.101,
+      "last": 45.481
+     },
+     "acc_base": {
+      "writes": 67.076,
+      "last": 65.518
+     },
+     "acc_novel": {
+      "writes": 17.343,
+      "last": 15.425
+     },
+     "newest": {
+      "writes": 16.848,
+      "last": 16.86
+     }
+    },
+    "control/CNd": {
+     "acc_all": {
+      "writes": 54.586,
+      "last": 45.886
+     },
+     "acc_base": {
+      "writes": 67.381,
+      "last": 65.757
+     },
+     "acc_novel": {
+      "writes": 18.176,
+      "last": 16.08
+     },
+     "newest": {
+      "writes": 17.508,
+      "last": 16.2
+     }
+    }
+   }
+  },
+  "CL2N_Hermes": {
+   "representation": "CL2N",
+   "device_model": "Hermes",
+   "programmed_weights_by_write": {
+    "none": [
+     3840,
+     4160,
+     4480,
+     4800,
+     5120,
+     5440,
+     5760,
+     6080,
+     6400
+    ],
+    "age28": [
+     3840,
+     4160,
+     4480,
+     4800,
+     8960,
+     9600,
+     10240,
+     10880,
+     15360
+    ],
+    "every4": [
+     3840,
+     4160,
+     4480,
+     4800,
+     9920,
+     10240,
+     10560,
+     10880,
+     17280
+    ],
+    "every2": [
+     3840,
+     4160,
+     8640,
+     8960,
+     14080,
+     14400,
+     20160,
+     20480,
+     26880
+    ],
+    "base": [
+     3840,
+     8000,
+     12160,
+     16320,
+     20480,
+     24640,
+     28800,
+     32960,
+     37120
+    ],
+    "full": [
+     3840,
+     8000,
+     12480,
+     17280,
+     22400,
+     27840,
+     33600,
+     39680,
+     46080
+    ]
+   },
+   "rows": {
+    "none/S2": {
+     "programmed_weights": 6400,
+     "programmed_relative_to_none": 1.0,
+     "acc_all": {
+      "writes": 52.805,
+      "last": 44.022
+     },
+     "acc_base": {
+      "writes": 66.689,
+      "last": 65.792
+     },
+     "acc_novel": {
+      "writes": 13.366,
+      "last": 11.367
+     },
+     "newest": {
+      "writes": 10.938,
+      "last": 7.78
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -3.02,
+       "se": 0.1635,
+       "lo95": -3.3899,
+       "hi95": -2.6501
+      },
+      "last": {
+       "mean": -10.74,
+       "se": 1.2772,
+       "lo95": -13.6292,
+       "hi95": -7.8508
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     }
+    },
+    "none/CNd": {
+     "programmed_weights": 6400,
+     "programmed_relative_to_none": 1.0,
+     "acc_all": {
+      "writes": 53.875,
+      "last": 45.394
+     },
+     "acc_base": {
+      "writes": 66.071,
+      "last": 64.315
+     },
+     "acc_novel": {
+      "writes": 19.104,
+      "last": 17.012
+     },
+     "newest": {
+      "writes": 18.777,
+      "last": 16.52
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.7425,
+       "se": 0.0686,
+       "lo95": 0.5873,
+       "hi95": 0.8977
+      },
+      "last": {
+       "mean": 1.12,
+       "se": 0.2516,
+       "lo95": 0.5509,
+       "hi95": 1.6891
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      },
+      "last": {
+       "mean": 0.0,
+       "se": 0.0,
+       "lo95": 0.0,
+       "hi95": 0.0
+      }
+     }
+    },
+    "age28/S2": {
+     "programmed_weights": 15360,
+     "programmed_relative_to_none": 2.4,
+     "acc_all": {
+      "writes": 53.305,
+      "last": 45.715
+     },
+     "acc_base": {
+      "writes": 66.798,
+      "last": 65.215
+     },
+     "acc_novel": {
+      "writes": 14.614,
+      "last": 16.465
+     },
+     "newest": {
+      "writes": 12.57,
+      "last": 15.22
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -1.3875,
+       "se": 0.1108,
+       "lo95": -1.6381,
+       "hi95": -1.1369
+      },
+      "last": {
+       "mean": -3.3,
+       "se": 0.8678,
+       "lo95": -5.2631,
+       "hi95": -1.3369
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.4996,
+       "se": 0.0293,
+       "lo95": 0.4332,
+       "hi95": 0.5659
+      },
+      "last": {
+       "mean": 1.693,
+       "se": 0.1175,
+       "lo95": 1.4272,
+       "hi95": 1.9588
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.1096,
+       "se": 0.0454,
+       "lo95": 0.0069,
+       "hi95": 0.2123
+      },
+      "last": {
+       "mean": -0.5767,
+       "se": 0.2229,
+       "lo95": -1.081,
+       "hi95": -0.0724
+      }
+     }
+    },
+    "age28/CNd": {
+     "programmed_weights": 15360,
+     "programmed_relative_to_none": 2.4,
+     "acc_all": {
+      "writes": 54.122,
+      "last": 46.013
+     },
+     "acc_base": {
+      "writes": 66.582,
+      "last": 66.005
+     },
+     "acc_novel": {
+      "writes": 18.804,
+      "last": 16.025
+     },
+     "newest": {
+      "writes": 18.383,
+      "last": 15.2
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.3475,
+       "se": 0.074,
+       "lo95": 0.1801,
+       "hi95": 0.5149
+      },
+      "last": {
+       "mean": -0.2,
+       "se": 0.3252,
+       "lo95": -0.9357,
+       "hi95": 0.5357
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2465,
+       "se": 0.0202,
+       "lo95": 0.2009,
+       "hi95": 0.2921
+      },
+      "last": {
+       "mean": 0.619,
+       "se": 0.1089,
+       "lo95": 0.3726,
+       "hi95": 0.8654
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.5108,
+       "se": 0.0273,
+       "lo95": 0.449,
+       "hi95": 0.5726
+      },
+      "last": {
+       "mean": 1.69,
+       "se": 0.1156,
+       "lo95": 1.4286,
+       "hi95": 1.9514
+      }
+     }
+    },
+    "every4/S2": {
+     "programmed_weights": 17280,
+     "programmed_relative_to_none": 2.7,
+     "acc_all": {
+      "writes": 53.339,
+      "last": 45.826
+     },
+     "acc_base": {
+      "writes": 66.981,
+      "last": 66.42
+     },
+     "acc_novel": {
+      "writes": 14.363,
+      "last": 14.935
+     },
+     "newest": {
+      "writes": 12.59,
+      "last": 15.4
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -1.3675,
+       "se": 0.104,
+       "lo95": -1.6027,
+       "hi95": -1.1323
+      },
+      "last": {
+       "mean": -3.12,
+       "se": 0.8734,
+       "lo95": -5.0958,
+       "hi95": -1.1442
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.5338,
+       "se": 0.0207,
+       "lo95": 0.4871,
+       "hi95": 0.5806
+      },
+      "last": {
+       "mean": 1.804,
+       "se": 0.0802,
+       "lo95": 1.6227,
+       "hi95": 1.9853
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2921,
+       "se": 0.0332,
+       "lo95": 0.217,
+       "hi95": 0.3672
+      },
+      "last": {
+       "mean": 0.6283,
+       "se": 0.1706,
+       "lo95": 0.2425,
+       "hi95": 1.0142
+      }
+     }
+    },
+    "every4/CNd": {
+     "programmed_weights": 17280,
+     "programmed_relative_to_none": 2.7,
+     "acc_all": {
+      "writes": 54.139,
+      "last": 46.127
+     },
+     "acc_base": {
+      "writes": 66.59,
+      "last": 66.063
+     },
+     "acc_novel": {
+      "writes": 18.845,
+      "last": 16.222
+     },
+     "newest": {
+      "writes": 18.337,
+      "last": 15.16
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 0.3025,
+       "se": 0.0649,
+       "lo95": 0.1556,
+       "hi95": 0.4494
+      },
+      "last": {
+       "mean": -0.24,
+       "se": 0.2918,
+       "lo95": -0.9001,
+       "hi95": 0.4201
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2638,
+       "se": 0.0198,
+       "lo95": 0.2189,
+       "hi95": 0.3086
+      },
+      "last": {
+       "mean": 0.733,
+       "se": 0.1048,
+       "lo95": 0.4958,
+       "hi95": 0.9702
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.5183,
+       "se": 0.0315,
+       "lo95": 0.4471,
+       "hi95": 0.5895
+      },
+      "last": {
+       "mean": 1.7483,
+       "se": 0.1371,
+       "lo95": 1.4382,
+       "hi95": 2.0584
+      }
+     }
+    },
+    "every2/S2": {
+     "programmed_weights": 26880,
+     "programmed_relative_to_none": 4.2,
+     "acc_all": {
+      "writes": 53.773,
+      "last": 45.826
+     },
+     "acc_base": {
+      "writes": 67.278,
+      "last": 66.42
+     },
+     "acc_novel": {
+      "writes": 15.224,
+      "last": 14.935
+     },
+     "newest": {
+      "writes": 13.75,
+      "last": 15.4
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.2075,
+       "se": 0.0843,
+       "lo95": -0.3983,
+       "hi95": -0.0167
+      },
+      "last": {
+       "mean": -3.12,
+       "se": 0.8734,
+       "lo95": -5.0958,
+       "hi95": -1.1442
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.9676,
+       "se": 0.0306,
+       "lo95": 0.8983,
+       "hi95": 1.0369
+      },
+      "last": {
+       "mean": 1.804,
+       "se": 0.0802,
+       "lo95": 1.6227,
+       "hi95": 1.9853
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.5892,
+       "se": 0.0549,
+       "lo95": 0.465,
+       "hi95": 0.7133
+      },
+      "last": {
+       "mean": 0.6283,
+       "se": 0.1706,
+       "lo95": 0.2425,
+       "hi95": 1.0142
+      }
+     }
+    },
+    "every2/CNd": {
+     "programmed_weights": 26880,
+     "programmed_relative_to_none": 4.2,
+     "acc_all": {
+      "writes": 54.363,
+      "last": 46.127
+     },
+     "acc_base": {
+      "writes": 66.967,
+      "last": 66.063
+     },
+     "acc_novel": {
+      "writes": 18.589,
+      "last": 16.222
+     },
+     "newest": {
+      "writes": 17.943,
+      "last": 15.16
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.0925,
+       "se": 0.073,
+       "lo95": -0.2577,
+       "hi95": 0.0727
+      },
+      "last": {
+       "mean": -0.24,
+       "se": 0.2918,
+       "lo95": -0.9001,
+       "hi95": 0.4201
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.4879,
+       "se": 0.0266,
+       "lo95": 0.4277,
+       "hi95": 0.5481
+      },
+      "last": {
+       "mean": 0.733,
+       "se": 0.1048,
+       "lo95": 0.4958,
+       "hi95": 0.9702
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.8958,
+       "se": 0.0429,
+       "lo95": 0.7988,
+       "hi95": 0.9929
+      },
+      "last": {
+       "mean": 1.7483,
+       "se": 0.1371,
+       "lo95": 1.4382,
+       "hi95": 2.0584
+      }
+     }
+    },
+    "base/S2": {
+     "programmed_weights": 37120,
+     "programmed_relative_to_none": 5.8,
+     "acc_all": {
+      "writes": 54.36,
+      "last": 45.666
+     },
+     "acc_base": {
+      "writes": 66.971,
+      "last": 65.027
+     },
+     "acc_novel": {
+      "writes": 18.31,
+      "last": 16.625
+     },
+     "newest": {
+      "writes": 15.963,
+      "last": 15.12
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 2.005,
+       "se": 0.1652,
+       "lo95": 1.6313,
+       "hi95": 2.3787
+      },
+      "last": {
+       "mean": -3.4,
+       "se": 0.8708,
+       "lo95": -5.3698,
+       "hi95": -1.4302
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 1.5544,
+       "se": 0.0812,
+       "lo95": 1.3708,
+       "hi95": 1.738
+      },
+      "last": {
+       "mean": 1.644,
+       "se": 0.1258,
+       "lo95": 1.3595,
+       "hi95": 1.9285
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.2825,
+       "se": 0.1161,
+       "lo95": 0.0199,
+       "hi95": 0.5451
+      },
+      "last": {
+       "mean": -0.765,
+       "se": 0.2318,
+       "lo95": -1.2893,
+       "hi95": -0.2407
+      }
+     }
+    },
+    "base/CNd": {
+     "programmed_weights": 37120,
+     "programmed_relative_to_none": 5.8,
+     "acc_all": {
+      "writes": 54.615,
+      "last": 45.996
+     },
+     "acc_base": {
+      "writes": 67.467,
+      "last": 66.017
+     },
+     "acc_novel": {
+      "writes": 18.128,
+      "last": 15.965
+     },
+     "newest": {
+      "writes": 17.617,
+      "last": 15.26
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.4175,
+       "se": 0.0754,
+       "lo95": -0.588,
+       "hi95": -0.247
+      },
+      "last": {
+       "mean": -0.14,
+       "se": 0.3334,
+       "lo95": -0.8942,
+       "hi95": 0.6142
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.7399,
+       "se": 0.0424,
+       "lo95": 0.644,
+       "hi95": 0.8357
+      },
+      "last": {
+       "mean": 0.602,
+       "se": 0.1099,
+       "lo95": 0.3533,
+       "hi95": 0.8507
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 1.3952,
+       "se": 0.0541,
+       "lo95": 1.2729,
+       "hi95": 1.5175
+      },
+      "last": {
+       "mean": 1.7017,
+       "se": 0.1233,
+       "lo95": 1.4228,
+       "hi95": 1.9806
+      }
+     }
+    },
+    "full/S2": {
+     "programmed_weights": 46080,
+     "programmed_relative_to_none": 7.2,
+     "acc_all": {
+      "writes": 54.403,
+      "last": 45.826
+     },
+     "acc_base": {
+      "writes": 67.682,
+      "last": 66.42
+     },
+     "acc_novel": {
+      "writes": 16.78,
+      "last": 14.935
+     },
+     "newest": {
+      "writes": 16.23,
+      "last": 15.4
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 2.2725,
+       "se": 0.1472,
+       "lo95": 1.9396,
+       "hi95": 2.6054
+      },
+      "last": {
+       "mean": -3.12,
+       "se": 0.8734,
+       "lo95": -5.0958,
+       "hi95": -1.1442
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 1.5978,
+       "se": 0.0587,
+       "lo95": 1.465,
+       "hi95": 1.7305
+      },
+      "last": {
+       "mean": 1.804,
+       "se": 0.0802,
+       "lo95": 1.6227,
+       "hi95": 1.9853
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 0.9933,
+       "se": 0.0899,
+       "lo95": 0.7899,
+       "hi95": 1.1968
+      },
+      "last": {
+       "mean": 0.6283,
+       "se": 0.1706,
+       "lo95": 0.2425,
+       "hi95": 1.0142
+      }
+     }
+    },
+    "full/CNd": {
+     "programmed_weights": 46080,
+     "programmed_relative_to_none": 7.2,
+     "acc_all": {
+      "writes": 54.681,
+      "last": 46.127
+     },
+     "acc_base": {
+      "writes": 67.485,
+      "last": 66.063
+     },
+     "acc_novel": {
+      "writes": 18.304,
+      "last": 16.222
+     },
+     "newest": {
+      "writes": 17.475,
+      "last": 15.16
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": -0.56,
+       "se": 0.0799,
+       "lo95": -0.7407,
+       "hi95": -0.3793
+      },
+      "last": {
+       "mean": -0.24,
+       "se": 0.2918,
+       "lo95": -0.9001,
+       "hi95": 0.4201
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 0.8058,
+       "se": 0.0409,
+       "lo95": 0.7134,
+       "hi95": 0.8982
+      },
+      "last": {
+       "mean": 0.733,
+       "se": 0.1048,
+       "lo95": 0.4958,
+       "hi95": 0.9702
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 1.4138,
+       "se": 0.0618,
+       "lo95": 1.2739,
+       "hi95": 1.5536
+      },
+      "last": {
+       "mean": 1.7483,
+       "se": 0.1371,
+       "lo95": 1.4382,
+       "hi95": 2.0584
+      }
+     }
+    },
+    "full/global": {
+     "programmed_weights": 46080,
+     "programmed_relative_to_none": 7.2,
+     "acc_all": {
+      "writes": 54.409,
+      "last": 45.836
+     },
+     "acc_base": {
+      "writes": 67.71,
+      "last": 66.453
+     },
+     "acc_novel": {
+      "writes": 16.739,
+      "last": 14.91
+     },
+     "newest": {
+      "writes": 16.205,
+      "last": 15.62
+     },
+     "newest_minus_control": {
+      "writes": {
+       "mean": 2.2475,
+       "se": 0.2008,
+       "lo95": 1.7932,
+       "hi95": 2.7018
+      },
+      "last": {
+       "mean": -2.9,
+       "se": 0.9191,
+       "lo95": -4.9791,
+       "hi95": -0.8209
+      }
+     },
+     "acc_all_minus_no_refresh": {
+      "writes": {
+       "mean": 1.6038,
+       "se": 0.059,
+       "lo95": 1.4703,
+       "hi95": 1.7373
+      },
+      "last": {
+       "mean": 1.814,
+       "se": 0.0731,
+       "lo95": 1.6487,
+       "hi95": 1.9793
+      }
+     },
+     "acc_base_minus_no_refresh": {
+      "writes": {
+       "mean": 1.0219,
+       "se": 0.1018,
+       "lo95": 0.7916,
+       "hi95": 1.2522
+      },
+      "last": {
+       "mean": 0.6617,
+       "se": 0.2056,
+       "lo95": 0.1967,
+       "hi95": 1.1267
+      }
+     }
+    },
+    "control/S2": {
+     "acc_all": {
+      "writes": 52.855,
+      "last": 44.06
+     },
+     "acc_base": {
+      "writes": 66.456,
+      "last": 64.842
+     },
+     "acc_novel": {
+      "writes": 14.335,
+      "last": 12.887
+     },
+     "newest": {
+      "writes": 13.957,
+      "last": 18.52
+     }
+    },
+    "control/CNd": {
+     "acc_all": {
+      "writes": 53.833,
+      "last": 45.361
+     },
+     "acc_base": {
+      "writes": 66.08,
+      "last": 64.383
+     },
+     "acc_novel": {
+      "writes": 18.86,
+      "last": 16.828
+     },
+     "newest": {
+      "writes": 18.035,
+      "last": 15.4
+     }
+    }
+   }
+  }
+ }
+}

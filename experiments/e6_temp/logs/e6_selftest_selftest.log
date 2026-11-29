@@ -1,0 +1,27 @@
+# runstamp: 2026-11-25 19:22:01 JST (started 2026-11-25 19:22:01)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e6_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  1 PCMLike: T0 read = model read bit for bit
+PASS  2 PCMLike: constant temperature = T0  largest difference 0.0e+00
+PASS  3 PCMLike: apparent exponent nu T_A / T_R  largest relative difference 1.1e-10
+PASS  1 Hermes: T0 read = model read bit for bit
+PASS  2 Hermes: constant temperature = T0  largest difference 0.0e+00
+PASS  3 Hermes: apparent exponent nu T_A / T_R  largest relative difference 5.6e-11
+PASS  4 lg2018: pieces at one temperature compose
+PASS  4 kim: pieces at one temperature compose
+PASS  4b kim: equals the closed form of Kim et al. 2011  1.626702 vs 1.626702
+PASS  4c lg2018: equals the integration of Eq. (5) of Le Gallo et al. 2018  3984.250477 vs 3984.250477 K
+PASS  5 after a warm excursion: lower conductance, slower drift, as the effective time predicts  ln G drop over the day after return 1.311e-04 (effective time 533.00 days, expected 1.311e-04) vs isothermal 4.705e-02
+PASS  6 flat E_a0: one factor  factor 1.4792
+PASS  7 60-s reference at the write temperature = model reference
+PASS  7b a change within 60 s of a write is refused
+PASS  8 clock of E2 with ratio 1.2
+PASS  9 daily history reproducible, bounded, changes at 06:00, one draw scaled by the amplitude
+PASS  10 clock modes: own events; joint = latest event of any session; restart = latest of own and the restarted clock; trigger only if later
+PASS  10b jointrestart = latest of joint and restart; a change before a first calibration is skipped for that session; within 60 s of a change the read at the change
+
+all self-tests passed
+
+# exit status: 0 | wall time: 0 s

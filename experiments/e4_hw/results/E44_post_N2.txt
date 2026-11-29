@@ -1,0 +1,5 @@
+E4.4 post-layout, job post_a3 | e44_config.json SHA-256 4a65a9a843551ccc37a16dbdf61908ae9c3581d0af5ef05143b06f3b1050208a | sky130_fd_sc_hd; E4.1 netlists placed at the first level of the ladder (core utilization and placement target density) that routes, clock-tree-synthesized, globally and detailed routed with OpenROAD (openroadpy 0.0.1); parasitics extracted with OpenRCX (the OpenROAD-flow-scripts sky130 rules, one nominal RC corner used for both tt and ss); no power grid, no fillers, no DRC/LVS sign-off; tt (25 C, 1.80 V) with ss (100 C, 1.60 V) reported, hold only at tt; zero input and output delays at the clock port; no clock uncertainty, jitter, on-chip variation derates or crosstalk; power vectorless at tt with the three E4.1 scenarios
+regression: identical (B5)
+global checks: FAILED: no session reported its tool versions
+implementation valid: N2 False | power valid: N2 False
+N2: NOT VALID: ['no level of the ladder (utilization, target density) completed without a routability failure'] | ladder: 50 %/0.60 congestion (GRT-0116); 40 %/0.50 congestion (GRT-0116); 30 %/0.40 congestion (GRT-0116); 20 %/0.30 congestion (GRT-0116)

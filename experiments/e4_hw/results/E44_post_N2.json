@@ -1,0 +1,174 @@
+{
+ "config_sha256": "4a65a9a843551ccc37a16dbdf61908ae9c3581d0af5ef05143b06f3b1050208a",
+ "author_confirmed": "2026-11-28 10:04 JST",
+ "part": "post",
+ "job": "post_a3",
+ "ids": [
+  "N2"
+ ],
+ "time_limit_s": 7200,
+ "yosys": "Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+ "openroadpy_binaries": "_openroadpy.so:315b2a6dd24792ce9cd7d28c71ae40186e7a72bfc99bf1ab9ff59882bfcac6ed | yowasp-yosys pip 0.69.0.0.post1233",
+ "python": "3.11.18",
+ "pins_digest": "65b265ebd302cf7ed41fe7ef29ae4b3a950139364030c16d776de97c10e23583",
+ "runs": [
+  {
+   "id": "N2",
+   "impl_valid": false,
+   "power_valid": false,
+   "tool_failure": false,
+   "problems": [
+    "no level of the ladder (utilization, target density) completed without a routability failure"
+   ],
+   "power_problems": [],
+   "attempts": [
+    {
+     "utilization_percent": 50,
+     "target_density": 0.6,
+     "target_density_logged": [
+      0.6,
+      0.6
+     ],
+     "target_density_routability_max": 0.9661,
+     "target_density_routability_final": 0.9661,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2
+     },
+     "seconds": 291.5,
+     "peak_rss_mb": 740.2
+    },
+    {
+     "utilization_percent": 40,
+     "target_density": 0.5,
+     "target_density_logged": [
+      0.5,
+      0.5
+     ],
+     "target_density_routability_max": 0.5361,
+     "target_density_routability_final": 0.5023,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2
+     },
+     "seconds": 289.3,
+     "peak_rss_mb": 645.9
+    },
+    {
+     "utilization_percent": 30,
+     "target_density": 0.4,
+     "target_density_logged": [
+      0.4,
+      0.4
+     ],
+     "target_density_routability_max": 0.4267,
+     "target_density_routability_final": 0.4157,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 348.8,
+     "peak_rss_mb": 659.1
+    },
+    {
+     "utilization_percent": 20,
+     "target_density": 0.3,
+     "target_density_logged": [
+      0.3,
+      0.3
+     ],
+     "target_density_routability_max": 0.3147,
+     "target_density_routability_final": 0.314,
+     "accepted": false,
+     "failure": {
+      "kind": "congestion",
+      "detail": "GRT-0116",
+      "exit": 5
+     },
+     "warnings": {
+      "IFP-0028": 1,
+      "RSZ-0062": 1,
+      "GRT-0273": 2,
+      "GRT-0704": 1
+     },
+     "seconds": 381.0,
+     "peak_rss_mb": 676.7
+    }
+   ],
+   "kind": "cnd",
+   "role": "CNd normalizer, 100 columns, 8 lanes (cost per lane)",
+   "compare": null,
+   "completed": true,
+   "restored": true
+  }
+ ],
+ "regression": {
+  "identical": true,
+  "id": "B5",
+  "attempts": [
+   [
+    50,
+    0.6,
+    "GRT-0116"
+   ],
+   [
+    40,
+    0.5,
+    "accepted"
+   ]
+  ],
+  "differences": [],
+  "not_compared": [
+   "role",
+   "e42_first_level",
+   "compare"
+  ],
+  "seconds": {
+   "pnr": 430.7,
+   "tt_spef": 2.4,
+   "ss": 2.2,
+   "equivalence": 157.8
+  },
+  "attempt_seconds": [
+   46.8,
+   430.7
+  ]
+ },
+ "pre_files_read": [
+  "E44_pre_T1+T2+T3+T4+T5+N1+N2.json: used (T1, T2, T3, T4, T5, N1, N2)",
+  "E44_pre_N3.json: used (N3)"
+ ],
+ "partial": false,
+ "stopped_at_time_limit": false,
+ "global_valid": false,
+ "global_problems": [
+  "no session reported its tool versions"
+ ],
+ "implementation_valid": {
+  "N2": false
+ },
+ "power_valid": {
+  "N2": false
+ },
+ "valid": false
+}

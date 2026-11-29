@@ -1,0 +1,81 @@
+{
+ "name": "PCM_DriftAge E3.5 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-24 JST, while the backbone was being trained: before the trained network, its features or any drift simulation on them existed. The code was tested on synthetic features only.",
+ "purpose": "The review asked whether the results depend on the one family of backbones used so far (the CEC base-session networks). E3.5 repeats the three core results on CIFAR-100 with a backbone trained by a different method, C-FSCIL (Hersche et al., CVPR 2022), using the same split, device models, write schedule, policies and rules. It is a replication fixed in advance; it changes no earlier verdict.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e3_sens/e36_simulation.py": "8999a64f558ce9fb2f2bb3fac2a7a9d0338264dc20904cae078e3b80ced2fe0a",
+   "e35_backbone/e35_0_prepare_upstream.py": "0fef5aba620d5ffa7af8220a16d42819cca4b16af52d958b989fdf5844e9fdcc",
+   "e35_backbone/e35_1_extract_features.py": "dfb1724d1c85c142f15d62787701d6e1f614d1471b221f332988e5a657db61d6",
+   "e35_backbone/e35_simulation.py": "cb00a7072a9500cef7165def48dbd099ca6b15683f1c261d8912318b0bfe3426"
+  },
+  "from_e36_config": "evaluation offsets, decision offset (1 h), device parameters, representations, the 4 settings, weekly write days, the 19 policies",
+  "rules": "e3_config.json: bias threshold 2 pp and 2 SE (effect_present), margin 1 pp, removal threshold of part S, t quantiles of 9 degrees of freedom; e3_rules.g0_effect and q1_block, unchanged"
+ },
+ "backbone": {
+  "method": "C-FSCIL: ResNet-12 (64-160-320-640) + fully connected layer with 512 outputs, pretrained on the 60 base classes (119 epochs) and meta-trained (70,000 iterations) with the commands of the authors' README for CIFAR-100, random_seed 7; used frozen. Feature = output of the fully connected layer",
+  "code": "authors' code, Apache-2.0, commit cff95a79b9a891d9ad3db58dbdf4cc9f28702c25 (taken from the mirror gitee.com/mirrors_ibm/constrained-FSCIL; the original GitHub repository was not reachable on 2026-11-24). No weights are released. One compatibility edit (e35_0_prepare_upstream.py)",
+  "ckpt_train_iter": 69501,
+  "ckpt_note": "the authors' code saves a checkpoint every 500 iterations, so the last one is written at iteration 69,500 and is the one their evaluation loads; I use the same file",
+  "acceptance": "fixed before training (e35_1_extract_features.py): class-mean prototypes with the mode-1 similarity must reproduce the mode-1 row of the paper (77.47, 72.20, 67.53, 63.23, 59.58, 56.67, 53.94, 51.55, 49.36) within 2.0 pp at each of the 9 sessions. If not, no drift simulation is run on the features",
+  "reproducibility": "training on a GPU is not bit-reproducible, and a run resumed after an interruption uses a different random sequence; the feature file is fixed by its SHA-256, recorded in the result files",
+  "index_lists": "the 9 CIFAR-100 session lists of the authors' repository are identical to the ones used in E1-E9"
+ },
+ "common": {
+  "seeds": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "seeds_note": "device seeds 30-39 were never used before",
+  "split": "standard split (the one of E1-E3.6)",
+  "statement_setting": "CL2N + PCMLike (primary); the other three settings are reported only",
+  "evaluation": "as E3-E3.6: after the last write, 7 offsets, plain class vectors, ideal periphery, e36_sim.simulate_last36 unchanged"
+ },
+ "statements": {
+  "B1": "the bias is present: e3_rules.g0_effect (H - S1 base accuracy at 1 h >= 2 pp and > 2 SE) -> REPLICATED, otherwise NOT REPLICATED",
+  "B2": "a single global gain and calibration only at programming do not remove it: the Q1-form tests of S1 - H and of S3 - Hs are both NOT EQUIVALENT -> REPLICATED, otherwise NOT REPLICATED",
+  "B3": "session-wise recalibration removes it: 1 - r_max(policy - Hs) / r_max(S1 - H) >= the removal threshold of E3 part S (0.9), for S2 and for S2r1.2_p0 (the clock the rule implements) -> REPLICATED, otherwise NOT REPLICATED. B3 is evaluated only if B1 is REPLICATED (without a bias there is nothing to remove); otherwise NOT EVALUATED",
+  "reported_with_them": "the descriptive numbers of E3.6 (levels, the 28 Q1-form differences of every control pair, newest-session differences, policy pairs), for all four settings",
+  "wording": "the text says for each of B1-B3 whether it was replicated with the second backbone. If one is not, the limitation on backbones stays in the paper and names the result that did not carry over",
+  "B3_note": "removal_threshold is read from e3_config.json parts.S"
+ },
+ "known_before_freezing": {
+  "cec": "all results with the CEC backbones (E1-E3.6)",
+  "second_backbone": "nothing: when this file was frozen the network had not finished training; only a timing run of 300 iterations and a CPU test of the pipeline on stand-in data with an untrained network had been done"
+ },
+ "not_allowed": [
+  "retraining the backbone or changing its settings after seeing a drift result",
+  "choosing the checkpoint by drift results",
+  "changing seeds, settings or statements after the first run on the real features",
+  "replacing a verdict of E2 or E3.3 by an E3.5 outcome"
+ ],
+ "not_included": {
+  "other_datasets": "miniImageNet, CUB-200, ImageNet with this backbone",
+  "modes_2_3": "the retraining and nudging modes of C-FSCIL and its bipolar prototypes; class vectors are class means as everywhere else",
+  "native_similarity": "the tanh similarity of C-FSCIL is used only for the acceptance check; the drift simulation uses the two representations of the paper",
+  "sampling": "resampled episodes (E9) with this backbone"
+ }
+}

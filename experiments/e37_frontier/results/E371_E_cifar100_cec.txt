@@ -1,0 +1,29 @@
+E3.7.1 cifar100_cec, part E | config cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0
+
+Device seeds 70-79; g 0.50 to 1.80, h 0.500 to 3.000; intervals over the devices (part E: over episodes and devices).
+
+
+
+[E] CL2N + PCMLike, random episodes 1-50 of E9, two-way intervals; fixed pairs: software (1.1, 1.3), from_part_A (1.06, 1.375)
+  1 h: G2 older novel sessions +0.18 [+0.05, +0.30] pp, all-class +0.06 [+0.02, +0.10] pp, mean pair (1.074, 1.381), cells: 100.0 % ok, 72 % of the episode means positive -> DOMINATED
+     evaluated exactly at each pair: older +0.17 [+0.05, +0.29] -> DOMINATED; base +0.00 [-0.01, +0.01], newest -0.00 [-0.03, +0.02]
+     session by session (1 ... newest): +3.95; +2.83; +1.82; +0.90; -0.26; -2.32; -5.68; +0.00 | next-to-newest session: -5.68 [-6.67, -4.69]
+     G3 one gain: novel +4.29 [+3.75, +4.83] pp -> DOMINATED; newest -27.12 [-28.52, -25.73]; S1 wins above a newest-session weight of 0.244 (uniform 0.125)
+     G5 fixed pair software minus S1: base -0.18 [-0.42, +0.07], older novel +2.41 [+2.06, +2.75], newest -3.37 [-3.77, -2.98], all-class +0.57 [+0.47, +0.66] pp -> not shown
+     G5 fixed pair from_part_A minus S1: base +0.78 [+0.56, +0.99], older novel -0.41 [-0.74, -0.08], newest -0.89 [-1.21, -0.57], all-class +0.28 [+0.20, +0.36] pp -> not shown
+     G6 matched on the even-numbered queries, evaluated on the odd-numbered: base -0.00 [-0.03, +0.03], older +0.21 [+0.07, +0.34], newest -0.02 [-0.14, +0.10] (100.0 % matched) -> CONFIRMS
+  1 day: G2 older novel sessions +0.16 [+0.06, +0.26] pp, all-class +0.06 [+0.02, +0.09] pp, mean pair (1.070, 1.178), cells: 100.0 % ok, 76 % of the episode means positive -> DOMINATED
+     evaluated exactly at each pair: older +0.17 [+0.06, +0.27] -> DOMINATED; base +0.01 [+0.00, +0.01], newest -0.00 [-0.03, +0.03]
+     session by session (1 ... newest): +3.91; +2.83; +2.34; +0.41; +0.01; -2.27; -6.08; +0.00 | next-to-newest session: -6.08 [-7.20, -4.96]
+     G3 one gain: novel +1.24 [+0.92, +1.56] pp -> DOMINATED; newest -15.82 [-17.13, -14.52]; S1 wins above a newest-session weight of 0.189 (uniform 0.125)
+     G5 fixed pair software minus S1: base -3.01 [-3.42, -2.59], older novel -0.13 [-0.63, +0.37], newest +10.21 [+9.34, +11.08], all-class -1.34 [-1.51, -1.17] pp -> not shown
+     G5 fixed pair from_part_A minus S1: base -2.04 [-2.42, -1.66], older novel -2.92 [-3.45, -2.39], newest +12.68 [+11.72, +13.64], all-class -1.61 [-1.80, -1.42] pp -> not shown
+     G6 matched on the even-numbered queries, evaluated on the odd-numbered: base +0.02 [-0.02, +0.06], older +0.18 [+0.07, +0.30], newest -0.02 [-0.15, +0.10] (100.0 % matched) -> CONFIRMS
+  7 days: G2 older novel sessions +0.05 [-0.05, +0.14] pp, all-class +0.02 [-0.02, +0.05] pp, mean pair (1.062, 1.078), cells: 100.0 % ok, 56 % of the episode means positive -> UNDECIDED (no difference larger than 0.5 pp)
+     evaluated exactly at each pair: older +0.05 [-0.04, +0.14] -> UNDECIDED (no difference larger than 0.5 pp); base +0.01 [-0.00, +0.01], newest +0.02 [-0.01, +0.05]
+     session by session (1 ... newest): +3.65; +1.99; +1.39; +0.54; -0.52; -2.42; -4.31; +0.00 | next-to-newest session: -4.31 [-4.96, -3.65]
+     G3 one gain: novel +0.24 [+0.12, +0.35] pp -> DOMINATED; newest -7.44 [-8.27, -6.61]; S1 wins above a newest-session weight of 0.152 (uniform 0.125)
+     G5 fixed pair software minus S1: base -4.27 [-4.66, -3.88], older novel -1.03 [-1.55, -0.51], newest +19.88 [+18.62, +21.14], all-class -1.93 [-2.15, -1.71] pp -> not shown
+     G5 fixed pair from_part_A minus S1: base -3.33 [-3.70, -2.96], older novel -3.82 [-4.35, -3.29], newest +22.26 [+20.93, +23.59], all-class -2.22 [-2.46, -1.99] pp -> not shown
+     G6 matched on the even-numbered queries, evaluated on the odd-numbered: base +0.01 [-0.03, +0.04], older +0.07 [-0.04, +0.18], newest -0.08 [-0.22, +0.06] (100.0 % matched) -> does not confirm
+  G5 statement (pair from part A, 1 h): NO FIXED PAIR SHOWN

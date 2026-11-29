@@ -1,0 +1,115 @@
+{
+ "config_sha256": "d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb",
+ "code_test": false,
+ "statement": {
+  "CNdr1.2_p0": {
+   "branch": "D",
+   "wording": "CNdr1.2_p0 has fewer tests inside against HCNdr1.2_p0 than CNd against HCNd on the same devices on at least one data set (the counts and the tests outside are given): under the clock, staggered programming leaves more tests outside than under per-evaluation calibration, also against the same rule on the simultaneous array",
+   "fair_control": "HCNdr1.2_p0",
+   "e36_control": "HCNd",
+   "reference": "CNd - HCNd",
+   "counts": {
+    "CNdr1.2_p0 - HCNdr1.2_p0": {
+     "cifar100": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     },
+     "mini_imagenet": {
+      "label": "27 OF 28 INSIDE",
+      "reading": "RESIDUAL RECENCY",
+      "failing": [
+       "to_younger 1 min (+1.13)"
+      ]
+     }
+    },
+    "CNdr1.2_p0 - HCNd": {
+     "cifar100": {
+      "label": "17 OF 28 INSIDE",
+      "reading": "RESIDUAL RECENCY",
+      "failing": [
+       "acc_novel 1 min (+0.74)",
+       "acc_novel 10 min (+0.87)",
+       "acc_novel 1 h (+0.49)",
+       "acc_novel 6 h (+0.82)",
+       "acc_novel 1 day (+0.62)",
+       "acc_novel 7 days (+0.52)",
+       "to_younger 1 min (+0.78)",
+       "to_younger 10 min (+0.79)",
+       "to_younger 1 h (+0.52)",
+       "to_younger 6 h (+0.84)",
+       "to_younger 7 days (+0.49)"
+      ]
+     },
+     "mini_imagenet": {
+      "label": "24 OF 28 INSIDE",
+      "reading": "RESIDUAL RECENCY",
+      "failing": [
+       "acc_novel 1 min (+0.54)",
+       "to_younger 1 min (+1.08)",
+       "to_younger 10 min (+0.90)",
+       "to_younger 1 h (+0.89)"
+      ]
+     }
+    },
+    "CNd - HCNd": {
+     "cifar100": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     },
+     "mini_imagenet": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     }
+    }
+   }
+  },
+  "S2r1.2_p0": {
+   "branch": "B",
+   "wording": "S2r1.2_p0 has all 28 tests inside +-1 pp against both controls, Hsr1.2_p0 and Hs, on CIFAR-100 and miniImageNet (devices 300-309, CL2N + PCMLike); the E3.6 counts against Hs (devices 10-19) stay as published, next to these",
+   "fair_control": "Hsr1.2_p0",
+   "e36_control": "Hs",
+   "reference": "S2 - Hs",
+   "counts": {
+    "S2r1.2_p0 - Hsr1.2_p0": {
+     "cifar100": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     },
+     "mini_imagenet": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     }
+    },
+    "S2r1.2_p0 - Hs": {
+     "cifar100": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     },
+     "mini_imagenet": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     }
+    },
+    "S2 - Hs": {
+     "cifar100": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     },
+     "mini_imagenet": {
+      "label": "ALL 28 INSIDE",
+      "reading": null,
+      "failing": []
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+# runstamp: 2026-11-24 19:12:26 JST (started 2026-11-24 18:52:52)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e9_simulation.py --dataset cifar100
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e9_config.json: PCM_DriftAge E9 frozen plan v1 | SHA-256 (canonical) 5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca
+features e0a2c84f71455f7f..., novel-class training features a6a6be4439b898d3... ((20000, 64))
+regression: R2 IDENTICAL, R1 CL2N PCMLike IDENTICAL, R1 L2 PCMLike IDENTICAL, R1 CL2N Hermes IDENTICAL, R1 L2 Hermes IDENTICAL
+CL2N + PCMLike: 50 episodes done (289 s)
+L2 + PCMLike: 50 episodes done (275 s)
+CL2N + Hermes: 50 episodes done (277 s)
+L2 + Hermes: 50 episodes done (289 s)
+
+E9 cifar100 | config 5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca
+
+50 random episodes (the standard split is a reference and not part of any mean, interval or count) x device seeds 20-29; intervals cover episodes and devices.
+
+
+
+[CL2N + PCMLike] (primary; statements count)
+  V1 bias H - S1, base accuracy at 1 h: +5.53 [+5.17, +5.90] pp (df 9) -> PRESENT ON AVERAGE | episodes: min +3.70, median +5.35, max +8.40; 100 % at or above 2 pp | sd episode 1.01, device 0.23, residual 0.51 | standard split +8.48 (above 100 % of the episodes)
+  V2 episodes with the G0-type effect: 50 of 50 (standard split: yes)
+  V3 S2 - Hs: EQUIVALENT ON AVERAGE (28 two-way intervals: 28 inside +-1 pp, 0 inconclusive, 0 outside; largest |mean| 0.52 pp); newest session at 1 h -1.06 [-1.28, -0.85] (df 9), sd episode 0.42; per-episode test equivalent in 49 of 50 episodes
+  V3 S2r1.2_p0 - Hs: EQUIVALENT ON AVERAGE (28 two-way intervals: 28 inside +-1 pp, 0 inconclusive, 0 outside; largest |mean| 0.69 pp); newest session at 1 h -0.38 [-1.16, +0.39] (df 8), sd episode 0.00; per-episode test equivalent in 26 of 50 episodes
+  V4 CNd - S2, all-class accuracy at 1 h: +0.77 [+0.62, +0.91] pp (df 9) -> HIGHER ON AVERAGE | standard split +0.79
+  V4 CNdr1.2_p0 - S2r1.2_p0, all-class accuracy at 1 h: +0.69 [+0.51, +0.88] pp (df 9) -> HIGHER ON AVERAGE | standard split +0.74
+  levels at 1 h (IND, %, all classes): software 47.28; S1 43.00; S2 45.34; S2r1.2_p0 45.36; CNd 46.10; CNdr1.2_p0 46.06; H 45.37; Hs 45.31; F 46.30
+
+[L2 + PCMLike] (native; reported only)
+  V1 bias H - S1, base accuracy at 1 h: +16.28 [+15.57, +16.99] pp (df 9) -> PRESENT ON AVERAGE | episodes: min +13.14, median +16.16, max +19.00; 100 % at or above 2 pp | sd episode 1.39, device 0.76, residual 1.06 | standard split +15.97 (above 44 % of the episodes)
+  V2 episodes with the G0-type effect: 50 of 50 (standard split: yes)
+  V3 S2 - Hs: NOT EQUIVALENT ON AVERAGE (28 two-way intervals: 25 inside +-1 pp, 2 inconclusive, 1 outside; largest |mean| 1.14 pp); newest session at 1 h -2.34 [-2.80, -1.89] (df 9), sd episode 0.55; per-episode test equivalent in 0 of 50 episodes
+     not inside: to_younger 1 min (OUTSIDE), to_younger 10 min (INCONCLUSIVE), to_younger 1 h (INCONCLUSIVE)
+  V3 S2r1.2_p0 - Hs: NOT EQUIVALENT ON AVERAGE (28 two-way intervals: 19 inside +-1 pp, 7 inconclusive, 2 outside; largest |mean| 1.63 pp); newest session at 1 h -1.76 [-2.46, -1.07] (df 9), sd episode 0.47; per-episode test equivalent in 0 of 50 episodes
+     not inside: acc_novel 1 h (INCONCLUSIVE), acc_novel 6 h (INCONCLUSIVE), acc_novel 1 day (INCONCLUSIVE), acc_novel 3 days (INCONCLUSIVE), to_younger 1 h (INCONCLUSIVE), to_younger 6 h (INCONCLUSIVE), to_younger 1 day (OUTSIDE), to_younger 3 days (OUTSIDE), to_younger 7 days (INCONCLUSIVE)
+  V4 CNd - S2, all-class accuracy at 1 h: +1.12 [+0.89, +1.34] pp (df 9) -> HIGHER ON AVERAGE | standard split +1.18
+  V4 CNdr1.2_p0 - S2r1.2_p0, all-class accuracy at 1 h: +1.04 [+0.75, +1.32] pp (df 9) -> HIGHER ON AVERAGE | standard split +1.06
+  levels at 1 h (IND, %, all classes): software 47.49; S1 35.07; S2 43.91; S2r1.2_p0 43.93; CNd 45.03; CNdr1.2_p0 44.97; H 43.75; Hs 43.84; F 45.44
+
+[CL2N + Hermes] (secondary; reported only)
+  V1 bias H - S1, base accuracy at 1 h: +5.95 [+5.53, +6.36] pp (df 9) -> PRESENT ON AVERAGE | episodes: min +4.02, median +5.72, max +9.36; 100 % at or above 2 pp | sd episode 1.16, device 0.24, residual 0.54 | standard split +8.89 (above 96 % of the episodes)
+  V2 episodes with the G0-type effect: 50 of 50 (standard split: yes)
+  V3 S2 - Hs: EQUIVALENT ON AVERAGE (28 two-way intervals: 28 inside +-1 pp, 0 inconclusive, 0 outside; largest |mean| 0.81 pp); newest session at 1 h -2.23 [-2.67, -1.79] (df 9), sd episode 1.56; per-episode test equivalent in 27 of 50 episodes
+  V3 S2r1.2_p0 - Hs: EQUIVALENCE NOT SHOWN (28 two-way intervals: 27 inside +-1 pp, 1 inconclusive, 0 outside; largest |mean| 0.99 pp); newest session at 1 h -1.79 [-2.30, -1.28] (df 9), sd episode 1.46; per-episode test equivalent in 12 of 50 episodes
+     not inside: to_younger 1 day (INCONCLUSIVE)
+  V4 CNd - S2, all-class accuracy at 1 h: +1.65 [+1.38, +1.92] pp (df 9) -> HIGHER ON AVERAGE | standard split +1.61
+  V4 CNdr1.2_p0 - S2r1.2_p0, all-class accuracy at 1 h: +1.64 [+1.38, +1.90] pp (df 9) -> HIGHER ON AVERAGE | standard split +1.57
+  levels at 1 h (IND, %, all classes): software 47.28; S1 41.29; S2 43.72; S2r1.2_p0 43.76; CNd 45.36; CNdr1.2_p0 45.40; H 43.67; Hs 43.74; F 45.88
+
+[L2 + Hermes] (secondary; reported only)
+  V1 bias H - S1, base accuracy at 1 h: +18.20 [+17.35, +19.05] pp (df 9) -> PRESENT ON AVERAGE | episodes: min +12.84, median +18.40, max +21.33; 100 % at or above 2 pp | sd episode 1.88, device 0.82, residual 1.18 | standard split +17.47 (above 34 % of the episodes)
+  V2 episodes with the G0-type effect: 50 of 50 (standard split: yes)
+  V3 S2 - Hs: NOT EQUIVALENT ON AVERAGE (28 two-way intervals: 17 inside +-1 pp, 4 inconclusive, 7 outside; largest |mean| 1.73 pp); newest session at 1 h -4.60 [-5.34, -3.86] (df 9), sd episode 2.36; per-episode test equivalent in 1 of 50 episodes
+     not inside: acc_novel 1 min (OUTSIDE), acc_novel 10 min (OUTSIDE), acc_novel 1 h (INCONCLUSIVE), acc_novel 6 h (INCONCLUSIVE), capture 10 min (INCONCLUSIVE), to_younger 1 min (OUTSIDE), to_younger 10 min (OUTSIDE), to_younger 1 h (OUTSIDE), to_younger 6 h (OUTSIDE), to_younger 1 day (OUTSIDE), to_younger 3 days (INCONCLUSIVE)
+  V3 S2r1.2_p0 - Hs: NOT EQUIVALENT ON AVERAGE (28 two-way intervals: 19 inside +-1 pp, 5 inconclusive, 4 outside; largest |mean| 2.03 pp); newest session at 1 h -4.21 [-4.94, -3.48] (df 9), sd episode 2.26; per-episode test equivalent in 0 of 50 episodes
+     not inside: acc_base 1 day (INCONCLUSIVE), acc_base 3 days (INCONCLUSIVE), acc_novel 1 day (OUTSIDE), acc_novel 3 days (OUTSIDE), to_younger 1 min (INCONCLUSIVE), to_younger 10 min (INCONCLUSIVE), to_younger 1 day (OUTSIDE), to_younger 3 days (OUTSIDE), to_younger 7 days (INCONCLUSIVE)
+  V4 CNd - S2, all-class accuracy at 1 h: +1.72 [+1.41, +2.02] pp (df 9) -> HIGHER ON AVERAGE | standard split +1.96
+  V4 CNdr1.2_p0 - S2r1.2_p0, all-class accuracy at 1 h: +1.67 [+1.38, +1.97] pp (df 9) -> HIGHER ON AVERAGE | standard split +1.64
+  levels at 1 h (IND, %, all classes): software 47.49; S1 33.22; S2 42.25; S2r1.2_p0 42.30; CNd 43.96; CNdr1.2_p0 43.97; H 42.20; Hs 42.25; F 44.87
+
+Re-extraction check (CL2N + PCMLike): largest mean difference acc_all 0.007 pp, acc_base 0.008 pp, acc_novel 0.013 pp
+
+E9 finished (1174 s).
+
+# exit status: 0 | wall time: 1174 s

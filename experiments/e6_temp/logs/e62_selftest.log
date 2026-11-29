@@ -1,0 +1,23 @@
+# runstamp: 2026-11-27 22:30:18 JST (started 2026-11-27 22:27:13)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e62_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  1 scenarios: part V (E6.1 families, G 10 K, F), part Q after every history  390 scenarios (130 part V, 260 part Q), 65 histories; F rates 2 to 240 K/min; 4 scenarios of F repeat a ramp of R
+PASS  2 the rule equals an event-by-event simulation on fast rises (triggers, list of reads, calibration in use)  9548 triggers and 43852 reads compared; triggers True, latest read True, list of reads True
+PASS  3 instants 0.002 s before every read (+40 K in 10 s): none at a read, each later than the read in use  13926 instants before a read checked; instants at or before the previous read: 3567 with 0.1 s, 0 with 0.002 s
+PASS  4 T6.9: the scan over the duration of the rise on hand-made cells  55 scans (11 modes, lg2018, 4 rises and all rises)
+PASS  5a largest excess over the instants of the plan against a fine grid (fast rises and a step, ten variants)  plan minus fine grid: -0.0002 to +0.0385 % (lowest in +40 K in 10 s, 10 min, mode th0.5_d10_r1.1); largest excess per case: +40 K in 10 s, 10 min: 16.30, +40 K in 60 s, 10 min: 14.97, +20 K in 300 s, 1 h: 6.04, +40 K in 30 s, 1 h: 15.96, step +40 K, 10 min: 16.60
+PASS  5b the same under a daily sine of 10 K against an evaluation every 20 s for 2 days  plan minus fine grid (rule modes): +0.0000 to +0.0067 % (largest excess 0.37 %); per mode [0.0015, 0.0001, 0.0011, 0.0024, 0.0004, 0.0003, 0.0008, 0.0003, 0.0, 0.0, 0.0003]
+PASS  5c the same for the modes of part Q (+40 K step and +40 K in 10 s, 10 min, four sensors)  plan minus fine grid: +0.0011 to +0.0030 %; largest excess per case: +40 K in 10 s, 10 min q0.125 o0: 3.42, +40 K in 10 s, 10 min q0.125 o0.0625: 3.42, +40 K in 10 s, 10 min q0.25 o0: 3.42, +40 K in 10 s, 10 min q0.25 o0.125: 3.42, step +40 K, 10 min q0.125 o0: 5.09, step +40 K, 10 min q0.125 o0.0625: 5.09, step +40 K, 10 min q0.25 o0: 5.09, step +40 K, 10 min q0.25 o0.125: 5.09
+PASS  6a the quantiser and the measured history (every poll evaluated)  1276824 polls compared; codes of T0 = 298.15 K: {'q0.125 o0': 298.125, 'q0.125 o0.0625': 298.1875, 'q0.25 o0': 298.25, 'q0.25 o0.125': 298.125}
+PASS  6b by hand: a +40 K step is seen 1 s after an integer second (1.7 s after x.3 s) and triggers then; a slow ramp (+2 K in 2 h) triggers at the instant given by the codes  first trigger after the onset: ideal theta 0.25 / 0.375 / 0.5 K: 864 / 1296 / 1800 s; theta 0.25 K under the sensor: q0.125 o0: 1009 s, q0.125 o0.0625: 1225 s, q0.25 o0: 1657 s, q0.25 o0.125: 1225 s
+PASS  7 triggers on the measured history equal an event-by-event simulation of the rule with the sensor (check at every poll)  3587 triggers compared
+PASS  8 the path of part Q: ideal sensor bit for bit equal to e61_sim.simulate_cells; with a sensor, triggers of the measured history and drift of the true history  5 scenarios x 11 modes, 636888 gain errors bit for bit: True; with a sensor: 300 instants against the functions of E6, largest difference 8.9e-14 %, 12 of 12 mode-phases with other triggers than the ideal sensor
+PASS  9 the schedule cache: a shared key with another measured history is refused; the wrapper is removed after use and cannot be stacked  refused True; without the guard the second scenario got the reads in use of the first: True; with distinct mode names they differ: True; stacked wrapper refused True; restored True
+PASS  10 T6.10 on hand-made cells (bracket variant, tolerance, cell, part, family, scope)  14 of 16 BRACKETED as built
+PASS  11 reads less than 1 ms apart are counted (trigger 0.4 ms and 1.5 ms after a joint read), not merged, and passed with the schedule in use  0.4 ms: (1, 0.0004000000189989805, 1); 1.5 ms: (0, None, 1)
+
+all self-tests passed
+
+# exit status: 0 | wall time: 186 s

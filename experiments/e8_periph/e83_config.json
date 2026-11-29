@@ -1,0 +1,276 @@
+{
+ "name": "PCM_DriftAge E8.3 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-25 JST, before any simulation with the tile on the real features and before any use of device seeds 250-259 on the real features (the synthetic code tests use them)",
+ "purpose": "The reviewers ask whether the IR drop of the wires changes the conclusions. E8.3 puts aihwkit 1.2.0's time-domain IR-drop tile (AnalogMVMIRDropT) on the score path. What that model is: every row is tied to a source (0.6, 0.2 or 0.4 V) at every time step, so the network is linear and the wire is a static attenuation per segment and column; it depends on the age of a column through its conductances (drift lowers them and with them the current in the wire), not on the query. So the question is whether this age-dependent attenuation, which the calibration read (one device at a time, no wire current) does not see, adds an age effect of its own or prevents S2 from removing the bias. Input-dependent IR drop is not in aihwkit's model and not here (not_included). The NumPy port equals aihwkit (followup/e8_f5_irdrop_port_check.py: the time-step loop to 1e-13 against _thev_equiv and _matmul_irdrop, both devices nonzero, even and odd columns; the closed form used in the runs equals the loop to 1e-14 with no differing oscillator tick).",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e81_config_sha256": "f8c7c5c341769013ce7b8575680720dead63bb9499632c02aad1e7052d24cc4f",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e8_periph/e83_irdrop.py": "38c604f1bb558a6d03504c5b76165035a732bb2991e089b8f1cb54f3cf0c67f1",
+   "e8_periph/e83_sim.py": "54b5f88dc2a5d96f5d8dd7b1659964d72e33097e714428f7a34182adfdf4005c",
+   "e8_periph/e83_simulation.py": "30598c904b4e0de92a6cb53faaafd061a05d5a67250b8ff3fb16251ce51031e1",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e8_periph/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "aihwkit": {
+   "version": "1.2.0",
+   "analog_mvm_irdrop_t.py_sha256": "f2564f1280dcb7bfd03df0084e09148ce748babb411d8a400458f6a4bba1ad75",
+   "parameters_io.py_sha256": "f03f71cbae6dea1f9f650396f324ca386fbb5be47cbe3fe5e8d53c597a8c0a37",
+   "port_check": "e8_periph/followup/e8_f5_irdrop_port_check.py",
+   "port_check_sha256_lf": "b8e46287c258323344aeb9bc495b5ac5c0399a1a3a82a3e6ee69343a31e69aad"
+  },
+  "from_e81": "the cell S ideal for the regression, policies and metrics",
+  "rules": "e3_config.json: removal threshold 0.9, margin 1 pp, t quantiles of 9 degrees of freedom; e9_sim.two_way for episodes"
+ },
+ "common": {
+  "setting": [
+   "CL2N",
+   "PCMLike"
+  ],
+  "seeds": [
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259
+  ],
+  "seeds_note": "device seeds 250-259 were never used before on real features (0-199 E1-E8.1, 140-239 E7.1, 240-249 E8.2)",
+  "seeds_regression": [
+   50,
+   51
+  ],
+  "tile": "aihwkit IOParametersIRDropT: inp_res 1/126 (inputs scaled by their largest magnitude, rounded to the 1/63 grid), 64 time steps on [0, 1], 8 segments, 512 physical rows (class vectors of 64 rows sit alone in the middle of the tile, 512 rows fill it), v_read 0.4005 V, integration by the trapezoid rule with the first sample repeated, rounding down to the ticks of a 6.24 GHz oscillator (adc_quantization). 64 time steps (the default): a coarser grid re-quantizes the pulse widths (the inputs are on the 1/63 grid) and makes the fixed tick coarser relative to the signal; aihwkit also scales its output by about steps / 64",
+  "departures_from_defaults": "off on purpose: out_noise 0.06, out_res 1/510 with out_bound 12 and ITERATIVE bound management (the output converters are E8 / E8.1); the largest output for the weights scaled to max |w| = 1 is reported; if it exceeds 12 the text says that the default ITERATIVE bound management of aihwkit would read those queries again with halved inputs (one bit coarser), which E8.3 does not model. The conductances of both devices of every pair enter as they are (drifted, with read noise; the residual of the device at 0, about 0.1 uS with its own exponent, is part of the column total), not re-mapped to g_max before every read as aihwkit does; so the oscillator tick grows relative to the signal as a column drifts, an age effect of the converter, not of the wire",
+  "known_properties": "the tile without wire integrates every nonzero pulse as j + 1/2 steps (+ sign(x) @ w / 126; asserted on the first read of every task); v_read 0.4005 V adds an input-independent offset per column equal to the read of a zero input (asserted by superposition with the time-step loop on 100 queries), which a chip would remove with a zero-input read; the cells with v_read 0.4 remove it"
+ },
+ "cells": {
+  "S ideal": {
+   "score": "ideal"
+  },
+  "Q ideal": {
+   "score": "Qideal"
+  },
+  "P0": {
+   "score": "tile",
+   "r_s": 0.0
+  },
+  "P0 v0.4": {
+   "score": "tile",
+   "r_s": 0.0,
+   "v_read": 0.4
+  },
+  "P0 noADC": {
+   "score": "tile",
+   "r_s": 0.0,
+   "adc": false
+  },
+  "IR015": {
+   "score": "tile",
+   "r_s": 0.15
+  },
+  "IR015 v0.4": {
+   "score": "tile",
+   "r_s": 0.15,
+   "v_read": 0.4
+  },
+  "IR060": {
+   "score": "tile",
+   "r_s": 0.6
+  }
+ },
+ "parts": {
+  "S": {
+   "cells": [
+    "S ideal",
+    "Q ideal",
+    "P0",
+    "P0 v0.4",
+    "P0 noADC",
+    "IR015",
+    "IR015 v0.4",
+    "IR060"
+   ],
+   "note": "standard split, 10 devices, paired intervals"
+  },
+  "E": {
+   "cells": [
+    "S ideal",
+    "Q ideal",
+    "P0",
+    "IR015",
+    "IR060"
+   ],
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "note": "the 50 random episodes of E9, 10 devices crossed, two-way intervals; reported with the rules"
+  }
+ },
+ "comparisons": [
+  [
+   "P0",
+   "Q ideal"
+  ],
+  [
+   "P0 v0.4",
+   "Q ideal"
+  ],
+  [
+   "P0 noADC",
+   "Q ideal"
+  ],
+  [
+   "Q ideal",
+   "S ideal"
+  ],
+  [
+   "IR015",
+   "P0"
+  ],
+  [
+   "IR015 v0.4",
+   "P0 v0.4"
+  ],
+  [
+   "IR060",
+   "P0"
+  ],
+  [
+   "IR015",
+   "Q ideal"
+  ],
+  [
+   "IR060",
+   "Q ideal"
+  ]
+ ],
+ "wire_gain_pairs": [
+  [
+   "IR015",
+   "P0"
+  ],
+  [
+   "IR060",
+   "P0"
+  ],
+  [
+   "IR015 v0.4",
+   "P0 v0.4"
+  ]
+ ],
+ "statements": {
+  "T8": {
+   "cell": "IR015",
+   "reference": "P0",
+   "is_statement": true,
+   "text": "For each data set (part S): PRESENT if the bias H - S1 in base accuracy at 1 h on IR015 has its 95 % paired interval above 2 pp; REMOVED if the removal of S2 (1 - r_max(S2 - Hs) / r_max(S1 - H) over the 28 Q1 tests, means) is >= 0.9; NO ADDED AGE EFFECT if the 28 paired 90 % intervals of (S2 - Hs on IR015) - (S2 - Hs on P0, the same tile without wire) lie inside +-1 pp. The label combines the three, or BELOW 2 PP"
+  },
+  "T8_tile": {
+   "cell": "IR015",
+   "reference": "Q ideal",
+   "text": "the same rule against the quantized inputs without the tile (aihwkit with ir_drop 0): reported"
+  },
+  "T8_stress": {
+   "cell": "IR060",
+   "reference": "P0",
+   "text": "the same rule at 0.6 Ohm: reported"
+  },
+  "T8_offset_free": {
+   "cell": "IR015 v0.4",
+   "reference": "P0 v0.4",
+   "text": "the same rule without the v_read offset: reported"
+  },
+  "wording": "if T8 holds and T8_tile does not, the text says: the wire adds no age effect, the readout of the tile (oscillator ticks, offset) does, with the decomposition (P0 vs Q ideal, P0 v0.4 vs Q ideal, P0 noADC vs Q ideal). Part E repeats all labels on the episodes (reported)",
+  "reported": "S2 accuracy of every comparison, the age-dependent gain of the wire (true-class score per session of IR / P0), the largest normalized output"
+ },
+ "known_before_freezing": {
+  "port_check": "random arrays (followup/e8_f5_irdrop_port_check.txt): the wire changes the scores by about 2.4 % (64 rows) and 6.6 % (512 rows) of their rms at 0.15 Ohm, 5.2 % and 21.5 % at 0.6 Ohm; the tile without wire differs from x @ w by 5.1 % (64 rows) and 11.6 % (512 rows) rms",
+  "synthetic_code_tests": "synthetic features (16 dimensions, 400 queries), device seeds 250-259: IR060 against P0 PRESENT, REMOVED, NO ADDED AGE EFFECT (widest age interval [-0.22, +0.97]); P0 against the ideal path: S2 accuracy 20/28 and age 27/28 inside; P0 itself S2 - Hs 21 of 28 inside; the review found that the oscillator ticks, not the offset, cause the change of P0 (P0 v0.4 against P0 v0.4 without ticks: 20/28 age and accuracy tests inside)",
+  "review_stand_ins": "random centred unit vectors, PCMLike, staggered writes: the v_read offset is -0.7 % (64 rows) to -1.2 % (512 rows) of the true-class score, nearly the same share in every session; the age-dependent gain of the wire (newest against base session) -0.13 % (64 rows) / -0.5 % (512 rows) at 0.15 Ohm, -0.5 % / -1.8 % at 0.6 Ohm, the newest session losing most",
+  "review_magnitudes": "the pre-freeze review on real-shaped stand-ins: the largest output for weights scaled to max |w| = 1 about 4.8 (64 rows) and 18.5 (512 rows), so on miniImageNet aihwkit would use its bound management; the age-dependent part of the wire across sessions 0.1-0.5 %; T8 is therefore close to determined by the linear model, and the informative parts are T8_tile, its decomposition and the bound question",
+  "E8_E81": "with converters A and B on the score path the bias persists and S2 removes it (E8.1 T2, T4)",
+  "not_known": "no simulation of the tile with the real class vectors and features"
+ },
+ "not_allowed": [
+  "changing cells, tile parameters, seeds or rules after the first run on the real features",
+  "replacing a published number"
+ ],
+ "not_included": {
+  "input_dependent_ir_drop": "floating rows, driver resistance, the I-V nonlinearity of the devices, IR drop along the word lines: not in aihwkit's model",
+  "filled_tile": "a tile shared with other weights (here 64 rows of class vectors sit alone in 512 rows)",
+  "hermes": "the Hermes model",
+  "calibration_read": "exact (E8.1, E8.2)",
+  "F": "the full rewrite on tile paths",
+  "other_settings": "L2 representation"
+ }
+}

@@ -1,0 +1,787 @@
+{
+ "name": "PCM_DriftAge E6.3 frozen plan",
+ "version": "v10",
+ "frozen": "2026-11-27 22:17 JST, after the blind pre-freeze reviews 1-9 (round 9: FREEZE; the draft-10 changes checked by the same reviewer: FREEZE) and before any run on the real features with the device seeds of the plan (360-369, 380-399); on the real features only the regressions with the published E6 and E6.1 device seeds were run",
+ "purpose": "Two questions with read noise and accuracy, which E6 and E6.1 left open. (J) Item Z21 of the revision plan: at a constant temperature, what does it cost to calibrate all sessions jointly (every clock event of any session reads all sessions, which the temperature rule requires) instead of each session on its own clock (the rule of the manuscript)? E6 found, after its run and not pre-specified, that the joint clock leaves the age effect inside the band (25-28 of 28 tests) and lowers the newest session by 0.4-1.3 pp on CIFAR-100. E6.3 asks it pre-specified, on new devices, on both data sets and device models, and on the 50 random episodes of E9. (A) E6.1 judged the temperature rule by the noise-free session-gain error against a budget of 0.5 %; the reviewer asked for a temperature-sensitivity experiment, and the link from the gain error to the accuracy was indirect (E8: about 0.3-1.1 pp of newest-session accuracy per 1 % of gain error). E6.3 computes the accuracy of the session gains under the rule, with read noise, at the instants where E6.1 found the largest gain error of each rule variant and clock phase. The contrast is the accuracy cost of the held gains under the temperature history beyond that of the same clock at constant temperature: (mode - recalibration) under the history minus (clock - recalibration) at T0 at the same instants, paired; the direct effect of the temperature on a recalibrated array (recalibration under the history against recalibration at T0), which no calibration rule removes, is reported beside it. The per-session clock of the manuscript is evaluated the same way.",
+ "rule": "that of E6.1 (e61_config.json, field rule): joint calibration; a trigger when the temperature differs by more than theta (+ 1e-9 K) from the temperature at the latest read of all sessions; one restart log clock from the latest trigger, re-armed by the next. The controls H and F run the same rule on their own reads",
+ "model": "the temperature model of E6 (e6_config.json, field model), as in E6.1; part A uses the relaxation form lg2018 (the primary form of E6.1) and both E_a0 variants of E6.1; part J is at T0 (no temperature effect; the E_a0 variant has no influence there)",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e6_config_sha256": "0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad",
+  "e61_config_sha256": "3483b3cc3efa473a54a552ac18d51bb00e354511eb7c5c9b7529c9c5a7776f1d",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e6_temp/e6_sim.py": "e62754caa2abb49f4741c5f197e2fa9d56bbd788979f9cecf67414bdfd3bf9c6",
+   "e6_temp/e6_simulation.py": "fa40c68dc11ed1c49cbd605723b4e4be8961a36a5d9bd8a84318e06ee552fa2e",
+   "e6_temp/e61_sim.py": "f9d04d8ede2876ddd3e74aeaaf048e03abf61e6edad5a6df3a6d5b77d1d43b6a",
+   "e6_temp/e61_simulation.py": "b9abd179a3cdfcfa048ae85ae7ef8faf4a2345477cc70219e5f24f5f23689ab2",
+   "e6_temp/e63_sim.py": "4960c312de52e9943c1a4176fe6daeb5f9aa5a3d32a3f84fe32bb18c0e470213",
+   "e6_temp/e63_simulation.py": "eac69823421a86b63e4462eb3277f97471f68b2dde2b3a7757a3c3a64336b3de",
+   "e6_temp/e63_selftest.py": "aade2f250ec3b130366a7918308aebf22095571cf8f00787b8a46675b795cc60",
+   "e6_temp/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "e61_runs_sha256": {
+   "S0_cifar100": "10c69de9270c2ffdba0a48edc5ab06988bfae49fae9f66239f03de0f9ad774a7",
+   "S0_mini_imagenet": "cc8facffaf50d80445b67b4a00b24108a8753d64b83c0ac615871fb4da92df98",
+   "S1_cifar100": "35b8ce2af018066ec8d89efe48856c8b868f3f7463534f31beda0d1a7c86b313",
+   "S1_mini_imagenet": "a3e033c9f0e28315f96ea27b3e874139651c235360142bc426a6930a43469276"
+  },
+  "identities": "on the first read the identity checks of E6 (e6_sim.identity_checks); on the first read of every evaluation group the weights read through the cached history (e61_sim.weights) equal e6_sim.weights bit for bit: for every array (S, H, F) on every device when the history has at most 500 pieces; for the daily sines (more pieces, where e6_sim.weights is slow) for the array F on the first device only"
+ },
+ "settings": [
+  [
+   "CL2N",
+   "PCMLike"
+  ],
+  [
+   "CL2N",
+   "Hermes"
+  ]
+ ],
+ "runs": [
+  [
+   "cifar100",
+   "J",
+   0
+  ],
+  [
+   "cifar100",
+   "J",
+   1
+  ],
+  [
+   "cifar100",
+   "JE",
+   0
+  ],
+  [
+   "cifar100",
+   "A",
+   0
+  ],
+  [
+   "cifar100",
+   "A",
+   1
+  ],
+  [
+   "mini_imagenet",
+   "J",
+   0
+  ],
+  [
+   "mini_imagenet",
+   "J",
+   1
+  ],
+  [
+   "mini_imagenet",
+   "JE",
+   0
+  ],
+  [
+   "mini_imagenet",
+   "A",
+   0
+  ],
+  [
+   "mini_imagenet",
+   "A",
+   1
+  ]
+ ],
+ "runs_note": "J and A on both data sets and both device models; JE (episodes) with PCMLike on both data sets. Part A runs in blocks of scenarios (--block i/n: the scenarios i, i + n, ... of the plan order; then --merge n): CIFAR-100 in 2 and miniImageNet in 4 blocks; every block makes both regressions (E6 cells; E6.1 excess of its own scenarios) before its numbers, and the merge checks that the blocks belong to this plan, these features and devices and cover every scenario once. Every run gives statements; the combination rule says how they are put together",
+ "technical_rerun": "a run that stops for a technical reason before it wrote its outputs may be run again with the same plan, code, features and device seeds; a run that wrote its outputs is not run again",
+ "common": {
+  "seeds": [
+   360,
+   361,
+   362,
+   363,
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   380,
+   381,
+   382,
+   383,
+   384,
+   385,
+   386,
+   387,
+   388,
+   389,
+   390,
+   391,
+   392,
+   393,
+   394,
+   395,
+   396,
+   397,
+   398,
+   399
+  ],
+  "seeds_episodes": [
+   360,
+   361,
+   362,
+   363,
+   364,
+   365,
+   366,
+   367,
+   368,
+   369
+  ],
+  "seeds_note": "30 devices (360-369, 380-399) in parts J and A; part JE uses the first 10 (360-369) crossed with the 50 episodes. None was used before (0-289 E1-E6.1, 290-299 E6.2, 300-359 and 370-379 reserved for the other revision experiments; 900-909 code tests; 1000-1029 a review). Why 30 and not 10: the contrasts of part A are differences of four paired arms; on the E6 arrays (10 devices) their 90 % half-width for the newest session was 1.56-1.90 pp (CIFAR-100 PCMLike) and that of joint - recalibration 1.56-1.81 pp, wider than the margin, so with 10 devices no label could be shown there (known_before_freezing); 30 devices narrow a half-width by a factor of about 0.53",
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "evaluation": "standard split (parts J and A, 30 devices) and the 50 episodes of E9 (part JE, 10 devices), read model IND, ideal periphery, read noise of the device models, as E6",
+  "regression_e6": {
+   "seeds": [
+    260,
+    261
+   ],
+   "note": "cells of E6 recomputed through the engine of E6.3 at the offsets of E6, bit for bit: every metric of the policies listed and the session gains with and without read noise",
+   "groups": [
+    {
+     "hist_after_last_write": [],
+     "t_base_after_last_write_s": 0.0,
+     "ea0": [
+      "none"
+     ],
+     "relax": "lg2018",
+     "policies": [
+      "S1",
+      "H",
+      "S2",
+      "Hs",
+      "CNd",
+      "HCNd",
+      "F"
+     ],
+     "cells": {
+      "T0 trig": "trig"
+     }
+    },
+    {
+     "hist_after_last_write": [],
+     "t_base_after_last_write_s": 0.0,
+     "ea0": [
+      "none"
+     ],
+     "relax": "lg2018",
+     "policies": [
+      "S2",
+      "Hs"
+     ],
+     "cells": {
+      "T0 clock0": "clock",
+      "T0 clock1": "clock",
+      "T0 clock2": "clock",
+      "T0 clock3": "clock",
+      "T0 joint0": "joint",
+      "T0 joint1": "joint",
+      "T0 joint2": "joint",
+      "T0 joint3": "joint"
+     }
+    },
+    {
+     "hist_after_last_write": [
+      [
+       3600.0,
+       20.0
+      ]
+     ],
+     "t_base_after_last_write_s": 3600.0,
+     "ea0": [
+      "flat",
+      0.21
+     ],
+     "relax": "lg2018",
+     "policies": [
+      "S2",
+      "Hs"
+     ],
+     "cells": {
+      "Ds lg2018 flat0.21 +20 jointrestart0": "rule2",
+      "Ds lg2018 flat0.21 +20 jointrestart1": "rule2",
+      "Ds lg2018 flat0.21 +20 jointrestart2": "rule2",
+      "Ds lg2018 flat0.21 +20 jointrestart3": "rule2",
+      "Ds lg2018 flat0.21 +20 trig": "trig",
+      "Ds lg2018 flat0.21 +20 clock0": "clock",
+      "Ds lg2018 flat0.21 +20 clock1": "clock",
+      "Ds lg2018 flat0.21 +20 clock2": "clock",
+      "Ds lg2018 flat0.21 +20 clock3": "clock",
+      "Ds lg2018 flat0.21 +20 joint0": "joint",
+      "Ds lg2018 flat0.21 +20 joint1": "joint",
+      "Ds lg2018 flat0.21 +20 joint2": "joint",
+      "Ds lg2018 flat0.21 +20 joint3": "joint"
+     }
+    },
+    {
+     "hist_after_last_write": [
+      [
+       3600.0,
+       -20.0
+      ]
+     ],
+     "t_base_after_last_write_s": 3600.0,
+     "ea0": [
+      "ramp",
+      0.3,
+      0.04
+     ],
+     "relax": "lg2018",
+     "policies": [
+      "S2",
+      "Hs"
+     ],
+     "cells": {
+      "Ds lg2018 ramp0.3-0.04 -20 jointrestart0": "rule2",
+      "Ds lg2018 ramp0.3-0.04 -20 jointrestart1": "rule2",
+      "Ds lg2018 ramp0.3-0.04 -20 jointrestart2": "rule2",
+      "Ds lg2018 ramp0.3-0.04 -20 jointrestart3": "rule2",
+      "Ds lg2018 ramp0.3-0.04 -20 trig": "trig",
+      "Ds lg2018 ramp0.3-0.04 -20 clock0": "clock",
+      "Ds lg2018 ramp0.3-0.04 -20 clock1": "clock",
+      "Ds lg2018 ramp0.3-0.04 -20 clock2": "clock",
+      "Ds lg2018 ramp0.3-0.04 -20 clock3": "clock",
+      "Ds lg2018 ramp0.3-0.04 -20 joint0": "joint",
+      "Ds lg2018 ramp0.3-0.04 -20 joint1": "joint",
+      "Ds lg2018 ramp0.3-0.04 -20 joint2": "joint",
+      "Ds lg2018 ramp0.3-0.04 -20 joint3": "joint"
+     }
+    }
+   ]
+  },
+  "regression_e61": {
+   "seeds": "the device seeds of E6.1 (280-289), read from its arrays",
+   "tolerance_pct": 2e-06,
+   "note": "part A only, before the new numbers, gains only (no read noise, no score read): the noise-free session-gain excess of E6.1 recomputed through the engine of E6.3 at every instant of part A that is an instant of E6.1 for the same scenario, rule variant and clock phase; every instant taken from E6.1 must be found. E6.1 stored the excess in single precision (about 5e-7 % at an excess of 5 %), hence the tolerance. A difference stops the run before a new number is written"
+  },
+  "histories": "the temperature history, base and listed changes of every scenario of part A equal those of E6.1 (e61_simulation.make_scenarios and the metadata of the E6.1 arrays), piece by piece; checked before the new numbers",
+  "equivalence_margin_pp": 1.0,
+  "t_quantiles": {
+   "9": {
+    "0.95": 1.8331129326536335,
+    "0.975": 2.2621571627409915
+   },
+   "29": {
+    "0.95": 1.6991270265334972,
+    "0.975": 2.045229642132703
+   }
+  },
+  "statistics": "paired differences over the devices with t intervals (n - 1 df: 9 for 10 devices, as e8_simulation.stat with the quantiles of e3_config.json; 29 for 30 devices, quantiles above) on the standard split; two-way intervals over episodes and devices (e9_sim.two_way) in part JE; 90 % intervals against +-1 pp (the margin of e3_config.json; checked equal), 95 % intervals reported; the means and limits of the paired intervals are rounded to 1e-4 pp before they are compared with the margin (as e8_simulation.stat); the two-way intervals of part JE are those of e9_sim.two_way, not rounded; every difference must be finite (else the run stops)",
+  "merged_reads": "the joint clock reads all sessions at the clock events of every session; two reads closer than 1 ms are served by one read (E6 keys the read noise by the millisecond); their number over the devices and the largest time gap are reported per scenario and baseline; the effect of such a shift on a gain is about 1e-11 relative"
+ },
+ "parts": {
+  "J": {
+   "modes": [
+    "trig",
+    "clock",
+    "joint"
+   ],
+   "policies": [
+    "S1",
+    "H",
+    "S2",
+    "Hs",
+    "CNd",
+    "HCNd",
+    "F"
+   ],
+   "instants": "the 7 offsets of E3.6 after the last write (1 min to 7 days), T0 everywhere",
+   "note": "clock = the per-session logarithmic clock of the manuscript (ratio 1.2, 4 phases; phase 0 is S2r1.2_p0 of E3.6); joint = every clock event of any session reads all sessions; trig = recalibration before every evaluation"
+  },
+  "JE": {
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "note": "the 50 random episodes of E9 (class order and support images redrawn), crossed with the device seeds, setting 0 only; the cells of part J"
+  },
+  "A": {
+   "scenarios": [
+    {
+     "name": "S +40 onset 10 min",
+     "family": "S",
+     "dT": 40,
+     "onset_s": 600,
+     "e61_name": "+40 onset 10 min"
+    },
+    {
+     "name": "S +40",
+     "family": "S",
+     "dT": 40,
+     "onset_s": 3600,
+     "e61_name": "+40"
+    },
+    {
+     "name": "S +20",
+     "family": "S",
+     "dT": 20,
+     "onset_s": 3600,
+     "e61_name": "+20"
+    },
+    {
+     "name": "S -20",
+     "family": "S",
+     "dT": -20,
+     "onset_s": 3600,
+     "e61_name": "-20"
+    },
+    {
+     "name": "R +40 in 10 min",
+     "family": "R",
+     "dT": 40,
+     "duration_s": 600,
+     "onset_s": 3600,
+     "e61_name": "+40 in 10 min"
+    },
+    {
+     "name": "R +20 in 120 min",
+     "family": "R",
+     "dT": 20,
+     "duration_s": 7200,
+     "onset_s": 3600,
+     "e61_name": "+20 in 120 min"
+    },
+    {
+     "name": "E +40 1 h",
+     "family": "E",
+     "dT": 40,
+     "tau_s": 3600,
+     "onset_s": 3600,
+     "e61_name": "+40 1 h"
+    },
+    {
+     "name": "E -20 1 day",
+     "family": "E",
+     "dT": -20,
+     "tau_s": 86400,
+     "onset_s": 3600,
+     "e61_name": "-20 1 day"
+    },
+    {
+     "name": "G 10 phase 225",
+     "family": "G",
+     "amp": 10,
+     "phase": 225,
+     "e61_name": "10 phase 225"
+    },
+    {
+     "name": "G 10 phase 0",
+     "family": "G",
+     "amp": 10,
+     "phase": 0,
+     "e61_name": "10 phase 0"
+    },
+    {
+     "name": "G 5 phase 90",
+     "family": "G",
+     "amp": 5,
+     "phase": 90,
+     "e61_name": "5 phase 90"
+    }
+   ],
+   "ea0": [
+    [
+     "flat",
+     0.21
+    ],
+    [
+     "ramp",
+     0.3,
+     0.04
+    ]
+   ],
+   "relax": [
+    "lg2018"
+   ],
+   "rule_variants": {
+    "th0.25_d10_r1.1": [
+     0.25,
+     1.1,
+     true,
+     10
+    ],
+    "th0.5_d10_r1.1": [
+     0.5,
+     1.1,
+     true,
+     10
+    ]
+   },
+   "modes": [
+    "trig",
+    "joint",
+    "clock",
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1"
+   ],
+   "baseline_modes": [
+    "trig",
+    "joint",
+    "clock"
+   ],
+   "baselines": "the rule variants and the joint clock without a trigger against the joint clock at T0 (as E6.1); the per-session clock against the per-session clock at T0 (as E6); recalibration against recalibration at T0; the same clock phase",
+   "cell_labels": "mode:phase (for example th0.25_d10_r1.1:2); trig has no phase",
+   "instants_from_e61_modes": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1"
+   ],
+   "secondary_after_s": 60.0,
+   "instants": "every scenario is evaluated at the 7 offsets of E3.6 after its base and, for each of the two rule variants and each clock phase, at the instant of the largest session-gain excess of E6.1 (results/e61_S<setting>_<dataset>_runs.npz of the same data set and setting, the same scenario and E_a0 variant) over all instants and, where the scenario has listed changes (S: the step; E: the onset and the return), over the instants later than 60 s after every listed change; the E6.1 instants are used as stored (seconds after the base, double precision); duplicates are merged; every instant is later than 60 s after the last write (the 60-s offset of the sine, which starts at the last write, is therefore not evaluated). The E6.1 instants of the largest excess lie 0.1 s before a read of that variant and phase or on its common grid. The baseline is a group at T0 with the same base and the same instants: the joint clock and the per-session clock (each phase) and recalibration (trig), paired with the scenario instant by instant (the same devices and the same read noise of the score read). The per-session clock is evaluated at these instants, not at its own instants of the largest error (E6.1 did not simulate it), so its worst error can be larger than what part A shows. 11-15 instants per scenario. The secondary scope leaves out the instants in (c, c + 60 s] of every listed change c, as E6.1: an offset that coincides with a change (the 1-h and 1-day offsets of the excursions of family E coincide with their return) belongs to it",
+   "note": "scenarios of E6.1 that decided its statements: the +40 K step 10 min and 1 h after the last write, +20 and -20 K steps, the fastest ramp (+40 K in 10 min) and a slow one, the +40 K excursion of 1 h and the cold excursion of 1 day, the daily sine of 10 K at the phases of the largest excess (225 degrees) and at 0 degrees, and 5 K at 90 degrees"
+  }
+ },
+ "statements": {
+  "J1": "the age-effect difference of the joint clock against the per-session clock (the same phase): S2(joint) - S2(clock) on the 28 tests of the E2 Q1 form (4 metrics x 7 offsets); this is (S2 - Hs) of the joint clock minus (S2 - Hs) of the per-session clock, because Hs is the same array under both clocks (H has one write time; checked, else the run stops). 90 % intervals against +-1 pp; label per phase and per run as J2. Reported (description, no label): S2 - Hs within each clock and phase and within recalibration (inside counts of 28, newest-session difference at 1 h)",
+  "J2": "the joint clock against the per-session clock (the same phase): S2 of each, all-class, base, novel and newest-session accuracy at the 7 offsets (28 differences), 90 % intervals against +-1 pp, means with 95 % intervals reported. Label per phase: EQUIVALENT (every difference inside), NOT EQUIVALENT (some interval entirely outside), EQUIVALENCE NOT SHOWN (otherwise); label per run: EQUIVALENT if every phase is, NOT EQUIVALENT if some phase is, else EQUIVALENCE NOT SHOWN; stored with the inside and outside counts. The primary result is the estimate, per data set and device model: the newest-session and all-class differences at 1 h of phase 0 with 95 % intervals, the range of the 1-h means over the four phases, and the newest-session and the all-class worst, each with its own offset and phase (worst = the lowest mean over the 7 offsets and 4 phases); largest_abs (the difference of the largest |mean| with its sign, metric, offset and phase) is reported beside them; the label is secondary. The values over the phases are stored in J2.over_phases (newest_worst, all_class_worst, largest_abs, each with its phase and offset index; newest_1h_range, all_class_1h_range; the first phase at a tie)",
+  "J3": "the joint clock against recalibration before every evaluation, as J2 (J3.over_phases)",
+  "JE": "J1-J3 on the episodes with the two-way intervals, the same per-run labels; JE is quoted next to J and never combined with it",
+  "A1": "for every scenario, mode (the two rule variants, the joint clock without a trigger, the per-session clock) and clock phase, at every instant of the scenario: the calibration-attributable contrast cal = (S2 of the mode - S2 of recalibration) under the temperature history minus (S2 of the baseline clock - S2 of recalibration) at T0, on 4 accuracy metrics (base, novel, all classes, newest session), and the same for the age effect S2 - Hs on the 4 Q1 metrics. The primary result is the estimate, per data set and device model: per cell the newest-session and the all-class worst cal, each at its own instant, with 95 % intervals, and per mode over the scenarios and phases the worst of each with its own scenario, phase and instant; worst means the lowest mean (a cost is negative); largest_abs (the cal of the largest |mean| over the 4 metrics, with its sign, metric and instant) is reported beside it, because a gain error moves accuracy between sessions and a harm can appear as a gain in one metric. The worst over the scenarios and phases is selected among N estimates, N = the scenario x phase x instant estimates of that mode and scope (one data set and device model; stored as n_estimates in A_summary; in the scope all up to about 280 instants x 4 phases): its 95 % interval is that of one instant and does not account for the selection. For an instant in (c, c + 60 s] of a listed change c the age of the newest session at that instant (onset_s of the scenario plus the instant) is given with every number of that instant. Secondary label per cell (90 % intervals against +-1 pp over the 4 x n accuracy and 4 x n age intervals, n = the instants of the scope): ADEQUATE (all inside), NOT ADEQUATE (some entirely outside), NOT SHOWN (otherwise); a scenario counts for a mode if all four phases are ADEQUATE. Two scopes as in E6.1: all instants (primary) and the instants later than 60 s after a listed change. Reported per cell: total = mode under the history against the baseline clock at T0; within = mode against recalibration under the history; the age effect S2 - Hs of the mode under the history (inside counts); the noise-free session-gain excess of E6.1 on the devices of this plan (largest over the scope and its instant; value at the worst newest-session instant). No label on the reported quantities",
+  "A2": "reported for every scenario: recalibration under the history against recalibration at T0 at the same instants (the direct effect of the temperature on a recalibrated array, accuracy and age effect, with the same counts and worst values), and the age effect S2 - Hs of recalibration under the history; the number of scenarios in which the direct effect is ADEQUATE in the same sense (it does not depend on a mode). This contrast is a property of the temperature model, not of a rule",
+  "A3": "reported for every scenario, rule variant and clock phase, both scopes, without a label: the rule against the per-session clock of the manuscript under the same history, S2(rule) - S2(clock) at the same phase index, paired (the same devices, instants and score reads), 4 accuracy metrics. Both signs are kept, because a gain error of either mode moves accuracy between sessions and the sign of a difference does not say which mode moved it: for every metric the lowest and the highest mean over the instants of the scope with 95 % intervals, each with its instant, the means of the four metrics at that instant and, at the same instant, each mode against recalibration before every evaluation under the same history (rule - recalibration and clock - recalibration, means of the four metrics); largest_abs; the counts inside +-1 pp, entirely above +1 pp and entirely below -1 pp (90 % intervals). Per rule variant over the scenarios and phases: the lowest and the highest of every metric with its scenario, phase and instant and the same values beside it, largest_abs, the summed counts and N (n_estimates, as A1). A3 is quoted from A_summary, per rule variant, data set and device model, in both scopes (all instants first, then from 60 s), in the sentence A3 of statements.wording_fields, only with the cal of both modes (A_summary newest_worst, all_class_worst and largest_abs_accuracy of the rule variant and of the per-session clock, the same scope and run), in this order: the all-class difference (its lowest and highest), then the newest-session lowest and highest; each extreme with its scenario, phase and instant, its 95 % interval, N and \"its interval does not account for the selection\", the base, all-class and newest-session differences at that instant and both modes against recalibration on the same three metrics at that instant. A3 is a description: no difference of A3 is called a cost or a gain of either mode (the cost of a mode is its cal, A1), no evaluative word is used for it and no A3 difference is attributed to one mode (statements.wording[2]). This is the comparison of the revised rule with the clock of the manuscript under temperature",
+  "combination": "per device model the two data sets are used together: \"in every scenario\" and every label over a part need both data sets (EQUIVALENT / ADEQUATE only if both are; NOT EQUIVALENT / NOT ADEQUATE if either is; else not shown); PCMLike and Hermes are both statements of E6.3, quoted side by side. A scenario counts for a mode and device model (A1: every phase ADEQUATE) only if it counts on both data sets. Estimates are quoted per data set (never the worst of the two without the other). Episodes (JE) are quoted next to the standard split (J) with their two-way intervals and never combined with it. The combination is mechanical: no choice is left after the runs",
+  "outcomes_fixed_by_what_is_known": "Fixed or nearly fixed by what is known. (1) Part A, the direct effect: recalibration under the history against recalibration at T0 is NOT ADEQUATE in most step scenarios with the ramp E_a0 (0.30-0.04 eV) on both data sets and device models (E6: 14-21 of 28 accuracy intervals outside at +20 / +40 K, 10 devices); with flat 0.21 eV 1/0/3 (CIFAR-100 PCMLike), 4/5/9 (CIFAR-100 Hermes), 0/0/0 (miniImageNet PCMLike) and 2/0/3 (miniImageNet Hermes) of 28 were outside at -20 / +20 / +40 K (largest |mean| 2.14 and 8.20 pp on CIFAR-100), the same counts as without E_a0 (a flat E_a0 scales every conductance by one factor at a given read temperature, which recalibration absorbs; what remains is the relaxation under the history); 30 devices narrow the intervals. So the direct contrast (A2) is expected NOT ADEQUATE in most step scenarios with both E_a0 variants (per device model it is NOT ADEQUATE if either data set is); it is a property of the temperature model, not of a rule. (2) Part A, the primary contrast cal: in the first 10 s after a +40 K step or the onset of the +40 K excursion the largest noise-free excess of E6.1 is 1.45-6.33 % per scenario (over the two variants and four phases; 0.74-6.33 % per variant and phase), per scenario 3 to 13 times the budget of 0.5 %; with E8 (0.3-1.1 pp of newest-session accuracy per 1 %) cal of the newest session is expected several pp below zero or above it there (scope all instants), so NOT ADEQUATE or NOT SHOWN is expected in the scope all instants for those scenarios; the joint clock without a trigger (excess 19-26 %) and the per-session clock (E6 T6.4: GAIN ADEQUATE in 0 of 12 Ds and 0 of 30 De lg2018 cells on both data sets; T6.3: not adequate from a daily variation of +-0.2 K) are expected NOT ADEQUATE in most scenarios. (3) Part A, from 60 s: the excess of the rule variants is at most 0.454 % (PCMLike) and 0.620 % (Hermes); cal is expected near zero. ADEQUATE needs every 90 % interval inside +-1 pp, that is |cal| < 1 - h at every instant, h the half-width there: on CIFAR-100 PCMLike the newest-session half-width of this contrast on the E6 steps was 0.18-1.90 pp per cell with 10 devices (the largest per step 1.56-1.90 pp), the largest per step about 0.83-1.01 pp with 30 devices, so at the instants of the largest half-width ADEQUATE would need |cal| below about 0.2 pp, and it cannot be reached where the half-width reaches 1 pp: the labels of part A on CIFAR-100 with PCMLike, and with them the combined PCMLike labels (which need both data sets), are practically fixed (NOT SHOWN, or NOT ADEQUATE), and the estimate is the result there; on miniImageNet (half-width about 0.2-0.4 pp with 30 devices) ADEQUATE is attainable. (4) Part J: J1 (joint - clock on the Q1 form) was inside in 25-28 of 28 per phase in E6 (CIFAR-100 PCMLike 25/28/28/28, all others 28/28): J1 EQUIVALENT is likely except possibly CIFAR-100 PCMLike phase 0; J2: on E6 the newest-session difference joint - clock in phase 0 was -1.06 to -1.36 pp from 1 min to 6 h on CIFAR-100 with PCMLike and -1.48 pp at 6 h with Hermes (10-device half-widths 0.40-0.59 pp, about 0.21-0.32 pp with 30 devices): NOT EQUIVALENT is the likely J2 label on CIFAR-100 for both device models, and with it the combined label, unless the new devices give smaller differences; on miniImageNet the differences were -0.82 to +0.46 pp with half-widths of at most 0.55 pp (10 devices), so EQUIVALENT is attainable there. J3: half-widths 1.56-1.81 pp with 10 devices on CIFAR-100 PCMLike (about 0.83-0.97 pp with 30), so the J3 label there is practically fixed (EQUIVALENT only if the difference is close to zero) and the estimate is the result. The within-clock age effects (S2 - Hs) on CIFAR-100 are inside in only 14-27 (PCMLike) and 2-4 (Hermes) of 28 for every clock including recalibration: this is the known residual of S2 on CIFAR-100, not an effect of the clock. (5) A3, the rule against the per-session clock under the history: on the E6 steps at the 7 offsets of E6 (known_before_freezing.E6_rule_against_clock_under_steps), after -20 K the lowest newest-session difference rule - clock of each run ranged from -66.16 to -33.02 pp (flat 0.21 eV) and -54.26 to -29.94 pp (ramp) with positive base and all-class differences at the same instant, and after the warm steps the all-class difference reached +26.31 pp (flat) and +21.96 pp (ramp); at both extremes of every step and run the rule departed from recalibration by at most 1.74 pp (at the lowest newest-session difference at most 0.58 pp) and the per-session clock by up to 66.08 pp (newest session). A3 is therefore expected to show this pattern at the 7 offsets after the steps of part A; open: its sizes on the new devices and for the two rule variants of the plan, and its sizes and signs at the E6.1 instants of part A (for example 9.9 s after a +40 K step, where the session-gain excess of the rule in E6.1 was 1.45-6.33 %) and under the other histories. Open: the sizes and signs of every contrast on the new devices; part A under the histories with 30 devices (cal of every mode; A3 as above); the episodes (JE). The Hermes cells of part J and of the direct effect were run in E6 with 10 devices and are not open.",
+  "wording": [
+   "every sentence says: in this model (the first-order temperature model of E6, built from published relations, not fitted to these devices), with an ideal temperature sensor and instantaneous reads, with the read noise of the device models and ideal peripherals, its data set and device model, and what its part compares. J: at a constant temperature, 30 devices, the standard split; the joint clock against the per-session clock (J1, J2) or against recalibration before every evaluation (J3). JE: at a constant temperature, 10 devices crossed with the 50 episodes of E9, two-way intervals. A: 30 devices, the evaluated instants of each history (the 7 offsets of E3.6 and the E6.1 instants of the largest gain error, 11-15 per scenario); the calibration-attributable contrast cal (the mode against recalibration under the history minus the same at constant temperature), with the direct effect of the temperature beside it",
+   "J: \"at a constant temperature, calibrating all sessions at every clock event changed the all-class accuracy by x [a, b] pp and the newest-session accuracy by y [c, d] pp against the per-session clock (1 h after the last write, phase 0; the 1-h means of the four phases from u1 to v1 pp for all classes and from u2 to v2 pp for the newest session; <data set>, <device model>)\" (u1, v1, u2, v2: J2.over_phases all_class_1h_range and newest_1h_range), with the newest-session and the all-class worst of J2 over the phases and largest_abs (J2.over_phases, each with its own offset and phase); not allowed: \"joint calibration costs nothing\" unless J1 and J2 are EQUIVALENT for that device model (both data sets); \"joint calibration is better\" from a difference inside the band; a J sentence without its device model and data set",
+   "A: every number, label and comparison of part A is quoted in the sentences of statements.wording_fields, filled exactly as defined there (every placeholder has one field of the record or one rule; nothing else is chosen after the run): per run (data set and device model) and scope (the scope all instants first, then the scope from 60 s, never the second alone), for every mode the sentence label and the sentence A (the cal of that mode), the sentence recal (recalibration before every evaluation itself) beside them, for every rule variant the sentence A3 beside the sentences A of that variant and of the per-session clock (the cal of both modes), the sentence z once per record (scope all), and per device model the sentence combined for every mode and scope (the only form of a label over both data sets). Every block opens with the qualifier of wording[0]. Not allowed: a rule label or number without the sentence recal of the same scope and run; any evaluative word for A3 or for its departures from recalibration (\"better\", \"worse\", \"cost\", \"gain\", \"loss\", \"benefit\", \"advantage\", \"penalty\", \"outperform\", \"improve\", \"superior\", \"inferior\" and their synonyms): A3 and the departures are stated as signed differences only, and no A3 difference is attributed to one mode; an A3 extreme without its scope and N; a nominal theta without the note on the trigger; a number of an instant in (c, c + 60 s] of a listed change c without the age of the newest session; \"accuracy is unaffected by temperature\"; \"temperature-robust\" and its synonyms (\"robust to\", \"insensitive to\" or \"compensates\" temperature); calling cal \"the accuracy\" or \"the accuracy loss\" (it is a difference of differences against recalibration); \"worst case\" (say \"lowest over the evaluated instants\"); extrapolation to other histories, sensors or rates; a label without its scope and device model; the evaluated instants presented as all instants (11-15 per scenario)",
+   "not allowed in any case: everything not allowed in E6.1, with two stated exceptions to its rule that adequacy needs the reads per day: the per-session clock (E6.1 has no cell of it; its sentences say that its reads per day were not counted) and recalibration before every evaluation (it reads before every evaluation; its sentence says so); counts compared with E6 (other instants, other baseline); the instants chosen from E6.1 presented as random or typical (they are the instants of the largest gain error); EQUIVALENCE NOT SHOWN or NOT SHOWN presented as a difference"
+  ],
+  "wording_fields": {
+   "common": {
+    "opening": "a block: the filled sentences of one run (data set and device model) and scope, or the sentences combined of one device model and scope; every block opens with the text of the field opening_text, written out",
+    "opening_text": "\"In this model (the first-order temperature model of E6, built from published relations, not fitted to these devices), with an ideal temperature sensor and instantaneous reads, with the read noise of the device models and ideal peripherals, 30 devices and the evaluated instants of each history (the 7 offsets of E3.6 and the E6.1 instants of the largest gain error, 11-15 per scenario), cal is the calibration-attributable contrast (the mode against recalibration under the history minus the same at constant temperature), with the direct effect of the temperature (recalibration under the history against recalibration at constant temperature) beside it:\"",
+    "<scope phrase>": "scope all: \"all evaluated instants\"; scope after_60s: \"the evaluated instants later than 60 s after a listed change\"; R and G have no listed change, so for them the two scopes contain the same instants (the counts and extremes per family say so: R and G equal in both scopes)",
+    "<mode phrase>": "a rule variant v (parts.A.rule_variants: theta, ratio, restart, first delay): \"the rule with theta = <theta> K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio <ratio> and first delay <first delay> s\"; joint: \"the joint clock without a trigger\"; clock: \"the per-session clock of the manuscript\"",
+    "<baseline phrase>": "clock: \"the per-session clock\"; every other mode: \"the joint clock\"",
+    "<scenario phrase>": "from parts.A.scenarios and the E_a0 variant of the scenario label: S: \"a step of <dT> K <onset_s> after the last write\"; R: \"a ramp of <dT> K in <duration_s> from <onset_s> after the last write\"; E: \"an excursion of <dT> K for <tau_s> from <onset_s> after the last write\"; G: \"a daily sine of <amp> K at phase <phase> degrees\"; then \" (E_a0 flat 0.21 eV)\" or \" (E_a0 ramp 0.30-0.04 eV)\"; dT with its sign; a duration in s below 60 s, in min below 1 h, in h below 1 day, else in days (whole numbers as integers; \"1 day\" for exactly one day)",
+    "<where>": "for an extreme e of the record (scenario, cell, instant_s): \"<scenario phrase>, clock phase <the part of e.cell after the colon>, <e.instant_s> s after the base<age>\" (for recalibration, which has no clock phase, without the clock phase); the base is the onset of the change (S, R, E) or the last write (G)",
+    "<age>": "\", newest session <onset_s + instant_s> s old\" if instant_s lies in (c, c + 60 s] of a listed change c of the scenario (S: c = 0, the step at the base; E: c = 0 and c = tau_s, the onset and the return; R and G: no listed change), else nothing",
+    "<metric phrase>": "acc_base: \"the base classes\"; acc_novel: \"the novel classes\"; acc_all: \"all classes\"; newest: \"the newest session\"",
+    "<data set>, <device model>": "those of the record: dataset cifar100 \"CIFAR-100\", mini_imagenet \"miniImageNet\"; model PCMLike \"the PCM-like model\", Hermes \"the Hermes model\"",
+    "numbers": "means and interval bounds with two decimals and their sign, instants and ages with one decimal, rounded half away from zero from the value of the JSON as stored (never from the .txt), a value that rounds to zero written +0.00 whatever the sign stored; reads per day with two decimals, each the mean over the 4 clock phases of E6.1 (as E6.1 reports them)",
+    "ties": "where an extreme is not unique, the record names it (the first in the order of the code); z: the first scenario in the order of parts.A.scenarios and parts.A.ea0",
+    "tables": "per-cell values (A1 per cell, A2 and A3 per scenario) stay in the result files; a table that quotes them quotes all of them for the run and scope it names (every scenario, mode and clock phase of the run, in the order of the plan; no subset); its columns are fixed: the <where> of the value, the <mode phrase> (with the note on the trigger), the metric, the mean and 95 % interval of the quantity of the table (A1: cal; A2: the direct effect, recalibration under the history against recalibration at constant temperature; A3: S2 of the variant minus S2 of the per-session clock, with N for an extreme), the scope, the data set, the device model and relaxation form lg2018; a table quotes no label (labels only in the sentences label, recal and combined) and no other stored value; it opens with opening_text"
+   },
+   "A": {
+    "template": "under the temperature histories of the plan (<scope phrase>), the cal of <mode phrase> (its accuracy against recalibration before every evaluation under the history, minus that of <baseline phrase> against recalibration at constant temperature; negative: lower accuracy) had its lowest value over the evaluated instants at <xn> [<lo_n>, <hi_n>] pp for the newest session (<where n>) and at <xa> [<lo_a>, <hi_a>] pp for all classes (<where a>), each the lowest of <N> estimates, its interval not accounting for the selection; the cal with the largest |mean| over the 4 accuracy metrics was <xl> pp (<metric phrase l>, <where l>)<reads> (<data set>, <device model>, relaxation form lg2018)",
+    "fields": {
+     "<xn>, <lo_n>, <hi_n>, <where n>": "A_summary[\"<scope> | <mode>\"].newest_worst: mean, lo95, hi95; <where> of it",
+     "<xa>, <lo_a>, <hi_a>, <where a>": "A_summary[\"<scope> | <mode>\"].all_class_worst: mean, lo95, hi95; <where> of it",
+     "<N>": "A_summary[\"<scope> | <mode>\"].n_estimates",
+     "<xl>, <metric phrase l>, <where l>": "A_summary[\"<scope> | <mode>\"].largest_abs_accuracy: mean (with its sign), metric; <where> of it",
+     "<reads>": "a rule variant v: \"; in E6.1 the rule read the array <r_n> and <r_a> times per day in these two scenarios (means over the 4 clock phases)\" (r_n, r_a: known_before_freezing.E6_1_reads_per_day.per_scenario[<scenario of n>][v] and [<scenario of a>][v]), or, when both lie in one scenario, \"; in E6.1 the rule read the array <r> times per day in this scenario (mean over the 4 clock phases)\"; the joint clock: the same with \"the joint clock\" and [joint]; the per-session clock: \"; the reads per day of the per-session clock were not counted in E6.1\""
+    }
+   },
+   "label": {
+    "template": "for <mode phrase>, <k> of <of> scenarios had every clock phase ADEQUATE, <m> had some clock phase NOT ADEQUATE and <s> neither (NOT SHOWN) (<per family>; <scope phrase>; cal against <baseline phrase> at constant temperature, 90 % intervals against +-1 pp on 4 accuracy and 4 age metrics; relaxation form lg2018; families S, R, E, G<reads range>) (<data set>, <device model>)",
+    "fields": {
+     "<k>, <m>, <s>, <of>": "per scenario of the record and scope: ADEQUATE if every clock phase of the mode has the label ADEQUATE (statements.A[<scenario>].cells[<mode>:<q>][<scope>].label for q = 0-3; recalibration: cells.trig[<scope>].label), NOT ADEQUATE if some phase has NOT ADEQUATE, NOT SHOWN otherwise (the rule of the per-run label of J2); k + m + s = of; k equals A_summary[\"<scope> | <mode>\"].adequate_scenarios and of its .of",
+     "<per family>": "\"S k/m/s of n, R k/m/s of n, E k/m/s of n, G k/m/s of n\", the same counts per family",
+     "<reads range>": "a rule variant v or the joint clock: \"; <min>-<max> reads per day in E6.1 over these scenarios (each a mean over the 4 clock phases)\" (min and max of known_before_freezing.E6_1_reads_per_day.per_scenario[*][<mode>] over the 22 scenarios); the per-session clock: \"; reads per day of the per-session clock not counted in E6.1\""
+    }
+   },
+   "recal": {
+    "template": "recalibration before every evaluation itself, against recalibration at constant temperature (<scope phrase>): <k2> of <of2> scenarios ADEQUATE, <m2> NOT ADEQUATE and <s2> NOT SHOWN (<per family2>; 90 % intervals against +-1 pp on 4 accuracy and 4 age metrics; relaxation form lg2018; families S, R, E, G; no reads per day: recalibration reads the array before every evaluation); the direct effect with the largest |mean| over the 4 accuracy metrics was <z2> pp (<metric phrase z2>, <where z2>) (<data set>, <device model>)",
+    "fields": {
+     "<k2>, <m2>, <s2>, <of2>, <per family2>": "per scenario of the record and scope: ADEQUATE if every clock phase of the mode has the label ADEQUATE (statements.A[<scenario>].cells[<mode>:<q>][<scope>].label for q = 0-3; recalibration: cells.trig[<scope>].label), NOT ADEQUATE if some phase has NOT ADEQUATE, NOT SHOWN otherwise (the rule of the per-run label of J2); k + m + s = of (recalibration: one label per scenario); k2 equals A_summary[\"<scope> | trig\"].adequate_scenarios; <per family2>: \"S k/m/s of n, R k/m/s of n, E k/m/s of n, G k/m/s of n\"",
+     "<z2>, <metric phrase z2>, <where z2>": "A_summary[\"<scope> | trig\"].largest_abs_accuracy: mean (with its sign), metric; <where> of it"
+    }
+   },
+   "combined": {
+    "template": "for <mode phrase>, over both data sets <kc> of <of> scenarios had every clock phase ADEQUATE on both, <mc> had some clock phase NOT ADEQUATE on either and <sc> neither (NOT SHOWN) (<per family c>; <scope phrase>; cal against <baseline phrase> at constant temperature, 90 % intervals against +-1 pp on 4 accuracy and 4 age metrics; relaxation form lg2018; families S, R, E, G<reads range c>) (CIFAR-100 and miniImageNet, <device model>); recalibration before every evaluation itself, against recalibration at constant temperature, over both data sets: <kc2> of <of> scenarios ADEQUATE on both, <mc2> NOT ADEQUATE on either and <sc2> neither (NOT SHOWN) (<per family c2>; the same intervals and families; no reads per day: recalibration reads the array before every evaluation) (CIFAR-100 and miniImageNet, <device model>)",
+    "fields": {
+     "<kc>, <mc>, <sc>, <of>": "per scenario, from its two per-run labels of the sentence label (the same device model, mode and scope; CIFAR-100 and miniImageNet): ADEQUATE if both are ADEQUATE, NOT ADEQUATE if either is NOT ADEQUATE, NOT SHOWN otherwise (statements.combination); kc + mc + sc = of",
+     "<per family c>": "\"S k/m/s of n, R k/m/s of n, E k/m/s of n, G k/m/s of n\", the same counts per family",
+     "<reads range c>": "<reads range> of the sentence label (the same in all four runs: known_before_freezing.E6_1_reads_per_day.note), with \"(each a mean over the 4 clock phases; the same on both data sets)\" in place of \"(each a mean over the 4 clock phases)\"",
+     "<kc2>, <mc2>, <sc2>, <per family c2>": "the same for recalibration, from its per-run labels of the sentence recal",
+     "use": "statements.combination: the only sentence for a label over both data sets; the sentences label and recal of both records are quoted beside it"
+    }
+   },
+   "A3": {
+    "template": "under the temperature histories of the plan (<scope phrase>), S2 of <mode phrase> minus S2 of the per-session clock of the manuscript ranged for all classes from <x1> [<lo1>, <hi1>] pp (<where 1>) to <x2> [<lo2>, <hi2>] pp (<where 2>), and for the newest session from <x3> [<lo3>, <hi3>] pp (<where 3>) to <x4> [<lo4>, <hi4>] pp (<where 4>), each the lowest or the highest of <N3> estimates, its interval not accounting for the selection. At these four instants (1 to 4 in this order) the base-class difference was <base1>, <base2>, <base3> and <base4> pp; the newest-session difference at instants 1 and 2 was <new1> and <new2> pp, and the all-class difference at instants 3 and 4 <all3> and <all4> pp; the rule minus recalibration before every evaluation (base, all classes, newest session) was <rb1>, <ra1>, <rn1> pp at instant 1, <rb2>, <ra2>, <rn2> pp at instant 2, <rb3>, <ra3>, <rn3> pp at instant 3 and <rb4>, <ra4>, <rn4> pp at instant 4, and the per-session clock minus recalibration <cb1>, <ca1>, <cn1>; <cb2>, <ca2>, <cn2>; <cb3>, <ca3>, <cn3>; <cb4>, <ca4>, <cn4> pp (<data set>, <device model>, relaxation form lg2018)",
+    "fields": {
+     "instants 1-4": "A_summary[\"<scope> | <variant>\"].rule_minus_clock: 1 = lowest.acc_all, 2 = highest.acc_all, 3 = lowest.newest, 4 = highest.newest",
+     "<x i>, <lo i>, <hi i>, <where i>": "mean, lo95, hi95 of instant i; <where> of it",
+     "<N3>": "rule_minus_clock.n_estimates",
+     "<base i>, <new i>, <all i>": "means_at_this_instant.acc_base, .newest, .acc_all of instant i",
+     "<rb i>, <ra i>, <rn i>": "rule_minus_recalibration.acc_base, .acc_all, .newest of instant i",
+     "<cb i>, <ca i>, <cn i>": "clock_minus_recalibration.acc_base, .acc_all, .newest of instant i",
+     "reads": "none: A3 is a difference of two modes and states no adequacy; the reads per day of the rule are in its sentence A beside it",
+     "beside": "the sentences A of the variant and of the per-session clock (the cal of both modes), the same scope and record"
+    }
+   },
+   "z": {
+    "template": "recalibration before every evaluation itself changed the accuracy by up to <z> pp over the evaluated instants (all evaluated instants) after a +40 K step in this model, against recalibration at constant temperature (<metric phrase z>, <where z>) (<data set>, <device model>, relaxation form lg2018)",
+    "fields": {
+     "<z>, <metric phrase z>, <where z>": "once per record: of the scenarios of family S with dT = +40 K (both E_a0 variants), the one whose statements.A[<scenario>].cells.trig.all.largest_abs_accuracy has the largest |mean| (ties: common.ties): its mean (with its sign), metric; <where> with the instant offsets_s[instant_index] of that scenario"
+    }
+   },
+   "check": "every placeholder of these templates is defined here; a filled sentence contains no \"<\" (a working script of the author fills them from a synthetic record)"
+  }
+ },
+ "known_before_freezing": {
+  "seen_before_the_design": "the results of E6 (frozen plan 0540eace..., device seeds 260-269) and of E6.1 (frozen plan 3483b3cc..., device seeds 280-289; all four runs and the post-run review), and of E2, E3.6, E8 and E9 as published internally; reviews 1-7 of this plan (drafts 1-7, DO NOT FREEZE), whose facts from the E6 and E6.1 arrays are below (checked by the author). Part J asks pre-specified what E6 found after its run; part A takes its instants from the E6.1 results by design (the instants of the largest gain error) and its scenarios are those that decided the E6.1 statements. No accuracy under a temperature history and no joint-clock accuracy with the device seeds 360-369 or 380-399 has been computed",
+  "E6_exploratory_joint_against_clock": "E6, after its run and not in its plan (device seeds 260-269, PCMLike, constant temperature): the joint clock against the per-session clock: age-effect difference (S2(joint) - S2(clock) on the Q1 form, which is the J1 of this plan) inside +-1 pp in 25-28 of 28 tests, all-class accuracy within 0.1 pp, newest session -0.4 to -1.3 pp (CIFAR-100 standard split), -0.3 to -0.7 pp (miniImageNet), -0.4 to -0.8 pp (CIFAR-100 episodes). Reading of E6: with a joint read the old sessions are read fresh and the newest session carries all of the staleness",
+  "E6_facts_for_part_J": {
+   "S0_cifar100": "CIFAR-100 PCMLike: J1 (joint - clock, Q1 form) inside [25, 28, 28, 28] of 28 per phase; newest-session 90 % half-width joint - clock 0.55-1.73 pp, joint - recalibration 1.56-1.81 pp; S2 - Hs inside within the clock 14-27, within the joint clock 16-23, within recalibration 26 of 28",
+   "S0_mini_imagenet": "miniImageNet PCMLike: J1 (joint - clock, Q1 form) inside [28, 28, 28, 28] of 28 per phase; newest-session 90 % half-width joint - clock 0.24-0.55 pp, joint - recalibration 0.49-0.7 pp; S2 - Hs inside within the clock 28-28, within the joint clock 28-28, within recalibration 28 of 28",
+   "S1_cifar100": "CIFAR-100 Hermes: J1 (joint - clock, Q1 form) inside [28, 28, 28, 28] of 28 per phase; newest-session 90 % half-width joint - clock 0.5-1.03 pp, joint - recalibration 0.74-1.23 pp; S2 - Hs inside within the clock 2-4, within the joint clock 2-3, within recalibration 4 of 28",
+   "S1_mini_imagenet": "miniImageNet Hermes: J1 (joint - clock, Q1 form) inside [28, 28, 28, 28] of 28 per phase; newest-session 90 % half-width joint - clock 0.21-0.35 pp, joint - recalibration 0.28-0.45 pp; S2 - Hs inside within the clock 28-28, within the joint clock 28-28, within recalibration 28 of 28"
+  },
+  "E6_direct_effect_of_the_temperature": [
+   {
+    "S0_cifar100": "CIFAR-100 PCMLike: flat0.21 -20 K 1 outside / 24 inside of 28 (largest |mean| 1.48 pp), age effect inside 28/28; flat0.21 +20 K 0 outside / 24 inside of 28 (largest |mean| 1.22 pp), age effect inside 28/28; flat0.21 +40 K 3 outside / 22 inside of 28 (largest |mean| 2.14 pp), age effect inside 28/28; ramp0.3-0.04 -20 K 7 outside / 16 inside of 28 (largest |mean| 2.23 pp), age effect inside 24/28; ramp0.3-0.04 +20 K 14 outside / 7 inside of 28 (largest |mean| 2.38 pp), age effect inside 28/28; ramp0.3-0.04 +40 K 21 outside / 7 inside of 28 (largest |mean| 4.65 pp), age effect inside 28/28",
+    "S0_mini_imagenet": "miniImageNet PCMLike: flat0.21 -20 K 0 outside / 28 inside of 28 (largest |mean| 0.7 pp), age effect inside 28/28; flat0.21 +20 K 0 outside / 28 inside of 28 (largest |mean| 0.72 pp), age effect inside 28/28; flat0.21 +40 K 0 outside / 22 inside of 28 (largest |mean| 1.26 pp), age effect inside 28/28; ramp0.3-0.04 -20 K 14 outside / 14 inside of 28 (largest |mean| 4.86 pp), age effect inside 28/28; ramp0.3-0.04 +20 K 14 outside / 13 inside of 28 (largest |mean| 4.46 pp), age effect inside 28/28; ramp0.3-0.04 +40 K 21 outside / 6 inside of 28 (largest |mean| 8.28 pp), age effect inside 28/28",
+    "S1_cifar100": "CIFAR-100 Hermes: flat0.21 -20 K 4 outside / 21 inside of 28 (largest |mean| 5.66 pp), age effect inside 0/28; flat0.21 +20 K 5 outside / 22 inside of 28 (largest |mean| 4.98 pp), age effect inside 14/28; flat0.21 +40 K 9 outside / 13 inside of 28 (largest |mean| 8.2 pp), age effect inside 20/28; ramp0.3-0.04 -20 K 21 outside / 2 inside of 28 (largest |mean| 4.48 pp), age effect inside 0/28; ramp0.3-0.04 +20 K 15 outside / 9 inside of 28 (largest |mean| 3.94 pp), age effect inside 17/28; ramp0.3-0.04 +40 K 19 outside / 1 inside of 28 (largest |mean| 7.82 pp), age effect inside 23/28",
+    "S1_mini_imagenet": "miniImageNet Hermes: flat0.21 -20 K 2 outside / 23 inside of 28 (largest |mean| 1.4 pp), age effect inside 28/28; flat0.21 +20 K 0 outside / 23 inside of 28 (largest |mean| 1.26 pp), age effect inside 28/28; flat0.21 +40 K 3 outside / 23 inside of 28 (largest |mean| 2.0 pp), age effect inside 28/28; ramp0.3-0.04 -20 K 14 outside / 14 inside of 28 (largest |mean| 3.76 pp), age effect inside 28/28; ramp0.3-0.04 +20 K 14 outside / 14 inside of 28 (largest |mean| 5.28 pp), age effect inside 28/28; ramp0.3-0.04 +40 K 19 outside / 2 inside of 28 (largest |mean| 9.54 pp), age effect inside 28/28"
+   },
+   "recalibration before every evaluation after a step (E6 cells \"Ds lg2018 <E_a0> <dT> trig\") against recalibration at T0 (\"Ds0 trig\"), S2, 4 accuracy metrics x 7 offsets, 10 devices; with E_a0 = none the numbers equal those of flat 0.21 in accuracy (both device models). The temperature changes a recalibrated array (state-dependent activation energy and relaxation): a contrast of part A against the joint clock at T0 alone would charge this to the rule (review 1, item 1)"
+  ],
+  "E6_precision_of_the_contrast_of_part_A": [
+   {
+    "S0_cifar100": "CIFAR-100 PCMLike: 1.56-1.9 pp (single cells 0.18-1.90 pp)",
+    "S0_mini_imagenet": "miniImageNet PCMLike: 0.6-0.72 pp (single cells 0.12-0.72 pp)",
+    "S1_cifar100": "CIFAR-100 Hermes: 0.98-1.47 pp (single cells 0.10-1.47 pp)",
+    "S1_mini_imagenet": "miniImageNet Hermes: 0.38-0.47 pp (single cells 0.04-0.47 pp)"
+   },
+   "the 90 % half-width of the newest-session contrast (jointrestart - recalibration) after a step minus (joint - recalibration) at T0, on the E6 steps (+-20, +40 K), 10 devices: the range over the six steps (two E_a0, three temperature changes) of the largest half-width of each step over its four phases and seven offsets, and in brackets the range over the single cells (step, phase, offset); with 30 devices it shrinks by about 0.53 (t quantile 1.699 against 1.833, sqrt(3))"
+  ],
+  "E6_rule_against_clock_under_steps": "my check of reviews 3 and 4 on the E6 arrays (device seeds 260-269; Ds lg2018 steps of -20, +20 and +40 K; E6's rule jointrestart, theta 2 K, ratio 1.2, first delay 60 s, against the per-session clock of the same phase; S2; means of the per-device differences; four runs; the 7 offsets of E6, not the E6.1 instants of part A): E_a0 flat 0.21 eV: at both extremes of every step and run (the instant of the lowest newest-session and of the highest all-class difference rule - clock) the rule departed from recalibration before every evaluation by at most 1.22 pp (newest session; at the lowest newest-session difference at most 0.58 pp, at the highest all-class difference at most 1.22 pp) and the per-session clock by up to 66.08 pp. After -20 K the lowest newest-session difference of each run ranged from -66.16 to -33.02 pp, with +3.20 to +13.66 pp for the base classes and +1.19 to +7.36 pp for all classes at the same instant (clock - recalibration there: newest +33.04 to +66.08, base -13.50 to -3.21 pp); after +20 and +40 K the highest all-class difference of each step and run ranged +2.08 to +26.31 pp (clock - recalibration newest -20.74 to -8.72 pp). Of the 111 steps x phases x offsets over the four runs with a newest-session difference below -1 pp, the per-session clock departed more from recalibration (newest session) in 111. E_a0 the ramp 0.30-0.04 eV: at both extremes of every step and run (the instant of the lowest newest-session and of the highest all-class difference rule - clock) the rule departed from recalibration before every evaluation by at most 1.74 pp (newest session; at the lowest newest-session difference at most 0.56 pp, at the highest all-class difference at most 1.74 pp) and the per-session clock by up to 54.42 pp. After -20 K the lowest newest-session difference of each run ranged from -54.26 to -29.94 pp, with +1.35 to +8.92 pp for the base classes and +0.16 to +3.84 pp for all classes at the same instant (clock - recalibration there: newest +30.04 to +54.42, base -8.91 to -1.33 pp); after +20 and +40 K the highest all-class difference of each step and run ranged +2.33 to +21.96 pp (clock - recalibration newest -26.48 to -8.04 pp). Of the 109 steps x phases x offsets over the four runs with a newest-session difference below -1 pp, the per-session clock departed more from recalibration (newest session) in 108 (the other: CIFAR-100 Hermes, -20 K, phase 3, 1 min: rule - clock -1.10, rule - recalibration -0.64, clock - recalibration +0.46 pp)",
+  "E6_1_reads_per_day": {
+   "per_scenario": {
+    "S lg2018 flat0.21 +40 onset 10 min": {
+     "th0.25_d10_r1.1": 23.93,
+     "th0.5_d10_r1.1": 23.93,
+     "joint": 7.14
+    },
+    "S lg2018 ramp0.3-0.04 +40 onset 10 min": {
+     "th0.25_d10_r1.1": 23.93,
+     "th0.5_d10_r1.1": 23.93,
+     "joint": 7.14
+    },
+    "S lg2018 flat0.21 +40": {
+     "th0.25_d10_r1.1": 22.54,
+     "th0.5_d10_r1.1": 22.54,
+     "joint": 5.75
+    },
+    "S lg2018 ramp0.3-0.04 +40": {
+     "th0.25_d10_r1.1": 22.54,
+     "th0.5_d10_r1.1": 22.54,
+     "joint": 5.75
+    },
+    "S lg2018 flat0.21 +20": {
+     "th0.25_d10_r1.1": 22.54,
+     "th0.5_d10_r1.1": 22.54,
+     "joint": 5.75
+    },
+    "S lg2018 ramp0.3-0.04 +20": {
+     "th0.25_d10_r1.1": 22.54,
+     "th0.5_d10_r1.1": 22.54,
+     "joint": 5.75
+    },
+    "S lg2018 flat0.21 -20": {
+     "th0.25_d10_r1.1": 22.54,
+     "th0.5_d10_r1.1": 22.54,
+     "joint": 5.75
+    },
+    "S lg2018 ramp0.3-0.04 -20": {
+     "th0.25_d10_r1.1": 22.54,
+     "th0.5_d10_r1.1": 22.54,
+     "joint": 5.75
+    },
+    "R lg2018 flat0.21 +40 in 10 min": {
+     "th0.25_d10_r1.1": 44.25,
+     "th0.5_d10_r1.1": 34.04,
+     "joint": 5.75
+    },
+    "R lg2018 ramp0.3-0.04 +40 in 10 min": {
+     "th0.25_d10_r1.1": 44.25,
+     "th0.5_d10_r1.1": 34.04,
+     "joint": 5.75
+    },
+    "R lg2018 flat0.21 +20 in 120 min": {
+     "th0.25_d10_r1.1": 65.61,
+     "th0.5_d10_r1.1": 47.18,
+     "joint": 5.75
+    },
+    "R lg2018 ramp0.3-0.04 +20 in 120 min": {
+     "th0.25_d10_r1.1": 65.61,
+     "th0.5_d10_r1.1": 47.18,
+     "joint": 5.75
+    },
+    "E lg2018 flat0.21 +40 1 h": {
+     "th0.25_d10_r1.1": 31.61,
+     "th0.5_d10_r1.1": 31.61,
+     "joint": 5.75
+    },
+    "E lg2018 ramp0.3-0.04 +40 1 h": {
+     "th0.25_d10_r1.1": 31.61,
+     "th0.5_d10_r1.1": 31.61,
+     "joint": 5.75
+    },
+    "E lg2018 flat0.21 -20 1 day": {
+     "th0.25_d10_r1.1": 36.14,
+     "th0.5_d10_r1.1": 36.14,
+     "joint": 5.75
+    },
+    "E lg2018 ramp0.3-0.04 -20 1 day": {
+     "th0.25_d10_r1.1": 36.14,
+     "th0.5_d10_r1.1": 36.14,
+     "joint": 5.75
+    },
+    "G lg2018 flat0.21 10 phase 225": {
+     "th0.25_d10_r1.1": 950.14,
+     "th0.5_d10_r1.1": 488.43,
+     "joint": 9.07
+    },
+    "G lg2018 ramp0.3-0.04 10 phase 225": {
+     "th0.25_d10_r1.1": 950.14,
+     "th0.5_d10_r1.1": 488.43,
+     "joint": 9.07
+    },
+    "G lg2018 flat0.21 10 phase 0": {
+     "th0.25_d10_r1.1": 952.71,
+     "th0.5_d10_r1.1": 483.57,
+     "joint": 9.07
+    },
+    "G lg2018 ramp0.3-0.04 10 phase 0": {
+     "th0.25_d10_r1.1": 952.71,
+     "th0.5_d10_r1.1": 483.57,
+     "joint": 9.07
+    },
+    "G lg2018 flat0.21 5 phase 90": {
+     "th0.25_d10_r1.1": 488.39,
+     "th0.5_d10_r1.1": 320.36,
+     "joint": 9.07
+    },
+    "G lg2018 ramp0.3-0.04 5 phase 90": {
+     "th0.25_d10_r1.1": 488.39,
+     "th0.5_d10_r1.1": 320.36,
+     "joint": 9.07
+    }
+   },
+   "note": "reads_per_day of the published E6.1 results (results/E61_S<setting>_<dataset>.json, cells.<scenario>.<variant>; the reads in the 7 days from the base, mean over the 4 clock phases, as E6.1 reports them), the same in all four runs (the schedule of the rule depends only on the history and the write times), for the two rule variants and the joint clock (E6.1 has no cell of the per-session clock); E6.3 counts no reads and quotes these in the sentences A, label and combined of statements.wording_fields"
+  },
+  "E2_E36_clock_against_recalibration": "the per-session clock with ratio 1.2 stayed within 1 pp of recalibration before every evaluation in the primary settings of both data sets (the pre-specified secondary comparison of E2 / E3.6); against the simultaneously programmed control it failed on CIFAR-100 (Q3 of E2) and passed on miniImageNet",
+  "E8_gain_error_to_accuracy": "the post-run review of E8 (section 3, item 5 of its record): about 0.3-1.1 pp of newest-session accuracy per 1 % of session-gain error over four settings; the error moves accuracy between sessions (2 % random error: base classes worst -2.78 pp, newest session worst -4.20 pp), so the sign of an accuracy difference depends on the sign of the gain error",
+  "E6_1_gain_excess_in_the_scenarios_of_part_A": {
+   "S0_cifar100": "CIFAR-100 PCMLike: th0.25_d10_r1.1: all instants largest 5.09 (S flat0.21 +40 onset 10 min, 9.9 s after the base), above 0.45 in 6 of 22; from 60 s largest 0.395 (S ramp0.3-0.04 +40, 226.7 s), above 0.45 in 0 of 22; th0.5_d10_r1.1: all instants largest 5.09 (S flat0.21 +40 onset 10 min, 9.9 s after the base), above 0.45 in 6 of 22; from 60 s largest 0.407 (G ramp0.3-0.04 10 phase 225, 52821.7 s), above 0.45 in 0 of 22; joint: all instants largest 19.42 (S ramp0.3-0.04 +40 onset 10 min, 103.1 s after the base), above 0.45 in 22 of 22; from 60 s largest 19.421 (S ramp0.3-0.04 +40 onset 10 min, 103.1 s), above 0.45 in 22 of 22",
+   "S0_mini_imagenet": "miniImageNet PCMLike: th0.25_d10_r1.1: all instants largest 5.77 (S flat0.21 +40 onset 10 min, 9.9 s after the base), above 0.45 in 6 of 22; from 60 s largest 0.442 (S flat0.21 +40, 226.7 s), above 0.45 in 0 of 22; th0.5_d10_r1.1: all instants largest 5.77 (S flat0.21 +40 onset 10 min, 9.9 s after the base), above 0.45 in 7 of 22; from 60 s largest 0.454 (G ramp0.3-0.04 10 phase 225, 52821.7 s), above 0.45 in 1 of 22; joint: all instants largest 22.41 (S ramp0.3-0.04 +40 onset 10 min, 103.1 s after the base), above 0.45 in 22 of 22; from 60 s largest 22.411 (S ramp0.3-0.04 +40 onset 10 min, 103.1 s), above 0.45 in 22 of 22",
+   "S1_cifar100": "CIFAR-100 Hermes: th0.25_d10_r1.1: all instants largest 5.49 (S ramp0.3-0.04 +40 onset 10 min, 9.9 s after the base), above 0.45 in 6 of 22; from 60 s largest 0.541 (S ramp0.3-0.04 +40 onset 10 min, 113.5 s), above 0.45 in 6 of 22; th0.5_d10_r1.1: all instants largest 5.49 (S ramp0.3-0.04 +40 onset 10 min, 9.9 s after the base), above 0.45 in 8 of 22; from 60 s largest 0.541 (S ramp0.3-0.04 +40 onset 10 min, 113.5 s), above 0.45 in 8 of 22; joint: all instants largest 22.07 (S ramp0.3-0.04 +40, 560.1 s after the base), above 0.45 in 22 of 22; from 60 s largest 22.075 (S ramp0.3-0.04 +40, 560.1 s), above 0.45 in 22 of 22",
+   "S1_mini_imagenet": "miniImageNet Hermes: th0.25_d10_r1.1: all instants largest 6.33 (S ramp0.3-0.04 +40 onset 10 min, 9.9 s after the base), above 0.45 in 6 of 22; from 60 s largest 0.620 (S ramp0.3-0.04 +40 onset 10 min, 113.5 s), above 0.45 in 6 of 22; th0.5_d10_r1.1: all instants largest 6.33 (S ramp0.3-0.04 +40 onset 10 min, 9.9 s after the base), above 0.45 in 10 of 22; from 60 s largest 0.620 (S ramp0.3-0.04 +40 onset 10 min, 113.5 s), above 0.45 in 10 of 22; joint: all instants largest 25.86 (S ramp0.3-0.04 +40, 560.1 s after the base), above 0.45 in 22 of 22; from 60 s largest 25.858 (S ramp0.3-0.04 +40, 560.1 s), above 0.45 in 22 of 22"
+  },
+  "E6_1_where_the_largest_excess_lies": "all primary failures of the variants with a first delay of 10 s lie in the first 10 s after an instantaneous step (+40 K), before the first read of the restarted clock (9.9 s after the step is the instant 0.1 s before it); the largest excess there grows as the newest session is younger at the step (+40 K: 5.09 / 1.45 / 0.35 % on CIFAR-100 PCMLike for 10 min / 1 h / 6 h); from 60 s the largest excess of the two variants is 0.395-0.454 % with PCMLike and 0.541-0.620 % with Hermes; for the excursions the largest excess is at the onset; review 1 found 3 of the E6.1 instants of part A not 0.1 s before a read of their own variant and phase (one 6.9 s after a read, two on the uniform grid)",
+  "code_tests": {
+   "regressions_real_features": "the E6 cells through the engine of E6.3 (device seeds 260-261, the published E6 arrays), draft 7 (as drafts 3-6): IDENTICAL, 520 arrays each, for CIFAR-100 and miniImageNet, settings 0 and 1 (T0 trig, T0 clock and joint in 4 phases; after +20 K (flat E_a0) and -20 K (ramp E_a0): Ds jointrestart through the rule with theta 2 K, ratio 1.2, first delay 60 s, and recalibration, the per-session clock and the joint clock in 4 phases, added after review 2); the E6.1 excess through the engine of E6.3 (gains only, device seeds 280-289), draft 2: AGREES at 520 / 530 / 521 / 529 instants, of which 100 / 102 / 100 / 103 of the joint clock (CIFAR-100 PCMLike / Hermes, miniImageNet PCMLike / Hermes), largest difference 1.8e-07 to 2.3e-07 %, largest excess compared 5.09 / 5.49 / 5.77 / 6.33 %",
+   "self_test": "e63_selftest.py, all tests passed on draft 7 (logs/e63_selftest.log)",
+   "synthetic_runs": "synthetic features (16 dimensions, 400 test images; device seeds 900-909; code tests only: one test image moves an accuracy by 0.25 pp and more, so the counts are not informative): J: J1 EQUIVALENCE NOT SHOWN (joint:0 25/0/28, joint:1 22/0/28, joint:2 26/0/28, joint:3 20/0/28); J2 EQUIVALENCE NOT SHOWN (joint:0 25/0/28, joint:1 20/0/28, joint:2 22/0/28, joint:3 21/0/28); J3 EQUIVALENCE NOT SHOWN (joint:0 22/0/28, joint:1 22/0/28, joint:2 21/0/28, joint:3 23/0/28). JE (2 episodes): J1 EQUIVALENCE NOT SHOWN (joint:0 18/0/28, joint:1 20/0/28, joint:2 21/0/28, joint:3 18/0/28); J2 EQUIVALENCE NOT SHOWN (joint:0 15/0/28, joint:1 19/0/28, joint:2 16/0/28, joint:3 15/0/28); J3 EQUIVALENCE NOT SHOWN (joint:0 17/0/28, joint:1 13/0/28, joint:2 17/0/28, joint:3 19/0/28). A: regression against the synthetic E6.1 arrays (same features and devices) AGREES at 520 instants, largest difference 2.3e-07 %; part A in 2 blocks + merge equals the run without blocks",
+   "full_size_timing": "synthetic features with the shapes of the real files (64 and 512 dimensions, 10000 test images; device seeds 900-909), draft 1, 2 CPUs shared: J 12 s (CIFAR-100) and 25 s (miniImageNet); JE 21 s for 2 episodes (CIFAR-100); A 651 s (CIFAR-100, without the regression against E6.1); review 1: A miniImageNet with 2 devices 408 s CPU. Draft 2 has 30 devices and the per-session clock: hence the blocks. Review 2 measured on draft 2 (CPU time of one device on the same synthetic real-shape features, times 30): J 0.5 / 1.1 min, JE at most 8 / 31 min, A CIFAR-100 2 blocks of about 26 min, A miniImageNet 4 blocks of 23-32 min, each plus 1-2.5 min of regression; wall time 1-1.5 times the CPU time with one other job"
+  },
+  "review_1": "DO NOT FREEZE (draft 1): the contrast of part A charged the direct effect of the temperature to the rule; three outcomes presented as open were fixed by E6 arrays; J1 defined against the wrong reference; labels of J not computed; finite and margin checks; the per-session clock missing in part A; text. Applied in draft 2, except the qualifier of every sentence (still draft 1; review 2)",
+  "review_2": "DO NOT FREEZE (draft 2); the code correct in everything tested (part A 748 cell-scope results and the summary recomputed, J0 and JE0 with own two-way intervals, 2 blocks + merge equal to the single run, the 30-device paths, the E6 and E6.1 regressions). Must: (1) the qualifier of every sentence still said 10 devices and the draft-1 baseline; (2) \"worst\" undefined, the phase, data set and device model of the quoted estimates not fixed; (3) a folder name in a citation of the known facts. Should: E6 regression cells under a history for the per-session clock, the joint clock and recalibration; outcomes (1), (3), (4) understated; the selection of the worst instant; the rule against the per-session clock under the history; wording synonyms; smaller texts. Draft 3: all of these (A3 and the regression cells added; the estimate to quote fixed: per data set and device model, phase 0 at 1 h with the range over the phases and the worst with largest_abs beside it); the 60-device option for CIFAR-100 (half-width about 0.71 instead of 0.83-1.01 pp) not taken: the estimate is the primary result and 30 devices are the same in both data sets. The review's numbers were checked by the author on the E6 arrays with own code (J2 newest at 6 h, phase 0: -1.36 and -1.48 pp on CIFAR-100 with PCMLike and Hermes; the direct effect with flat E_a0, outside of 28 at -20/+20/+40 K: CIFAR-100 PCMLike 1/0/3, CIFAR-100 Hermes 4/5/9, miniImageNet Hermes 2/0/3, miniImageNet PCMLike 0/0/0)",
+  "review_3": "DO NOT FREEZE (draft 3); the code correct in everything tested (A3 recomputed with own intervals, 1772 quantities; draft-2 and draft-3 arrays bit-identical; the E6 and E6.1 regressions; the E6 facts reproduced). Must: A3 was one-sided (the lowest mean only and unsigned counts), while E6 shows that after a cold step the per-session clock moves accuracy into the newest session, so the rule - clock difference is strongly negative for the newest session while the rule is better on the base classes and all classes. Should: N of wording[2] undefined; the qualifier of part A (the 7 offsets of E3.6 and the E6.1 instants). Optional: each worst with its own offset or instant and phase; outcome (3) held only at the instants of the largest half-width; outcome (2) per variant and phase; the half-width ranges are per-step maxima; JE at a constant temperature; z of wording[2]; a stale timing estimate. Draft 4: A3 two-sided (the lowest and the highest mean of every metric with the four means and the two modes against recalibration at that instant, the counts above +1 and below -1 pp apart; per rule variant the same over the scenarios and phases), N stored as n_estimates for every mode and scope, the quoting order of A3 and a not_allowed on a one-metric reading, the outcome (5) of A3 from E6, and the other items. The review proposed the reading \"a negative newest-session difference with a positive base difference at the same instant is the clock moving accuracy between sessions, not a cost of the rule\"; not adopted: the same sign pattern arises when the rule itself moves accuracy out of the newest session, so the two departures from recalibration are stored instead. The review's numbers were checked by the author with own code on the E6 and E6.1 arrays before the changes (the rule - clock pattern with both modes against recalibration, the first-10-s excess per scenario and per variant and phase, the half-widths per cell)",
+  "review_4": "DO NOT FREEZE (draft 4); the code correct in everything tested and no earlier number changed (A3 from the synthetic arrays with own intervals, 55640 quantities; draft-3 JSON values and arrays unchanged; the merge; the regressions; the E6 and E6.1 facts reproduced); the refusal of the attribution sentence found right. Must: the A3 quote not mechanical (the scope, the metrics of the two departures, N and the selection note not named; a sentence calling an A3 difference a cost of the rule still allowed; \"the mode farther from recalibration\" flips on noise when both departures are small). Should: self-test 6 called a_pair only with the clock cell as recalibration (a wrong recalibration cell passed); outcome (5) overstated what is fixed (the signs at the E6.1 instants of part A are open; the ramp E_a0 missing). Optional: N used twice in A1; the J2 values over the phases only per phase in the code; a __pycache__ folder in e6_temp; the version; seen_before_the_design and review_3. Draft 5: A3 quoted from A_summary in both scopes with N and the selection note, both departures on the base, all-class and newest-session metrics, no A3 difference called a cost or a gain of either mode; self-test 6 with three cells (the clock not equal to recalibration); outcome (5) per E_a0 with the signs at the E6.1 instants open; J2 / J3 over_phases stored and tested; n in A1; version v5; the cache folder removed. The review's ramp numbers and its counter-example (CIFAR-100 Hermes, ramp E_a0, -20 K, phase 3, 1 min) were checked by the author with own code before the changes",
+  "review_5": "DO NOT FREEZE (draft 5); the code correct in everything tested and no earlier number changed (over_phases from the raw arrays; A3, the merge, the regressions and the E6 facts reproduced). Must: (1) A3 had no sentence form and the ban was lexical (a sentence with every field could still read as a cost of the rule); \"the cal of both modes\" undefined; (2) the A sentence filled word for word broke three bans of E6.1 (a nominal theta without the trigger note; a first-minute number without the age of the newest session; adequacy without the baseline, the relaxation form, the families and the reads per day). Should: outcome (5) (the ranges are of the lowest values; the 1.22 / 1.74 pp lie at the highest all-class instants); the J sentence had one 1-h range; \"the recalibration contrast of the same scenario\" undefined. Optional: self-test 9 too weak for two mutations; the A3 text output; two wordings of the known facts; cache folders in the tree. Draft 6: the A and A3 sentences rewritten (fixed A3 form, no evaluative word for A3 or the departures, the cal of both modes defined, the theta note, the age of the newest session near a change, baseline, lg2018, families and the E6.1 reads per day with every label, the recalibration contrast defined, \"lowest over the evaluated instants\" for \"worst\"); outcome (5) and the known facts corrected (the rule departs by at most 0.58 pp at the lowest newest-session differences); both 1-h ranges; self-test 9 with constructed entries (the two mutations caught); the A3 text output with its intervals and the three departures; every cache folder of the tree removed. The review's numbers were checked by the author with own code",
+  "review_6": "DO NOT FREEZE (draft 6); the code correct in everything tested and no earlier number changed (syn7 -> syn8 identical; the 44 reads per day equal E6.1; the E6 facts and the age rule reproduced). Must: (1) the A3 sentence had slots that reused the interval bounds for the base-class differences, three slots for six departures and no written-out newest-session half; the cal of the per-session clock had no sentence; (2) one reads-per-day slot for two scenarios, no reads for the per-session clock and the joint clock, no age in the z and A2 quotes. Should: the recalibration contrast over scenarios; \"within 60 s\" against the scope boundary at a return; the attribution wording. Optional: a sign mutation of self-test 9; reviews 1-4. Draft 7: every part-A sentence (A for every mode with its own baseline, label, recal, A3, z) written out in statements.wording_fields with a field of the record or a rule for every placeholder, filled from the synthetic record by a working script of the author with no placeholder left; (c, c + 60 s]; \"no A3 difference is attributed to one mode\"; the joint clock in E6_1_reads_per_day; self-test 9 with a negative largest |mean| (the sign mutation caught)",
+  "review_7": "DO NOT FREEZE (draft 7); the code correct, no number changed, every placeholder named once and the reviewer's own filler gave the author's 23 sentences. Must: (1) the label and recal sentences quoted only the ADEQUATE count and could not tell NOT ADEQUATE from NOT SHOWN; (2) recal and z without data set and device model (z \"once\" for four runs), recal without its criterion and reads; (3) \"the largest |cal| was -8.50 pp\" and \"these two scenarios\" when both lowest values lie in one scenario. Should: a sentence for the combined label; tables; the opening qualifier; the exceptions to the reads-per-day rule of E6.1; \"lowest cost\"; \"clock phase\". Optional: rounding of .xx5, ties, formats and phrases; the self-test fixture of phase 2 (harmless, kept: changing it would change a pin without testing more). Draft 8: label and recal with the counts ADEQUATE / NOT ADEQUATE / NOT SHOWN overall and per family (the rule of the per-run label of J2 over the clock phases), a sentence combined per device model, recal and z per record with data set and device model, \"the cal with the largest |mean| over the 4 accuracy metrics\", a one-scenario form of the reads, the cal defined in the sentence A (negative: lower accuracy), the opening qualifier, tables, the two stated exceptions to the reads-per-day rule, phrases for scenarios and metrics, \"clock phase\", rounding half away from zero, the tie rule of z; the filled sentences of the synthetic record checked by the author's filler (no placeholder left; the counts equal A_summary)",
+  "review_8": "DO NOT FREEZE (draft 8); the code correct, no number changed, round 7 resolved, the reviewer's own filler gave the author's 31 sentences (4 differing in \"1 days\"), every filled number recomputed from the synthetic arrays with 0 mismatches. Must: (1) the sentence combined quoted only the count ADEQUATE on both data sets (two pairs of records with identical per-run sentences gave different combined NOT ADEQUATE / NOT SHOWN counts) and stated adequacy without the baseline, the family counts or the reads per day; (2) z stated a maximum without \"over the evaluated instants\". Should: the reads per day are means over the 4 clock phases; tables could quote a subset. Optional: the opening not written out and \"block\" undefined; the sign of a value rounding to zero; \"1 day\"; a generator name in a field; the format of <per family2>; after_60s for R and G. Draft 9: combined with the counts ADEQUATE / NOT ADEQUATE / NOT SHOWN over both data sets overall and per family (per scenario from its two per-run labels by statements.combination), the baseline, criterion, families and reads, and the same for recalibration; z \"over the evaluated instants (all evaluated instants)\" and its reference; \"mean over the 4 clock phases\" with every reads number and in the note; tables quote every value of the run and scope with the mode phrase and N; opening_text written out and \"block\" defined; +0.00; \"1 day\"; the format of <per family2>; after_60s for R and G",
+  "review_9": "FREEZE (draft 9); round 8 resolved in text only; the reviewer's own filler gave the author's 37 sentences for the synthetic record with itself and with a constructed second record (labels exchanged between the E_a0 variants), every filled number recomputed from the synthetic arrays with 0 mismatches, a random-label pair (k > 0) filled identically by both fillers. Should: the columns of a table not fixed (a per-cell label could be quoted without lg2018 or reads); the recalibration half of combined could read NOT ADEQUATE as on both data sets. Optional: the reads note named only the sentences A and label. Draft 10: tables with fixed columns, no label and lg2018; \"ADEQUATE on both, NOT ADEQUATE on either and neither (NOT SHOWN)\" for recalibration in combined; the note names combined. Kept: the recalibration half of combined repeated once per mode (mechanical, harmless)"
+ },
+ "not_allowed": [
+  "changing scenarios, instants, modes, seeds, the margin or the rules after the first run on the real features with the device seeds of the plan",
+  "replacing a published number"
+ ],
+ "not_included": {
+  "as_E6.1": "everything not included in E6.1 (e61_config.json, not_included, except its entry hermes_mini_imagenet, a leftover)",
+  "kim": "the relaxation form kim in part A (its gain errors in E6.1 were at most 0.26 % for these variants)",
+  "other_variants": "the variants of E6.2 (first delay 0.5 s, ratio 1.05) and of E6.1 other than the two named",
+  "episodes_part_A": "part A on the episodes",
+  "other_instants": "instants other than those listed (the largest accuracy loss can lie at another instant than the largest gain error; for the per-session clock the instants are not its own)",
+  "more_devices_for_JE": "more than 10 devices in part JE (the 50 episodes carry its precision)",
+  "periphery": "converters and the other non-idealities of E8 (ideal score path and calibration reads, as E6)"
+ }
+}

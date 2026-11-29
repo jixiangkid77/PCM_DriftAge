@@ -1,0 +1,161 @@
+E6.3 mini_imagenet, part J0 (CL2N + PCMLike) | config 7538a9ebe6165dd5a23ea674c5172b3b5592befad2d71e96724086d1d8e2569f
+Device seeds: 360-369, 380-399 (30 devices).
+{
+ "J1": {
+  "joint:0": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:1": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:2": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:3": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "run_label": "EQUIVALENT"
+ },
+ "J2": {
+  "joint:0": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:1": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:2": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:3": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "run_label": "EQUIVALENT",
+  "over_phases": {
+   "newest_worst": {
+    "phase": 1,
+    "instant_index": 2,
+    "mean": -0.7533,
+    "lo90": -0.92,
+    "hi90": -0.5866,
+    "lo95": -0.954,
+    "hi95": -0.5527
+   },
+   "all_class_worst": {
+    "phase": 1,
+    "instant_index": 2,
+    "mean": -0.0563,
+    "lo90": -0.0832,
+    "hi90": -0.0294,
+    "lo95": -0.0887,
+    "hi95": -0.0239
+   },
+   "largest_abs": {
+    "phase": 1,
+    "metric": "newest",
+    "instant_index": 2,
+    "mean": -0.7533,
+    "lo90": -0.92,
+    "hi90": -0.5866,
+    "lo95": -0.954,
+    "hi95": -0.5527
+   },
+   "newest_1h_range": [
+    -0.7533,
+    -0.38
+   ],
+   "all_class_1h_range": [
+    -0.0563,
+    0.0177
+   ]
+  }
+ },
+ "J3": {
+  "joint:0": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:1": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:2": [
+   "EQUIVALENCE NOT SHOWN",
+   27,
+   0,
+   28
+  ],
+  "joint:3": [
+   "EQUIVALENCE NOT SHOWN",
+   26,
+   0,
+   28
+  ],
+  "run_label": "EQUIVALENCE NOT SHOWN",
+  "over_phases": {
+   "newest_worst": {
+    "phase": 2,
+    "instant_index": 2,
+    "mean": -0.9867,
+    "lo90": -1.2458,
+    "hi90": -0.7275,
+    "lo95": -1.2986,
+    "hi95": -0.6748
+   },
+   "all_class_worst": {
+    "phase": 3,
+    "instant_index": 1,
+    "mean": -0.0457,
+    "lo90": -0.0647,
+    "hi90": -0.0267,
+    "lo95": -0.0686,
+    "hi95": -0.0228
+   },
+   "largest_abs": {
+    "phase": 2,
+    "metric": "newest",
+    "instant_index": 2,
+    "mean": -0.9867,
+    "lo90": -1.2458,
+    "hi90": -0.7275,
+    "lo95": -1.2986,
+    "hi95": -0.6748
+   },
+   "newest_1h_range": [
+    -0.9867,
+    -0.3667
+   ],
+   "all_class_1h_range": [
+    -0.0253,
+    0.003
+   ]
+  }
+ }
+}

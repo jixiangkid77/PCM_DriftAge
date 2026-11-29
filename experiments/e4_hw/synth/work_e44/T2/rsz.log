@@ -1,0 +1,155 @@
+[INFO ODB-0227] LEF file: /srv/pcm_e44/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /srv/pcm_e44/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     17611
+     1000 |     +0.0% |       0 |       0 |             0 |     16611
+     2000 |     +0.0% |       0 |       0 |             0 |     15611
+     3000 |     +0.0% |       0 |       0 |             0 |     14611
+     4000 |     +0.0% |       0 |       0 |             0 |     13611
+     5000 |     +0.0% |       0 |       0 |             0 |     12611
+     6000 |     +0.0% |       0 |       0 |             0 |     11611
+     7000 |     +0.0% |       0 |       0 |             0 |     10611
+     8000 |     +0.0% |       0 |       0 |             0 |      9611
+     9000 |     +0.0% |       0 |       0 |             0 |      8611
+    10000 |     +0.0% |       0 |       0 |             0 |      7611
+    11000 |     +0.0% |       0 |       0 |             0 |      6611
+    12000 |     +0.0% |       0 |       0 |             0 |      5611
+    13000 |     +0.0% |       0 |       0 |             0 |      4611
+    14000 |     +0.0% |       0 |       0 |             0 |      3611
+    15000 |     +0.0% |       0 |       0 |             0 |      2611
+    16000 |     +0.0% |       0 |       0 |             0 |      1611
+    17000 |     +0.0% |       0 |       0 |             0 |       611
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 11 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 11 out of 11 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   TNS      |  Viol  | Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpt
+--------------------------------------------------------------------------------------------------------------
+        0 |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.417 |       -4.1 |     11 | _31300_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+       10 |       0 |       2 |        0 |      1 |     6 |    +0.0% |   -0.493 |       -4.9 |     11 | _31300_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19835_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19835_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19835_/X
+       20 |       0 |      10 |        0 |      1 |     8 |    +0.0% |   -0.018 |       -0.0 |     11 | _31300_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19799_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19828_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19800_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19834_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19829_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19827_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19833_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _19835_/X
+       21 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      9 | _31300_/D
+       22 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      8 | _31300_/D
+       23 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      7 | _31300_/D
+       24 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      6 | _31300_/D
+       25 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      5 | _31300_/D
+       26 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      4 | _31300_/D
+       27 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      3 | _31300_/D
+       28 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      2 | _31300_/D
+       29 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      1 | _31300_/D
+       30 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      1 | _31300_/D
+       30 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      0 | _31300_/D
+       31 |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      0 | _31300_/D
+    final |       0 |      11 |        0 |      1 |     8 |    +0.0% |    0.048 |        0.0 |      0 | _31300_/D
+--------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 11 instances: 11 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 8 instances.
+[INFO RSZ-0049] Cloned 1 instances.
+RSZ_JSON {"before": {"worst_slack_ns": -0.41730707778242504, "tns_ns": -4.078143156505121, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 138657.9810969124}, "after_repair_design": {"worst_slack_ns": -0.41730707778242504, "tns_ns": -4.078143156505121, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 138657.9810969124}, "after_repair_timing": {"worst_slack_ns": 0.0475068873129203, "tns_ns": 0.0, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 138689.25918814057}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}}

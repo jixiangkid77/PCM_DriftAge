@@ -1,0 +1,49 @@
+# runstamp: 2026-11-28 01:35:17 JST (started 2026-11-28 00:24:25)
+# env: python 3.13.16 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.10.0 | torch 2.14.1+cu130 | torchvision 0.29.1+cu130 | BLAS scipy-openblas 0.3.34.106.0
+# script: e62_simulation.py --dataset mini_imagenet --setting 0 --block 11/25
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e62_config.json: PCM_DriftAge E6.2 frozen plan v1 | SHA-256 (canonical) 36e7708d4cabde146e48e812dd2025683344e121eacc6223038a8509573448f4
+regression A (noise-free gains of 37 cells of E6, CL2N + PCMLike, device seeds [260, 261]): IDENTICAL
+block 11 of 25: 18 scenarios of 3 temperature histories
+  S lg2018 flat0.21 +20: 12585 evaluations per device, 6602 + 6602 readouts
+  S lg2018 flat0.21 +20: done (177 s, CPU 169 s)
+  S lg2018 ramp0.3-0.04 +20: 12585 evaluations per device, 6602 + 6602 readouts
+  S lg2018 ramp0.3-0.04 +20: done (281 s, CPU 269 s)
+  S lg2018 flat0.21 +20 [sensor q0.125 o0]: 2731 evaluations per device, 3130 + 3130 readouts
+  S lg2018 flat0.21 +20 [sensor q0.125 o0]: done (364 s, CPU 349 s)
+  S lg2018 flat0.21 +20 [sensor q0.125 o0.0625]: 2731 evaluations per device, 3130 + 3130 readouts
+  S lg2018 flat0.21 +20 [sensor q0.125 o0.0625]: done (446 s, CPU 427 s)
+  S lg2018 flat0.21 +20 [sensor q0.25 o0]: 2731 evaluations per device, 3130 + 3130 readouts
+  S lg2018 flat0.21 +20 [sensor q0.25 o0]: done (529 s, CPU 507 s)
+  S lg2018 flat0.21 +20 [sensor q0.25 o0.125]: 2731 evaluations per device, 3130 + 3130 readouts
+  S lg2018 flat0.21 +20 [sensor q0.25 o0.125]: done (609 s, CPU 584 s)
+  G lg2018 flat0.21 10 phase 225: 33815 evaluations per device, 36624 + 36624 readouts
+  G lg2018 flat0.21 10 phase 225: done (1656 s, CPU 1586 s)
+  G lg2018 ramp0.3-0.04 10 phase 225: 33815 evaluations per device, 36624 + 36624 readouts
+  G lg2018 ramp0.3-0.04 10 phase 225: done (2234 s, CPU 2142 s)
+  G lg2018 flat0.21 10 phase 225 [sensor q0.125 o0]: 9561 evaluations per device, 8855 + 8855 readouts
+  G lg2018 flat0.21 10 phase 225 [sensor q0.125 o0]: done (2477 s, CPU 2374 s)
+  G lg2018 flat0.21 10 phase 225 [sensor q0.125 o0.0625]: 9538 evaluations per device, 8864 + 8864 readouts
+  G lg2018 flat0.21 10 phase 225 [sensor q0.125 o0.0625]: done (2725 s, CPU 2611 s)
+  G lg2018 flat0.21 10 phase 225 [sensor q0.25 o0]: 9506 evaluations per device, 8754 + 8754 readouts
+  G lg2018 flat0.21 10 phase 225 [sensor q0.25 o0]: done (2967 s, CPU 2842 s)
+  G lg2018 flat0.21 10 phase 225 [sensor q0.25 o0.125]: 9542 evaluations per device, 8776 + 8776 readouts
+  G lg2018 flat0.21 10 phase 225 [sensor q0.25 o0.125]: done (3208 s, CPU 3074 s)
+  F lg2018 flat0.21 +40 in 30 s onset 60 min: 20213 evaluations per device, 16138 + 16138 readouts
+  F lg2018 flat0.21 +40 in 30 s onset 60 min: done (3633 s, CPU 3482 s)
+  F lg2018 ramp0.3-0.04 +40 in 30 s onset 60 min: 20213 evaluations per device, 16138 + 16138 readouts
+  F lg2018 ramp0.3-0.04 +40 in 30 s onset 60 min: done (3881 s, CPU 3720 s)
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.125 o0]: 3815 evaluations per device, 3259 + 3259 readouts
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.125 o0]: done (3968 s, CPU 3803 s)
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.125 o0.0625]: 3815 evaluations per device, 3259 + 3259 readouts
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.125 o0.0625]: done (4056 s, CPU 3887 s)
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.25 o0]: 3815 evaluations per device, 3259 + 3259 readouts
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.25 o0]: done (4142 s, CPU 3970 s)
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.25 o0.125]: 3815 evaluations per device, 3259 + 3259 readouts
+  F lg2018 flat0.21 +40 in 30 s onset 60 min [sensor q0.25 o0.125]: done (4226 s, CPU 4050 s)
+block 11 of 25 written; identity checks passed
+
+total wall time 4252 s, CPU 4075 s
+
+# exit status: 0 | wall time: 4253 s

@@ -1,0 +1,1006 @@
+{
+ "name": "PCM_DriftAge E3.8 plan (mapping headroom 1.25x and drift_scale 1.5)",
+ "version": "draft 4",
+ "frozen": "2026-11-29 01:12 JST, after the blind pre-freeze reviews 1-3 (round 3: DO NOT FREEZE on one test gap, the wording label of a real run; the round-3 fixes checked by me with eight targeted mutants of the new functions label_of, header_of, statements_count_of, sgd, ci3d, removal_diff_text and point_only, all caught, the unchanged copy passing 19 of 19) and before any run on the real features with the device seeds 450-459. The code was tested on synthetic features only.",
+ "purpose": "Close the last two unrun items of the sensitivity analyses that the frozen E1 plan lists for later (e1_config.json, later_sensitivity_E3: \"mapping headroom 1.25x\" and the level 1.5 of \"drift_scale 0.5 / 1.5 / 2.0\"; self-audit item Z13). The levels 0.5 and 2.0 ran in E3 part S (grid d0.5, d2); 1.5 was not run, it lay between the part-S levels 1.25 and 2. Every other item of that list was run (E3 part S, E8 series, E9, E3.5). E3.8 answers the part-S questions for two new cells, each with one factor changed from the E2 primary setting: h1.25 (mapping reference w_ref = 1.25 x the largest |w| of the base class vectors: the largest base weight maps to 0.8 g_max and every conductance target moves down by the factor 0.8) and d1.5 (drift_scale 1.5). A third cell, default (the E2 primary setting), runs on the same devices as the paired control, so that the effect of each changed factor is a paired contrast. E7 varied the mapping only in the other direction (the percentile mappings p999 / p990 of E7 part S move conductances up and clip). The frozen plans will be public, so the gaps are closed by a run, not by a sentence.",
+ "depends_on": {
+  "configs": {
+   "e1": {
+    "path": "e1_fscil/e1_config.json",
+    "canonical_sha256": "5da30b7fb6aea8dcdd53ef737ea49a115458a58d7f54a8dc9a3dbaa1141544d9"
+   },
+   "e2": {
+    "path": "e2_comp/e2_config.json",
+    "canonical_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5"
+   },
+   "e3": {
+    "path": "e3_sens/e3_config.json",
+    "canonical_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141"
+   }
+  },
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e38_simulation.py": "1ec8202f8d353c125a508066e68fb58a13f3374245a92a77044d585ea29b95d9",
+   "e3_sens/e38_selftest.py": "dc9fc61fe72941112facc7b7178be4d105f66958809edbc662bb0a541b87fd11"
+  },
+  "code_note": "LF-normalized SHA-256 of every code file the driver imports or runs (the E1/E2/E3 files are those of the frozen E3 plan, unchanged) and of the E3.8 driver and self-test"
+ },
+ "features": {
+  "cifar100": {
+   "path": "e1_fscil/features/features_cifar100_cec.npz",
+   "sha256_of_arrays": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35"
+  },
+  "mini_imagenet": {
+   "path": "e1_fscil/features/features_mini_imagenet_cec.npz",
+   "sha256_of_arrays": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c"
+  }
+ },
+ "result_files": {
+  "e3_S": {
+   "path": "e3_sens/results/e3_cifar100_S.npz",
+   "sha256": "a1a8a9ad64b8e42d1749b8e6de38ec3295d7d876d5499f1f09186e8f19376309"
+  },
+  "e3_decision": {
+   "path": "e3_sens/results/E3_decision_cifar100.json",
+   "sha256": "aa59ebde4f4d1563a85483d4904b9e3c24276061417e772d5549e74034c483e2"
+  },
+  "e2_cifar100": {
+   "path": "e2_comp/results/e2_cifar100_CL2N_PCMLike.npz",
+   "sha256": "c28c7f7e34f569720bb88439be72b9601f38ec37f02cc713c8b3348e3948e915"
+  },
+  "e2_cifar100_linux": {
+   "path": "e2_comp/results_linux/e2_cifar100_CL2N_PCMLike.npz",
+   "sha256": "023a6dafe3052727005803b6b789032b6db835555d44cd35ad27a7f7ed3336a5"
+  },
+  "e2_mini_imagenet": {
+   "path": "e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz",
+   "sha256": "67478ecf3d28873abbeb19a03bafe642040df80dc13f3a1e17f9abc142972f66"
+  },
+  "e2_mini_imagenet_linux": {
+   "path": "e2_comp/results_linux/e2_mini_imagenet_CL2N_PCMLike.npz",
+   "sha256": "5213432f642fdd1eeb867c87b6c46543ea8596661acb0c70f4b231d3a00d9c46"
+  }
+ },
+ "design": {
+  "cells": "three cells of the part-S design on the same 10 device seeds and the same random streams (keyed by device seed, purpose, session and offset, as E2): default, h1.25, d1.5 (field cells). Each is the ref cell of part S (e3_config.json parts.S.grid, id ref: CL2N + PCMLike, write days 0, 7, ..., 56, 5 classes per session, the 12 policies, evaluation after the last write at the 7 offsets, read models IND and SAME) with at most one factor changed. Scale g_max / w_ref fixed at the base write as in E1; G+ = scale max(w, 0), G- = scale max(-w, 0); weights of later columns clipped to the same range (none is: the largest novel |w| of both data sets is below the base maximum, design_targets). drift_scale multiplies every drift exponent as in part S.",
+  "engine": "e3_sim.simulate_last unchanged; while it runs, its module-level program() is replaced by e38_simulation.program38 (e2_sim.program with the reference of the cell) and restored afterwards; every device seed must pass through it",
+  "open_loop": "OL1, OL2, OL2t as defined in e3_config.json policies and computed as in part S: nominal model drift_scale 1, true model the drift_scale of the cell, on the active-device targets of the cell's mapping (the open loop knows the mapping it programmed). mu_nom of OL1 = the conductance-weighted mean exponent of the nominal model over the actual targets of the cell, rounded to 4 decimals (the part-S definition: a datasheet exponent of the programmed targets): 0.0573 for the default mapping (default, d1.5) and 0.0599 for h1.25 on CIFAR-100 (0.0664 / 0.0694 on miniImageNet); every record reports the default-mapping value beside it",
+  "hermes": "not run: part S ran CL2N + PCMLike only (e3_config.json parts.S.base_setting), so there is no part-S cell to quote for Hermes",
+  "datasets": "part S ran on CIFAR-100 only (e3_config.json datasets: miniImageNet has parts M and F). CIFAR-100 is the statement data set; miniImageNet runs the same three cells and contrasts as reported values (no statement). Quoted there: the E2 cell CL2N + PCMLike (device seeds 0-9) beside default and h1.25; nothing beside d1.5"
+ },
+ "cells": {
+  "default": {
+   "headroom": 1.0,
+   "drift_scale": 1.0,
+   "role": "paired control",
+   "in_all_tested_conditions": true,
+   "label": "default mapping (headroom 1) and drift_scale 1: the E2 primary setting = the ref cell of part S, on the new devices",
+   "text": "the default mapping",
+   "change": "the default mapping",
+   "quoted": {
+    "cifar100": [
+     "ref"
+    ],
+    "mini_imagenet": [
+     "e2"
+    ]
+   }
+  },
+  "h1.25": {
+   "headroom": 1.25,
+   "drift_scale": 1.0,
+   "role": "statement",
+   "in_all_tested_conditions": true,
+   "label": "mapping headroom 1.25x: w_ref = 1.25 x the largest base |w|, the largest base weight at 0.8 g_max",
+   "text": "a mapping headroom of 1.25x (largest weight at 0.8 g_max)",
+   "change": "lowering the mapping to 0.8 g_max (headroom 1.25x)",
+   "quoted": {
+    "cifar100": [
+     "ref"
+    ],
+    "mini_imagenet": [
+     "e2"
+    ]
+   }
+  },
+  "d1.5": {
+   "headroom": 1.0,
+   "drift_scale": 1.5,
+   "role": "statement",
+   "in_all_tested_conditions": true,
+   "label": "drift_scale 1.5 (every drift exponent x 1.5), default mapping",
+   "text": "drift_scale 1.5",
+   "change": "raising drift_scale from 1 to 1.5",
+   "quoted": {
+    "cifar100": [
+     "d1.25",
+     "d2"
+    ],
+    "mini_imagenet": []
+   }
+  }
+ },
+ "contrasts": {
+  "pairs": [
+   [
+    "h1.25",
+    "default"
+   ],
+   [
+    "d1.5",
+    "default"
+   ]
+  ],
+  "role": "the primary description of the effect of the changed factor: cell - default on the same devices (same device seeds in the same order, the same programming, exponent and read draws). The quoted published cells stay beside the cells, never pooled and not tested against them",
+  "method": "the method of part F (e3_config.json parts.F, rule F2: e3_rules.diff between two runs on the same device seeds, then e2_rules.paired): the per-seed difference of the quantity between the two cells, mean, SE = sd / sqrt(10), 90 % CI = mean +- t(0.95, 9) SE (95 % CI reported too)",
+  "prespecified": {
+   "offset": "1 h (the decision offset of E1-E3)",
+   "quantities": {
+    "g0": "H - S1 base accuracy at 1 h after the last write, read model SAME (per seed), cell - default",
+    "newest_S2_minus_Hs_1h": "S2 - Hs on the newest-session accuracy at 1 h (per seed, IND), cell - default; a signed quantity: negative = S2 below Hs",
+    "S2_acc_all_1h": "the all-class accuracy of S2 at 1 h (per seed, IND), cell - default"
+   },
+   "rule": "on the statement data set only these three intervals may carry a direction (direction_rule) and a direction sentence; the margin clause is added to the sentence of each of the three (direction, not_shown or reported) whenever its 90 % interval lies inside +-1 pp"
+  },
+  "reported_data_set": "miniImageNet (datasets.mini_imagenet.role reported): the paired contrasts are values and intervals only. The three pre-specified quantities get the reported sentence (no direction, no direction word); the record stores their direction as null and the text prints them without UP / DOWN",
+  "values_only": {
+   "quantities": "newest-session S2 - Hs and the all-class accuracy of S2 at the 6 other offsets; the 28 per-test contrasts of S2 - Hs (Q1 form, IND). Each is reported with its value and 90 % interval and whether the interval excludes 0",
+   "count": "per family: k of N intervals exclude 0 (N = 6, 6 and 28)",
+   "rule": "no direction and no direction word for any of them; the sentence values_only states that no per-offset or per-test direction is claimed"
+  },
+  "size_of_the_residual": "|mean| of the newest-session S2 - Hs at 1 h in each cell and the change |cell| - |default| are reported as values beside the signed contrast; the plan has no interval for |mean| and makes no claim on the size of the residual",
+  "r_max_and_removal": "r_max(S2 - Hs), r_max(S1 - H) and the removal share are statistics over all 10 devices, not per-seed values: neither part F nor part S defines an interval for them. They are reported as point differences with the label NO INTERVAL",
+  "direction_rule": "for the three pre-specified quantities only: UP if the 90 % CI lies entirely above 0, DOWN if entirely below 0, otherwise NOT SHOWN; the verb of UP is raised, of DOWN lowered",
+  "format": "every mean and 90 % bound in the sentences and the summary with 3 decimals (pp). A value that prints as zero is printed without a sign (0.000), except for the 90 % bounds in a direction sentence and on the pre-specified line of the statement data set: there a nonzero bound that rounds to zero keeps its sign (+0.000 / -0.000), so that a bound above 0 never reads as 0; an exact zero is 0.000 everywhere. The removal share, in every sentence and summary (T2, point_only, the summary row): 1 decimal; 2 decimals within 0.05 of the 90 % threshold; 3 decimals, truncated, in [89.995, 90), so that a share below 90 % never prints as 90. Its point difference is the difference of the two shares as printed, with the larger number of their decimals (percentage points), so that the three printed numbers add up",
+  "pairing_check": "before any contrast: same device seeds in the same order, the same programming and exponent draws in every seed, and for cells with the same mapping the same programmed conductances; otherwise the run stops",
+  "wording": {
+   "direction": "Against the default cell on the same devices, {change} {verb} {quantity} by {abs_mean} {unit} (paired difference {mean} [{lo90}, {hi90}] {unit}, 90 % CI{margin_clause}).",
+   "margin_clause": "; the interval lies within the +-1 pp margin",
+   "not_shown": "Against the default cell on the same devices, the paired difference of {quantity} with {condition} is {mean} [{lo90}, {hi90}] {unit} (90 % CI); the interval includes 0, so no direction is shown{margin_clause}.",
+   "reported": "Reported (no direction): against the default cell on the same devices, the paired difference of {quantity} with {condition} is {mean} [{lo90}, {hi90}] {unit} (90 % CI{margin_clause}).",
+   "size_value": "The size |S2 - Hs| on the newest-session accuracy at 1 h is {a} pp with {condition} and {b} pp in the default cell on the same devices (change {difference} pp; a value only: no claim is made on the size of the residual).",
+   "values_only": "Values only, not a statement: of the paired intervals at the other offsets, {k_newest} of {n_newest} (newest-session S2 - Hs) and {k_s2} of {n_s2} (all-class accuracy of S2) exclude 0, and {k_tests} of {n_tests} per-test contrasts of S2 - Hs exclude 0; no per-offset or per-test direction is claimed.",
+   "point_only": "{quantity} is {a} {unit} with {condition} and {b} {unit} in the default cell on the same devices (point difference {difference} {diff_unit}; the plan has no interval for it, so no direction may be claimed)."
+  },
+  "allowed": [
+   "for a pre-specified quantity whose 90 % CI excludes 0, the direction sentence as written, e.g. \"Against the default cell on the same devices, lowering the mapping to 0.8 g_max (headroom 1.25x) raised the H - S1 base accuracy at 1 h (the recency bias) by m pp (paired difference +m [lo, hi] pp, 90 % CI)\", with the margin clause when the interval lies inside +-1 pp",
+   "the not_shown sentence for a pre-specified quantity whose interval includes 0, with the margin clause when the interval lies inside +-1 pp",
+   "on miniImageNet: the reported sentence for the three pre-specified quantities (values and intervals only)",
+   "the size_value, values_only and point_only sentences as written"
+  ],
+  "forbidden": [
+   "a direction or a direction word (raised, lowered, increased, decreased, higher, lower) for any interval other than the three pre-specified quantities at 1 h: the other offsets and the 28 per-test contrasts are values and the count k of N only",
+   "larger or smaller residual, increased or decreased residual, or any other word on the size of the newest-session residual: only its signed value with raised / lowered, and |mean| as a value",
+   "no effect, unchanged, robust, the same or no difference for a quantity whose interval includes 0 (absence of a shown change is not a shown absence)",
+   "a direction for r_max, the removal share or |mean|",
+   "a direction from the quoted cells (seeds 0-9) instead of the paired contrast",
+   "a direction sentence or a direction word for any miniImageNet contrast (reported data set: values and intervals only)",
+   "the contrast as a statement about other headroom or drift levels, other data sets, Hermes or L2",
+   "pooling the paired cells with the quoted cells"
+  ]
+ },
+ "common": {
+  "setting": [
+   "CL2N",
+   "PCMLike"
+  ],
+  "write_days": [
+   0,
+   7,
+   14,
+   21,
+   28,
+   35,
+   42,
+   49,
+   56
+  ],
+  "eval_offsets_s": [
+   60,
+   600,
+   3600,
+   21600,
+   86400,
+   259200,
+   604799
+  ],
+  "eval_offset_names": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "decision_offset_s": 3600,
+  "device_params": {
+   "PCMLike": {
+    "g_max": 25.0,
+    "t_0": 20.0,
+    "t_read": 2.5e-07,
+    "prog_noise_scale": 1.0,
+    "read_noise_scale": 1.0,
+    "drift_scale": 1.0
+   }
+  },
+  "policies": [
+   "S0",
+   "S1",
+   "S2",
+   "S2c",
+   "S3",
+   "H",
+   "Hs",
+   "Hc",
+   "F",
+   "OL1",
+   "OL2",
+   "OL2t"
+  ],
+  "seeds": [
+   450,
+   451,
+   452,
+   453,
+   454,
+   455,
+   456,
+   457,
+   458,
+   459
+  ],
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_code_test_regression": [
+   900,
+   909
+  ],
+  "seeds_note": "450-459 are new: before writing this plan the generator checked every *_config.json of the tree (every integer list under a key that contains \"seed\") and found none of them. 900-909 are the code-test seeds of every plan. The same 10 device seeds serve the three cells (paired) and both data sets (as in E2 and E3)."
+ },
+ "calibration_delay_s": 60,
+ "datasets": {
+  "cifar100": {
+   "role": "statement"
+  },
+  "mini_imagenet": {
+   "role": "reported"
+  }
+ },
+ "statistics": {
+  "paired": "over the 10 device seeds of the plan (same devices, same random draws), percentage points; SE = sd / sqrt(10); 90 % CI = mean +- t(0.95, 9) SE (e2_rules.paired)",
+  "margin_pp": 1.0,
+  "t_quantiles_df9": {
+   "0.95": 1.8331129326536335,
+   "0.975": 2.2621571627409915
+  },
+  "between_cells": "paired contrasts only between the cells of this run (field contrasts). No test between a cell of this run and a quoted published cell: their device seeds differ (450-459 against 0-9) and E3 has no pre-specified unpaired rule"
+ },
+ "rules": {
+  "effect_present": {
+   "min_effect_pp": 2.0,
+   "se_multiplier": 2.0
+  },
+  "removal_threshold": 0.9,
+  "SE1": "G0-type effect present (effect_present) at the grid point",
+  "SE2": "session-wise recalibration removes at least 90 % of the recency bias: 1 - r_max(S2 - Hs) / r_max(S1 - H) >= removal_threshold (IND)",
+  "g0": "H - S1 base accuracy at 1 h after the last write, read model SAME (e3_rules.g0_effect, as part S); present if mean >= 2.0 pp and > 2 SE",
+  "q1": "the 28 tests of the E2 Q1 form (acc_base, acc_novel, capture, to_younger x the 7 offsets) of S2 - Hs, read model IND; EQUIVALENT if every 90 % CI lies inside (-1, +1) pp; otherwise NOT EQUIVALENT with the E2 reading (RESIDUAL RECENCY, OVER-CORRECTION, YOUTH BENEFIT; e2_rules.classify_failures)",
+  "r_max": "largest |mean| of the 28 tests of a contrast (IND); removal = 1 - r_max(S2 - Hs) / r_max(S1 - H)",
+  "newest": "S2 - Hs on the accuracy of the test images of the newest session (session 8) at the 7 offsets, IND, mean and 90 % CI (reported)",
+  "implemented_by": "e3_rules.sensitivity_point (unchanged) on the arrays of each cell; e38_simulation.newest_residual"
+ },
+ "statements": {
+  "statement_dataset": "cifar100",
+  "cells": "T1-T3 are judged on the statement cells h1.25 and d1.5; the same labels are reported for the paired control default, so that a label change can be read off the same devices; all three cells enter all_tested_conditions on CIFAR-100",
+  "T1": "is the recency bias present in the cell? SE1 -> PRESENT / NOT PRESENT",
+  "T2": "does session-wise recalibration (S2) remove at least 90 % of it? SE2 -> REMOVED / NOT REMOVED",
+  "T3": "S2 - Hs, the 28 tests of the E2 Q1 form within the absolute +-1 pp margin -> EQUIVALENT / NOT EQUIVALENT (with its reading)",
+  "T4": "the residual of the newest session (S2 - Hs, newest-session accuracy, 7 offsets): reported with its 90 % CIs, no label",
+  "all_tested_conditions": "part S allows 'in all tested conditions' for SE1 / SE2 only if they hold at every grid point (they do at all 9). With E3.8 the paper may keep the phrase for the extended set of conditions only if T1 is PRESENT and T2 is REMOVED in the three cells default, h1.25 and d1.5 on CIFAR-100 (default is the ref condition on new devices); otherwise it names the cells where the statement does not hold",
+  "mini_imagenet": "the miniImageNet run is reported with the same labels and contrasts for information; it is not a statement, does not enter \"all tested conditions\" (part S has no miniImageNet cell) and cannot overturn a CIFAR-100 label",
+  "wording": {
+   "T1": {
+    "PRESENT": "With {condition} the recency bias is present: H - S1 base accuracy 1 h after the last write {g0} pp (90 % CI).",
+    "NOT PRESENT": "With {condition} the recency bias is not present by the pre-specified rule (>= 2 pp and > 2 SE): H - S1 base accuracy 1 h after the last write {g0} pp (90 % CI)."
+   },
+   "T2": {
+    "REMOVED": "With {condition} session-wise recalibration removes {removal} % of the bias (pre-specified threshold 90 %).",
+    "NOT REMOVED": "With {condition} session-wise recalibration removes {removal} % of the bias, less than the pre-specified 90 %."
+   },
+   "T3": {
+    "EQUIVALENT": "With {condition} S2 lies within +-1 pp of the simultaneously written reference Hs in all 28 tests (90 % CIs).",
+    "NOT EQUIVALENT": "With {condition} S2 lies within +-1 pp of the simultaneously written reference Hs in {inside} of 28 tests (largest |mean| {r_max} pp, {r_max_test}; reading {reading})."
+   },
+   "T4": "With {condition} S2 - Hs on the newest-session accuracy 1 h after the last write (signed; negative = S2 below Hs) is {newest} pp (90 % CI); published, on other device seeds and not tested against it: {quoted}.",
+   "all_tested_conditions": {
+    "true": "The part-S statements (the bias is present and session-wise recalibration removes at least 90 % of it in all tested conditions) also hold with a mapping headroom of 1.25x, with drift_scale 1.5 and in the default cell on new devices.",
+    "false": "The part-S statements do not both hold in every new condition (not at: {failing}); the paper names these conditions."
+   }
+  },
+  "allowed": [
+   "the sentences of wording for the labels obtained, with the numbers of the run",
+   "the contrast sentences of contrasts.wording",
+   "the quoted part-S cells beside the cells, with the note that the device seeds differ and that they are not tested against each other",
+   "the miniImageNet numbers as reported values (no label sentence)"
+  ],
+  "forbidden": [
+   "a change between a cell and a quoted published cell (only the paired contrasts may describe a change)",
+   "pooling the cells of this run with the quoted cells or their device seeds",
+   "independent of the mapping or of the drift magnitude, for any mapping, any headroom or any drift_scale (one level of each is tested)",
+   "counting the miniImageNet run as a statement or as one of the tested conditions of part S",
+   "any statement on Hermes or L2 from E3.8",
+   "larger or smaller residual, or any other size word for the newest-session S2 - Hs (T4 gives its signed value)",
+   "any word other than pre-specified for the plan fixed before the run"
+  ]
+ },
+ "quoted": {
+  "cifar100": "E3 part S, cells ref (beside default and h1.25), d1.25 and d2 (beside d1.5): results/e3_cifar100_S.npz with the part-S rules; the numbers must equal E3_decision_cifar100.json and known_before_freezing.quoted_cells, otherwise the run stops",
+  "mini_imagenet": "E2 CL2N + PCMLike (beside default and h1.25): e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz at the last session, the 9 policies shared with E2, with the part-S rules (no open-loop policies); must equal known_before_freezing.quoted_cells",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "regression": {
+  "seeds": [
+   0,
+   9
+  ],
+  "R3_cells": [
+   "d1.25",
+   "d2"
+  ],
+  "R1": "every run (both data sets): the ref cell of part S on the CIFAR-100 features through run_cell (headroom 1, drift_scale 1; 12 policies, device seeds 0 and 9) = e3_cifar100_S.npz rows 0 and 9 of every metric, acc_sess and gain_group, the three open-loop tables, and the mu_nom of E3_decision_cifar100.json; bit for bit",
+  "R2": "every run: the E2 cell CL2N + PCMLike of the run's data set through simulate_last38 with headroom 1 (the 9 policies shared with E2, last session, device seeds 0 and 9) = the metrics and acc_sess of e2_comp/results/e2_<dataset>_CL2N_PCMLike.npz and the gain_group of e2_comp/results_linux/e2_<dataset>_CL2N_PCMLike.npz; bit for bit",
+  "R3": "every run: the part-S cells d1.25 and d2 as R1 (the drift_scale path of run_cell and of the open-loop tables with a nominal model that differs from the true one)",
+  "files": "the published files must have the SHA-256 of result_files, the E3 decision file and the E2 files must name the configuration and the features of this plan",
+  "on_failure": "the run stops before any new number and writes nothing",
+  "code_test": "synthetic reference files written by the frozen engines (e3_sim.simulate_last, e3_sim.open_loop_tables, e3_rules) with the code-test seeds; regression seeds 900 and 909"
+ },
+ "identities": [
+  "no target clipped in the cell with headroom 1.25 (n_clipped 0 in every device seed); the cells with headroom 1 report n_clipped as part S does (clipping of later columns is the E1 design; none occurs on the published features, design_targets)",
+  "the largest base target at g_max / headroom (relative difference <= 1e-12)",
+  "S0 and S1 predict the same classes (a global factor never changes an argmax)",
+  "OL2 = OL2t in the cells with drift_scale 1",
+  "every device seed passed through program38 and e3_sim.program is restored after every call",
+  "contrasts.pairing_check",
+  "on failure the run stops and writes nothing"
+ ],
+ "outputs": {
+  "files": "results/e38_<dataset>_runs.npz (per-seed arrays of the three cells), E38_<dataset>.json (record), E38_<dataset>.txt (summary); a run that finds one of them refuses to run; a code test writes the same files with the suffix _synthetic into the folder it is given",
+  "statements_count": "record field: true only for a real run on the statement data set (CIFAR-100); false for every code test and for every miniImageNet run",
+  "wording_label": {
+   "code test (either data set)": "Wording a real run would print (SYNTHETIC code test: not a statement)",
+   "real run, CIFAR-100": "Allowed wording",
+   "real run, miniImageNet": "Reported wording (reported data set: values and intervals only, no direction, no statement)"
+  },
+  "header": "the first line of the text is \"E3.8 <dataset> | plan <canonical SHA-256>\"; a code test adds \" (SYNTHETIC FEATURES: code test, no statement)\" after the data set",
+  "labels_tag": "in the labels line a statement cell is tagged [statement] in a real run and [would be a statement in a real run] in a code test; every other cell [reported]"
+ },
+ "refusals": [
+  "the canonical SHA-256 of the plan differs from --plan_sha256",
+  "a pinned configuration or code file differs",
+  "a value of the plan differs from e3_config.json, a quoted cell is not a drift_scale cell of part S, the paired control is not headroom 1 and drift_scale 1, or a contrast is not taken against it",
+  "the plan is a DRAFT and the run is not a code test or --regressions_only (checked before any feature is read)",
+  "a code test reads features with the SHA-256 of the real features",
+  "a real run reads features or result files other than the pinned ones",
+  "the outputs already exist",
+  "the device seeds overlap the code-test seeds or a code test uses seeds outside 900-909"
+ ],
+ "known_before_freezing": {
+  "quoted_cells": {
+   "cifar100": {
+    "ref": {
+     "source": "e3_sens/results/E3_decision_cifar100.json (results.S, id ref) and e3_cifar100_S.npz (ref_acc_sess, ref_acc_all); CIFAR-100, CL2N + PCMLike, device seeds 0-9",
+     "g0_H_minus_S1_base_1h": {
+      "mean": 8.36,
+      "lo90": 7.93,
+      "hi90": 8.79,
+      "se": 0.236
+     },
+     "SE1": true,
+     "r_max_S1_minus_H": 23.86,
+     "r_max_S2_minus_Hs": 0.687,
+     "r_max_S2_minus_Hs_test": "capture 1 min",
+     "S2_minus_Hs_verdict": "NOT EQUIVALENT",
+     "S2_minus_Hs_reading": "OVER-CORRECTION",
+     "S2_minus_Hs_inside": 27,
+     "S2_minus_Hs_failing": [
+      {
+       "metric": "capture",
+       "offset": "1 min",
+       "mean": -0.69,
+       "lo90": -1.01,
+       "hi90": -0.36
+      }
+     ],
+     "removal_pct": 97.1,
+     "SE2": true,
+     "newest_S2_minus_Hs_by_offset": [
+      -4.16,
+      -2.7,
+      -2.02,
+      -1.22,
+      -1.24,
+      -1.14,
+      -0.72
+     ],
+     "newest_S2_minus_Hs_1h": {
+      "mean": -2.02,
+      "lo90": -2.95,
+      "hi90": -1.09
+     },
+     "spec": {},
+     "r_max_OL1_minus_Hs": 1.1,
+     "r_max_OL2_minus_Hs": 1.315,
+     "mu_nom": 0.0573,
+     "n_clipped": 0,
+     "S2_acc_all_1h_pct": 45.04
+    },
+    "d1.25": {
+     "source": "e3_sens/results/E3_decision_cifar100.json (results.S, id d1.25) and e3_cifar100_S.npz (d1.25_acc_sess, d1.25_acc_all); CIFAR-100, CL2N + PCMLike, device seeds 0-9",
+     "g0_H_minus_S1_base_1h": {
+      "mean": 10.03,
+      "lo90": 9.59,
+      "hi90": 10.47,
+      "se": 0.24
+     },
+     "SE1": true,
+     "r_max_S1_minus_H": 29.431,
+     "r_max_S2_minus_Hs": 0.872,
+     "r_max_S2_minus_Hs_test": "to_younger 1 min",
+     "S2_minus_Hs_verdict": "NOT EQUIVALENT",
+     "S2_minus_Hs_reading": "OVER-CORRECTION",
+     "S2_minus_Hs_inside": 24,
+     "S2_minus_Hs_failing": [
+      {
+       "metric": "capture",
+       "offset": "1 min",
+       "mean": -0.83,
+       "lo90": -1.2,
+       "hi90": -0.46
+      },
+      {
+       "metric": "capture",
+       "offset": "10 min",
+       "mean": -0.78,
+       "lo90": -1.08,
+       "hi90": -0.48
+      },
+      {
+       "metric": "to_younger",
+       "offset": "1 min",
+       "mean": -0.87,
+       "lo90": -1.15,
+       "hi90": -0.59
+      },
+      {
+       "metric": "to_younger",
+       "offset": "10 min",
+       "mean": -0.78,
+       "lo90": -1.02,
+       "hi90": -0.55
+      }
+     ],
+     "removal_pct": 97.0,
+     "SE2": true,
+     "newest_S2_minus_Hs_by_offset": [
+      -4.76,
+      -2.86,
+      -2.5,
+      -1.46,
+      -1.02,
+      -1.34,
+      -0.82
+     ],
+     "newest_S2_minus_Hs_1h": {
+      "mean": -2.5,
+      "lo90": -3.53,
+      "hi90": -1.47
+     },
+     "spec": {
+      "drift_scale": 1.25
+     },
+     "r_max_OL1_minus_Hs": 2.707,
+     "r_max_OL2_minus_Hs": 2.03,
+     "mu_nom": 0.0573,
+     "n_clipped": 0,
+     "S2_acc_all_1h_pct": 44.6
+    },
+    "d2": {
+     "source": "e3_sens/results/E3_decision_cifar100.json (results.S, id d2) and e3_cifar100_S.npz (d2_acc_sess, d2_acc_all); CIFAR-100, CL2N + PCMLike, device seeds 0-9",
+     "g0_H_minus_S1_base_1h": {
+      "mean": 14.68,
+      "lo90": 14.15,
+      "hi90": 15.2,
+      "se": 0.287
+     },
+     "SE1": true,
+     "r_max_S1_minus_H": 45.81,
+     "r_max_S2_minus_Hs": 1.317,
+     "r_max_S2_minus_Hs_test": "to_younger 1 min",
+     "S2_minus_Hs_verdict": "NOT EQUIVALENT",
+     "S2_minus_Hs_reading": "OVER-CORRECTION",
+     "S2_minus_Hs_inside": 21,
+     "S2_minus_Hs_failing": [
+      {
+       "metric": "acc_novel",
+       "offset": "1 min",
+       "mean": -0.67,
+       "lo90": -1.03,
+       "hi90": -0.3
+      },
+      {
+       "metric": "capture",
+       "offset": "1 min",
+       "mean": -1.22,
+       "lo90": -1.73,
+       "hi90": -0.7
+      },
+      {
+       "metric": "capture",
+       "offset": "10 min",
+       "mean": -0.92,
+       "lo90": -1.35,
+       "hi90": -0.5
+      },
+      {
+       "metric": "capture",
+       "offset": "1 h",
+       "mean": -0.71,
+       "lo90": -1.01,
+       "hi90": -0.42
+      },
+      {
+       "metric": "to_younger",
+       "offset": "1 min",
+       "mean": -1.32,
+       "lo90": -1.73,
+       "hi90": -0.9
+      },
+      {
+       "metric": "to_younger",
+       "offset": "10 min",
+       "mean": -1.08,
+       "lo90": -1.41,
+       "hi90": -0.75
+      },
+      {
+       "metric": "to_younger",
+       "offset": "1 h",
+       "mean": -0.87,
+       "lo90": -1.1,
+       "hi90": -0.65
+      }
+     ],
+     "removal_pct": 97.1,
+     "SE2": true,
+     "newest_S2_minus_Hs_by_offset": [
+      -5.6,
+      -2.86,
+      -2.12,
+      -1.52,
+      -0.98,
+      -0.88,
+      -0.7
+     ],
+     "newest_S2_minus_Hs_1h": {
+      "mean": -2.12,
+      "lo90": -3.42,
+      "hi90": -0.82
+     },
+     "spec": {
+      "drift_scale": 2.0
+     },
+     "r_max_OL1_minus_Hs": 19.382,
+     "r_max_OL2_minus_Hs": 19.98,
+     "mu_nom": 0.0573,
+     "n_clipped": 0,
+     "S2_acc_all_1h_pct": 42.9
+    }
+   },
+   "mini_imagenet": {
+    "e2": {
+     "source": "e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz, last session, the part-S rules applied by e3_rules.sensitivity_point; device seeds 0-9",
+     "g0_H_minus_S1_base_1h": {
+      "mean": 2.85,
+      "lo90": 2.7,
+      "hi90": 3.0,
+      "se": 0.083
+     },
+     "SE1": true,
+     "r_max_S1_minus_H": 16.107,
+     "r_max_S2_minus_Hs": 0.432,
+     "r_max_S2_minus_Hs_test": "to_younger 1 min",
+     "S2_minus_Hs_verdict": "EQUIVALENT",
+     "S2_minus_Hs_reading": null,
+     "S2_minus_Hs_inside": 28,
+     "S2_minus_Hs_failing": [],
+     "removal_pct": 97.3,
+     "SE2": true,
+     "newest_S2_minus_Hs_by_offset": [
+      -2.38,
+      -1.5,
+      -1.26,
+      -0.5,
+      -0.52,
+      -0.42,
+      -0.04
+     ],
+     "newest_S2_minus_Hs_1h": {
+      "mean": -1.26,
+      "lo90": -1.63,
+      "hi90": -0.89
+     },
+     "S2_acc_all_1h_pct": 44.92
+    }
+   }
+  },
+  "E3_part_S_grid": {
+   "source": "E3_decision_cifar100.json, results.S (device seeds 0-9)",
+   "removal_pct": {
+    "ref": 97.1,
+    "d0.5": 96.7,
+    "d0.8": 97.0,
+    "d1.25": 97.0,
+    "d2": 97.1,
+    "i1": 96.9,
+    "i30": 97.2,
+    "c1": 97.6,
+    "c10": 97.3
+   },
+   "r_max_S2_minus_Hs": {
+    "ref": 0.687,
+    "d0.5": 0.429,
+    "d0.8": 0.6,
+    "d1.25": 0.872,
+    "d2": 1.317,
+    "i1": 0.618,
+    "i30": 0.755,
+    "c1": 0.309,
+    "c10": 0.934
+   },
+   "S2_minus_Hs_inside": {
+    "ref": 27,
+    "d0.5": 28,
+    "d0.8": 28,
+    "d1.25": 24,
+    "d2": 21,
+    "i1": 28,
+    "i30": 25,
+    "c1": 28,
+    "c10": 27
+   },
+   "g0_mean": {
+    "ref": 8.36,
+    "d0.5": 4.07,
+    "d0.8": 6.77,
+    "d1.25": 10.03,
+    "d2": 14.68,
+    "i1": 6.41,
+    "i30": 9.62,
+    "c1": 3.53,
+    "c10": 9.9
+   },
+   "SE1_all": true,
+   "SE2_all": true
+  },
+  "E7_percentile_mappings": {
+   "cifar100": {
+    "std": {
+     "mapping": "max",
+     "mean_target_rel": 0.1022,
+     "share_below_0p2045_pct": 92.2,
+     "share_clipped_pct": 0.0,
+     "bias_H_minus_S1_base_1h": 8.91,
+     "r_max_abs_S_minus_H": 0.513,
+     "failing_of_28": 0,
+     "newest_S_minus_H_by_offset": [
+      -2.84,
+      -2.88,
+      -1.62,
+      -1.68,
+      -0.9,
+      -0.82,
+      -0.46
+     ],
+     "newest_S_minus_H_1h": {
+      "mean": -1.62,
+      "lo90": -2.52,
+      "hi90": -0.72
+     }
+    },
+    "p999": {
+     "mapping": 99.9,
+     "mean_target_rel": 0.1134,
+     "share_below_0p2045_pct": 89.7,
+     "share_clipped_pct": 0.06,
+     "bias_H_minus_S1_base_1h": 9.08,
+     "r_max_abs_S_minus_H": 0.463,
+     "failing_of_28": 0,
+     "newest_S_minus_H_by_offset": [
+      -2.62,
+      -2.46,
+      -1.58,
+      -1.24,
+      -0.86,
+      -0.7,
+      -0.3
+     ],
+     "newest_S_minus_H_1h": {
+      "mean": -1.58,
+      "lo90": -2.46,
+      "hi90": -0.7
+     }
+    },
+    "p990": {
+     "mapping": 99.0,
+     "mean_target_rel": 0.1499,
+     "share_below_0p2045_pct": 79.2,
+     "share_clipped_pct": 0.64,
+     "bias_H_minus_S1_base_1h": 9.26,
+     "r_max_abs_S_minus_H": 0.305,
+     "failing_of_28": 0,
+     "newest_S_minus_H_by_offset": [
+      -1.4,
+      -1.32,
+      -0.82,
+      -0.5,
+      -0.48,
+      -0.42,
+      -0.22
+     ],
+     "newest_S_minus_H_1h": {
+      "mean": -0.82,
+      "lo90": -1.34,
+      "hi90": -0.3
+     }
+    }
+   },
+   "mini_imagenet": {
+    "std": {
+     "mapping": "max",
+     "mean_target_rel": 0.0478,
+     "share_below_0p2045_pct": 97.6,
+     "share_clipped_pct": 0.0,
+     "bias_H_minus_S1_base_1h": 2.65,
+     "r_max_abs_S_minus_H": 0.433,
+     "failing_of_28": 0,
+     "newest_S_minus_H_by_offset": [
+      -2.22,
+      -1.86,
+      -1.26,
+      -0.9,
+      -0.8,
+      -0.56,
+      -0.2
+     ],
+     "newest_S_minus_H_1h": {
+      "mean": -1.26,
+      "lo90": -1.71,
+      "hi90": -0.81
+     }
+    },
+    "p999": {
+     "mapping": 99.9,
+     "mean_target_rel": 0.0754,
+     "share_below_0p2045_pct": 95.3,
+     "share_clipped_pct": 0.06,
+     "bias_H_minus_S1_base_1h": 2.82,
+     "r_max_abs_S_minus_H": 0.336,
+     "failing_of_28": 0,
+     "newest_S_minus_H_by_offset": [
+      -1.72,
+      -1.26,
+      -0.96,
+      -0.7,
+      -0.32,
+      -0.32,
+      -0.26
+     ],
+     "newest_S_minus_H_1h": {
+      "mean": -0.96,
+      "lo90": -1.21,
+      "hi90": -0.71
+     }
+    },
+    "p990": {
+     "mapping": 99.0,
+     "mean_target_rel": 0.1309,
+     "share_below_0p2045_pct": 84.8,
+     "share_clipped_pct": 0.69,
+     "bias_H_minus_S1_base_1h": 3.32,
+     "r_max_abs_S_minus_H": 0.229,
+     "failing_of_28": 0,
+     "newest_S_minus_H_by_offset": [
+      -0.98,
+      -0.58,
+      -0.56,
+      -0.14,
+      -0.2,
+      -0.26,
+      -0.06
+     ],
+     "newest_S_minus_H_1h": {
+      "mean": -0.56,
+      "lo90": -0.89,
+      "hi90": -0.23
+     }
+    }
+   },
+   "source": "the percentile mappings p999 / p990 of E7 part S, with the standard mapping std: e7_readout/results/E7_S_<features>.json, blocks std / p999 / p990 (CL2N + PCMLike), estimator abs = the mean-|w| session gain of S2; device seeds 90-99 (e7_config.json common.seeds)"
+  },
+  "design_targets": {
+   "source": "e38_simulation.target_stats and weighted_mean_mu38 on the pinned features (features.<dataset>.sha256_of_arrays), CL2N, the nominal PCMLike model; no device, no random number",
+   "cifar100": {
+    "headroom_1": {
+     "headroom": 1.0,
+     "max_base_target_rel": 1.0,
+     "max_target_rel": 1.0,
+     "mean_target_rel": 0.10222,
+     "median_target_rel": 0.07885,
+     "share_below_flat_boundary": 0.92188,
+     "share_clipped": 0.0,
+     "share_zero": 0.0,
+     "weighted_mean_mu": 0.05728,
+     "mean_mu": 0.06596,
+     "relative_prog_sigma": 0.17211,
+     "relative_read_q": 0.03549,
+     "relative_prog_sigma_pair": 0.27521,
+     "weighted_sigma_nu": 0.0193
+    },
+    "headroom_1p25": {
+     "headroom": 1.25,
+     "max_base_target_rel": 0.8,
+     "max_target_rel": 0.8,
+     "mean_target_rel": 0.08178,
+     "median_target_rel": 0.06308,
+     "share_below_flat_boundary": 0.95172,
+     "share_clipped": 0.0,
+     "share_zero": 0.0,
+     "weighted_mean_mu": 0.0599,
+     "mean_mu": 0.06907,
+     "relative_prog_sigma": 0.19981,
+     "relative_read_q": 0.04097,
+     "relative_prog_sigma_pair": 0.32868,
+     "weighted_sigma_nu": 0.02165
+    }
+   },
+   "mini_imagenet": {
+    "headroom_1": {
+     "headroom": 1.0,
+     "max_base_target_rel": 1.0,
+     "max_target_rel": 1.0,
+     "mean_target_rel": 0.04782,
+     "median_target_rel": 0.03423,
+     "share_below_flat_boundary": 0.97645,
+     "share_clipped": 0.0,
+     "share_zero": 0.0,
+     "weighted_mean_mu": 0.06644,
+     "mean_mu": 0.07716,
+     "relative_prog_sigma": 0.29359,
+     "relative_read_q": 0.05721,
+     "relative_prog_sigma_pair": 0.51397,
+     "weighted_sigma_nu": 0.02711
+    },
+    "headroom_1p25": {
+     "headroom": 1.25,
+     "max_base_target_rel": 0.8,
+     "max_target_rel": 0.8,
+     "mean_target_rel": 0.03826,
+     "median_target_rel": 0.02738,
+     "share_below_flat_boundary": 0.9843,
+     "share_clipped": 0.0,
+     "share_zero": 0.0,
+     "weighted_mean_mu": 0.06937,
+     "mean_mu": 0.08026,
+     "relative_prog_sigma": 0.34976,
+     "relative_read_q": 0.06587,
+     "relative_prog_sigma_pair": 0.62523,
+     "weighted_sigma_nu": 0.02957
+    }
+   },
+   "mu_nom": {
+    "cifar100": {
+     "headroom_1": 0.0573,
+     "headroom_1p25": 0.0599
+    },
+    "mini_imagenet": {
+     "headroom_1": 0.0664,
+     "headroom_1p25": 0.0694
+    }
+   }
+  },
+  "synthetic_illustration": {
+   "label": "SYNTHETIC code-test output (synthetic features of the real sizes, code-test seeds 900-909, the DRAFT synthetic run, record E38_<dataset>_synthetic.json): an illustration of the mechanism only, not a known number of the real features",
+   "S2_acc_all_1h_h1.25_minus_default_pp": {
+    "cifar100": {
+     "mean": -0.641,
+     "lo90": -0.688,
+     "hi90": -0.594
+    },
+    "mini_imagenet": {
+     "mean": -0.915,
+     "lo90": -0.96,
+     "hi90": -0.87
+    }
+   }
+  },
+  "expectations": "Expectations, not rules. h1.25: the headroom moves every target down by 0.8 (CIFAR-100: mean target 0.10222 -> 0.08178 g_max; share below the flat-exponent boundary 0.2045 g_max 92.2 -> 95.2 %). From the device-model formulas (pcm_model.PCMLikeModel) three things follow. (1) The conductance-weighted mean drift exponent rises slightly (0.05728 -> 0.0599; miniImageNet 0.06644 -> 0.06937), so I expect a small rise of g0. (2) The relative programming noise rises, because prog_sigma has a floor of 0.263 uS at g = 0 and grows less than in proportion to g (sum of SDs over sum of targets 0.17211 -> 0.19981; miniImageNet 0.29359 -> 0.34976; with the idle device of each pair, programmed at 0 with the SD prog_sigma(0), 0.27521 -> 0.32868; miniImageNet 0.51397 -> 0.62523), and the device-to-device spread of the drift exponent rises too (conductance-weighted sigma_nu 0.0193 -> 0.02165; miniImageNet 0.02711 -> 0.02957); I expect this spread within a session to matter, because S2 corrects one gain per session and cannot correct the spread inside it. (3) The relative read noise rises, read_q ~ (g / g_max)^-0.65 (conductance-weighted 0.03549 -> 0.04097; miniImageNet 0.05721 -> 0.06587). From (2) and (3) I expect a lower all-class accuracy of S2 and Hs in h1.25 than in default (S2_acc_all_1h lowered). Illustration of the mechanism only, SYNTHETIC features and code-test seeds (not a number of the real features): S2 all-class accuracy at 1 h, h1.25 - default -0.641 pp (CIFAR-100 stand-in). For the newest-session S2 - Hs (signed) I expect it slightly lowered (more negative). In the percentile mappings p999 / p990 of E7 part S (conductances up) the newest-session S2 - Hs on CIFAR-100 at 1 h went -1.62 -> -1.58 -> -0.82 pp and r_max 0.513 -> 0.463 -> 0.305; the headroom moves the mapping the other way. These E7 numbers and the part-S ref cell (r_max 0.687 on seeds 0-9 against 0.513 on the E7 seeds 90-99 with the same mapping) differ by about as much as the expected change: only the paired contrast on the same devices can show its direction. T1 PRESENT and T2 REMOVED are expected in default and h1.25 (removal 96.7-97.6 % at every part-S grid point). T3 is open for default and h1.25: with the same mapping the part-S ref cell gave 27 of 28 tests inside (OVER-CORRECTION) on seeds 0-9, E7 std gave 28 of 28 on seeds 90-99 (r_max 0.687 against 0.513). d1.5: between the part-S cells d1.25 and d2 (g0 10.03 / 14.68 pp, removal 97.0 / 97.1 %, r_max S2 - Hs 0.872 / 1.317, 24 / 21 of 28 tests inside, reading OVER-CORRECTION / OVER-CORRECTION). I expect T1 PRESENT, T2 REMOVED, T3 NOT EQUIVALENT (OVER-CORRECTION), and in the paired contrast g0 raised (UP), S2 all-class accuracy lowered and the newest-session S2 - Hs lowered (more negative).",
+  "touched_before_freezing": "Real features, before this plan was frozen: (1) e38_simulation.run_cell with headroom 1 and drift_scale 1 on the published device seeds 0 and 9 (the R1 check, bit for bit identical) and the --regressions_only runs (R1, R2, R3 with seeds 0 and 9 on the published cells ref, d1.25, d2 and the E2 cell; the quoted cells from the published arrays); (2) e38_simulation.target_stats and weighted_mean_mu38 on the pinned features: target conductances, mean exponents and relative noise of both mappings, no device and no random number. No device seed of the plan (450-459), no headroom other than 1 and no drift_scale other than the published 1, 1.25 and 2 was simulated on the real features."
+ },
+ "runtime": {
+  "source": "wall_time_s of the code-test records kept in work/e38/runtime_records (copies of the syn_out records of this run, modification time kept; the file names give the plan); the code of that run is the final code, the plan differs only in this runtime field",
+  "cifar100_wall_s": 17.6,
+  "mini_imagenet_wall_s": 41.2,
+  "records": {
+   "cifar100": {
+    "record": "runtime_records/E38_cifar100_synthetic_planaf5fae67.json",
+    "wall_time_s": 17.6,
+    "config_sha256": "af5fae67498952b736b9a011a8a549462b1afea84cbe7a9aa83f23e8b87f90ca",
+    "written": "2026-11-28 23:38:09 JST"
+   },
+   "mini_imagenet": {
+    "record": "runtime_records/E38_mini_imagenet_synthetic_planaf5fae67.json",
+    "wall_time_s": 41.2,
+    "config_sha256": "af5fae67498952b736b9a011a8a549462b1afea84cbe7a9aa83f23e8b87f90ca",
+    "written": "2026-11-28 23:38:51 JST"
+   }
+  },
+  "conditions": "synthetic features of the real sizes (CIFAR-100 64 dims, miniImageNet 512 dims, 10000 test images), code-test seeds 900-909, one CPU thread, nice 10, machine shared with another job",
+  "includes": "plan and pin checks, R1, R2, R3 (2 device seeds each), the quoted cells, the three cells default, h1.25, d1.5 (10 device seeds, 12 policies each), the paired contrasts, the wording, outputs",
+  "blocks": "none: every call is far below 1.5 h"
+ },
+ "not_included": {
+  "other_levels": "only headroom 1.25x and drift_scale 1.5, the levels the E1 plan names and part S did not run; other levels would be exploratory",
+  "hermes_and_L2": "part S has no such cell",
+  "parts_M_O_F": "the mechanism variants, the drift-mismatch rules O1-O3 and the floor mapping are not repeated in the new cells (OL2 - OL2t at d1.5 is in the arrays, not a rule)",
+  "interval_for_r_max": "no interval for r_max and the removal share (see contrasts.r_max_and_removal); a resampling interval would be a new method",
+  "between_cell_test_with_quoted_cells": "see statistics.between_cells"
+ },
+ "not_allowed": [
+  "changing this file after E3.8 has produced any number on the real features with the device seeds of the plan",
+  "running E3.8 on the real features before the author has frozen the plan",
+  "changing the cells, the seeds, the rules, the margins, the contrasts or the wording after seeing results",
+  "rerunning with other seeds or a modified pipeline to obtain a different label (a rerun after a documented fix of a stopped run is allowed)"
+ ],
+ "must_equal_e3": {
+  "common.write_days": "common.write_days",
+  "common.eval_offsets_s": "common.eval_offsets_s",
+  "common.eval_offset_names": "common.eval_offset_names",
+  "common.decision_offset_s": "common.decision_offset_s",
+  "common.device_params.PCMLike": "common.device_params.PCMLike",
+  "calibration_delay_s": "calibration_delay_s",
+  "statistics.margin_pp": "rules.equivalence_margin_pp",
+  "statistics.t_quantiles_df9": "rules.t_quantiles_df9",
+  "rules.effect_present": "rules.effect_present",
+  "rules.removal_threshold": "parts.S.removal_threshold",
+  "quoted.seeds": "common.seeds"
+ }
+}

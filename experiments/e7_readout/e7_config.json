@@ -1,0 +1,276 @@
+{
+ "name": "PCM_DriftAge E7 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-25 JST, before any simulation on device seeds 90-99, and before any simulation on the real features of class vectors replaced by their signs, of reference columns, of the two-group gain, of the open-loop term or of a percentile mapping (they were simulated on random arrays and synthetic features only). The code was tested on synthetic features and on random arrays (e7_selftest.py); on the real features only the identity with E3.6 was tried (CIFAR-100, CL2N + PCMLike and L2 + Hermes, seeds 10 and 11; the other estimators were computed by that call but neither printed nor looked at; the regression calls of the run compute them again on seeds 10-19 and discard them), and an independent review computed properties of the real class vectors that need no device and no accuracy (listed under known_before_freezing).",
+ "purpose": "Session-wise recalibration (S2) removes the bias toward recent sessions but leaves a small error of the opposite sign: just after a write the newest session is pushed down (E2: one of 28 tests fails by 0.01 pp on the primary setting; more on the others). E2.1 and E3 traced it to the dependence of the drift exponent on the conductance. The reviewers ask for a second correction term, conductance-dependent grouping or refresh. E7 treats the calibration read as an estimator: the gain of S2 is a ratio of mean |w|, a |w|-weighted mean of the device drift factors, while the true-class score decays like a w**2-weighted mean. E7 (A) compares read-outs that have a principle behind them, without any constant fitted to the device model, and adds the two remedies the reviewers name that fit a one-gain unit: a conductance-dependent grouping (two gains per session) and a second correction term computed open loop from the device model; (B) tests the explanation with class vectors that put every active device at one conductance, where the two weightings coincide by construction of the device model; and (C) describes mappings that move the conductances out of the corner where the exponent varies most. Refresh is E5.1. The rule of the paper (S2 with mean |w|) and every published number stay as they are; no estimator is promoted to a new rule here.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e8_config_sha256": "f016a174235225fdf1f3953ca36ae43259d3d4a9f70505bcb5fc5fd7e6b60477",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e7_readout/e7_sim.py": "ee74496332f9d35378c11436bd358314bb30432109ad51e1465595d767c9d987",
+   "e7_readout/e7_simulation.py": "013551d29813d8d445b1f6193d4974be16b2e2e94b10ad8b88a5e99627773cba",
+   "e7_readout/e7_selftest.py": "66081ba4e070686fd53a4209b79843ca7c1a8f30fae3b2f7496c991bc556eade",
+   "e7_readout/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "from_e36_config": "evaluation offsets, decision offset (1 h), device parameters, the 4 settings and their roles, weekly write days",
+  "from_e8_config": "converters A and B on the score path, 4 converter-noise streams per device, input range of converter B (e8_simulation.input_range)",
+  "from_e9_config": "episode_base_seed and the definition of a random episode; the E9.1 features of the novel training images",
+  "rules": "e3_config.json: t quantiles of 9 degrees of freedom (e2_rules.paired, e2_rules.equivalent); e9_sim.two_way for part E"
+ },
+ "features_sha256": {
+  "cifar100_cec": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "mini_imagenet_cec": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c",
+  "cifar100_cfscil": "5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb"
+ },
+ "common": {
+  "seeds": [
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99
+  ],
+  "seeds_note": "device seeds 90-99 were never used before",
+  "seeds_regression_cfscil": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "margin_pp": 1.0,
+  "evaluation": "as E3.6: after the last write (session 8), 7 offsets, read model IND (reference = separate read 60 s after the write, current = separate calibration read at the evaluation). Every estimator is compared with its own simultaneous-write control (same estimator, all columns written on day 0), with the 28 tests of the paper (base accuracy, novel accuracy, capture, to-younger x 7 offsets; 90 % interval inside +-1 pp), and is reported with the references software (no device), F (full rewrite), H and S1",
+  "estimators": {
+   "global": "one gain for the array from mean |w| (S1 / H)",
+   "abs": "mean |w| per session (S2 / Hs, the rule of the paper)",
+   "rms": "root mean square of w per session, against the same statistic of the reference read. It is the root of a w**2-weighted mean of the squared drift factor, so it also responds to the spread of the exponents and to read noise (a review measured rms against proj +2.4 % in the newest/base gain at 1 h with one exponent distribution for all devices, random arrays); it is not evidence about the weighting alone",
+   "proj": "sum(w_ref * w_ref) / sum(w_ref * w_now) per session: a w**2-weighted mean drift factor that is linear in the current read; it needs the reference read of every weight to be stored (as many values as the array has weights), so it is a bound on what one read-out per session can do, not a proposal",
+   "col": "mean |w| per column (S2c / Hc)",
+   "cns": "1 / mean L2 norm of the columns of the session, no reference (CNs of E3.3)",
+   "cnd": "1 / L2 norm of every column, no reference (CNd)",
+   "ref50": "one extra column per session written together with it, all its devices at 0.5 g_max; gain = its mean conductance 60 s after the write / now. Level fixed here, not chosen from results",
+   "refmean": "the same with the devices at the mean active target conductance of the class vectors of that session. Level fixed here. The exponent at the mean conductance is not the mean exponent, and at a low level (about 0.09 g_max on CIFAR-100) the read noise of the reset device biases it (a review measured -1.2 to -3.7 % in the newest/base gain without any drift, random arrays)",
+   "split2": "conductance-dependent grouping: two gains per session, one for the devices whose written |w| is at or above the median of the session and one for the others, each a mean |w| ratio within its group, applied to the two partial products (two columns per class in hardware; with a converter each column is converted on its own). The median is fixed here and needs no device model. Its reported gain is the gain on the projection onto the reference read, sum(w_ref G w_now) / sum(w_ref w_now) per session (a mean-|w| summary would equal the gain of abs by construction); the two group gains are saved as well. On a converter (part P) each of the two columns is converted on its own, so split2 pays doubled output-noise variance and two roundings, and its difference from abs in part P mixes the estimator with that cost; an analog weighted sum before one conversion is not simulated",
+   "abs_ol": "second correction term: the gain of abs times (w**2-weighted / |w|-weighted mean drift factor) of the nominal device model at the targets of the session and the age of the evaluation (e7_sim.analytic_gains). The nominal model is the simulated one, so this is the best case of an open-loop term; E3 part O showed how open-loop gains degrade under model error",
+   "score": "not realizable (it uses the test queries and their labels): mean true-class score of the session at the reference read / at the calibration read (the same separate read as the other estimators, so it does not cancel the read noise of the evaluation). It is the gain the true-class scores ask for; proj is the cleaner yardstick of the gains (less noisy)"
+  },
+  "not_compared": "p-norms with a fitted exponent (p = 1.5), geometric blends of two gains, thresholded and top-fraction read-outs: they were tried on CIFAR-100 (see known_before_freezing) and are tuned to the device model"
+ },
+ "variants": {
+  "std": {
+   "mapping": "max",
+   "binary": null
+  },
+  "bin100": {
+   "mapping": "max",
+   "binary": 1.0
+  },
+  "bin050": {
+   "mapping": "max",
+   "binary": 0.5
+  },
+  "bin012": {
+   "mapping": "max",
+   "binary": 0.12
+  },
+  "bin010": {
+   "mapping": "max",
+   "binary": 0.1
+  },
+  "p999": {
+   "mapping": 99.9,
+   "binary": null
+  },
+  "p990": {
+   "mapping": 99.0,
+   "binary": null
+  }
+ },
+ "variants_note": "bin*: every class vector is replaced by its sign pattern scaled to unit norm, so every active device has the same target conductance (the number is the level as a fraction of g_max; 1.0 is what the mapping of the paper gives). The mean exponent of PCMLike is flat at 0.049 above 0.2045 g_max and its spread flat at 0.008 above 0.329 g_max, so for PCMLike bin050 repeats bin100; bin050 is kept for Hermes (mean exponent 0.017 at 1.0, 0.056 at 0.5). bin012 puts the PCMLike exponent at 0.057, the |w|-weighted mean exponent of the plain CIFAR-100 vectors; bin010 at 0.060. The CEC CL2N class vectors have no exact zero (every class vector has all 64 / 512 entries non-zero, standard split and all 50 episodes), so the one-level claim holds exactly; e7_sim.prepare checks it. Only for the CL2N representation: the L2 class vectors are non-negative and their signs carry no class information. p*: the 99.9th / 99th percentile of the |w| of the base class vectors is mapped to g_max and larger weights are clipped; the two percentiles are those named in the revision plan",
+ "parts": {
+  "S": {
+   "feature_sets": [
+    "cifar100_cec",
+    "mini_imagenet_cec",
+    "cifar100_cfscil"
+   ],
+   "variants": [
+    "std",
+    "bin100",
+    "bin050",
+    "bin012",
+    "bin010",
+    "p999",
+    "p990"
+   ],
+   "note": "standard split, ideal periphery, the 4 settings (bin*: the 2 CL2N settings). With every block: the gain newest / base that each weighting asks for, from the target conductances and the mean drift factor of the device model, without random numbers (e7_sim.analytic_gains)"
+  },
+  "P": {
+   "feature_sets": [
+    "cifar100_cec",
+    "mini_imagenet_cec"
+   ],
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike"
+    ],
+    [
+     "CL2N",
+     "Hermes"
+    ]
+   ],
+   "score_paths": [
+    "A",
+    "B"
+   ],
+   "n_streams": 4,
+   "note": "plain class vectors and standard mapping with the converters of E8 on the score path (exact calibration reads): does the order of the estimators survive a converter? split2 pays two conversions here (see estimators). Regression against the E8 result file (seeds 40-49) for S1, H, S2, Hs, CNd, HCNd, F"
+  },
+  "E": {
+   "feature_sets": [
+    "cifar100_cec",
+    "mini_imagenet_cec"
+   ],
+   "variants": [
+    "std",
+    "bin100"
+   ],
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "regression_episode": 1,
+   "regression_seeds": [
+    20,
+    21
+   ],
+   "note": "primary setting on the 50 random episodes of E9 (same draws), device seeds 90-99, crossed; two-way intervals. Not possible for the C-FSCIL features"
+  }
+ },
+ "statements": {
+  "B1": {
+   "text": "In both device models the exponent distribution of a device depends only on its target conductance. With one-level class vectors every active device has the same distribution, so the |w|-weighted and the w**2-weighted mean drift factor coincide by construction, and E3 part M already showed that the residual vanishes with one exponent for all devices. B1 therefore tests a narrower prediction: that with this one source removed, what remains of the model (reset devices with their own exponent, programming and read noise, clipping at zero) leaves no residual of the size seen with plain class vectors, while the bias under one gain is still there. It is a test of how much of the residual the weighting explains, not a proof of the explanation.",
+   "quantities": "on the 10 devices x 50 episodes of part E, CL2N + PCMLike, at the decision offset (1 h) unless stated; two-way 90 % intervals (e9_sim.two_way). r_x: newest-session accuracy of abs (S2) minus its simultaneous control (Hs), pp, for x = std (plain vectors) and bin (bin100). delta: r_bin - r_std computed per (episode, device). c_x: 100 x (gain newest/base of abs / gain newest/base of proj - 1), staggered, %. bias: H - S1 base accuracy under bin, pp",
+   "preconditions": "P1: bias >= 2 pp and > 2 SE. P2: mean newest-session accuracy of Hs under bin >= 5 % and mean newest S1 - H under bin >= 10 pp (the newest session is not at the floor and the bias still reaches it). P3: under std the residual is there: upper end of r_std < -0.5 pp and upper end of c_std < -1 %. If one fails: NOT EVALUATED, with the failing precondition named",
+   "rule": "SUPPORTED if all of: c_bin inside +-0.5 %; r_bin inside +-0.5 pp at 1 h and inside +-1 pp at each of the 7 offsets; lower end of delta > +0.5 pp. CONTRADICTED if any of: the interval of c_bin entirely outside +-1 % (either side); the interval of r_bin at 1 h entirely outside +-0.5 pp (either side: an overshoot of the newest session is a residual too); upper end of delta < +0.25 pp. INCONCLUSIVE otherwise. Each part of SUPPORTED excludes the matching part of CONTRADICTED, so the two cannot both hold. All intervals are 90 %",
+   "statement": "part E, one label for CEC CIFAR-100 and one for CEC miniImageNet, no correction for two",
+   "reported_with_the_same_rule": "part S (standard split, 10 devices, paired intervals) for bin100, bin050, bin012 and bin010 against std on the three feature sets and on CL2N + Hermes. The standard split has far less power (about 0.9 pp half-width of a newest-session interval in E2), so INCONCLUSIVE there is expected and is not a result",
+   "expected_precision": "on the E9 episodes (seeds 20-29) the two-way SE of r_std at 1 h was 0.118 pp (CIFAR-100) and 0.133 pp (miniImageNet): a 90 % half-width of about 0.2 pp",
+   "variants": [
+    "bin100",
+    "bin050",
+    "bin012",
+    "bin010"
+   ],
+   "headline_variant": "bin100",
+   "bias_min_pp": 2.0,
+   "newest_floor_pct": 5.0,
+   "newest_recency_min_pp": 10.0,
+   "std_residual_min_pp": 0.5,
+   "std_gain_gap_min_pct": 1.0,
+   "gain_margin_pct": 0.5,
+   "tight_margin_pp": 0.5,
+   "margin_pp": 1.0,
+   "delta_min_pp": 0.5,
+   "contradict_gain_pct": 1.0,
+   "contradict_delta_pp": 0.25
+  },
+  "descriptive": "everything else: the estimators (the results of abs, col, cns, cnd on other devices are known), the percentile mappings (two of them were tried on CIFAR-100), the converters, the gains. No label is attached to them"
+ },
+ "known_before_freezing": {
+  "published": "E2-E3.6, E3.5, E8, E9 on other devices: S2 leaves the newest session lower than its control just after a write on all 8 settings (1 h, seeds 10-19: -0.98 to -13.70 pp); CNs is higher than S2 there on all 8 and positive on 7; CNd has the opposite sign of S2 on the primary settings. With one exponent for all devices the residual disappears (E2.1, E3 part M). E3.7.2: over a week S2 raises the newest session by 1.7 to 2.2 pp",
+  "pilots_cifar100_primary_seeds_0_9": "newest-session S - H at 1 h, failing tests of 28: mean |w| -2.02, 1; p = 1.25 -1.12, 0; p = 1.5 -0.04, 0; rms +1.92, 0; p = 3 +2.34, 0; proj -0.14, 0; blends of the mean |w| and rms gains -1.46 / -0.66 / +0.72; thresholded read-outs +3.66 to -3.60 with up to 11 failing; top half / top quarter of each column by the stored reference -0.72 / +0.78. Percentile mapping: max -2.02 (1 failing, S2 base / novel / all 65.53 / 14.32 / 45.04); 99.9th -1.84 (0; 65.70 / 14.52 / 45.23); 99th -1.38 (0; 64.49 / 16.70 / 45.37); 97th -0.78 (57.25 / 22.99 / 43.55); 95th -0.50 (50.81 / 25.29 / 40.60). Targets: mean 0.102 g_max, median 0.079, 92.2 % below 0.2045 g_max; |w|-weighted mean exponent 0.057, w**2-weighted 0.052. With converter A on the score path the rms difference was -0.30 to +0.64 over 6 noise streams",
+  "design_reviews_of_the_revision_plan": "an independent reviewer ran rms once on miniImageNet primary (+2.9 against -1.3 for mean |w|) and on CIFAR-100 L2 + Hermes (-0.3 against -10.5; failing tests 27 -> 2, base -6 pp, novel +8 pp), and a reference column at 0.5 g_max on CIFAR-100 primary (r_max 0.23, 0 failing; the best level was reported to depend on data and model; I did not verify these runs)",
+  "e9_episodes": "E9 (seeds 20-29, the same 50 episodes), CL2N + PCMLike, 1 h: newest-session S2 - Hs -1.06 pp (two-way SE 0.118; CIFAR-100) and -1.58 pp (SE 0.133; miniImageNet); newest-session accuracy S2 11.5 / Hs 12.5-12.6 / F 14.5 % (CIFAR-100), S2 11.3 / Hs 12.9 % (miniImageNet). So r_std and P3 are expected to hold, and the newest session is at a low level",
+  "class_vectors_without_device": "computed by the review from the class vectors alone: CL2N entries are mostly negative (75.4 % CIFAR-100, 78.5 % miniImageNet, 50.0 % C-FSCIL); the mean pairwise cosine is 0.264 for the CIFAR-100 sign vectors against 0.040 for the plain ones, 0.335 against 0.038 on miniImageNet, 0.000 against 0.001 on C-FSCIL; the norm of the mean class vector is 0.52 / 0.58 for the sign vectors against 0.22. On the CEC features the sign vectors share a large common component, so the same gain error moves accuracy differently from the plain vectors; this is why B1 includes the gain quantity c, which does not depend on the geometry",
+  "review_unit_tests": "random arrays, full noise, at 1 h, gain newest/base: sign vectors at level 1.0, abs against score -0.28 % (PCMLike) and -0.34 % (Hermes), proj against score -0.22 %; at level 0.1 abs -1.04 %, rms +2.89 %; plain skewed vectors abs against proj -2.2 to -4.2 %. Analytic abs against sq: 0.000 % for every one-level variant (by construction), -5.2 % (PCMLike) and -11.9 % (Hermes) for the plain random vectors. So c_bin inside +-0.5 % is expected at level 1.0 from the structure of the model; the open part is accuracy (r_bin, delta)",
+  "not_known": "class vectors replaced by their signs were never simulated on the real features, neither on a programmed array nor in software, so their accuracy, the bias under them and r_bin are not known; refmean, split2 and abs_ol were never printed or looked at on real features; proj and the reference columns were never simulated on miniImageNet or the C-FSCIL features by me; rms was run once by a reviewer on miniImageNet primary and CIFAR-100 L2 + Hermes (above) and never by me outside CIFAR-100 primary; no estimator other than those of E3.6 was run on any episode; score was never computed on real features"
+ },
+ "not_allowed": [
+  "changing estimators, levels, percentiles, seeds, the rule of B1 or its margins after the first run on the real features",
+  "presenting an estimator, level or percentile chosen from these results as a new rule, or replacing a published number by a number of E7",
+  "dropping a feature set, a setting or a level whose result does not fit the explanation",
+  "calling the explanation proven: SUPPORTED means that one prediction of it held"
+ ],
+ "not_included": {
+  "cub200_imagenet": "CUB-200 (its features did not reproduce the source table within 1 pp) and the ImageNet stress set (features on another machine)",
+  "calibration_read_noise_of_converters": "the calibration reads are exact analog reads with device read noise (IND); a converter on the calibration path is E8 / E8.1, where the read-out is mean |w| or the L2 norm",
+  "cost": "area, energy and state of the estimators (rms needs a squarer and a root per channel, proj a stored copy of every weight, a reference column one more column per session, split2 two columns per class and two gains per session, abs_ol the device model and the targets in the controller)",
+  "streams": "new random streams 80-87 (reference columns) and 90 (second column of split2 on a converter); E2 log-clock streams 10 + 10 x ratio index + phase index can reach the same numbers, but they belong to other experiments and other seeds",
+  "clock": "gains measured at the evaluation only",
+  "refresh": "E5.1"
+ }
+}

@@ -1,0 +1,32 @@
+# started: 2026-11-27 17:11:48 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e39_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+quick checks (also run before every run of e39_simulation.py)
+  PASS  merge rule: hand-worked schedules (9 weekly sessions, 4/7/8/9 slots; the three-way tie at write 6 and the tie at write 8 go to the youngest pair), structure of every schedule, fewer than 2 slots refused
+  PASS  identity R3: as many slots as sessions = S2, Hs, S2r1.2_p0 of simulate_last36 (every array); gain errors of merging 0; held gain error = clock_gain_error of E3.6 (9 and 41 sessions, PCMLike and Hermes)
+  PASS  e36_sim.simulate_last36 = e3_sim.simulate_last for the 9 closed-loop policies of E3 part S (41 sessions, every array)
+  PASS  no drift, no read noise: merged policies (2, 4, 9 slots) give the predictions of S2, Hs, S2r1.2_p0; every gain error of merging is 0
+  PASS  one exponent, no noise: noise-free gain error of merging = closed form (staggered), 0 (simultaneous); eq4_errors and slots_needed (9 weekly sessions, 1 %: formula 13, cover 8, rule 8) by hand
+  PASS  three labels on constructed intervals (ADEQUATE; NOT ADEQUATE: one interval entirely outside +-1 pp; NOT SHOWN: one interval across the margin); newest sessions together weighted by their test images; the interval a NOT ADEQUATE sentence names (largest |mean| among those entirely outside) when a wider interval across the margin has the farthest bound, and when two intervals lie outside and one across the margin has the largest |mean|
+  PASS  statistics: 10 devices = e2_rules.paired and e3_rules.q1_block exactly; 30 devices = t interval with the 29-df quantiles of the plan (28 tests by hand); no quantile in the plan or a value that is not finite: stop
+7. independent recomputation
+  PASS  one held merged gain per merged group recomputed from explicit reads (38 sessions; reads of kind ['clock', 'merge'])
+10. seed header, names at a tie, statistics of the plan
+  PASS  seed header: runs of consecutive seeds and their number
+  PASS  names at a tie hidden by rounding: the first interval, with its sign (the lower bound); a larger value at 4 decimals: that one
+  PASS  statistics of the plan: another margin or t quantile stops, the plan itself passes
+8. regression code on synthetic reference files
+  PASS  regression on synthetic reference files written by the frozen engines: R1 62090 values, R2 43260 values identical
+  PASS  a changed value is found (R1: acc_base; R2: acc_sess of S2r1.2_p0); another seed list or other features: not identical
+9. end to end on synthetic features
+  PASS  end to end on synthetic features: outputs written with the suffix _synthetic, 10 labelled cells, regression R1/R2 identical, R3 passed
+  PASS  a run that wrote its outputs is not run again
+  PASS  a reference value that differs: the driver stops and writes nothing
+  PASS  the real features are refused while the plan is a draft (before they are loaded)
+  PASS  a code test whose features carry the published hash is refused
+18 of 18 checks passed
+
+# finished: 2026-11-27 17:12:26 JST
+# exit status: 0 | wall time: 39 s

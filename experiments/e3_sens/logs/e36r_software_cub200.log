@@ -1,0 +1,18 @@
+# started: 2026-11-27 23:35:18 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_software.py --dataset cub200
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e36r_config.json: PCM_DriftAge E3.6R frozen plan v1 | SHA-256 (canonical) d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | frozen: 2026-11-27 23:28 JST, after the blind pre-freeze reviews 1-3
+features: features_cub200_cec.npz | SHA-256 of arrays 525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058
+regression: software base / novel / all-class accuracy IDENTICAL to the published values (e3_sens/results/e34_cub200_runs.npz: CL2N_PCMLike_plain_acc_nodrift)
+E3.6R SW cub200 | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | arrays 525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058
+software accuracy base / novel / all 66.38 / 24.95 / 45.43 %
+  older novel queries (2630): correct 24.6 %, to base 21.7 %, to older novel 72.4 %, to newest 5.9 %; margin quantiles -0.152, +0.017, +0.131, +0.246, +0.376; flip gain quantiles 0.529, 0.679, 0.823, 0.975, 1.265
+  newest-session queries (300): correct 28.0 %, to base 9.7 %, to older novel 48.0 %, to newest 42.3 %; margin quantiles -0.064, +0.074, +0.175, +0.307, +0.411; flip gain quantiles 0.496, 0.609, 0.760, 0.898, 1.097
+  all novel queries (2930): correct 24.9 %, to base 20.5 %, to older novel 69.9 %, to newest 9.6 %; margin quantiles -0.143, +0.024, +0.134, +0.251, +0.379; flip gain quantiles 0.522, 0.672, 0.814, 0.965, 1.249
+  older novel queries against the newest session: into the newest 5.9 %; newest gain quantiles 0.991, 1.111, 1.286, 1.620, 3.511; at or below {'1': 0.05875619992369325, '1.1': 0.23082792827165205, '1.25': 0.46203739030904234, '1.5': 0.6852346432659291, '2': 0.8523464326592903}
+  base queries (2864): to novel classes 19.8 %, to the newest 2.6 %
+
+# finished: 2026-11-27 23:35:18 JST
+# exit status: 0 | wall time: 1 s

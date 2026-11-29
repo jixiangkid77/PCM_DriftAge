@@ -1,0 +1,7 @@
+E3.6R SW mini_imagenet | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | arrays 4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c
+software accuracy base / novel / all 67.82 / 12.30 / 45.61 %
+  older novel queries (3500): correct 10.6 %, to base 63.7 %, to older novel 32.0 %, to newest 4.4 %; margin quantiles -0.286, -0.128, -0.042, +0.034, +0.137; flip gain quantiles 0.698, 0.922, 1.099, 1.337, 1.955
+  newest-session queries (500): correct 24.2 %, to base 54.8 %, to older novel 14.8 %, to newest 30.4 %; margin quantiles -0.285, -0.113, -0.012, +0.066, +0.203; flip gain quantiles 0.582, 0.838, 1.032, 1.351, 2.138
+  all novel queries (4000): correct 12.3 %, to base 62.5 %, to older novel 29.8 %, to newest 7.6 %; margin quantiles -0.285, -0.127, -0.039, +0.037, +0.143; flip gain quantiles 0.684, 0.911, 1.091, 1.340, 1.999
+  older novel queries against the newest session: into the newest 4.4 %; newest gain quantiles 1.027, 1.560, 2.459, 4.348, 13.924; at or below {'1': 0.044933920704845816, '1.1': 0.07048458149779736, '1.25': 0.12305433186490455, '1.5': 0.2290748898678414, '2': 0.3864904552129222}
+  base queries (6000): to novel classes 8.7 %, to the newest 1.7 %

@@ -1,0 +1,10 @@
+# runstamp: 2026-11-28 03:56:10 JST (started 2026-11-28 03:24:03)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e85_simulation.py --dataset mini_imagenet --part E --block 1/2
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e85_config.json: PCM_DriftAge E8.5 frozen plan v1 | SHA-256 (canonical) 5ff559b7cfd7075d3d26ffb44adf56b4557e185072a147e9cd4f1886ff132a1c
+regression (cells of E8.3 ['S ideal', 'Q ideal', 'P0'], device seeds [250, 251], episode 1): IDENTICAL
+E8.5 part E, block 1 of 2 (25 episodes) written (1927 s).
+
+# exit status: 0 | wall time: 1928 s

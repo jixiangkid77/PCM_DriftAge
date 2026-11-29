@@ -1,0 +1,44 @@
+# runstamp: 2026-11-27 22:49:11 JST (started 2026-11-27 22:31:36)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e63_simulation.py --dataset cifar100 --part A --setting 0 --block 1/2
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e63_config.json: PCM_DriftAge E6.3 frozen plan v10 | SHA-256 (canonical) 7538a9ebe6165dd5a23ea674c5172b3b5592befad2d71e96724086d1d8e2569f
+regression (E6 cells, CL2N + PCMLike, device seeds [260, 261], 520 arrays): IDENTICAL
+regression (E6.1 excess, device seeds 280-289, 260 instants of which 50 of the joint clock, largest excess there 5.091 %): AGREES (largest |difference| 1.42e-07 %, tolerance 2e-06 %)
+  seed 360: done
+  seed 361: done
+  seed 362: done
+  seed 363: done
+  seed 364: done
+  seed 365: done
+  seed 366: done
+  seed 367: done
+  seed 368: done
+  seed 369: done
+  seed 380: done
+  seed 381: done
+  seed 382: done
+  seed 383: done
+  seed 384: done
+  seed 385: done
+  seed 386: done
+  seed 387: done
+  seed 388: done
+  seed 389: done
+  seed 390: done
+  seed 391: done
+  seed 392: done
+  seed 393: done
+  seed 394: done
+  seed 395: done
+  seed 396: done
+  seed 397: done
+  seed 398: done
+  seed 399: done
+identity checks: all passed (1)
+block 1 of 2: 11 scenarios written
+
+total wall time 1056 s
+
+# exit status: 0 | wall time: 1056 s

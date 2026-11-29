@@ -1,0 +1,113 @@
+# runstamp: 2026-11-24 23:05:50 JST (started 2026-11-24 23:05:00)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e35_simulation.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e35_config.json: PCM_DriftAge E3.5 frozen plan v1 | SHA-256 (canonical) 795910dd7fe2c8168554313195a09fad939ac07119c429567a0c9814804a1667
+input checks: hash ok, data ok, split ok, finite ok, backbone ok, iteration ok
+CL2N + PCMLike: done (12 s)
+L2 + PCMLike: done (12 s)
+CL2N + Hermes: done (13 s)
+L2 + Hermes: done (13 s)
+
+E3.5 CIFAR-100, C-FSCIL backbone | config 795910dd7fe2c8168554313195a09fad939ac07119c429567a0c9814804a1667
+
+Device seeds 30-39; intervals over the device seeds only; standard split.
+
+
+
+[CL2N + PCMLike] (primary)
+  software (no PCM): base 76.12, novel 6.83, all 48.40 %
+  H - S1 base accuracy at 1 h: IND +4.20 [+4.12, +4.28], SAME +4.20 pp; largest over the offsets (IND) +5.67 pp
+  at 1 h (IND, %):  S0 all 47.88 base 71.86 newest 40.56;  S1 all 47.88 base 71.86 newest 40.56;  S2 all 48.41 base 76.07 newest 8.26;  S2r1.2_p0 all 48.43 base 75.99 newest 8.74;  S2c all 48.43 base 76.09 newest 8.24;  S3 all 48.23 base 76.38 newest 0.68;  CNs all 48.44 base 76.02 newest 9.10;  CNd all 48.44 base 76.05 newest 8.96;  CNdr1.2_p0 all 48.43 base 75.97 newest 9.46;  H all 48.42 base 76.06 newest 8.62;  Hs all 48.42 base 76.04 newest 8.58;  HCNd all 48.43 base 76.09 newest 8.36;  F all 48.41 base 76.07 newest 8.30;
+  S1 - H: 0 of 28 intervals inside +-1 pp, largest |mean| 10.96 pp (to_younger 1 min); newest session at 1 h +31.94 [+31.34, +32.54]
+  S2 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.12 pp (acc_novel 1 min); newest session at 1 h -0.32 [-0.47, -0.17]
+  S2r1.2_p0 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.27 pp (acc_novel 1 day); newest session at 1 h +0.16 [-0.07, +0.39]
+  S2c - Hc: 28 of 28 intervals inside +-1 pp, largest |mean| 0.11 pp (acc_novel 1 min); newest session at 1 h -0.40 [-0.51, -0.29]
+  S3 - Hs: 23 of 28 intervals inside +-1 pp, largest |mean| 1.34 pp (acc_novel 7 days); newest session at 1 h -7.90 [-8.43, -7.37]
+  CNs - HCNs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.12 pp (acc_novel 6 h); newest session at 1 h +0.66 [+0.33, +0.99]
+  CNd - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.14 pp (acc_novel 1 min); newest session at 1 h +0.60 [+0.47, +0.73]
+  CNdr1.2_p0 - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.30 pp (acc_novel 1 min); newest session at 1 h +1.10 [+0.56, +1.64]
+  S2r1.2_p0 - S2: all-class accuracy at 1 h +0.01 [-0.02, +0.05] pp
+  CNd - S2: all-class accuracy at 1 h +0.03 [-0.01, +0.06] pp
+  CNdr1.2_p0 - S2r1.2_p0: all-class accuracy at 1 h +0.01 [-0.05, +0.07] pp
+  CNdr1.2_p0 - CNd: all-class accuracy at 1 h -0.01 [-0.06, +0.04] pp
+  CNs - S2: all-class accuracy at 1 h +0.03 [-0.00, +0.06] pp
+  F - S2: all-class accuracy at 1 h -0.01 [-0.04, +0.02] pp
+  F - CNd: all-class accuracy at 1 h -0.03 [-0.08, +0.02] pp
+  held clock gain against a fresh gain: mean |error| 0.51 %, largest 1.61 %
+
+  B1 bias present: REPLICATED (+4.20 pp, SE 0.04) | B2 usual practices leave it: REPLICATED (S1 - H NOT EQUIVALENT, S3 - Hs NOT EQUIVALENT) | B3 removal: REPLICATED (S2 99.0 %, S2r1.2_p0 97.6 %)
+
+[L2 + PCMLike] (native)
+  software (no PCM): base 75.63, novel 8.18, all 48.65 %
+  H - S1 base accuracy at 1 h: IND +4.67 [+4.60, +4.74], SAME +4.67 pp; largest over the offsets (IND) +6.43 pp
+  at 1 h (IND, %):  S0 all 47.93 base 70.95 newest 44.26;  S1 all 47.93 base 70.95 newest 44.26;  S2 all 48.72 base 75.62 newest 10.56;  S2r1.2_p0 all 48.74 base 75.51 newest 11.08;  S2c all 48.71 base 75.64 newest 10.42;  S3 all 48.48 base 75.99 newest 0.88;  CNs all 48.73 base 75.55 newest 11.58;  CNd all 48.74 base 75.62 newest 11.42;  CNdr1.2_p0 all 48.77 base 75.54 newest 11.84;  H all 48.73 base 75.62 newest 10.90;  Hs all 48.74 base 75.60 newest 10.96;  HCNd all 48.72 base 75.67 newest 10.58;  F all 48.73 base 75.66 newest 10.74;
+  S1 - H: 0 of 28 intervals inside +-1 pp, largest |mean| 13.18 pp (to_younger 1 min); newest session at 1 h +33.36 [+32.80, +33.92]
+  S2 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.09 pp (acc_novel 1 min); newest session at 1 h -0.40 [-0.64, -0.16]
+  S2r1.2_p0 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.30 pp (acc_novel 1 day); newest session at 1 h +0.12 [-0.09, +0.33]
+  S2c - Hc: 28 of 28 intervals inside +-1 pp, largest |mean| 0.08 pp (to_younger 1 min); newest session at 1 h -0.46 [-0.67, -0.25]
+  S3 - Hs: 17 of 28 intervals inside +-1 pp, largest |mean| 1.62 pp (acc_novel 7 days); newest session at 1 h -10.08 [-10.66, -9.50]
+  CNs - HCNs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.17 pp (acc_novel 1 min); newest session at 1 h +0.78 [+0.49, +1.07]
+  CNd - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.18 pp (acc_novel 1 min); newest session at 1 h +0.84 [+0.60, +1.08]
+  CNdr1.2_p0 - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.38 pp (acc_novel 1 min); newest session at 1 h +1.26 [+0.70, +1.82]
+  S2r1.2_p0 - S2: all-class accuracy at 1 h +0.02 [-0.00, +0.04] pp
+  CNd - S2: all-class accuracy at 1 h +0.02 [-0.03, +0.07] pp
+  CNdr1.2_p0 - S2r1.2_p0: all-class accuracy at 1 h +0.03 [-0.03, +0.09] pp
+  CNdr1.2_p0 - CNd: all-class accuracy at 1 h +0.03 [-0.02, +0.08] pp
+  CNs - S2: all-class accuracy at 1 h +0.00 [-0.02, +0.02] pp
+  F - S2: all-class accuracy at 1 h +0.01 [-0.03, +0.04] pp
+  F - CNd: all-class accuracy at 1 h -0.01 [-0.07, +0.05] pp
+  held clock gain against a fresh gain: mean |error| 0.51 %, largest 1.65 %
+
+  B1 bias present: REPLICATED (+4.67 pp, SE 0.03) | B2 usual practices leave it: REPLICATED (S1 - H NOT EQUIVALENT, S3 - Hs NOT EQUIVALENT) | B3 removal: REPLICATED (S2 99.4 %, S2r1.2_p0 97.7 %)  [reported only]
+
+[CL2N + Hermes] (secondary)
+  software (no PCM): base 76.12, novel 6.83, all 48.40 %
+  H - S1 base accuracy at 1 h: IND +4.74 [+4.65, +4.82], SAME +4.74 pp; largest over the offsets (IND) +5.82 pp
+  at 1 h (IND, %):  S0 all 47.84 base 71.07 newest 44.04;  S1 all 47.84 base 71.07 newest 44.04;  S2 all 48.38 base 76.09 newest 6.46;  S2r1.2_p0 all 48.42 base 76.02 newest 6.90;  S2c all 48.39 base 76.12 newest 6.44;  S3 all 48.24 base 76.31 newest 1.06;  CNs all 48.41 base 76.04 newest 9.04;  CNd all 48.39 base 76.01 newest 8.92;  CNdr1.2_p0 all 48.46 base 75.97 newest 9.50;  H all 48.52 base 75.81 newest 10.46;  Hs all 48.46 base 75.90 newest 9.50;  HCNd all 48.36 base 76.07 newest 8.10;  F all 48.43 base 75.99 newest 8.90;
+  S1 - H: 0 of 28 intervals inside +-1 pp, largest |mean| 11.33 pp (to_younger 1 min); newest session at 1 h +33.58 [+32.81, +34.35]
+  S2 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.54 pp (acc_novel 1 min); newest session at 1 h -3.04 [-3.51, -2.57]
+  S2r1.2_p0 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.61 pp (acc_novel 1 day); newest session at 1 h -2.60 [-3.04, -2.16]
+  S2c - Hc: 28 of 28 intervals inside +-1 pp, largest |mean| 0.54 pp (acc_novel 1 h); newest session at 1 h -3.34 [-3.73, -2.95]
+  S3 - Hs: 21 of 28 intervals inside +-1 pp, largest |mean| 1.51 pp (acc_novel 7 days); newest session at 1 h -8.44 [-9.03, -7.85]
+  CNs - HCNs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.23 pp (acc_novel 10 min); newest session at 1 h +1.06 [+0.78, +1.34]
+  CNd - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.19 pp (acc_novel 10 min); newest session at 1 h +0.82 [+0.64, +1.00]
+  CNdr1.2_p0 - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.47 pp (acc_novel 10 min); newest session at 1 h +1.40 [+0.94, +1.86]
+  S2r1.2_p0 - S2: all-class accuracy at 1 h +0.04 [+0.01, +0.08] pp
+  CNd - S2: all-class accuracy at 1 h +0.01 [-0.07, +0.09] pp
+  CNdr1.2_p0 - S2r1.2_p0: all-class accuracy at 1 h +0.04 [-0.04, +0.11] pp
+  CNdr1.2_p0 - CNd: all-class accuracy at 1 h +0.07 [-0.00, +0.15] pp
+  CNs - S2: all-class accuracy at 1 h +0.03 [-0.02, +0.09] pp
+  F - S2: all-class accuracy at 1 h +0.05 [-0.00, +0.11] pp
+  F - CNd: all-class accuracy at 1 h +0.04 [-0.01, +0.10] pp
+  held clock gain against a fresh gain: mean |error| 0.59 %, largest 1.88 %
+
+  B1 bias present: REPLICATED (+4.74 pp, SE 0.04) | B2 usual practices leave it: REPLICATED (S1 - H NOT EQUIVALENT, S3 - Hs NOT EQUIVALENT) | B3 removal: REPLICATED (S2 95.3 %, S2r1.2_p0 94.6 %)  [reported only]
+
+[L2 + Hermes] (secondary)
+  software (no PCM): base 75.63, novel 8.18, all 48.65 %
+  H - S1 base accuracy at 1 h: IND +5.26 [+5.16, +5.36], SAME +5.26 pp; largest over the offsets (IND) +6.81 pp
+  at 1 h (IND, %):  S0 all 47.80 base 70.14 newest 47.94;  S1 all 47.80 base 70.14 newest 47.94;  S2 all 48.71 base 75.71 newest 8.16;  S2r1.2_p0 all 48.72 base 75.57 newest 8.72;  S2c all 48.70 base 75.70 newest 8.24;  S3 all 48.53 base 75.99 newest 1.20;  CNs all 48.76 base 75.62 newest 11.58;  CNd all 48.72 base 75.61 newest 11.30;  CNdr1.2_p0 all 48.78 base 75.51 newest 12.06;  H all 48.83 base 75.40 newest 12.50;  Hs all 48.80 base 75.50 newest 11.92;  HCNd all 48.70 base 75.69 newest 10.34;  F all 48.77 base 75.59 newest 11.26;
+  S1 - H: 0 of 28 intervals inside +-1 pp, largest |mean| 13.73 pp (to_younger 1 min); newest session at 1 h +35.44 [+34.73, +36.15]
+  S2 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.61 pp (acc_novel 1 min); newest session at 1 h -3.76 [-4.37, -3.15]
+  S2r1.2_p0 - Hs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.78 pp (acc_novel 1 day); newest session at 1 h -3.20 [-3.80, -2.60]
+  S2c - Hc: 28 of 28 intervals inside +-1 pp, largest |mean| 0.65 pp (acc_novel 1 min); newest session at 1 h -3.52 [-4.13, -2.91]
+  S3 - Hs: 12 of 28 intervals inside +-1 pp, largest |mean| 1.91 pp (acc_novel 7 days); newest session at 1 h -10.72 [-11.52, -9.92]
+  CNs - HCNs: 28 of 28 intervals inside +-1 pp, largest |mean| 0.20 pp (acc_novel 1 min); newest session at 1 h +0.78 [+0.42, +1.14]
+  CNd - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.23 pp (acc_novel 1 min); newest session at 1 h +0.96 [+0.73, +1.19]
+  CNdr1.2_p0 - HCNd: 28 of 28 intervals inside +-1 pp, largest |mean| 0.48 pp (acc_novel 1 min); newest session at 1 h +1.72 [+1.07, +2.37]
+  S2r1.2_p0 - S2: all-class accuracy at 1 h +0.01 [-0.02, +0.04] pp
+  CNd - S2: all-class accuracy at 1 h +0.01 [-0.07, +0.10] pp
+  CNdr1.2_p0 - S2r1.2_p0: all-class accuracy at 1 h +0.06 [+0.01, +0.11] pp
+  CNdr1.2_p0 - CNd: all-class accuracy at 1 h +0.06 [-0.01, +0.12] pp
+  CNs - S2: all-class accuracy at 1 h +0.05 [+0.01, +0.09] pp
+  F - S2: all-class accuracy at 1 h +0.06 [+0.01, +0.11] pp
+  F - CNd: all-class accuracy at 1 h +0.05 [-0.02, +0.12] pp
+  held clock gain against a fresh gain: mean |error| 0.59 %, largest 1.76 %
+
+  B1 bias present: REPLICATED (+5.26 pp, SE 0.05) | B2 usual practices leave it: REPLICATED (S1 - H NOT EQUIVALENT, S3 - Hs NOT EQUIVALENT) | B3 removal: REPLICATED (S2 95.5 %, S2r1.2_p0 94.3 %)  [reported only]
+
+E3.5 finished (50 s).
+
+# exit status: 0 | wall time: 50 s

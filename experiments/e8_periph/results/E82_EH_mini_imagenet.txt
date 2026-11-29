@@ -1,0 +1,11 @@
+E8.2 mini_imagenet, part EH | config e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+
+Device seeds 240-249.
+
+
+
+[EH] CL2N + Hermes, random episodes of E9, one noise stream, two-way intervals
+  S ideal                  bias +4.02 [+3.82, +4.23] | S2 removal 96.7 %, 28 of 28 inside, newest S2 - Hs -2.48 [-2.91, -2.05]
+  S A                      bias +3.83 [+3.63, +4.03] | S2 removal 95.9 %, 28 of 28 inside, newest S2 - Hs -2.61 [-3.03, -2.19]
+  S B                      bias +5.87 [+5.62, +6.11] | S2 removal 97.1 %, 28 of 28 inside, newest S2 - Hs -2.53 [-2.87, -2.20]
+  labels: ideal on Hermes: PRESENT AND REMOVED (removal 96.7 %); T4 on Hermes S A: PERSISTS AND IS REMOVED (removal 95.9 % against 96.7 % on the ideal path); T4 on Hermes S B: PERSISTS AND IS REMOVED (removal 97.1 % against 96.7 % on the ideal path)

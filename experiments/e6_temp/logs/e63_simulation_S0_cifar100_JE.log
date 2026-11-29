@@ -1,0 +1,178 @@
+# runstamp: 2026-11-27 22:31:33 JST (started 2026-11-27 22:22:59)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e63_simulation.py --dataset cifar100 --part JE --setting 0
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e63_config.json: PCM_DriftAge E6.3 frozen plan v10 | SHA-256 (canonical) 7538a9ebe6165dd5a23ea674c5172b3b5592befad2d71e96724086d1d8e2569f
+regression (E6 cells, CL2N + PCMLike, device seeds [260, 261], 520 arrays): IDENTICAL
+  episode 10: done
+  episode 20: done
+  episode 30: done
+  episode 40: done
+  episode 50: done
+identity checks: all passed (50)
+E6.3 cifar100, part JE0 (CL2N + PCMLike) | config 7538a9ebe6165dd5a23ea674c5172b3b5592befad2d71e96724086d1d8e2569f
+Device seeds: 360-369 (10 devices).
+{
+ "J1": {
+  "joint:0": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:1": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:2": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:3": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "run_label": "EQUIVALENT"
+ },
+ "J2": {
+  "joint:0": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:1": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:2": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:3": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "run_label": "EQUIVALENT",
+  "over_phases": {
+   "newest_worst": {
+    "phase": 0,
+    "instant_index": 0,
+    "mean": -0.7243999999999999,
+    "lo90": -0.9423746794263566,
+    "hi90": -0.5064253205736433,
+    "lo95": -0.9933921464069797,
+    "hi95": -0.4554078535930202
+   },
+   "all_class_worst": {
+    "phase": 1,
+    "instant_index": 4,
+    "mean": -0.03297999999999993,
+    "lo90": -0.044087995149834046,
+    "hi90": -0.02187200485016582,
+    "lo95": -0.04696752614301773,
+    "hi95": -0.018992473856982137
+   },
+   "largest_abs": {
+    "phase": 0,
+    "metric": "newest",
+    "instant_index": 0,
+    "mean": -0.7243999999999999,
+    "lo90": -0.9423746794263566,
+    "hi90": -0.5064253205736433,
+    "lo95": -0.9933921464069797,
+    "hi95": -0.4554078535930202
+   },
+   "newest_1h_range": [
+    -0.5876,
+    -0.24680000000000007
+   ],
+   "all_class_1h_range": [
+    -0.022619999999999862,
+    0.0042199999999998706
+   ]
+  }
+ },
+ "J3": {
+  "joint:0": [
+   "EQUIVALENCE NOT SHOWN",
+   26,
+   0,
+   28
+  ],
+  "joint:1": [
+   "EQUIVALENT",
+   28,
+   0,
+   28
+  ],
+  "joint:2": [
+   "EQUIVALENCE NOT SHOWN",
+   25,
+   0,
+   28
+  ],
+  "joint:3": [
+   "EQUIVALENCE NOT SHOWN",
+   26,
+   0,
+   28
+  ],
+  "run_label": "EQUIVALENCE NOT SHOWN",
+  "over_phases": {
+   "newest_worst": {
+    "phase": 2,
+    "instant_index": 2,
+    "mean": -0.8635999999999999,
+    "lo90": -1.3572434923806087,
+    "hi90": -0.36995650761939114,
+    "lo95": -1.4727818688516972,
+    "hi95": -0.2544181311483028
+   },
+   "all_class_worst": {
+    "phase": 2,
+    "instant_index": 3,
+    "mean": -0.027180000000000034,
+    "lo90": -0.04448386190221245,
+    "hi90": -0.009876138097787618,
+    "lo95": -0.04853386993780927,
+    "hi95": -0.0058261300621908
+   },
+   "largest_abs": {
+    "phase": 2,
+    "metric": "newest",
+    "instant_index": 2,
+    "mean": -0.8635999999999999,
+    "lo90": -1.3572434923806087,
+    "hi90": -0.36995650761939114,
+    "lo95": -1.4727818688516972,
+    "hi95": -0.2544181311483028
+   },
+   "newest_1h_range": [
+    -0.8635999999999999,
+    -0.07439999999999995
+   ],
+   "all_class_1h_range": [
+    -0.01862000000000012,
+    0.01221999999999997
+   ]
+  }
+ }
+}
+
+total wall time 513 s
+
+# exit status: 0 | wall time: 513 s

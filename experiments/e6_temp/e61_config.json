@@ -1,0 +1,628 @@
+{
+ "name": "PCM_DriftAge E6.1 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-26 (before the first run on the real features with the device seeds of the plan)",
+ "purpose": "E6 led to a calibration rule for temperature (calibrate all sessions together; read all sessions and restart the clock when the temperature changes), but (1) its threshold of 2 K was inferred from two parts of E6 and the rule with a threshold was not simulated as a whole; (2) the temperature changed in steps only; (3) E6 evaluated 7 offsets after a change, the first of which is the first read of a restarted clock (error zero), and in part C the 6-h offset is the instant of the daily change. E6.1 simulates the rule as one unit would run it (joint clock, a trigger above theta, one restart clock) under steps below and above the threshold, ramps, excursions and a daily sine, and evaluates the session-gain error (the quantity that labels the cells of E6) at the instants where it is largest: every mode and clock phase is evaluated 0.1 s before each of its own reads (under the sine, for the modes with a restart clock, before the reads of the first 48 h that come at least 120 s after the previous one), on a log grid and, under the sine, on a uniform grid. It scans theta, tests the triggered read alone, finer restart clocks, earlier and later first delays of the restart clock and a combined clock (ratio 1.1, first delay 10 s) at theta 0.25, 0.5 and 1 K, and counts the reads. Model, gain error and budget are those of E6 (e6_config.json), unchanged. Only gains without read noise are computed: there is no score read and no accuracy in E6.1.",
+ "rule": {
+  "1": "joint calibration: every log-clock event of any session (60 s and 60 s * 1.2^(m + p) after its write) reads all sessions; every session uses the latest read",
+  "2": "trigger: at a change of the temperature, if it differs by more than theta (+ 1e-9 K) from the temperature at the latest read of all sessions, all sessions are read (ideal sensor, checked at every change of the piecewise-constant history). The trigger fires at the first change at which the difference exceeds theta, so at a difference of up to theta plus one step of the history: 0.02 K in the ramps, 0.026 K (5 K) and 0.052 K (10 K) in the sine",
+  "3": "restart: after a trigger one log clock runs from the trigger (reads d0 and d0 * r_r^(m + p) after it; the clock phase p is that of the main clock); a new trigger re-arms it (the earlier restart clock stops)",
+  "difference_from_E6": "jointrestart of E6 restarted at every listed change whatever its size and kept every earlier restarted clock; after a single step larger than theta the two schedules are the same (regression)"
+ },
+ "model": "the temperature model of E6 (e6_config.json, field model): relaxation forms lg2018 (primary) and kim, E_a0 variants flat 0.21 eV and ramp 0.30-0.04 eV (with a state-independent E_a0 every mode that reads all sessions at one instant equals none, so none and flat 0.30 eV are not run).",
+ "histories": {
+  "S": "a step to T0 + dT at the onset, 1 h after the last write (dT from 1 K, below every threshold but 0.5 K, to 40 K); for +20 and +40 K also with the onset 10 min and 6 h after the last write; evaluations from the step",
+  "R": "a linear ramp from the onset (1 h after the last write) to T0 + dT over the given time in equal steps of at most 0.02 K, then constant: +20 and +40 K in 10 min (self-heating; 2 and 4 K per minute), +20, +40 and -20 K in 2 h, +10 K in 6 h",
+  "E": "excursion of E6: T0 + dT from the onset (1 h after the last write) for tau, then T0; evaluations from the onset and from the return",
+  "G": "T0 + amp sin(2 pi t / day + phase) from the first write, in pieces of 72 s (no change within 60 s after a write), 16 phases (every write falls on the same phase: the sessions are 7 days apart); evaluations from 60 s after the last write",
+  "none_depends_on_the_device": "the histories are the same for every device, so the mean over the devices does not average over phases or draws",
+  "baseline": "the joint clock at constant temperature at the same instants (the rule never triggers there)"
+ },
+ "depends_on": {
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e6_config_sha256": "0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e6_temp/e6_sim.py": "e62754caa2abb49f4741c5f197e2fa9d56bbd788979f9cecf67414bdfd3bf9c6",
+   "e6_temp/e6_simulation.py": "fa40c68dc11ed1c49cbd605723b4e4be8961a36a5d9bd8a84318e06ee552fa2e",
+   "e6_temp/e61_sim.py": "f9d04d8ede2876ddd3e74aeaaf048e03abf61e6edad5a6df3a6d5b77d1d43b6a",
+   "e6_temp/e61_simulation.py": "b9abd179a3cdfcfa048ae85ae7ef8faf4a2345477cc70219e5f24f5f23689ab2",
+   "e6_temp/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "regression": "noise-free gains of 37 cells of E6 (device seeds 260, 261; results/e6_S<setting>_<dataset>_runs.npz, array gain_nf), every readout through the read path of E6 (e61_sim.simulate_gains): recalibrated and joint clock at T0, after a +20 K step, a -20 K step with the ramp E_a0, a +40 K step (kim) and a cold excursion (kim); the rule (theta 2 K, ratio 1.2) against jointrestart of E6 after the three steps. Bit for bit",
+  "identities": "in every scenario: on every device the direct readout equals the read path of E6 (relative 1e-10, one read); on the first device the weights equal e6_sim.weights bit for bit (one instant) and, for every mode and clock phase at 2 or 3 instants, the gain error equals the one computed through rule_times, the read path of E6 and e2_sim.gain_of, the functions of the regression (1e-9 %); at every evaluation instant of every mode and clock phase the read in use taken from the list of reads equals rule_times, the rule session by session (1e-6 s)"
+ },
+ "settings": [
+  [
+   "CL2N",
+   "PCMLike"
+  ],
+  [
+   "CL2N",
+   "Hermes"
+  ]
+ ],
+ "runs": [
+  [
+   "cifar100",
+   0
+  ],
+  [
+   "mini_imagenet",
+   0
+  ],
+  [
+   "cifar100",
+   1
+  ],
+  [
+   "mini_imagenet",
+   1
+  ]
+ ],
+ "runs_note": "statements: setting 0 (CL2N + PCMLike) on both data sets; Hermes (setting 1) on both data sets, reported with the same rules. In E6 the excess of jointrestart after a +40 K step was 0.66 (CIFAR-100) and 0.72 (miniImageNet) with PCMLike and 0.87-0.89 and 0.98-0.99 with Hermes: miniImageNet is 8-13 % above CIFAR-100 and Hermes on miniImageNet is the largest of the four. The temperature histories of one run can be computed in blocks (a scenario is computed in one block with all devices; the numbers do not depend on the blocks)",
+ "technical_rerun": "a run or block that stops for a technical reason (time limit, crash) before it wrote its outputs may be run again with the same plan, code, features and device seeds (the same hashes); a block that wrote its outputs is not run again",
+ "common": {
+  "seeds": [
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289
+  ],
+  "seeds_note": "device seeds 280-289 were never used before (0-199 E1-E8.1, 140-239 E7.1, 240-249 E8.2, 250-259 E8.3, 260-269 E6; 270-279 were used by a synthetic code test of the first draft and are left out; 900-909 are used by code tests and by the pre-freeze reviews)",
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_regression_e6": [
+   260,
+   261
+  ],
+  "onset_after_last_write_s": 3600,
+  "gain_budget_pct": 0.5,
+  "borderline_band_pct": [
+   0.45,
+   0.55
+  ],
+  "pre_read_s": 0.1,
+  "near_read_s": 1e-06,
+  "after_change_s": 1,
+  "first_scope_s": 60,
+  "sine_piece_s": 72,
+  "ramp_step_K": 0.02,
+  "evaluation": "standard split, 10 devices, four clock phases; the staggered scenario only (S2 gains); no control scenarios, no policies other than S2",
+  "episodes": "not run: in E6 the noise-free gain errors on the 50 episodes equalled those of the standard split to 0.01-0.02 %"
+ },
+ "cells": {
+  "variants": {
+   "th0.5": [
+    0.5,
+    1.2,
+    true,
+    60
+   ],
+   "th1": [
+    1,
+    1.2,
+    true,
+    60
+   ],
+   "th2": [
+    2,
+    1.2,
+    true,
+    60
+   ],
+   "th3": [
+    3,
+    1.2,
+    true,
+    60
+   ],
+   "th2_r1.1": [
+    2,
+    1.1,
+    true,
+    60
+   ],
+   "th2_r1.05": [
+    2,
+    1.05,
+    true,
+    60
+   ],
+   "th0.5_r1.1": [
+    0.5,
+    1.1,
+    true,
+    60
+   ],
+   "th0.25_d10_r1.1": [
+    0.25,
+    1.1,
+    true,
+    10
+   ],
+   "th0.5_d10_r1.1": [
+    0.5,
+    1.1,
+    true,
+    10
+   ],
+   "th1_d10_r1.1": [
+    1,
+    1.1,
+    true,
+    10
+   ],
+   "th0.5_d10": [
+    0.5,
+    1.2,
+    true,
+    10
+   ],
+   "th1_d10": [
+    1,
+    1.2,
+    true,
+    10
+   ],
+   "th2_d10": [
+    2,
+    1.2,
+    true,
+    10
+   ],
+   "th0.5_d600": [
+    0.5,
+    1.2,
+    true,
+    600
+   ],
+   "th1_d600": [
+    1,
+    1.2,
+    true,
+    600
+   ],
+   "th2_d600": [
+    2,
+    1.2,
+    true,
+    600
+   ],
+   "th0.5_single": [
+    0.5,
+    1.2,
+    false,
+    60
+   ],
+   "th1_single": [
+    1,
+    1.2,
+    false,
+    60
+   ],
+   "th2_single": [
+    2,
+    1.2,
+    false,
+    60
+   ],
+   "th3_single": [
+    3,
+    1.2,
+    false,
+    60
+   ]
+  },
+  "variant_definition": "[theta in K, ratio of the restart clock, restart, first delay d0 of the restart clock in s]: a read of all sessions when the temperature differs by more than theta from the temperature at the latest read of all sessions; with restart one log clock from the trigger (reads d0 and d0 * ratio^(m + p) after it), re-armed by the next trigger; single = the triggered read only (ratio and d0 unused)",
+  "relax": [
+   "lg2018",
+   "kim"
+  ],
+  "ea0": [
+   [
+    "flat",
+    0.21
+   ],
+   [
+    "ramp",
+    0.3,
+    0.04
+   ]
+  ],
+  "grid": {
+   "first_s": 30,
+   "ratio": 1.15,
+   "last_s": 604800,
+   "note": "common instants of a scenario: anchor + 30 s * 1.15^n (n = 0..70; the last is 6.16 days after the anchor) from every anchor (S: the step; R: the onset and the end of the ramp; E: the onset and the return; G: the last write), the base + 7 days, 1 s after every listed change (S: the step; E: the onset and the return) and, in G, every 15 min for 7 days after the last write (for the modes with a restart clock: every 15 min for 48 h, then every 60 min); only instants later than 60 s after the last write. Every mode and clock phase is evaluated at the common instants and 0.1 s before every one of its own reads R with base < R <= base + 7 days (in G, for the modes with a restart clock: only the reads up to 48 h after the last write that come at least 120 s after the previous read of the mode; for the joint clock and the single-read modes every read). An instant closer than 1e-6 s to a read of the mode is left out and counted (left_out): the error there is 0 by construction, and a common instant can coincide with a read (for example a trigger of a ramp 30 s after its onset). The baseline is evaluated at the same instants. Instants of the log grid later than the base + 7 days (from a second anchor) are not used. The evaluation instants are a finite set: the largest excess is the largest over these instants; 0.1 s before a read is not the limit at the read (in the third pre-freeze review, probes down to 0.01 s before every read raised the largest excess by at most 0.027, in the first 10 s after a +40 K step, and by at most 0.005 from 60 s)"
+  },
+  "S": {
+   "dT_K": [
+    -20,
+    -5,
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    40
+   ],
+   "extra_onsets": [
+    [
+     20,
+     600
+    ],
+    [
+     40,
+     600
+    ],
+    [
+     20,
+     21600
+    ],
+    [
+     40,
+     21600
+    ]
+   ],
+   "modes": [
+    "th0.5",
+    "th1",
+    "th2",
+    "th3",
+    "th2_r1.1",
+    "th2_r1.05",
+    "th0.5_r1.1",
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th1_d10_r1.1",
+    "th0.5_d10",
+    "th1_d10",
+    "th2_d10",
+    "th0.5_d600",
+    "th1_d600",
+    "th2_d600",
+    "th0.5_single",
+    "th1_single",
+    "th2_single",
+    "th3_single"
+   ]
+  },
+  "R": {
+   "ramps": [
+    [
+     20,
+     600
+    ],
+    [
+     40,
+     600
+    ],
+    [
+     20,
+     7200
+    ],
+    [
+     40,
+     7200
+    ],
+    [
+     -20,
+     7200
+    ],
+    [
+     10,
+     21600
+    ]
+   ],
+   "modes": [
+    "th0.5",
+    "th1",
+    "th2",
+    "th3",
+    "th2_r1.1",
+    "th2_r1.05",
+    "th0.5_r1.1",
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th1_d10_r1.1",
+    "th0.5_d10",
+    "th1_d10",
+    "th2_d10",
+    "th0.5_d600",
+    "th1_d600",
+    "th2_d600",
+    "th0.5_single",
+    "th1_single",
+    "th2_single",
+    "th3_single"
+   ]
+  },
+  "E": {
+   "dT_tau": [
+    [
+     -20,
+     "1 day"
+    ],
+    [
+     20,
+     "1 day"
+    ],
+    [
+     40,
+     "1 h"
+    ]
+   ],
+   "modes": [
+    "th0.5",
+    "th1",
+    "th2",
+    "th3",
+    "th2_r1.1",
+    "th2_r1.05",
+    "th0.5_r1.1",
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th1_d10_r1.1",
+    "th0.5_d10",
+    "th1_d10",
+    "th2_d10",
+    "th0.5_d600",
+    "th1_d600",
+    "th2_d600",
+    "th0.5_single",
+    "th1_single",
+    "th2_single",
+    "th3_single"
+   ]
+  },
+  "G": {
+   "amp_K": [
+    5,
+    10
+   ],
+   "phases_deg": [
+    0.0,
+    22.5,
+    45.0,
+    67.5,
+    90.0,
+    112.5,
+    135.0,
+    157.5,
+    180.0,
+    202.5,
+    225.0,
+    247.5,
+    270.0,
+    292.5,
+    315.0,
+    337.5
+   ],
+   "modes": [
+    "th0.5",
+    "th1",
+    "th2",
+    "th3",
+    "th0.5_r1.1",
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th1_d10_r1.1",
+    "th0.5_d10",
+    "th1_d10",
+    "th2_d10",
+    "th0.5_d600",
+    "th1_d600",
+    "th2_d600",
+    "th0.5_single",
+    "th1_single",
+    "th2_single",
+    "th3_single"
+   ],
+   "uniform_grid_s": 900,
+   "pre_read_within_s": 172800,
+   "pre_read_min_gap_s": 120,
+   "restart_modes_uniform_grid_later_s": 3600
+  },
+  "theta_scans": {
+   "restart, ratio 1.2": [
+    "th0.5",
+    "th1",
+    "th2",
+    "th3"
+   ],
+   "single read": [
+    "th0.5_single",
+    "th1_single",
+    "th2_single",
+    "th3_single"
+   ],
+   "restart, first delay 10 s": [
+    "th0.5_d10",
+    "th1_d10",
+    "th2_d10"
+   ],
+   "restart, first delay 600 s": [
+    "th0.5_d600",
+    "th1_d600",
+    "th2_d600"
+   ],
+   "restart, ratio 1.1, first delay 10 s": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th1_d10_r1.1"
+   ]
+  },
+  "comparisons": [
+   [
+    "th2",
+    "th2_r1.1"
+   ],
+   [
+    "th2",
+    "th2_r1.05"
+   ],
+   [
+    "th2",
+    "th2_d10"
+   ],
+   [
+    "th1",
+    "th1_d10"
+   ],
+   [
+    "th0.5",
+    "th0.5_d10"
+   ],
+   [
+    "th2",
+    "th2_d600"
+   ],
+   [
+    "th1",
+    "th1_d600"
+   ],
+   [
+    "th0.5",
+    "th0.5_d600"
+   ],
+   [
+    "th2",
+    "th2_single"
+   ],
+   [
+    "th1",
+    "th1_single"
+   ],
+   [
+    "th0.5",
+    "th0.5_single"
+   ],
+   [
+    "th0.5",
+    "th0.5_r1.1"
+   ],
+   [
+    "th0.5_d10",
+    "th0.5_d10_r1.1"
+   ],
+   [
+    "th0.5_r1.1",
+    "th0.5_d10_r1.1"
+   ],
+   [
+    "th0.5_d10_r1.1",
+    "th0.25_d10_r1.1"
+   ],
+   [
+    "th0.5_d10_r1.1",
+    "th1_d10_r1.1"
+   ],
+   [
+    "joint",
+    "th2"
+   ],
+   [
+    "joint",
+    "th0.5"
+   ],
+   [
+    "joint",
+    "th0.5_d10_r1.1"
+   ]
+  ]
+ },
+ "statements": {
+  "criterion": "e = (g_k/g_0) / (g_k/g_0 of recalibration at the evaluation instant) - 1 for the sessions k = 1..8, from readouts without read noise (as E6); A[instant, session] = mean over the 10 devices of |e| (float64); excess = the largest over the instants of the mode and clock phase and over the sessions of A(mode) - A(joint clock at constant temperature at the same instants). The excess of a mode in a cell (a scenario with one relaxation form and one E_a0 variant) is the largest over the four clock phases. This is the operational form of the criterion of E6: E6 compared a mode with the same mode at constant temperature (the same read instants); that excess (over the own schedule) is reported for every mode. Against the joint clock a mode with triggered reads can be fresher than the baseline, which is part of what the rule does. The absolute error is the baseline plus the excess: E and baseline_E are reported",
+  "labels": "the primary output is the excess itself. Three classes around the budget of 0.5 %: GAIN ADEQUATE (excess <= 0.45 %), BORDERLINE (0.45 % < excess <= 0.55 %), GAIN NOT ADEQUATE (excess > 0.55 %). With 10 devices and a finite set of instants an excess within 0.05 of the budget is not decided either way; BORDERLINE cells are named with their excess",
+  "scopes": "every count is given in two pre-specified scopes: all instants (primary) and the instants later than 60 s after a listed change (S: the step; E: the onset and the return; secondary; R and G have no listed change, so the two scopes are the same there). The window of 60 s is the first delay of the standard restart clock; whatever reads fall inside it (a joint read of clock phase 2 falls 28.5 s after an onset 1 h after the last write; the reads of the 10-s variants), its instants are left out of the secondary scope. For the variants with a first delay of 600 s the secondary scope still contains the rest of their first 600 s",
+  "first_minute": "for every S and E cell and mode: the largest excess within the 60 s after a listed change, per clock phase, and per family, relaxation form and mode the largest of them with its cell and the number of cells above the budget (every mode at its own instants: 1 s after the change, the log grid, and 0.1 s before each of its reads in the window, so two modes are not compared at the same instants). Every such number goes with the age of the newest session at the change (S: 1 h, or 10 min and 6 h in the cells with another onset; E: 1 h at the onset, 1 h + tau at the return)",
+  "T6.5": "every mode: the number of GAIN ADEQUATE / BORDERLINE / GAIN NOT ADEQUATE cells per family and relaxation form, and over the families in which it runs (th2_r1.1 and th2_r1.05 are not run in G), per relaxation form: GAIN ADEQUATE IN EVERY CELL, NO CELL NOT ADEQUATE (SOME BORDERLINE), or NOT IN EVERY CELL; in both scopes",
+  "T6.6": "theta: for the restart (ratio 1.2), the single read, the restart with first delay 10 s and 600 s, and the combined clock (ratio 1.1, first delay 10 s; theta 0.25, 0.5, 1 K), per relaxation form, per family and over all families, in both scopes. (a) relative to the smallest theta of the scan (the statement): over the cells in which the smallest theta is GAIN ADEQUATE, the largest theta of the scan such that it and every smaller one is GAIN ADEQUATE in all of them, with the first theta that is not, and the list of the cells in which the smallest theta is not GAIN ADEQUATE (failures that theta does not explain: in S with |dT| >= 5 K and in E every theta of the scan has the same schedule); the same with \"not GAIN NOT ADEQUATE\" (<= 0.55 %) in place of GAIN ADEQUATE. (b) over every cell (reported): the largest theta such that it and every smaller one is GAIN ADEQUATE in every cell. Whatever the scan gives, theta is also bounded by 2 K by T6.2 of E6 (a jointly measured gain set held through a 3 K step of the read temperature failed)",
+  "T6.7": "pairs of modes (b against a), in both scopes, over the cells in which both run: in how many cells a is GAIN NOT ADEQUATE, in how many of those b is GAIN ADEQUATE or BORDERLINE, in how many b is GAIN NOT ADEQUATE, in how many of those a is GAIN ADEQUATE, and the smallest, median and largest difference of the excess (b minus a): finer restart clocks (ratio 1.1, 1.05) against ratio 1.2 at theta 2 K and (ratio 1.1) at theta 0.5 K, the first delay 10 s and 600 s against 60 s, the single read against the restart, the combination theta 0.5 K + ratio 1.1 + first delay 10 s against its parts and against the same clock at theta 0.25 and 1 K, the rule (theta 2 K, theta 0.5 K, the combination) against the joint clock without a trigger",
+  "combination": "statements are made per relaxation form: lg2018 is the primary form; kim is the weak-acceleration bound and is never quoted alone. A statement about a mode or a theta uses the two data sets of setting 0 together: the counts are quoted for each data set, \"in every cell\" needs both data sets, and a theta of T6.6 is the smaller of the two (None if it is None on either). Hermes (both data sets) is reported next to it, and a statement about a mode says whether it also holds with Hermes",
+  "outcomes_fixed_by_what_is_known": "from known_before_freezing (synthetic features, code-test device seeds) the following are expected and are not findings of E6.1 if they occur: under lg2018 in the primary scope (all instants) no mode is adequate in every cell (the first minute after the +20 and +40 K steps), so the wording branch \"no mode is adequate in every cell\" is the expected branch there; the joint clock without a trigger is NOT IN EVERY CELL under both forms; T6.7 against the joint clock favours the rule; T6.6 over every cell (b) is None under lg2018 in S, R, E and over all families; under kim the restart variants with a first delay of 10 or 60 s are adequate in every cell; the single read and the first delay of 600 s are not adequate after large changes. The reads, the triggers and the evaluation instants depend only on the plan (not on the class vectors or the devices) and are already known from the synthetic run. The candidate of the secondary scope is the combination th0.5_d10_r1.1 (adequate in every synthetic cell from 60 s with PCMLike; with Hermes it was at the edge of the band on synthetic features). What E6.1 can find: whether that holds on the real class vectors of both data sets and with Hermes, the counts and excesses per family, T6.6 (a), the first-minute numbers, the effect of the first delay and of the ratio, the sine at 16 phases",
+  "reported": "per cell and mode: the excess per clock phase in both scopes and within the first 60 s, the excess over the own schedule at constant temperature, E and baseline_E, the worst element in both scopes (clock phase, time after the base, session, time since the read in use), the largest excess of a single device over the mean baseline (worst_device_excess: a device maximum minus a mean, an upper indication only), reads per day and added reads per day over the joint clock in the 7 days from the base, triggers per day, the number of evaluation instants and of instants left out; Hermes (setting 1) with the same rules",
+  "wording": [
+   "every sentence says: in this model (a first-order temperature model built from published relations, not fitted to a measured temperature dependence of these devices), with an ideal temperature sensor, for the systematic session-gain error without read noise on 10 devices, relative to the joint clock at constant temperature, at the evaluated instants; a label does not mean accuracy equivalence; a mode is quoted with its relaxation form, its family counts, its scope and its reads per day",
+   "the branches below are applied per scope, and both scopes are reported: the primary scope first, then the secondary scope named as \"from 60 s after a step or return\"",
+   "if a mode is adequate in every cell of a scope (both data sets): \"kept the added session-gain error within 0.5 % of the joint clock at constant temperature in all N cells (the ranges and rates of the plan), at x reads per day\"; not allowed: any theta above the tested one, other rates",
+   "if a mode has no GAIN NOT ADEQUATE cell but some BORDERLINE ones: \"within 0.55 % in all N cells; within 0.45 % in M of them\", with the BORDERLINE cells and their excesses; not allowed: calling it adequate in every cell",
+   "if the theta = 2 K rule is not adequate where a finer ratio, an earlier first delay or a smaller theta is: name the relaxation form, the family, the scope, the excess and the added reads; not allowed: \"a finer clock (or an earlier restart) makes the rule adequate\" unless it is adequate in every cell of that family on both data sets",
+   "if no mode is adequate in every cell: give the smallest largest-excess with its mode, family and scope and the value of the joint clock, state the secondary scope and the first-minute numbers with the session age, and present temperature as a limitation with the requirement (joint calibration; a trigger; a schedule that follows the relaxation after a change) as a milestone; not allowed: choosing a subset of the families afterwards, changing the budget or the band",
+   "not allowed in any case: \"temperature-robust\"; the none variant; an accuracy under temperature as a device property; a \"validated\" or \"sufficient\" theta; adequacy without the baseline, the scope, the relaxation form, the families and the reads per day; \"worst case\" (say \"largest over the evaluated instants\"); a first-minute number without the age of the newest session; kim numbers alone; a nominal theta without the note that the trigger fires at up to theta plus one step of the history; reads per day as an energy; \"diurnal variation is handled\" (one period, at most 10 K, 16 phases, every write at one phase, evaluated after the last write only); comparing counts with E6 (other instants and another baseline); \"confirms the 2 K rule of E6\"; the counts of the secondary scope without the primary ones"
+  ]
+ },
+ "known_before_freezing": {
+  "E6": "all results of E6 (device seeds 260-269; results/E6_*.json): the per-session clock fails at a daily amplitude of 0.2 K; the joint clock is adequate up to 5 K and fails at 10 K; a jointly measured gain set is adequate up to a 2 K step of the read temperature and fails at 3 K (0.19 % per K); jointrestart against jointrestart at constant temperature after a step (lg2018): +10 K 0.27-0.30, +20 K 0.46-0.51, +40 K 0.66-0.72, -20 K 0.01 (PCMLike), Hermes +20 K 0.60-0.68, +40 K 0.87-0.98; kim at most 0.16; after an excursion 0.00 warm, -20 K 1 day 0.41-0.45 (PCMLike), 0.53-0.61 (Hermes)",
+  "E6_against_the_joint_clock": "the same jointrestart cells against the plain joint clock at constant temperature (field excess_over_plain_clock of the E6 results), the baseline of E6.1, at the 7 offsets of E6, lg2018, CIFAR-100 to miniImageNet: +20 K 0.20-0.22, +40 K 0.33-0.38, cold excursion 0.05-0.06 (PCMLike); 0.26-0.30, 0.46-0.53, 0.07-0.08 (Hermes; Hermes on miniImageNet after +40 K is above the budget, 0.53); on these 7 offsets jointrestart is adequate in 75 of 75 step and excursion cells of both PCMLike runs",
+  "first_review_and_code_tests": "real CIFAR-100 features, device seeds 260 and 261 (E6 seeds), lg2018, flat 0.21, noise-free gains: (a) first minute after a step, theta 2 K, clock phase 0, mean |e| at 30 / 59 / 60 / 600 s: +20 K 0.58 / 1.09 / 0.00 / 0.42; +40 K 4.02 / 6.14 / 0.00 / 0.56; under kim 0.06 / 0.12 / 0.00 / 0.11 and 0.08 / 0.16 / 0.00 / 0.14; (b) a +20 K ramp over 2 h in 2-min pieces, dense instants every 90 s: excess of theta 2 K 1.07 / 0.92 (clock phases 0 / 2), theta 1 K 0.41 / 0.50, theta 2 K with ratio 1.05 0.65 / 0.60; with steps of 0.1 K: mean |e| (not the excess) up to 1.0 (theta 1 K, 3-4 triggers, 136-155 reads), 1.5 (theta 2 K, 2 triggers), 2.4-3.2 (theta 2 K single read, 6-7 triggers); (c) a first engine with accuracy reproduced 24 E6 cells bit for bit; a sine of 10 K with a phase per device: reads 530 (joint clock) against 6924-6935 (theta 2 K) over 63 days",
+  "first_review_synthetic": "the pre-freeze review of the first draft, on random class vectors and device seeds 900-909: with a phase per device the mean over devices hid the sine (criterion 0.01-0.04 against a worst device of 0.77-1.47); with fixed phases and dense instants, sine of 10 K, worst phase: joint 2.85, theta 1 K 0.53, 2 K 1.05, 5 K 2.48, 2 K single 1.80; ramps with steps of 0.1 K, +20 / +40 K in 2 h, dense excess: theta 0.5 K 0.20-0.24, 1 K 0.35-0.52, 2 K 0.76-1.10; sustained steps below the threshold (joint clock): +2 / +3 / +5 K 0.25 / 0.38 / 0.64 (lg2018), +5 K 0.57 (kim). The first draft (7 offsets, phase per device, accuracy, device seeds 270-279 on synthetic features) was discarded",
+  "second_draft": "the second draft (a common log grid for all modes, 0.1 K ramp steps, 8 sine phases; config 00a0155b...) and its synthetic run (device seeds 900-909): lg2018, all instants: joint 16/72, th0.5 64/72, th1 60/72, th2 40/72, th3 34/72, th2_r1.1 26/40, th2_r1.05 28/40, th0.5_d600 54/72, th1_d600 52/72, th2_d600 36/72, single reads 20-38/72; largest excess of the restart variants 4.94 (first minute after the +40 K step), from 60 s after a step 0.68 (th0.5, th1), 1.07 (th2), 1.49 (th3); kim: every restart variant 72/72 (largest excess 0.10-0.49), single reads 66-68/72, joint 34/72; theta scans under lg2018: restart R 1 | 2 K, G 0.5 | 1 K, S and E none (0.5 K fails); finer ratios do not rescue the cells where th2 fails (0 and 2 of 14). It was discarded after its review",
+  "second_review": "the pre-freeze review of the second draft (synthetic features, device seeds 900-901, mean of 2 devices) showed that the largest excess sits immediately before a read of the mode under test and that the common grid missed it; common grid against dense instants, lg2018 flat 0.21 eV: S +20 K restart from 60 s 0.39 / 0.48, all instants 0.62 / 0.71; S +40 K from 60 s 0.67 / 0.70, all instants 4.85 / 5.23; R +20 K in 2 h th0.5 0.29 / 0.34, th1 0.38 / 0.51, th2 0.63 / 0.81, th2_r1.05 0.41 / 0.55; R +40 K in 2 h th1 0.40 / 0.52, th2 0.83 / 1.07, th3 1.17 / 1.44; R +20 K in 10 min th0.5 / th1 / th2 0.47 / 0.49 / 0.49 (dense); E -20 K 1 day restart 0.33 / 0.45; G 10 K phase 270: joint 1.58 / 2.00, th0.5 0.40 / 0.42, th1 0.46 / 0.70, th3 1.36 / 1.68, th2_single 1.09 / 1.83. Age of the newest session at a step (th2, all instants): +20 K 3.14 (10 min), 1.42 (30 min), 0.72 (1 h), 0.48 (1.5 h or later); +40 K 10.6 / 7.3 / 5.25 / 1.76 (6 h) / 0.59 (1 day); from 60 s the excess is stable over onsets from 10 min to 1 day: 0.43-0.49 (+20 K), 0.59-0.70 (+40 K). Sine of 10 K over the phases 225 to 0 degrees in steps of 22.5: th0.5 0.25-0.42, th1 0.50-0.70, th2 0.60-1.18. From 60 s, ratio 1.1 was adequate in 24/24 S and 6/6 E cells against 22/24 and 4/6 for ratio 1.2. With ramp steps of 0.1 K every trigger fired at theta + 0.1 K",
+  "checks_after_the_second_review": {
+   "note": "these checks were made with an instant 0.5 s before every read (the plan uses 0.1 s) and before the variants th0.5_r1.1 and th0.5_d10_r1.1 were added",
+   "single_scenarios": "random class vectors (64 dimensions), device seed 900, PCMLike, the instants of this plan: S +20 K lg2018 flat: restart with ratio 1.2 0.73 (all instants) and 0.49 (from 60 s), ratio 1.1 0.25 and ratio 1.05 0.13 from 60 s, first delay 600 s 4.55, single read 5.05, joint clock 6.73; under kim 0.06, 0.25 (600 s), 0.30 (single), 2.35 (joint); R +20 K in 2 h lg2018: th0.5 0.35, th1 0.51, th2 0.79, th3 1.29, th2_r1.05 0.50, single reads 1.83-2.39, joint 2.55; E -20 K 1 day lg2018: restart 0.46, ratio 1.1 0.25, single 4.53, joint 6.63; G 10 K phase 0 lg2018: joint 1.18, th0.5 0.25, th1 0.59, th2 0.61, th3 0.62; kim: joint 0.95, th0.5 0.07, th2 0.15",
+   "restriction_under_the_sine": "random class vectors (64 dimensions), device seeds 900-903, PCMLike. (1) Instants before a read restricted to 48 h and gaps of 120 s for every mode, against every read in 7 days, 14 G cells: the excess per mode changed in one cell (+0.009, joint clock, kim), per mode and clock phase by up to 0.026 (joint clock); the restriction was therefore limited to the modes with a restart clock. (2) With that, 6 G cells: per mode 0.000 in all, per mode and clock phase at most 0.013 (th2_d600) and 0.007 (th1_d600). (3) 8 G cells: for every mode with a restart clock the largest excess later than 48 h after the last write was below the largest up to 48 h (72 of 72; ratio 0.18-0.89; later values at most 0.24), while for the joint clock it can be larger later (1.02 against 0.98, kim); the uniform grid of the modes with a restart clock was therefore made hourly after 48 h",
+   "ea0_under_the_sine": "random class vectors (64 dimensions), device seeds 900-902, 8 G cells: the ramp E_a0 variant differs from flat 0.21 eV in the excess per mode and clock phase by up to 0.09 (lg2018) and 0.15 (kim) with PCMLike, 0.13 and 0.18 with Hermes; both variants are therefore run under the sine (the second draft had planned one)",
+   "self_test": "the largest excess over the instants of the plan against a grid of ratio 1.01 (two steps, two ramps, an excursion; small task, 2 devices, 6 modes, 4 clock phases): plan minus fine grid -0.003 to +0.080 (largest excess 6.36) with an instant 0.5 s before a read, +0.000 to +0.081 with 0.1 s (the plan); under a sine of 10 K against an evaluation every 60 s (1 device, 5 modes): -0.000 to +0.005 (largest excess 1.06)",
+   "sine_piece": "a sine in pieces of 60 s puts a change at the end of the 60-s reference window of every write; the pieces are 72 s",
+   "earlier_run_of_this_draft": "a first synthetic run of this draft (config 47e2fd43..., device seeds 900-909, an instant 0.5 s before every read, without th0.5_r1.1, th0.5_d10_r1.1 and the +40 K ramp in 10 min), lg2018: from 60 s after a listed change the restart with ratio 1.2 was not adequate after the +40 K steps for any theta (0.71; S 22/4/6, E 0/4/2 adequate / borderline / not adequate cells) while th2_r1.1 was adequate in 32/32 S and 6/6 E cells but, with theta = 2 K, not in the ramps (2/1/7); theta = 0.5 K was adequate in 64/64 G cells and 8 (first delay 60 s) or 10 (first delay 10 s) of the 10 R cells; over all instants the largest excess was 10.78 (first delay 60 s) and 4.57 (10 s), both in the first minute after the +40 K step with the newest session 10 min old. No variant combined theta = 0.5 K with a finer ratio, so th0.5_r1.1 and th0.5_d10_r1.1 were added, and a +40 K ramp in 10 min as the counterpart of the +40 K step with a finite rate"
+  },
+  "third_review": "the pre-freeze review of this draft (synthetic features, device seeds 900-901; verdict: freeze after text corrections and the decisions below). An independent event-by-event engine reproduced the read in use (9e-10 s), mean |e| and the baseline (2e-13 %), the instants, reads and triggers on 6 histories, 7 modes, 4 clock phases. Probes 0.01-5 s before every read in 7 days, a ratio-1.01 grid, uniform grids of 1, 10 and 60 s and instants around every temperature change: the largest probe exceeded the plan by 0.027 in S, R and E over all instants (4.606 to 4.633, first 10 s after the +40 K step with the newest session 10 min old; one class change at the edge, 0.5497 to 0.5505), by 0.005 from 60 s, by 0.003 in the 10-min ramps, and under the sine by 0.002 per cell (0.013 per clock phase), without a class change. Under the sine, in 132 cells of modes with a restart clock the largest excess later than 48 h was at most 0.23 and never above the value up to 48 h. Hermes on synthetic features: the excess from 60 s was 1.22-1.25 times that of PCMLike in 5 cells; the combination th0.5_d10_r1.1 reached 0.447 (S +40 K) and 0.455 (G 10 K, phase 225) against 0.362 and 0.370 with PCMLike. After this review Hermes on miniImageNet was added to the runs, and th0.25_d10_r1.1 and th1_d10_r1.1 were added so that theta is scanned at the clock of the combination",
+  "synthetic_code_test": "one full run of this plan (config eda40c4b..., before this entry and the entries above were written into it) on synthetic features (16 dimensions) with the code-test device seeds 900-909, in 2 blocks. T6.5, adequate / borderline / not adequate cells and the largest excess: lg2018, all instants: joint 14/0/100 of 114 (17.05); th0.5 92/6/16 of 114 (10.80); th1 65/20/29 of 114 (10.80); th2 44/12/58 of 114 (10.80); th3 34/6/74 of 114 (10.80); th2_r1.1 26/0/24 of 50 (10.80); th2_r1.05 28/2/20 of 50 (10.80); th0.5_r1.1 96/2/16 of 114 (10.80); th0.25_d10_r1.1 106/0/8 of 114 (4.69); th0.5_d10_r1.1 106/0/8 of 114 (4.69); th1_d10_r1.1 81/17/16 of 114 (4.69); th0.5_d10 96/6/12 of 114 (4.69); th1_d10 65/25/24 of 114 (4.69); th2_d10 49/9/56 of 114 (4.69); th0.5_d600 84/4/26 of 114 (13.02); th1_d600 57/18/39 of 114 (13.02); th2_d600 44/2/68 of 114 (13.02); th0.5_single 34/2/78 of 114 (13.85); th1_single 26/2/86 of 114 (13.85); th2_single 18/2/94 of 114 (13.85); th3_single 16/0/98 of 114 (13.85). lg2018, from 60 s after a listed change: joint 14/0/100 of 114 (17.05); th0.5 94/10/10 of 114 (1.49); th1 67/24/23 of 114 (1.60); th2 46/16/52 of 114 (1.61); th3 36/10/68 of 114 (2.21); th2_r1.1 40/0/10 of 50 (1.61); th2_r1.05 42/2/6 of 50 (1.61); th0.5_r1.1 110/2/2 of 114 (1.49); th0.25_d10_r1.1 114/0/0 of 114 (0.37); th0.5_d10_r1.1 114/0/0 of 114 (0.38); th1_d10_r1.1 89/17/8 of 114 (0.66); th0.5_d10 96/8/10 of 114 (0.71); th1_d10 65/27/22 of 114 (0.71); th2_d10 49/11/54 of 114 (1.18); th0.5_d600 84/4/26 of 114 (13.02); th1_d600 57/18/39 of 114 (13.02); th2_d600 44/2/68 of 114 (13.02); th0.5_single 34/2/78 of 114 (13.85); th1_single 26/2/86 of 114 (13.85); th2_single 18/2/94 of 114 (13.85); th3_single 16/0/98 of 114 (13.85). kim, all instants: joint 34/16/64 of 114 (5.25); th0.5 114/0/0 of 114 (0.16); th1 114/0/0 of 114 (0.16); th2 114/0/0 of 114 (0.28); th3 114/0/0 of 114 (0.43); th2_r1.1 50/0/0 of 50 (0.25); th2_r1.05 50/0/0 of 50 (0.25); th0.5_r1.1 114/0/0 of 114 (0.16); th0.25_d10_r1.1 114/0/0 of 114 (0.09); th0.5_d10_r1.1 114/0/0 of 114 (0.09); th1_d10_r1.1 114/0/0 of 114 (0.15); th0.5_d10 114/0/0 of 114 (0.15); th1_d10 114/0/0 of 114 (0.15); th2_d10 114/0/0 of 114 (0.29); th0.5_d600 110/4/0 of 114 (0.52); th1_d600 108/6/0 of 114 (0.52); th2_d600 108/6/0 of 114 (0.52); th0.5_single 104/4/6 of 114 (0.87); th1_single 104/2/8 of 114 (0.87); th2_single 104/2/8 of 114 (0.87); th3_single 100/4/10 of 114 (0.87). First 60 s after a listed change, largest excess, lg2018: S joint 14.86; S th0.5 10.80; S th0.5_r1.1 10.80; S th0.5_d10 4.69; S th0.5_d10_r1.1 4.69; S th0.5_d600 10.33; S th0.5_single 10.33; E joint 8.90; E th0.5 5.35; E th0.5_r1.1 5.35; E th0.5_d10 1.34; E th0.5_d10_r1.1 1.34; E th0.5_d600 4.94; E th0.5_single 4.94; kim: S joint 5.12; S th0.5 0.16; S th0.5_r1.1 0.16; S th0.5_d10 0.02; S th0.5_d10_r1.1 0.01; S th0.5_d600 0.14; S th0.5_single 0.14; E joint 4.05; E th0.5 0.03; E th0.5_r1.1 0.03; E th0.5_d10 0.00; E th0.5_d10_r1.1 0.00; E th0.5_d600 0.03; E th0.5_single 0.03. T6.6 (a), restart with ratio 1.2, lg2018, all instants: S: 20 of 32 cells, up to 2.0 K (first not adequate 3.0); R: 8 of 12 cells, up to 0.5 K (first not adequate 1.0); E: 0 of 6 cells, up to None K (first not adequate None); G: 64 of 64 cells, up to 0.5 K (first not adequate 1.0); all families: 92 of 114 cells, up to 0.5 K (first not adequate 1.0); from 60 s: S: 22 of 32 cells, up to 2.0 K (first not adequate 3.0); R: 8 of 12 cells, up to 0.5 K (first not adequate 1.0); E: 0 of 6 cells, up to None K (first not adequate None); G: 64 of 64 cells, up to 0.5 K (first not adequate 1.0); all families: 94 of 114 cells, up to 0.5 K (first not adequate 1.0); first delay 10 s, all instants: S: 20 of 32 cells, up to 2.0 K (first not adequate None); R: 10 of 12 cells, up to 0.5 K (first not adequate 1.0); E: 2 of 6 cells, up to 2.0 K (first not adequate None); G: 64 of 64 cells, up to 0.5 K (first not adequate 1.0); all families: 96 of 114 cells, up to 0.5 K (first not adequate 1.0); ratio 1.1 with first delay 10 s, from 60 s: S: 32 of 32 cells, up to 1.0 K (first not adequate None); R: 12 of 12 cells, up to 0.5 K (first not adequate 1.0); E: 6 of 6 cells, up to 1.0 K (first not adequate None); G: 64 of 64 cells, up to 0.5 K (first not adequate 1.0); all families: 114 of 114 cells, up to 0.5 K (first not adequate 1.0). T6.7 (b against a), lg2018, all instants: th2_r1.1 against th2: a not adequate in 22 of 50, b adequate in 0 of those, median difference +0.00; th2_r1.05 against th2: a not adequate in 22 of 50, b adequate in 0 of those, median difference +0.00; th0.5_r1.1 against th0.5: a not adequate in 16 of 114, b adequate in 0 of those, median difference -0.00; th0.5_d10 against th0.5: a not adequate in 16 of 114, b adequate in 0 of those, median difference -0.00; th0.5_d10_r1.1 against th0.5_d10: a not adequate in 12 of 114, b adequate in 4 of those, median difference -0.02; th0.5_d10_r1.1 against th0.5_r1.1: a not adequate in 16 of 114, b adequate in 8 of those, median difference -0.00; th0.5_d600 against th0.5: a not adequate in 16 of 114, b adequate in 0 of those, median difference +0.03; th0.5_single against th0.5: a not adequate in 16 of 114, b adequate in 0 of those, median difference +0.59; th0.25_d10_r1.1 against th0.5_d10_r1.1: a not adequate in 8 of 114, b adequate in 0 of those, median difference -0.03; th1_d10_r1.1 against th0.5_d10_r1.1: a not adequate in 8 of 114, b adequate in 0 of those, median difference +0.02; th2 against joint: a not adequate in 100 of 114, b adequate in 30 of those, median difference -0.73; th0.5_d10_r1.1 against joint: a not adequate in 100 of 114, b adequate in 92 of those, median difference -1.02; from 60 s: th2_r1.1 against th2: a not adequate in 16 of 50, b adequate in 8 of those, median difference -0.04; th2_r1.05 against th2: a not adequate in 16 of 50, b adequate in 8 of those, median difference -0.21; th0.5_r1.1 against th0.5: a not adequate in 10 of 114, b adequate in 8 of those, median difference -0.01; th0.5_d10 against th0.5: a not adequate in 10 of 114, b adequate in 0 of those, median difference +0.00; th0.5_d10_r1.1 against th0.5_d10: a not adequate in 10 of 114, b adequate in 10 of those, median difference -0.03; th0.5_d10_r1.1 against th0.5_r1.1: a not adequate in 2 of 114, b adequate in 2 of those, median difference +0.00; th0.5_d600 against th0.5: a not adequate in 10 of 114, b adequate in 0 of those, median difference +0.03; th0.5_single against th0.5: a not adequate in 10 of 114, b adequate in 0 of those, median difference +0.59; th0.25_d10_r1.1 against th0.5_d10_r1.1: a not adequate in 0 of 114, b adequate in 0 of those, median difference -0.03; th1_d10_r1.1 against th0.5_d10_r1.1: a not adequate in 0 of 114, b adequate in 0 of those, median difference +0.02; th2 against joint: a not adequate in 100 of 114, b adequate in 32 of those, median difference -0.73; th0.5_d10_r1.1 against joint: a not adequate in 100 of 114, b adequate in 100 of those, median difference -1.02. Reads per day (range over the cells): joint 4-9, th2 6-103, th0.5 12-334, th0.5_r1.1 18-369, th0.5_d10 13-452, th0.5_d10_r1.1 21-488, th0.25_d10_r1.1 21-955, th2_r1.05 6-54, th0.5_single 4-82",
+  "expected": "on the real class vectors the excesses are expected to be close to the synthetic ones or somewhat larger (in E6 the gain errors of the two data sets differed by about 10 %). Under lg2018: over all instants no mode is expected to be adequate in every cell, because of the first minute after the +20 and +40 K steps (largest synthetic excess 10.80 with a first delay of 60 s and 4.69 with 10 s, newest session 10 min old); from 60 s the combination th0.5_d10_r1.1 was adequate in 114 of 114 synthetic cells (largest 0.38) and may be adequate or borderline on the real class vectors; ratio 1.2 is expected not adequate after the +40 K step (0.71) and, with a first delay of 60 s, after the +40 K ramp in 10 min (1.49-1.61); theta = 1 K is expected at the edge of the budget in the 2-h ramps and above it under the 10 K sine; theta = 0.5 K at or below the edge under the sine (0.45 synthetic). With Hermes the excesses are expected about 1.2 times those of PCMLike, so the combination is expected at or above the edge of the band there, most of all on miniImageNet. Under kim every restart variant with a first delay of 10 or 60 s is expected adequate in every cell. What is not known: every count and excess on the real class vectors, Hermes, miniImageNet",
+  "not_known": "every result on device seeds 280-289"
+ },
+ "not_allowed": [
+  "changing scenarios, instants, variants, seeds, the budget, the band or the rules after the first run on the real features with the device seeds of the plan",
+  "replacing a published number"
+ ],
+ "not_included": {
+  "as_E6": "everything not included in E6 (e6_config.json, not_included): crystallization, temperature dependence of the noise, the periphery, thermal gradients, a measured temperature coefficient, the L2 representation, Gamma not scanned",
+  "accuracy": "no score read and no accuracy: the meaning of the 0.5 % budget for the accuracy rests on E8.2 and on the accuracy tests of E6",
+  "read_noise": "gains with read noise",
+  "sensor": "accuracy, quantisation and latency of the temperature sensor; hysteresis of the trigger",
+  "episodes": "the 50 random episodes",
+  "per_session_clock": "the per-session clock (disqualified in E6)",
+  "other_schedules": "a clock that follows the relaxation (effective time; it needs the kinetics); a finer ratio of the main clock; a restart only for large changes; a first delay below 10 s; a clock phase of the restart clock other than that of the main clock",
+  "histories": "a daily random ambient (part C of E6); onsets other than 1 h after the last write (10 min and 6 h for the +20 and +40 K steps only: the first-minute error depends strongly on the age of the newest session, see known_before_freezing); a write during or after a change; repeated or short excursions; other waveforms and periods than a daily sine; every write of G at one phase; evaluations before the last write",
+  "hermes_mini_imagenet": "Hermes on miniImageNet",
+  "devices_and_instants": "10 devices; the evaluation instants are a finite set (in G, for the modes with a restart clock, the instants before a read are restricted to 48 h and to gaps of 120 s or more and the uniform grid is hourly after 48 h)",
+  "cost_model": "the energy and time of a read (only the number of reads is reported)"
+ }
+}

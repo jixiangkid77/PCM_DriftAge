@@ -1,0 +1,194 @@
+{
+ "name": "PCM_DriftAge E8 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-24 JST, before any E8 simulation on device seeds 40-49. The code was tested on synthetic features; on the real features only the regression check was tried (CIFAR-100, CL2N + PCMLike, seeds 10 and 11, ideal path, exact calibration: identical).",
+ "purpose": "Everything so far assumed ideal peripheral circuits. The review named converter non-idealities and calibration noise as weaknesses, and the paper describes the calibration read (one read per row, absolute value per weight) without checking that such a read can be made. E8 asks: (S) does the bias and its removal survive converters on the score path; (C) which calibration read is good enough, in bits and noise; (G) how large a gain error the newest session tolerates; plus two controls (N, I). It gives a circuit designer three numbers: score-path resolution, calibration-read resolution and noise, and the gain-error budget.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72"
+  },
+  "from_e36_config": "features, evaluation offsets, decision offset (1 h), device parameters, weekly write days; seeds 10-19 only for the regression check",
+  "rules": "e3_config.json: bias present (>= 2 pp and > 2 SE), removal threshold 0.9, margin 1 pp, t quantiles of 9 degrees of freedom"
+ },
+ "converters": {
+  "A": {
+   "in_steps": 126,
+   "in_scale": "absmax",
+   "out_noise": 0.06,
+   "out_bound": 12.0,
+   "out_steps": 510
+  },
+  "B": {
+   "in_steps": 254,
+   "in_scale": "range",
+   "out_noise": 0.04,
+   "out_bound": 10.0,
+   "out_steps": 254
+  },
+  "Braw": {
+   "in_steps": 254,
+   "in_scale": "none",
+   "out_noise": 0.04,
+   "out_bound": 10.0,
+   "out_steps": 254
+  }
+ },
+ "converter_sources": {
+  "A": "aihwkit IOParameters defaults (inp_res 1/(2^7-2), out_res 1/(2^9-2), out_noise 0.06, out_bound 12, inp_bound 1, noise management ABS_MAX), read from the aihwkit source on 2026-11-24; the periphery listed but never run in e1_config.json",
+  "B": "forward block of aihwkit StandardHWATrainingPreset (inp_res 254, out_res 254, out_noise 0.04, out_bound 10), read from the aihwkit source on 2026-11-24; reference given there: Rasch et al., arXiv:2302.08469. The preset learns an input range (initial value 3 standard deviations); I use a fixed range of 3 standard deviations of the base-class training inputs, computed from the features only and recorded in the result file. Not modelled: learning of the range, column-wise weight scaling, ir_drop = 1.0 (data-dependent IR drop) and w_noise = 0.0175 (the device models already include read noise). Braw is the same without an input range and is reported as a badly ranged converter, not as the preset",
+  "A_bound_management": "the aihwkit default re-reads with a scaled input when the output clips; not modelled. The share of clipped outputs is recorded for every converter cell and must be read with the result",
+  "units": "weights normalized by the scale fixed at the base write; resolutions are numbers of steps over twice the bound"
+ },
+ "common": {
+  "seeds": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "seeds_note": "device seeds 40-49 were never used before",
+  "n_streams": 4,
+  "streams_note": "every device is evaluated with 4 independent converter-noise streams and the accuracies are averaged before any statistic; cells without converter noise use one pass",
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike"
+   ],
+   [
+    "CL2N",
+    "Hermes"
+   ]
+  ],
+  "statement_setting": "CL2N + PCMLike (the first); the Hermes setting is reported only",
+  "policies": [
+   "S1",
+   "H",
+   "S2",
+   "Hs",
+   "CNd",
+   "HCNd",
+   "F"
+  ],
+  "evaluation": "after the last write, 7 offsets, standard split, plain class vectors; controls read with the same calibration read as their policy and the same converter noise"
+ },
+ "parts": {
+  "S": {
+   "score_paths": [
+    "ideal",
+    "A",
+    "B",
+    "Braw",
+    "M6",
+    "M8",
+    "M10"
+   ],
+   "calibration": "exact"
+  },
+  "C": {
+   "cal_reads": [
+    "rowA_1",
+    "rowA_16",
+    "rowA_64",
+    "dev_4_0",
+    "dev_4_0.5",
+    "dev_4_1",
+    "dev_6_0",
+    "dev_6_0.5",
+    "dev_6_1",
+    "dev_8_0",
+    "dev_8_0.5",
+    "dev_8_1",
+    "dev_10_0",
+    "dev_10_0.5",
+    "dev_10_1",
+    "dev_8_0.5_o-1",
+    "dev_8_0.5_o-0.5",
+    "dev_8_0.5_o+0.5",
+    "dev_8_0.5_o+1"
+   ],
+   "cal_reads_with_score_A": [
+    "rowA_16",
+    "dev_6_0.5",
+    "dev_8_0.5",
+    "dev_8_1",
+    "dev_10_0.5"
+   ],
+   "note": "rowA_N: every weight read on its own through converter A, N conversions averaged (the read the submitted paper describes, made with the inference converter). dev_b_n: a read path whose range is one full-scale weight, b bits, input-referred noise n steps. The same read gives the mean |w| for S2 and the L2 norm for CNd. dev_8_0.5_o<x>: a static offset of x steps, the same in the reference and in the current read (it does not cancel in the ratio and is rectified by the absolute value). Cost of a per-weight read: d x columns x N conversions per calibration"
+  },
+  "G": {
+   "random_sd": [
+    0.0025,
+    0.005,
+    0.01,
+    0.02
+   ],
+   "newest_error": [
+    -0.02,
+    -0.01,
+    -0.005,
+    0.005,
+    0.01,
+    0.02
+   ],
+   "note": "multiplicative errors on the session gains of S2 (exact reads, ideal score path): independent per session with the given standard deviation, or a fixed relative error of the newest session's gain. The budget is read from S2 with the error minus S2 without it (all-class, base and newest-session accuracy), per realization (device x stream): mean, 5th percentile and minimum. The comparison with the control is not used here, because the same systematic error on both cancels"
+  },
+  "N": {
+   "note": "Hs with a calibration read that has its own device read noise instead of sharing the read of S2 (the reference read is still shared); shows how much of the precision of S2 - Hs comes from the shared read (the explanation offered for S2r1.2_p0 in E3.6 and E9)"
+  },
+  "I": {
+   "gradient": [
+    -0.1,
+    -0.05,
+    -0.02,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "note": "a static gain that changes linearly across the 100 columns by the given total fraction, on every read (inference, calibration, reference); both signs, because the columns are ordered by session. The ratio of S2 and the normalization of CNd are unaffected by construction; what remains is an uncorrected column gain on the scores, which write-verify through the same path or a one-time column trim would remove. It is not IR drop, which depends on the data"
+  }
+ },
+ "statements": {
+  "P1": "the bias survives the converters: e3_rules.g0_effect present under score path A and under score path B -> PERSISTS, otherwise DOES NOT PERSIST",
+  "P2": "with exact calibration reads, S2 removes at least 90 % of it under A and under B (1 - r_max(S2 - Hs) / r_max(S1 - H) >= 0.9) -> HOLDS, otherwise DOES NOT HOLD",
+  "P3": "a calibration read is ADEQUATE if, against exact reads on the same score path, all of the following hold: (a) S2 with that read is not worse by more than 1 pp: lower end of the 90 % interval of the paired difference > -1 pp for base, novel and all-class accuracy at the 7 offsets (21 tests); (b) the age effect is still removed: removal of S2 >= 0.9 and at least as many of the 28 intervals of S2 - Hs inside +-1 pp as with exact reads; (c) the newest session is not worse by more than 1 pp at the 7 offsets; and, for the 5 reads also run with score path A, (a)-(c) there too. (b) is needed because the absolute value of a noisy reading has a bias that grows as the weights drift, which under-compensates old sessions without necessarily lowering accuracy. Stated for each of the 19 reads. For each noise level the text reports the smallest number of bits b such that dev_b and every dev read with more bits and no more noise are adequate, and says whether the read of the submitted paper (rowA_1) is adequate",
+  "descriptive": "everything else: levels, the 28 Q1-form intervals of S2 - Hs and CNd - HCNd, newest-session differences, gain errors of every read against the exact gain, parts G, N, I, the cells with score path A, and CNd under every read",
+  "wording": "if rowA_1 is not adequate the paper's description of the calibration read is replaced by the smallest adequate read; if P1 or P2 fails the abstract says that the result is limited to ideal peripherals"
+ },
+ "known_before_freezing": {
+  "pilots": "exploratory, CIFAR-100, CL2N + PCMLike, seeds 0-9, one or six noise streams: under converter A the bias was 7.49 pp (8.36 ideal) and S2 removed 95 % of r_max; per-weight reads through converter A failed with 1 conversion (28 of 28 tests, systematic gain bias -23 % base) and passed with 16; random gain errors of 0.5 / 1 / 2 % failed 2 / 6 / 17 of 28 tests; rounding the scores to 8 bits with a matched range changed all-class accuracy by -0.04 pp, 6 bits by -0.18 pp; a dedicated single-device-range read needed about 8 bits; 1.1-1.4 pp of newest-session accuracy per 1 % gain error",
+  "design_review": "an independent review before freezing computed, from the features alone (no device simulation): largest |score| 1.14 (CIFAR-100) and 1.61 (miniImageNet) in normalized units, median margin between the two best classes 0.105; per-weight reads through converter A on ideal weights over-read mean |w| by 9.5 % when fresh and 35 % at half the weight (CIFAR-100; 41 % and 125 % on miniImageNet). It led to: converter B with an input range (the first version used raw inputs and filled 11-16 % of the output range), the three-part criterion of P3, the per-realization budget of part G, both signs in part I, the offset cells",
+  "nothing_else": "nothing with converter B, the Hermes model, miniImageNet, seeds 40-49, part N or part I"
+ },
+ "not_allowed": [
+  "changing converters, reads, seeds or statements after the first run on the real features",
+  "reporting only the reads that are adequate: all 19 are listed"
+ ],
+ "not_included": {
+  "ir_drop_and_wire_resistance": "only the static column gradient of part I",
+  "converter_mismatch_and_nonlinearity": "one converter per path, no per-column gain mismatch beyond part I, no nonlinearity",
+  "gain_application": "gains are applied as exact multiplications after the converter",
+  "temperature": "E6",
+  "other_estimators": "probe reads and other statistics are E7",
+  "log_clock": "gains measured at every evaluation; the clock was compared in E3.6",
+  "resampled_episodes_and_second_backbone": "standard split, CEC backbones"
+ }
+}

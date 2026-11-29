@@ -1,0 +1,2045 @@
+{
+ "config_sha256": "4a65a9a843551ccc37a16dbdf61908ae9c3581d0af5ef05143b06f3b1050208a",
+ "author_confirmed": "2026-11-28 10:04 JST",
+ "part": "pre",
+ "job": "pre_a",
+ "ids": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5",
+  "N1",
+  "N2"
+ ],
+ "time_limit_s": 7200,
+ "yosys": "Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+ "openroadpy_binaries": "_openroadpy.so:315b2a6dd24792ce9cd7d28c71ae40186e7a72bfc99bf1ab9ff59882bfcac6ed | yowasp-yosys pip 0.69.0.0.post1233",
+ "python": "3.11.18",
+ "pins_digest": "65b265ebd302cf7ed41fe7ef29ae4b3a950139364030c16d776de97c10e23583",
+ "runs": [
+  {
+   "id": "T1",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 116,
+    "W_R": 30
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 90095.1584,
+    "area_um2_cells": 90095.15839999999,
+    "n_cells": 9713,
+    "n_flipflops": 1729,
+    "n_buffers": 891
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 0.8276508367544011,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 90095.15622437902
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 0.8276508367544011,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 90095.15622437902
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.8276508367544011,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 90095.15622437902
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 90095.15839999999,
+   "seq_area_um2": 43287.7664,
+   "comb_area_um2": 46807.391999999985,
+   "n_flipflops": 1729,
+   "n_cells": 9713,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 8724,
+    "n_proven": 8724,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 272.0,
+    "note": ""
+   },
+   "worst_slack_ns": 0.8276508367544011,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.172349163245599,
+   "f_max_mhz": 109.02332458156816,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -9.186846838815654,
+    "tns_ns": -1576.2482235004427,
+    "timing_met": false,
+    "critical_path_ns": 19.186846838815654,
+    "f_max_mhz": 52.119038026454945,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 16.0,
+    "resizer": 1.7,
+    "equivalence": 272.0,
+    "sta": 2.0,
+    "power": 9.5
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.013331825844943523,
+       "switching": 0.005717781838029623,
+       "leakage": 3.699533834833346e-08,
+       "total": 0.019049644470214844
+      },
+      "sequential": {
+       "internal": 0.008628766983747482,
+       "switching": 0.0006706966669298708,
+       "leakage": 2.2199937887990018e-08,
+       "total": 0.009299485944211483
+      },
+      "combinational": {
+       "internal": 0.00470303138718009,
+       "switching": 0.005047093611210585,
+       "leakage": 1.4795494607255932e-08,
+       "total": 0.009750139899551868
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 19.049644470214844,
+     "leakage_nw": 36.99533834833346,
+     "energy_per_cycle_pj": 190.49607474876495,
+     "sequential_share": 0.4881711025500626
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007130104582756758,
+       "switching": 0.0,
+       "leakage": 3.705004303355963e-08,
+       "total": 0.007130141835659742
+      },
+      "sequential": {
+       "internal": 0.007130104582756758,
+       "switching": 0.0,
+       "leakage": 2.229213613702541e-08,
+       "total": 0.0071301269344985485
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.4756875721388951e-08,
+       "total": 1.4756875721388951e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.130141835659742,
+     "leakage_nw": 37.05004303355963,
+     "energy_per_cycle_pj": 71.30104785616709,
+     "sequential_share": 0.9999979101171425
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.00792046170681715,
+       "switching": 0.0009011310758069158,
+       "leakage": 3.515570057288642e-08,
+       "total": 0.00882162805646658
+      },
+      "sequential": {
+       "internal": 0.007135059218853712,
+       "switching": 9.306292554356332e-07,
+       "leakage": 1.8102753074344946e-08,
+       "total": 0.007136008236557245
+      },
+      "combinational": {
+       "internal": 0.0007854138966649771,
+       "switching": 0.0009002004517242312,
+       "leakage": 1.7052055767408092e-08,
+       "total": 0.001685631345026195
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.82162805646658,
+     "leakage_nw": 35.15570057288642,
+     "energy_per_cycle_pj": 88.21592900766007,
+     "sequential_share": 0.808921912245698
+    },
+    "scan_pins": [
+     {
+      "instance": "_16201_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_16202_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_16203_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_16204_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1725
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "unit_t",
+   "role": "primary: the unit with the temperature rule, B1 parameters (16 slots, 1024 columns, 1 lane, 8-bit scores, F = 8); restart d0 = 10 s, r = 1.1 (the restart clock of the E6.1 candidate)",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  },
+  {
+   "id": "T2",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 8,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 116,
+    "W_R": 30
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 138657.984,
+    "area_um2_cells": 138657.98400000003,
+    "n_cells": 17412,
+    "n_flipflops": 1806,
+    "n_buffers": 1752
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": -0.41730707778242504,
+     "tns_ns": -4.078143156505121,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 138657.9810969124
+    },
+    "after_repair_design": {
+     "worst_slack_ns": -0.41730707778242504,
+     "tns_ns": -4.078143156505121,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 138657.9810969124
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.0475068873129203,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 138689.25918814057
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "Found 11 endpoints with setup violations.",
+     "Repairing 11 out of 11 (100.00%) violating endpoints...",
+     "Resized 11 instances: 11 up, 0 up match, 0 down, 0 VT",
+     "Swapped pins on 8 instances.",
+     "Cloned 1 instances."
+    ],
+    "warnings": {
+     "EST-0027": 2,
+     "RSZ-0075": 102
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 138689.26400000005,
+   "seq_area_um2": 45214.6144,
+   "comb_area_um2": 93474.64960000006,
+   "n_flipflops": 1806,
+   "n_cells": 17413,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 15870,
+    "n_proven": 15870,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 867.8,
+    "note": ""
+   },
+   "worst_slack_ns": 0.0475068873129203,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.95249311268708,
+   "f_max_mhz": 100.4773365505007,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -10.592939858611317,
+    "tns_ns": -2835.751502061612,
+    "timing_met": false,
+    "critical_path_ns": 20.592939858611317,
+    "f_max_mhz": 48.560332175293155,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 25.7,
+    "resizer": 2.5,
+    "equivalence": 867.8,
+    "sta": 2.8,
+    "power": 16.7
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.019425800070166588,
+       "switching": 0.011178575456142426,
+       "leakage": 5.412044501440505e-08,
+       "total": 0.03060442954301834
+      },
+      "sequential": {
+       "internal": 0.009255223907530308,
+       "switching": 0.0007642305572517216,
+       "leakage": 2.2993337012167103e-08,
+       "total": 0.01001947745680809
+      },
+      "combinational": {
+       "internal": 0.010170680470764637,
+       "switching": 0.010414301417768002,
+       "leakage": 3.112769064728127e-08,
+       "total": 0.020585013553500175
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 30.60442954301834,
+     "leakage_nw": 54.12044501440505,
+     "energy_per_cycle_pj": 306.04375422573327,
+     "sequential_share": 0.3273865125544806
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007447676733136177,
+       "switching": 0.0,
+       "leakage": 5.415868642444366e-08,
+       "total": 0.007447730749845505
+      },
+      "sequential": {
+       "internal": 0.007447676733136177,
+       "switching": 0.0,
+       "leakage": 2.3113049252287965e-08,
+       "total": 0.0074477000162005424
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 3.1046226922626374e-08,
+       "total": 3.1046226922626374e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.447730749845505,
+     "leakage_nw": 54.15868642444366,
+     "energy_per_cycle_pj": 74.47676591159082,
+     "sequential_share": 0.9999958734215838
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.008257512003183365,
+       "switching": 0.0009101430187001824,
+       "leakage": 5.342971576283162e-08,
+       "total": 0.009167708456516266
+      },
+      "sequential": {
+       "internal": 0.007452760823071003,
+       "switching": 3.11133135255659e-06,
+       "leakage": 1.8909208421291623e-08,
+       "total": 0.007455891463905573
+      },
+      "combinational": {
+       "internal": 0.0008047231240198016,
+       "switching": 0.0009070317028090358,
+       "leakage": 3.4520596159381967e-08,
+       "total": 0.00171178940217942
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 9.167708456516266,
+     "leakage_nw": 53.42971576283162,
+     "energy_per_cycle_pj": 91.67655026800503,
+     "sequential_share": 0.813277549048371
+    },
+    "scan_pins": [
+     {
+      "instance": "_31130_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_31131_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_31132_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_31133_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1802
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "unit_t",
+   "role": "T1 with 8 lanes (cost per lane)",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  },
+  {
+   "id": "T3",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 147,
+    "W_R": 30
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 90197.7568,
+    "area_um2_cells": 90197.7568,
+    "n_cells": 10034,
+    "n_flipflops": 1730,
+    "n_buffers": 878
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 0.7638840671120306,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 90197.75859542278
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 0.7638840671120306,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 90197.75859542278
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.7638840671120306,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 90197.75859542278
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 90197.7568,
+   "seq_area_um2": 43312.7904,
+   "comb_area_um2": 46884.966400000005,
+   "n_flipflops": 1730,
+   "n_cells": 10034,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 9060,
+    "n_proven": 9060,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 308.3,
+    "note": ""
+   },
+   "worst_slack_ns": 0.7638840671120306,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.23611593288797,
+   "f_max_mhz": 108.27062016828948,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -8.809559304268078,
+    "tns_ns": -1351.3134717868525,
+    "timing_met": false,
+    "critical_path_ns": 18.809559304268078,
+    "f_max_mhz": 53.16445663738065,
+    "drv_violations": {
+     "max_slew": 0,
+     "max_capacitance": 0,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 15.5,
+    "resizer": 1.5,
+    "equivalence": 308.3,
+    "sta": 2.0,
+    "power": 9.0
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.012968446128070354,
+       "switching": 0.005584610626101494,
+       "leakage": 3.726584907326469e-08,
+       "total": 0.01855309307575226
+      },
+      "sequential": {
+       "internal": 0.008585721254348755,
+       "switching": 0.0006645113462582231,
+       "leakage": 2.2144417854974563e-08,
+       "total": 0.009250255301594734
+      },
+      "combinational": {
+       "internal": 0.004382735583931208,
+       "switching": 0.004920089617371559,
+       "leakage": 1.51212766752451e-08,
+       "total": 0.009302839636802673
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 18.55309307575226,
+     "leakage_nw": 37.26584907326469,
+     "energy_per_cycle_pj": 185.53055809903185,
+     "sequential_share": 0.49858291896806384
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007134228944778442,
+       "switching": 0.0,
+       "leakage": 3.7333752089807604e-08,
+       "total": 0.007134266197681427
+      },
+      "sequential": {
+       "internal": 0.007134228944778442,
+       "switching": 0.0,
+       "leakage": 2.2248750397579897e-08,
+       "total": 0.007134251296520233
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.5083994497899766e-08,
+       "total": 1.5083994497899766e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.134266197681427,
+     "leakage_nw": 37.333752089807604,
+     "energy_per_cycle_pj": 71.34228863929337,
+     "sequential_share": 0.9999979113253163
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007950140163302422,
+       "switching": 0.0009520840249024332,
+       "leakage": 3.5751394733551933e-08,
+       "total": 0.008902259171009064
+      },
+      "sequential": {
+       "internal": 0.007139311637729406,
+       "switching": 2.3433706246578367e-06,
+       "leakage": 1.8113173183564868e-08,
+       "total": 0.007141673006117344
+      },
+      "combinational": {
+       "internal": 0.000810837431345135,
+       "switching": 0.0009497406426817179,
+       "leakage": 1.7637365345990474e-08,
+       "total": 0.0017605957109481096
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.902259171009064,
+     "leakage_nw": 35.75139473355193,
+     "energy_per_cycle_pj": 89.0222341961433,
+     "sequential_share": 0.8022315312246566
+    },
+    "scan_pins": [
+     {
+      "instance": "_16841_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_16842_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_16843_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_16844_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1726
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "unit_t",
+   "role": "other restart setting: T1 with the restart clock d0 = 0.5 s, r = 1.1 (E6.2 setting)",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  },
+  {
+   "id": "T4",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 226,
+    "W_R": 30
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 92363.584,
+    "area_um2_cells": 92363.58399999997,
+    "n_cells": 10365,
+    "n_flipflops": 1730,
+    "n_buffers": 887
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 0.9776162102070884,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 92363.58522457522
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 0.9776162102070884,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 92363.58522457522
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.9776162102070884,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 92363.58522457522
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 92363.58399999997,
+   "seq_area_um2": 43312.7904,
+   "comb_area_um2": 49050.793599999975,
+   "n_flipflops": 1730,
+   "n_cells": 10365,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 9383,
+    "n_proven": 9383,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 336.7,
+    "note": ""
+   },
+   "worst_slack_ns": 0.9776162102070884,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.022383789792912,
+   "f_max_mhz": 110.83545361163945,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -8.04463073933448,
+    "tns_ns": -1449.216142646037,
+    "timing_met": false,
+    "critical_path_ns": 18.04463073933448,
+    "f_max_mhz": 55.41814706244756,
+    "drv_violations": {
+     "max_slew": 11,
+     "max_capacitance": 1,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 16.0,
+    "resizer": 1.6,
+    "equivalence": 336.7,
+    "sta": 2.1,
+    "power": 9.7
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.013123275712132454,
+       "switching": 0.0055817728862166405,
+       "leakage": 3.803216586106828e-08,
+       "total": 0.018705084919929504
+      },
+      "sequential": {
+       "internal": 0.008588297292590141,
+       "switching": 0.0006712344475090504,
+       "leakage": 2.211430150111937e-08,
+       "total": 0.009259553626179695
+      },
+      "combinational": {
+       "internal": 0.004535024054348469,
+       "switching": 0.004910538904368877,
+       "leakage": 1.5917731133185953e-08,
+       "total": 0.009445578791201115
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 18.705084919929504,
+     "leakage_nw": 38.03216586106828,
+     "energy_per_cycle_pj": 187.05046887763643,
+     "sequential_share": 0.49502868689540236
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007134228944778442,
+       "switching": 0.0,
+       "leakage": 3.8105966382318e-08,
+       "total": 0.007134267129004002
+      },
+      "sequential": {
+       "internal": 0.007134228944778442,
+       "switching": 0.0,
+       "leakage": 2.222451911393364e-08,
+       "total": 0.007134251296520233
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.5880500470188963e-08,
+       "total": 1.5880500470188963e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.134267129004002,
+     "leakage_nw": 38.105966382318,
+     "energy_per_cycle_pj": 71.3422902303762,
+     "sequential_share": 0.9999977807834383
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007956546731293201,
+       "switching": 0.0009292122558690608,
+       "leakage": 3.635531342638387e-08,
+       "total": 0.008885795250535011
+      },
+      "sequential": {
+       "internal": 0.007139105349779129,
+       "switching": 2.2449958123615943e-06,
+       "leakage": 1.8113412991738187e-08,
+       "total": 0.007141368463635445
+      },
+      "combinational": {
+       "internal": 0.0008174506947398186,
+       "switching": 0.0009269672445952892,
+       "leakage": 1.8241225419046714e-08,
+       "total": 0.0017444362165406346
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.885795250535011,
+     "leakage_nw": 36.35531342638387,
+     "energy_per_cycle_pj": 88.85758895221586,
+     "sequential_share": 0.8036836616514954
+    },
+    "scan_pins": [
+     {
+      "instance": "_17503_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_17504_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_17505_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_17506_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1726
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "unit_t",
+   "role": "other restart setting: T1 with the restart clock d0 = 10 s, r = 1.05 (E6.2 setting)",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  },
+  {
+   "id": "T5",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 288,
+    "W_R": 30
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 93016.7104,
+    "area_um2_cells": 93016.71039999998,
+    "n_cells": 10222,
+    "n_flipflops": 1731,
+    "n_buffers": 942
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": -0.2290097000923197,
+     "tns_ns": -2.236252960585716,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 93016.70900185854
+    },
+    "after_repair_design": {
+     "worst_slack_ns": -0.2290097000923197,
+     "tns_ns": -2.236252960585716,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 93016.70900185854
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.014805934256401088,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 93054.24697458875
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "Found 11 endpoints with setup violations.",
+     "Repairing 11 out of 11 (100.00%) violating endpoints...",
+     "Resized 11 instances: 11 up, 0 up match, 0 down, 0 VT",
+     "Swapped pins on 7 instances."
+    ],
+    "warnings": {
+     "EST-0027": 2,
+     "RSZ-0075": 55
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 93054.24639999997,
+   "seq_area_um2": 43337.814399999996,
+   "comb_area_um2": 49716.43199999998,
+   "n_flipflops": 1731,
+   "n_cells": 10222,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 9187,
+    "n_proven": 9187,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 333.8,
+    "note": ""
+   },
+   "worst_slack_ns": 0.014805934256401088,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.985194065743599,
+   "f_max_mhz": 100.14827888330379,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -10.991781707048176,
+    "tns_ns": -1644.0752688140492,
+    "timing_met": false,
+    "critical_path_ns": 20.991781707048176,
+    "f_max_mhz": 47.63769049981313,
+    "drv_violations": {
+     "max_slew": 8,
+     "max_capacitance": 1,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 15.7,
+    "resizer": 1.6,
+    "equivalence": 333.8,
+    "sta": 2.2,
+    "power": 9.9
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.012492378242313862,
+       "switching": 0.005129455588757992,
+       "leakage": 3.803397419233079e-08,
+       "total": 0.017621871083974838
+      },
+      "sequential": {
+       "internal": 0.008474951609969139,
+       "switching": 0.0005880076205357909,
+       "leakage": 2.233401730222795e-08,
+       "total": 0.009062981233000755
+      },
+      "combinational": {
+       "internal": 0.004017430357635021,
+       "switching": 0.004541425500065088,
+       "leakage": 1.5699932021107088e-08,
+       "total": 0.008558872155845165
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 17.62187108397484,
+     "leakage_nw": 38.03397419233079,
+     "energy_per_cycle_pj": 176.2183305000065,
+     "sequential_share": 0.514303003909871
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007138353306800127,
+       "switching": 0.0,
+       "leakage": 3.8098793453400503e-08,
+       "total": 0.007138391491025686
+      },
+      "sequential": {
+       "internal": 0.007138353306800127,
+       "switching": 0.0,
+       "leakage": 2.2433821911249652e-08,
+       "total": 0.007138375658541918
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.566388441176514e-08,
+       "total": 1.566388441176514e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.138391491025686,
+     "leakage_nw": 38.0987934534005,
+     "energy_per_cycle_pj": 71.38353392232234,
+     "sequential_share": 0.9999977820656393
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007932736538350582,
+       "switching": 0.0009094047709368169,
+       "leakage": 3.6254370172628114e-08,
+       "total": 0.00884217768907547
+      },
+      "sequential": {
+       "internal": 0.0071433125995099545,
+       "switching": 3.980421297455905e-06,
+       "leakage": 1.8124472589420293e-08,
+       "total": 0.007147311232984066
+      },
+      "combinational": {
+       "internal": 0.0007894340087659657,
+       "switching": 0.0009054243564605713,
+       "leakage": 1.812922256760885e-08,
+       "total": 0.001694876467809081
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 8.84217768907547,
+     "leakage_nw": 36.254370172628114,
+     "energy_per_cycle_pj": 88.42141434705297,
+     "sequential_share": 0.8083202446626452
+    },
+    "scan_pins": [
+     {
+      "instance": "_17215_",
+      "pin": "Q",
+      "activity": 1.0
+     },
+     {
+      "instance": "_17216_",
+      "pin": "Q",
+      "activity": 0.5
+     },
+     {
+      "instance": "_17217_",
+      "pin": "Q",
+      "activity": 0.25
+     },
+     {
+      "instance": "_17218_",
+      "pin": "Q",
+      "activity": 0.125
+     }
+    ],
+    "n_flipflop_outputs_held_constant": 1727
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "unit_t",
+   "role": "other restart setting: T1 with the restart clock d0 = 0.5 s, r = 1.05 (E6.2 setting; the largest table)",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  },
+  {
+   "id": "N1",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "C_F": 100,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "X_N": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 69904.544,
+    "area_um2_cells": 69904.54399999998,
+    "n_cells": 6850,
+    "n_flipflops": 1448,
+    "n_buffers": 506
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 2.1831167984487365,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 69904.5443752766
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 2.1831167984487365,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 69904.5443752766
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 2.1831167984487365,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 69904.5443752766
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 69904.54399999998,
+   "seq_area_um2": 36361.1232,
+   "comb_area_um2": 33543.42079999998,
+   "n_flipflops": 1448,
+   "n_cells": 6850,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 6107,
+    "n_proven": 6107,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 145.0,
+    "note": ""
+   },
+   "worst_slack_ns": 2.1831167984487365,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 7.8168832015512635,
+   "f_max_mhz": 127.92822589463145,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -5.42364553268726,
+    "tns_ns": -285.3021499049646,
+    "timing_met": false,
+    "critical_path_ns": 15.42364553268726,
+    "f_max_mhz": 64.83551491641225,
+    "drv_violations": {
+     "max_slew": 10,
+     "max_capacitance": 1,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 10.7,
+    "resizer": 1.2,
+    "equivalence": 145.0,
+    "sta": 1.7,
+    "power": 5.4
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.008351948112249374,
+       "switching": 0.0022257522214204073,
+       "leakage": 3.1859961779900914e-08,
+       "total": 0.010577731765806675
+      },
+      "sequential": {
+       "internal": 0.0065201157703995705,
+       "switching": 0.00031579768983647227,
+       "leakage": 1.9877484547237145e-08,
+       "total": 0.006835933309048414
+      },
+      "combinational": {
+       "internal": 0.001831835601478815,
+       "switching": 0.0019099594792351127,
+       "leakage": 1.1982227654527833e-08,
+       "total": 0.003741807071492076
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 10.577731765806675,
+     "leakage_nw": 31.859961779900914,
+     "energy_per_cycle_pj": 105.77699905844896,
+     "sequential_share": 0.6462570105195984
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.005966349504888058,
+       "switching": 0.0,
+       "leakage": 3.187619768141303e-08,
+       "total": 0.005966381169855595
+      },
+      "sequential": {
+       "internal": 0.005966349504888058,
+       "switching": 0.0,
+       "leakage": 1.9891706060093384e-08,
+       "total": 0.005966369528323412
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.1984059078429254e-08,
+       "total": 1.1984059078429254e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 5.966381169855595,
+     "leakage_nw": 31.876197681413032,
+     "energy_per_cycle_pj": 59.66349293657914,
+     "sequential_share": 0.999998048811859
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.005966349504888058,
+       "switching": 0.0,
+       "leakage": 2.8637435534051292e-08,
+       "total": 0.0059663779102265835
+      },
+      "sequential": {
+       "internal": 0.005966349504888058,
+       "switching": 0.0,
+       "leakage": 1.5168710731927604e-08,
+       "total": 0.005966364871710539
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 1.3469404258614759e-08,
+       "total": 1.3469404258614759e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 5.9663779102265835,
+     "leakage_nw": 28.637435534051292,
+     "energy_per_cycle_pj": 59.6634927279105,
+     "sequential_share": 0.9999978146680882
+    },
+    "scan_pins": [],
+    "n_flipflop_outputs_held_constant": 1448
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "cnd",
+   "role": "CNd normalizer, 100 columns (C of CIFAR-100 and miniImageNet), 1 lane",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  },
+  {
+   "id": "N2",
+   "impl_valid": true,
+   "problems": [],
+   "params": {
+    "C_F": 100,
+    "P": 8,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "X_N": 8
+   },
+   "period_ns": 10.0,
+   "abc": {
+    "area_um2_yosys": 150799.6288,
+    "area_um2_cells": 150799.62879999995,
+    "n_cells": 17196,
+    "n_flipflops": 1745,
+    "n_buffers": 1299
+   },
+   "resizer": {
+    "before": {
+     "worst_slack_ns": 0.4346034643276653,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 150799.635889598
+    },
+    "after_repair_design": {
+     "worst_slack_ns": 0.4346034643276653,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 150799.635889598
+    },
+    "after_repair_timing": {
+     "worst_slack_ns": 0.4346034643276653,
+     "tns_ns": 0.0,
+     "drv_violations": {
+      "max_slew": 0,
+      "max_capacitance": 0,
+      "max_fanout": 0
+     },
+     "area_um2": 150799.635889598
+    },
+    "versions": {
+     "opensta": "2.7.0",
+     "openroad_version": "HDL-HEAD",
+     "openroad_git_describe": "bazel-build",
+     "openroad_pip": "0.0.1"
+    },
+    "messages": [
+     "Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove ",
+     "No setup violations found"
+    ],
+    "warnings": {
+     "EST-0027": 2
+    },
+    "unexpected_warnings": {}
+   },
+   "area_um2": 150799.62879999995,
+   "seq_area_um2": 43793.2512,
+   "comb_area_um2": 107006.37759999995,
+   "n_flipflops": 1745,
+   "n_cells": 17196,
+   "equivalence": {
+    "proven": true,
+    "n_equiv": 15436,
+    "n_proven": 15436,
+    "n_unproven": 0,
+    "exit_code": 0,
+    "seconds": 1139.4,
+    "note": ""
+   },
+   "worst_slack_ns": 0.4346034643276653,
+   "tns_ns": 0.0,
+   "timing_met": true,
+   "timing_met_strict": true,
+   "critical_path_ns": 9.565396535672335,
+   "f_max_mhz": 104.54349657859863,
+   "drv_violations": {
+    "max_slew": 0,
+    "max_capacitance": 0,
+    "max_fanout": 0
+   },
+   "sta_versions": {
+    "opensta": "2.7.0",
+    "openroad_version": "HDL-HEAD",
+    "openroad_git_describe": "bazel-build",
+    "openroad_pip": "0.0.1"
+   },
+   "ss": {
+    "worst_slack_ns": -8.371341841950652,
+    "tns_ns": -1153.9456181708374,
+    "timing_met": false,
+    "critical_path_ns": 18.371341841950652,
+    "f_max_mhz": 54.4326053373258,
+    "drv_violations": {
+     "max_slew": 27,
+     "max_capacitance": 3,
+     "max_fanout": 0
+    },
+    "timing_met_strict": false
+   },
+   "seconds": {
+    "yosys": 21.0,
+    "resizer": 2.5,
+    "equivalence": 1139.4,
+    "sta": 2.9,
+    "power": 9.1
+   },
+   "power": {
+    "active": {
+     "groups_w": {
+      "total": {
+       "internal": 0.014084589667618275,
+       "switching": 0.006014164537191391,
+       "leakage": 6.151172016188866e-08,
+       "total": 0.020098814740777016
+      },
+      "sequential": {
+       "internal": 0.008063777349889278,
+       "switching": 0.0005201130989007652,
+       "leakage": 2.3375713809059562e-08,
+       "total": 0.008583913557231426
+      },
+      "combinational": {
+       "internal": 0.0060204919427633286,
+       "switching": 0.0054940651170909405,
+       "leakage": 3.8137088154144294e-08,
+       "total": 0.011514595709741116
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 20.098814740777016,
+     "leakage_nw": 61.51172016188866,
+     "energy_per_cycle_pj": 200.98753229056857,
+     "sequential_share": 0.42708556041447315
+    },
+    "clock_only": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007191282697021961,
+       "switching": 0.0,
+       "leakage": 6.151144305022171e-08,
+       "total": 0.007191344164311886
+      },
+      "sequential": {
+       "internal": 0.007191282697021961,
+       "switching": 0.0,
+       "leakage": 2.3385441139112118e-08,
+       "total": 0.007191305980086327
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 3.812718674112148e-08,
+       "total": 3.812718674112148e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.191344164311886,
+     "leakage_nw": 61.511443050221715,
+     "energy_per_cycle_pj": 71.91282652868836,
+     "sequential_share": 0.9999946902519631
+    },
+    "idle_scan": {
+     "groups_w": {
+      "total": {
+       "internal": 0.007191282697021961,
+       "switching": 0.0,
+       "leakage": 5.851441642334976e-08,
+       "total": 0.007191341370344162
+      },
+      "sequential": {
+       "internal": 0.007191282697021961,
+       "switching": 0.0,
+       "leakage": 1.8280637448242487e-08,
+       "total": 0.007191300857812166
+      },
+      "combinational": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 4.023467781166801e-08,
+       "total": 4.023467781166801e-08
+      },
+      "clock": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "macro": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      },
+      "pad": {
+       "internal": 0.0,
+       "switching": 0.0,
+       "leakage": 0.0,
+       "total": 0.0
+      }
+     },
+     "total_mw": 7.191341370344162,
+     "leakage_nw": 58.51441642334976,
+     "energy_per_cycle_pj": 71.91282855927739,
+     "sequential_share": 0.9999943664846501
+    },
+    "scan_pins": [],
+    "n_flipflop_outputs_held_constant": 1745
+   },
+   "power_e4_netlist": null,
+   "power_valid": true,
+   "power_problems": [],
+   "kind": "cnd",
+   "role": "CNd normalizer, 100 columns, 8 lanes (cost per lane)",
+   "script_check": [],
+   "netlist_top": "swr_unit",
+   "completed": true,
+   "restored": true
+  }
+ ],
+ "regression": {
+  "identical": true,
+  "id": "B5",
+  "differences": [],
+  "netlist_as_pinned": true,
+  "seconds": {
+   "yosys": 8.3,
+   "resizer": 1.1,
+   "equivalence": 111.5,
+   "sta": 1.5,
+   "power": 7.9
+  }
+ },
+ "partial": false,
+ "stopped_at_time_limit": false,
+ "global_valid": true,
+ "global_problems": [],
+ "implementation_valid": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "N1": true,
+  "N2": true
+ },
+ "power_valid": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "N1": true,
+  "N2": true
+ },
+ "valid": true
+}

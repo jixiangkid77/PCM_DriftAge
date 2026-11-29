@@ -1,0 +1,12 @@
+# started: 2026-11-27 23:35:01 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_cndr.py --combine
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e36r_config.json: PCM_DriftAge E3.6R frozen plan v1 | SHA-256 (canonical) d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | frozen: 2026-11-27 23:28 JST, after the blind pre-freeze reviews 1-3
+E3.6R CNdr_run statement | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb
+  CNdr1.2_p0: branch D: CNdr1.2_p0 - HCNdr1.2_p0: cifar100 ALL 28 INSIDE, mini_imagenet 27 OF 28 INSIDE; CNdr1.2_p0 - HCNd: cifar100 17 OF 28 INSIDE, mini_imagenet 24 OF 28 INSIDE; CNd - HCNd: cifar100 ALL 28 INSIDE, mini_imagenet ALL 28 INSIDE | CNdr1.2_p0 has fewer tests inside against HCNdr1.2_p0 than CNd against HCNd on the same devices on at least one data set (the counts and the tests outside are given): under the clock, staggered programming leaves more tests outside than under per-evaluation calibration, also against the same rule on the simultaneous array
+  S2r1.2_p0: branch B: S2r1.2_p0 - Hsr1.2_p0: cifar100 ALL 28 INSIDE, mini_imagenet ALL 28 INSIDE; S2r1.2_p0 - Hs: cifar100 ALL 28 INSIDE, mini_imagenet ALL 28 INSIDE; S2 - Hs: cifar100 ALL 28 INSIDE, mini_imagenet ALL 28 INSIDE | S2r1.2_p0 has all 28 tests inside +-1 pp against both controls, Hsr1.2_p0 and Hs, on CIFAR-100 and miniImageNet (devices 300-309, CL2N + PCMLike); the E3.6 counts against Hs (devices 10-19) stay as published, next to these
+
+# finished: 2026-11-27 23:35:01 JST
+# exit status: 0 | wall time: 0 s

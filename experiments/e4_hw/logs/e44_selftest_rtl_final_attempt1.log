@@ -1,0 +1,14 @@
+# started: 2026-11-28 10:28:01 JST
+# env: python 3.11.18 | Linux x86_64
+# script: sim/e44_selftest_rtl.py --yosys ../../tools/venv/bin/yowasp-yosys --liberty ../../pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+E4.4 RTL self-test (fake data only)
+e44_config.json SHA-256 (canonical) 4a65a9a843551ccc37a16dbdf61908ae9c3581d0af5ef05143b06f3b1050208a | frozen: 2026-11-28 00:53 JST, after the blind pr
+time limit of the job selftest_rtl (design.jobs): 7200 s from the start
+  [FAIL] regression: the E4 RTL self-test reproduces logs/e4_selftest_rtl_selftest.log | exit 1, 0 against 39 lines
+
+E4.4 RTL self-test: STOPPED (the regression failed; nothing else ran)
+
+# finished: 2026-11-28 10:28:01 JST
+# exit status: 1 | wall time: 0 s

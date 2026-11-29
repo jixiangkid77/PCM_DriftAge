@@ -5,8 +5,9 @@ matplotlib>=3.10
 scikit-learn>=1.7
 pillow>=11.1
 
+# Revision steps (E3.5 to E9): Python 3.13 with numpy 2.5.3 (OpenBLAS, Linux); four runs with numpy 2.4.6.
 # Feature extraction (E1.1): torch and torchvision (Google Colab with a GPU; CUB-200 on Windows with the CPU, torch 2.5.1).
 # Device-model check (E0.3, Linux or macOS): aihwkit==1.1.0 with torch==2.10.0.
-# Hardware steps (E4 to E4.3), in a separate virtual environment:
+# Hardware steps (E4 to E4.4), in a separate virtual environment:
 #   yowasp-yosys==0.69.0.0.post1233
 #   openroad==0.0.1

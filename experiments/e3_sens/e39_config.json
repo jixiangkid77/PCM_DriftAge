@@ -1,0 +1,906 @@
+{
+ "name": "PCM_DriftAge E3.9 frozen plan",
+ "version": "v6",
+ "frozen": "2026-11-27 17:40 JST, after the blind pre-freeze reviews 1-5 (round 5: FREEZE; the draft-6 changes checked by the same reviewer: FREEZE) and before any run on the real features with the device seeds of the plan (350-359, 400-419); on the real features only the regression checks R1 and R2 with the published seeds 0-9 were run",
+ "purpose": "Closes item Z22 of the revision plan (scalability). The recalibration unit of the manuscript has 16 session slots (Section IV-C, Table 5), while one simulated condition of the manuscript has 41 sessions (one class per session, E3 part S grid point c1). Merging old sessions into one slot was never evaluated. E3.9 (1) gives the formula of Eq. (4) for the number of slots that keeps the age part of the gain error caused by merging within a budget, with its values for the simulated schedules and for 10 years of weekly writes, and (2) simulates one merge rule in the 41-session condition with 8, 16 and 32 slots and in the standard split (9 sessions) with 4 and 8 slots, against one slot per session. It reports the gain error of merging next to Eq. (4) and the accuracy cost of merging, with a pre-specified reading (ADEQUATE / NOT ADEQUATE / NOT SHOWN). It changes no verdict of E2, E3, E3.3 or E3.6.",
+ "depends_on": {
+  "e2_config_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5",
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e33_config_sha256": "ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+   "e3_sens/e32_selftest.py": "b78ceefe9dc4d2c50378a27448d1fbbfae3bed64a40475474f8dd5ce59aae207",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_rules.py": "e559f8d4b2a16dc8c01ce82edfdc35a368124c64fe8804d9f6b72f11ed2c120d",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e33_selftest.py": "55e1f531629c75e93256ee7e1839c178da9f36ea1657a11398c574f8f1b04876",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e3_sens/e36_simulation.py": "8999a64f558ce9fb2f2bb3fac2a7a9d0338264dc20904cae078e3b80ced2fe0a",
+   "e3_sens/e39_simulation.py": "10e556361dd4aea18c977557ff15a2deb3218168196fe7f255feca693a7d748d",
+   "e3_sens/e39_selftest.py": "259f5519c80aab5a25cc9cfa3a401ebf114de1cf61b1cacf861af611ea20ba25",
+   "e3_sens/run_step.py": "5e5e4810b7d4643738a76f74f28030cf4482b8ef4e6c15eff0078bbb16f80e13"
+  },
+  "code_note": "SHA-256 of every code file imported, CRLF normalized to LF; e39_simulation.py stops if any differs. The files of E1-E3.6 are unchanged (their pins equal those of e33_config.json and e36_config.json); E3.9 adds e39_simulation.py and e39_selftest.py",
+  "statistics": "the margin of e3_config.json (1 pp; the driver checks that statistics.margin_pp equals it); with 10 devices (code tests) the t quantiles of e3_config.json through e2_rules.paired and e3_rules.q1_block, unchanged; with the 30 devices of the plan the same expressions with the 29-df quantiles of statistics.t_quantiles (e39_simulation.paired_n and q1_block)"
+ },
+ "features_sha256": {
+  "cifar100": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "mini_imagenet": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c"
+ },
+ "design": {
+  "when": "a merge happens only when a session arrives and every slot is in use, one merge per arrival; until the slots are full every session has its own slot. Why: no merging error before it is needed, and afterwards the number of slots stays constant",
+  "which": "among the adjacent pairs of groups (adjacent in programming order), the pair whose union spans the smallest ratio of ages, age of its oldest member / age of its youngest member at the arrival instant, is merged. Why adjacent: a slot stores the first column of its session (Section IV-C) and sessions occupy consecutive columns, so a group of consecutive sessions keeps one first column; any other grouping needs a list of columns per slot. Why the span: by Eq. (4) the age part of the gain error of a merged group is bounded by ((a_old + t_0) / (a_young + t_0))^mu_eff - 1, which increases with the span. The unit knows only the programming instants, so the rule compares the spans without t_0, that is the bounds (a_old / a_young)^mu_eff - 1: it takes the merge with the smallest of these at every arrival. With the t_0 of a device model the bound of a pair is slightly smaller than without, and more so for a younger pair: at a tie the younger pair has the smaller bound (ages_and_ties). With regularly spaced writes the oldest pairs have the smallest spans, so the rule merges the oldest sessions first, as in the design proposal for E3.9 (\"the two adjacent oldest groups whose write times are closest in log age\")",
+  "ages_and_ties": "ages are times since programming without the t_0 of a device model (the unit knows only the programming instants), compared as exact fractions; a tie goes to the younger pair (of three tied pairs, the youngest). Why: for any t_0 > 0 the younger of two pairs with the same span has the smaller Eq. (4) bound ((a_old + t_0) / (a_young + t_0))^mu_eff - 1, so at a tie the rule takes the smallest bound under the device model. Ties are not rare: with 9 weekly sessions and 4 slots three pairs span exactly 2 at the arrival of session 6, and two at session 8. Checked before freezing for every merge of the simulated schedules (c41 with 8, 16, 32 slots; std9 with 4, 8) and of 10 years of weekly writes (4, 8, 16, 32 slots), with t_0 = 20 s (PCM-like) and 300 s (Hermes): the merge of the rule is the merge with the smallest Eq. (4) bound with t_0 at every arrival (slot_formula.rule_against_bound_with_t0). The rule is greedy: at every arrival it takes the merge with the smallest bound, which does not always give the smallest error over the schedule. The first draft sent a tie to the older pair; review 1 showed that this gives larger Eq. (4) values in the simulated cells where ties change the groups, and the plan was changed before any run (slot_formula.tie_rule: the two tie rules compared). Ties occur in c41 with 8 and 16 slots (5 and 3 merges), in std9 with 4 (2) and over 10 years with 4, 8, 16 and 32 slots (28, 149, 67 and 63 merges); c41 with 32 slots and std9 with 8 have none. Ties to the younger pair give smaller Eq. (4) values in c41 with 8 slots, std9 with 4 and 10 years with 8 and 16 slots; in c41 with 16 slots the three ties change neither the final groups nor any Eq. (4) value; over 10 years with 32 slots the widest bounds are the same and the column-weighted error over the schedule differs by 0.0005 %; over 10 years with 4 slots (Eq. (4) only, not simulated) the widest bounds are the same (18.7879 %) and the rule gives the larger values: column-weighted after the last write 13.2154 % against 12.7700 %, over the schedule 13.2154 % against 13.1943 %",
+  "numbering": "sessions and writes are numbered from 0: session 0 holds the base classes and is written at day 0; \"write k\" is the arrival of session k",
+  "newest": "the arriving session takes the freed slot, so the newest session is never merged. Why: the recency bias concerns the newest session, whose gain differs most from the others; merging it would bring back what session-wise gains remove",
+  "gain": "a merged group has one gain, measured on all its columns as for one session: reference and read-out summed over its columns (e2_sim.gain_of with the merged groups; the definition of a measured gain of Section III-A, unchanged). In the unit, merging two slots adds their references",
+  "clock": "decided: a merged group keeps the logarithmic clock (ratio 1.2, phase 0) of its youngest member (that member's programming instant and clock index), plus one calibration at the merge (calibration_at_the_merge). The reason: the held-gain bound 1.2^mu_eff - 1 of Section IV-B then holds for every member, because every member is at least as old as the youngest one, so between two instants of its clock (age a to 1.2 a) the log age of every member advances by at most ln 1.2. With the clock of the oldest member the log age of a younger member advances by ln(1 + 0.2 span): 1.9 % instead of 1.0 % for a span of 2 under Eq. (4). Also: the merged slot keeps the state of the younger slot, so the scheduler is unchanged, and over the life of the group it costs at most log_1.2(span) calibrations more than the clock of the oldest member (4 for a span of 2). A clock restarted at the merge would calibrate an old group 40 times on the first day for nothing",
+  "calibration_at_the_merge": "the merge triggers one calibration of the merged group at the arrival instant (in the model reads are instantaneous). Why: the two held gains were measured at different instants and give no gain of the merged group without a read; one more calibration per arrival is the smallest cost. Afterwards the group follows its clock; at an evaluation the latest of the two (merge, last clock instant) is used",
+  "streams": "new random streams, keyed by (device seed, stream, a, b): 391 for the read at a merge (a = index of the arriving session, b = number of slots), 392 for clock reads of merged groups (a = clock index, b = 1000 x slots + youngest member). A session that was never merged uses the clock reads of S2r1.2_p0 (stream 10 of E2), and the evaluation reads are those of E2-E3.6, so every merged policy is paired with its reference on the same devices and reads. The keys do not contain the condition, so a key such as (391, 8, 8) occurs in c41 and in std9; the two conditions are never paired or compared with each other, so this has no effect on any statement"
+ },
+ "settings": [
+  [
+   "CL2N",
+   "PCMLike",
+   "primary"
+  ],
+  [
+   "CL2N",
+   "Hermes",
+   "secondary"
+  ]
+ ],
+ "datasets": [
+  "cifar100",
+  "mini_imagenet"
+ ],
+ "conditions": {
+  "c41": {
+   "what": "41 sessions (1 class per session), weekly writes, last write day 280",
+   "classes_per_session": 1,
+   "interval_days": 7,
+   "slots": [
+    8,
+    16,
+    32
+   ],
+   "newest_sessions_for_label": 5,
+   "why": "the condition of E3 part S (grid point c1) and the only one of the manuscript with more sessions than the 16 slots of the unit; 8, 16 and 32 are the slot counts that were synthesized (B5, B1, B6 of Table 5)"
+  },
+  "std9": {
+   "what": "the standard split (9 sessions, 5 classes per incremental session), weekly writes, last write day 56",
+   "classes_per_session": 5,
+   "interval_days": 7,
+   "slots": [
+    4,
+    8
+   ],
+   "newest_sessions_for_label": 1,
+   "why": "the main benchmark: 8 slots (B5, the only configuration that met every check after layout) force one merge; 4 slots force five, with the same widest Eq. (4) bound as 8 slots in c41"
+  }
+ },
+ "runs": [
+  [
+   "cifar100"
+  ],
+  [
+   "mini_imagenet"
+  ]
+ ],
+ "runs_note": "one run per data set covers both settings and both conditions. The 41-session condition on miniImageNet has no published result: it is regrouped from the same 60 + 8 x 5 split (e3_sim.regroup_sessions), and its no-merging reference is new",
+ "common": {
+  "eval_offsets_s": [
+   60,
+   600,
+   3600,
+   21600,
+   86400,
+   259200,
+   604799
+  ],
+  "eval_offset_names": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "decision_offset_s": 3600,
+  "device_params": {
+   "PCMLike": {
+    "g_max": 25.0,
+    "t_0": 20.0,
+    "t_read": 2.5e-07,
+    "prog_noise_scale": 1.0,
+    "read_noise_scale": 1.0,
+    "drift_scale": 1.0
+   },
+   "Hermes": {}
+  },
+  "seeds": [
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   357,
+   358,
+   359,
+   400,
+   401,
+   402,
+   403,
+   404,
+   405,
+   406,
+   407,
+   408,
+   409,
+   410,
+   411,
+   412,
+   413,
+   414,
+   415,
+   416,
+   417,
+   418,
+   419
+  ],
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_regression": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "seeds_note": "30 device seeds, 350-359 and 400-419, all new (used elsewhere: 0-289 E1-E6.1, 290-299 E6.2, 300-309 E3.6R, 320-329 E8.4, 330-339 E8.5, 360-369 and 380-399 E6.3, 370-379 E3.5.1, 900-909 code tests, 1000-1029 a review). Why 30 and not 10: the 7 newest-session intervals of a change of grouping are wide with 10 devices (known_before_freezing.attainability), and a label NOT SHOWN by width alone would leave Z22 open; 30 devices narrow every interval by about 0.54 (t quantile 1.699 against 1.833, square root of 3), as in E6.3. Seeds 0-9 are run only for the regression checks R1 and R2 (published numbers); their arrays are not saved and give no number. Code tests use synthetic features and seeds 900-909, also for the regression code (on synthetic reference files)",
+  "read_models": [
+   "IND",
+   "SAME"
+  ],
+  "primary_read_model": "IND",
+  "evaluation": "as E3-E3.6: only after the last write, at the 7 offsets, plain class vectors, ideal periphery, random streams of E2-E3.6",
+  "clock_ratio": 1.2,
+  "clock_phase": 0,
+  "streams_new": [
+   391,
+   392
+  ]
+ },
+ "policies": {
+  "references": "S0, S1, S2, H, Hs, S2r1.2_p0 from e36_sim.simulate_last36, unchanged (one slot per session = no merging)",
+  "S2_m<n>": "one gain per group of the n slots, measured at the evaluation (as S2)",
+  "S2r1.2_p0_m<n>": "one gain per group of the n slots on the per-session clock of the manuscript (as S2r1.2_p0; merged groups: design.clock and design.calibration_at_the_merge)",
+  "Hs_m<n>": "simultaneous write (every column at day 0), the same groups, gains measured at the evaluation (as Hs): the control of both",
+  "identity": "with n = number of sessions nothing is merged and the three equal S2, S2r1.2_p0 and Hs bit for bit (R3)"
+ },
+ "labels": {
+  "cell": "data set x setting x condition x slot count (10 cells per data set)",
+  "intervals": "35 paired 90 % intervals per contrast and cell (IND, 30 device seeds): the 28 tests of the E2 Q1 form (acc_base, acc_novel, capture, to_younger at the 7 offsets) and the newest-session accuracy difference at the 7 offsets (newest_session), against no merging",
+  "three_labels": "as in the other revision experiments: ADEQUATE if every one of the 35 intervals lies inside (-1, +1) pp; NOT ADEQUATE if some interval lies entirely outside +-1 pp, on either side (upper end below -1 or lower end above +1); NOT SHOWN otherwise",
+  "primary": "gains measured at the evaluation: S2_m<n> - S2. It isolates the error of merging (no held gains), and S2 is the primary policy of the paper. The primary label of a cell is the label of this contrast",
+  "secondary": "the per-session clock of the manuscript: S2r1.2_p0_m<n> - S2r1.2_p0, the same intervals, labels and size. The unit holds its gains on a clock, so the secondary label is the reading closer to the unit: it never replaces the primary label, and it is stated with every primary label (statements.wording)",
+  "size": "given with every label: the number of the 35 intervals inside the margin and entirely outside it (and of the 28 tests and the 7 newest-session intervals inside), the largest absolute mean and the 90 % bound farthest from 0, each with its interval and its sign (largest_abs_mean_signed and largest_abs_mean_at; farthest_bound_signed, farthest_bound_at and the mean of that interval, farthest_bound_interval_mean), and, where some interval lies entirely outside, the one of them with the largest absolute mean (outside_largest: its interval, mean and 90 % bounds). The values are compared at the 4 decimals that are reported; at a tie the first interval in the order of the 35 (the 28 tests in the order of the E2 Q1 form, then the newest-session intervals by offset) is named; of the two bounds of one interval the one farther from 0 compared unrounded (the lower one only when both lie exactly equally far). Quoted at 4 decimals, from the JSON of the cell. The labels are decided on the unrounded intervals (the JSON stores them rounded to 4 decimals): a quoted bound that rounds to the margin (+-1.0000) is recomputed from the stored arrays with the statistics of the plan and quoted with 6 decimals. In a sentence an interval is named by its field at (a test of the E2 Q1 form by its metric and offset; \"newest <offset>\": the accuracy of the newest sessions of the label, the newest five sessions in c41 and the newest session in std9, at that offset after the last write)",
+  "newest_session": "the accuracy on the test images of the newest sessions: in std9 the newest session (5 classes, 500 images); in c41 the newest five sessions together (sessions 36-40: 5 classes, 500 images, comparable to the newest session of std9). The reason: in c41 the newest session alone is one class with 100 test images, so its accuracy moves in steps of 1 pp per image, the size of the margin. The newest session alone (1 class, 100 images) is reported next to it in c41, not used for the label. The newest session (40 in c41, 8 in std9) has its own slot in every cell, so its gain equals that of the reference and its accuracy changes only through the other gains; the other sessions of the newest five in c41 can be merged (with 8 slots sessions 36 and 37 share a slot)"
+ },
+ "reported": {
+  "cost": "all-class and base accuracy, the newest-session accuracy of the label (newest five sessions in c41) and the accuracy of the newest session alone, merged minus reference, at the 7 offsets: mean, SE, 90 % and 95 % intervals (both contrasts)",
+  "against_control": "the 28 tests of the E2 Q1 form against the simultaneous write with the same groups: S2r1.2_p0_m<n> - Hs_m<n> and S2_m<n> - Hs_m<n> (count inside the margin, largest |mean|, E2 reading; no verdict)",
+  "grouping_alone": "Hs_m<n> - Hs: what the coarser grouping changes when all columns have the same age (count, largest |mean|, all-class cost)",
+  "no_merging": "S2 - Hs and S2r1.2_p0 - Hs (counts, largest |mean|); H - S1 base accuracy at the 7 offsets; held clock gain error without merging",
+  "gain_error": "merged gain / own session gain - 1 (%), largest over the sessions, mean and largest over the devices: without read noise in the staggered array; in the simultaneous array with the same groups (the part that does not come from the ages: a session gain of a session with one column also corrects the drift of its own devices); their ratio (1 + e_S) / (1 + e_H) - 1, the age part; each at the 7 offsets after the last write and over the whole schedule (7 offsets after every write, with the groups in use then); measured with the calibration read at the evaluation (IND): fresh merged gain, and held merged gain on the clock",
+  "eq4": "mu_eff fitted to the noise-free gains of the run (least squares through the origin as rule R2 of E2: ln of the drift factor of session s over that of the base session against ln((a_0 + t_0) / (a_s + t_0)), sessions 1..K, 7 offsets after the last write, mean over the devices), and for CL2N + PCMLike also the published mu_eff; with each: the Eq. (4) error of every group (every column weighs the same) after the last write and over the schedule, the bound of the widest merge, next to the simulated error; and the slots needed for 1 % (formula, cover, rule) for the simulated schedule",
+  "all_arrays_saved": "every per-seed array of the 30 device seeds is saved (results/e39_<dataset>_runs.npz)"
+ },
+ "statistics": {
+  "paired": "over the n device seeds (same devices and draws), pp; SE = sd / sqrt(n); 90 % CI = mean +- t(0.95, n - 1) SE; 95 % CI = mean +- t(0.975, n - 1) SE; n = 30 for the plan's devices; for 10 devices (code tests) exactly e2_rules.paired and e3_rules.q1_block with the quantiles of e3_config.json",
+  "margin_pp": 1.0,
+  "t_quantiles": {
+   "9": {
+    "0.95": 1.8331129326536335,
+    "0.975": 2.2621571627409915
+   },
+   "29": {
+    "0.95": 1.6991270265334972,
+    "0.975": 2.045229642132703
+   }
+  },
+  "t_quantiles_note": "9 df: e3_config.json (checked by the driver); 29 df: the values of e63_config.json (scipy 1.18 t.ppf)",
+  "multiplicity": "none: ADEQUATE needs every one of its 35 intervals inside the margin (intersection-union); NOT ADEQUATE needs one interval entirely outside"
+ },
+ "slot_formula": {
+  "eps": 0.01,
+  "merge_error_bound": "a group whose members have ages a_old >= a_young: |merged gain / own gain - 1| <= ((a_old + t_0) / (a_young + t_0))^mu_eff - 1 under Eq. (4)",
+  "formula": "S(eps) = 2 + floor(ln((A + t_0) / (D + t_0)) / ln rho), rho = (1 + eps)^(1 / mu_eff): one slot for the newest session, and groups of log-width ln rho over the log-age range of the older sessions at the last write (A: oldest age, D: youngest age of an older session; for weekly writes A / D = number of writes - 1)",
+  "cover": "1 + the fewest groups of consecutive older sessions at the last write with every bound within eps (greedy from the youngest; a lower bound for any merge rule)",
+  "rule": "the fewest slots for which the merge rule of E3.9 keeps the bound within eps at every merge of the schedule",
+  "mu_eff_published": {
+   "cifar100 CL2N PCMLike": 0.0557,
+   "mini_imagenet CL2N PCMLike": 0.0581
+  },
+  "mu_eff_note": "published fits of Eq. (4) (Section VI-A, CL2N + PCMLike); every run also fits mu_eff to its own noise-free gains (reported.eq4), the only value for Hermes",
+  "design_values": {
+   "std9 (9 weekly writes, 56 days)": {
+    "eps 0.5 %, mu 0.0557": {
+     "formula": 25,
+     "cover": 9,
+     "rule": 9
+    },
+    "eps 0.5 %, mu 0.0581": {
+     "formula": 26,
+     "cover": 9,
+     "rule": 9
+    },
+    "eps 1 %, mu 0.0557": {
+     "formula": 13,
+     "cover": 8,
+     "rule": 8
+    },
+    "eps 1 %, mu 0.0581": {
+     "formula": 14,
+     "cover": 8,
+     "rule": 8
+    },
+    "eps 2 %, mu 0.0557": {
+     "formula": 7,
+     "cover": 6,
+     "rule": 6
+    },
+    "eps 2 %, mu 0.0581": {
+     "formula": 8,
+     "cover": 6,
+     "rule": 6
+    }
+   },
+   "c41 (41 weekly writes, 280 days)": {
+    "eps 0.5 %, mu 0.0557": {
+     "formula": 43,
+     "cover": 23,
+     "rule": 25
+    },
+    "eps 0.5 %, mu 0.0581": {
+     "formula": 44,
+     "cover": 24,
+     "rule": 26
+    },
+    "eps 1 %, mu 0.0557": {
+     "formula": 22,
+     "cover": 16,
+     "rule": 18
+    },
+    "eps 1 %, mu 0.0581": {
+     "formula": 23,
+     "cover": 16,
+     "rule": 18
+    },
+    "eps 2 %, mu 0.0557": {
+     "formula": 12,
+     "cover": 10,
+     "rule": 12
+    },
+    "eps 2 %, mu 0.0581": {
+     "formula": 12,
+     "cover": 10,
+     "rule": 12
+    }
+   },
+   "10 years of weekly writes (522 writes)": {
+    "eps 0.5 %, mu 0.0557": {
+     "formula": 71,
+     "cover": 50,
+     "rule": 63
+    },
+    "eps 0.5 %, mu 0.0581": {
+     "formula": 74,
+     "cover": 52,
+     "rule": 65
+    },
+    "eps 1 %, mu 0.0557": {
+     "formula": 37,
+     "cover": 30,
+     "rule": 39
+    },
+    "eps 1 %, mu 0.0581": {
+     "formula": 38,
+     "cover": 30,
+     "rule": 39
+    },
+    "eps 2 %, mu 0.0557": {
+     "formula": 19,
+     "cover": 17,
+     "rule": 23
+    },
+    "eps 2 %, mu 0.0581": {
+     "formula": 20,
+     "cover": 17,
+     "rule": 23
+    }
+   }
+  },
+  "widest_merge_10_years": {
+   "4 slots": {
+    "span": "at write 520, span 22.0000",
+    "eq4_bound_pct": 18.7879
+   },
+   "8 slots": {
+    "span": "at write 447, span 4.0000",
+    "eq4_bound_pct": 8.0275
+   },
+   "16 slots": {
+    "span": "at write 510, span 2.0000",
+    "eq4_bound_pct": 3.9362
+   },
+   "32 slots": {
+    "span": "at write 506, span 1.2510",
+    "eq4_bound_pct": 1.2552
+   }
+  },
+  "tie_rule": {
+   "c41": {
+    "8": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 3.2566,
+      "eq4_column_weighted_after_last_write_pct": 2.3851,
+      "eq4_column_weighted_largest_over_schedule_pct": 2.9669,
+      "widest_merge_bound_pct": 3.9362,
+      "final_groups": "0-15 16-23 24-31 32-35 36-37 38 39 40"
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 3.4739,
+      "eq4_column_weighted_after_last_write_pct": 2.3851,
+      "eq4_column_weighted_largest_over_schedule_pct": 3.5506,
+      "widest_merge_bound_pct": 3.9363,
+      "final_groups": "0-15 16-27 28-31 32-35 36-37 38 39 40"
+     }
+    },
+    "16": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 1.0773,
+      "eq4_column_weighted_after_last_write_pct": 1.0142,
+      "eq4_column_weighted_largest_over_schedule_pct": 1.0431,
+      "widest_merge_bound_pct": 1.108,
+      "final_groups": "0-7 8-11 12-15 16-19 20-23 24-25 26-27 28-29 30-31 32-33 34-35 36 37 38 39 40"
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 1.0773,
+      "eq4_column_weighted_after_last_write_pct": 1.0142,
+      "eq4_column_weighted_largest_over_schedule_pct": 1.0431,
+      "widest_merge_bound_pct": 1.108,
+      "final_groups": "0-7 8-11 12-15 16-19 20-23 24-25 26-27 28-29 30-31 32-33 34-35 36 37 38 39 40"
+     }
+    },
+    "32": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 0.2373,
+      "eq4_column_weighted_after_last_write_pct": 0.1388,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.1741,
+      "widest_merge_bound_pct": 0.2373,
+      "final_groups": "0-1 2-3 4-5 6-7 8-9 10-11 12-13 14-15 16-17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40"
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 0.2373,
+      "eq4_column_weighted_after_last_write_pct": 0.1388,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.1741,
+      "widest_merge_bound_pct": 0.2373,
+      "final_groups": "0-1 2-3 4-5 6-7 8-9 10-11 12-13 14-15 16-17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40"
+     }
+    }
+   },
+   "std9": {
+    "4": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 3.9359,
+      "eq4_column_weighted_after_last_write_pct": 2.3104,
+      "eq4_column_weighted_largest_over_schedule_pct": 2.7605,
+      "widest_merge_bound_pct": 3.9362,
+      "final_groups": "0-3 4-5 6-7 8"
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 3.9361,
+      "eq4_column_weighted_after_last_write_pct": 2.3104,
+      "eq4_column_weighted_largest_over_schedule_pct": 3.4369,
+      "widest_merge_bound_pct": 3.9363,
+      "final_groups": "0-3 4-6 7 8"
+     }
+    },
+    "8": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 0.7465,
+      "eq4_column_weighted_after_last_write_pct": 0.6887,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.6887,
+      "widest_merge_bound_pct": 0.7465,
+      "final_groups": "0-1 2 3 4 5 6 7 8"
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 0.7465,
+      "eq4_column_weighted_after_last_write_pct": 0.6887,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.6887,
+      "widest_merge_bound_pct": 0.7465,
+      "final_groups": "0-1 2 3 4 5 6 7 8"
+     }
+    }
+   },
+   "10 years (522 weekly writes)": {
+    "4": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 18.6998,
+      "eq4_column_weighted_after_last_write_pct": 13.2154,
+      "eq4_column_weighted_largest_over_schedule_pct": 13.2154,
+      "widest_merge_bound_pct": 18.7879
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 18.1718,
+      "eq4_column_weighted_after_last_write_pct": 12.77,
+      "eq4_column_weighted_largest_over_schedule_pct": 13.1943,
+      "widest_merge_bound_pct": 18.7879
+     }
+    },
+    "8": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 6.2314,
+      "eq4_column_weighted_after_last_write_pct": 3.6851,
+      "eq4_column_weighted_largest_over_schedule_pct": 4.6866,
+      "widest_merge_bound_pct": 8.0275
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 7.3429,
+      "eq4_column_weighted_after_last_write_pct": 4.4278,
+      "eq4_column_weighted_largest_over_schedule_pct": 4.755,
+      "widest_merge_bound_pct": 8.0275
+     }
+    },
+    "16": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 3.1269,
+      "eq4_column_weighted_after_last_write_pct": 1.686,
+      "eq4_column_weighted_largest_over_schedule_pct": 1.93,
+      "widest_merge_bound_pct": 3.9362
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 3.8154,
+      "eq4_column_weighted_after_last_write_pct": 2.1652,
+      "eq4_column_weighted_largest_over_schedule_pct": 2.2395,
+      "widest_merge_bound_pct": 3.9363
+     }
+    },
+    "32": {
+     "ties_to_the_younger_pair (the rule)": {
+      "eq4_bound_after_last_write_pct": 1.191,
+      "eq4_column_weighted_after_last_write_pct": 0.6139,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.648,
+      "widest_merge_bound_pct": 1.2552
+     },
+     "ties_to_the_older_pair (draft 1)": {
+      "eq4_bound_after_last_write_pct": 1.191,
+      "eq4_column_weighted_after_last_write_pct": 0.6139,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.6485,
+      "widest_merge_bound_pct": 1.2552
+     }
+    }
+   }
+  },
+  "rule_against_bound_with_t0": {
+   "c41 8 slots": {
+    "t_0 20 s": {
+     "merges": 33,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 33,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "c41 16 slots": {
+    "t_0 20 s": {
+     "merges": 25,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 25,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "c41 32 slots": {
+    "t_0 20 s": {
+     "merges": 9,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 9,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "std9 4 slots": {
+    "t_0 20 s": {
+     "merges": 5,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 5,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "std9 8 slots": {
+    "t_0 20 s": {
+     "merges": 1,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 1,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "10 years 4 slots": {
+    "t_0 20 s": {
+     "merges": 518,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 518,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "10 years 8 slots": {
+    "t_0 20 s": {
+     "merges": 514,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 514,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "10 years 16 slots": {
+    "t_0 20 s": {
+     "merges": 506,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 506,
+     "merges_not_the_smallest_bound": 0
+    }
+   },
+   "10 years 32 slots": {
+    "t_0 20 s": {
+     "merges": 490,
+     "merges_not_the_smallest_bound": 0
+    },
+    "t_0 300 s": {
+     "merges": 490,
+     "merges_not_the_smallest_bound": 0
+    }
+   }
+  },
+  "design_values_note": "computed from the write times and the published mu_eff alone (t_0 = 20 s; column counts 60 + 1 per session in c41, 60 + 5 per session in std9 and in the 10-year schedule), before any simulation; they are properties of the formula and of the merge rule, not results"
+ },
+ "regression": {
+  "R1": "CIFAR-100 run: the 41-session condition, CL2N + PCMLike, device seeds 0-9: S0, S1, S2, S2c, S3, H, Hs, Hc, F of e36_sim.simulate_last36 equal results/e3_cifar100_S.npz (keys c1_<array>: 6 metrics, per-session accuracy, gain_group) bit for bit; E3_decision_cifar100.json must carry the SHA-256 of e3_config.json and of the features and allow verdicts; the seeds are those of e3_config.json",
+  "R2": "both runs: the standard split, CL2N + PCMLike and CL2N + Hermes, device seeds 0-9: the 6 metrics and the per-session accuracy of S0, S1, S2, S2c, S3, H, Hs, Hc, F and S2r1.2_p0 equal the published e2_comp/results/e2_<dataset>_CL2N_<model>.npz at the last session bit for bit, and gain_group equals e2_comp/results_linux/e2_<dataset>_CL2N_<model>.npz (the Linux rerun of E2: same plan, features, seeds and policies) bit for bit; the largest relative difference to the gain_group of the published files is reported, not decided on. Both files must name the E2 plan, the features and seeds 0-9",
+  "R2_reason": "as found before freezing (diag_gain_group.py of the working area, real features, published seeds 0-9, standard split, CL2N + PCMLike and CL2N + Hermes, both data sets): the published E2 files were written on another platform (Windows, numpy 2.0.1 with MKL); against them gain_group differs by up to 4.4e-16 relative (18-28 of 630 values per file), and gain_group only: the 6 metrics and the per-session accuracy are identical, and the Linux rerun of E2 is reproduced bit for bit, gain_group included. This definition of R2 was confirmed before freezing",
+  "R3": "every run, on its own device seeds: with as many slots as sessions S2_m, Hs_m, S2r1.2_p0_m equal S2, Hs, S2r1.2_p0 bit for bit, every gain error of merging is 0, and the held gain error equals clock_gain_error of e36_sim.simulate_last36",
+  "engine": "e39_selftest.quick_checks on synthetic tasks before every run",
+  "rule": "any difference: the run stops and writes no output (the log written by run_step.py shows why)",
+  "not_covered": "the 41-session condition with Hermes and on miniImageNet has no published result; there only R3 and the shared code path of R1 and R2 apply. Accepted before freezing: their no-merging references are new numbers of E3.9 and are labelled as such"
+ },
+ "statements": {
+  "primary_cell": {
+   "dataset": "cifar100",
+   "condition": "c41",
+   "representation": "CL2N",
+   "device_model": "PCMLike",
+   "slots": 16
+  },
+  "primary_cell_why": "the 16 slots of the unit (B1) and the 41-session condition of the manuscript, in the primary setting of the primary benchmark",
+  "wording": {
+   "ADEQUATE": "\"In the 41-session condition, merging sessions into 16 slots by the merge rule of E3.9 (simulated; the synthesized unit has no merge logic) kept all 28 pre-specified tests and the accuracy of the newest five sessions within +-1 pp of one slot per session with gains measured at the evaluation (90 % intervals, 30 device seeds; CIFAR-100, PCM-like model; largest |mean| <x> pp (<x at>), farthest 90 % bound <y> pp (<y at>)); with the gains held on the per-session clock the label was <secondary label> (<secondary size>). By Eq. (4) (design values with mu_eff 0.0557, published for CIFAR-100 with CL2N and the PCM-like model, and t_0 = 20 s, used for every cell), the age part of the gain error of merging is at most 1.11 % at the widest merge of this schedule with 16 slots, and 18 slots keep it within 1 %; the simulated noise-free gain error of merging 1 h after the last write was <whole> % in total and <age> % in its age part (largest over the sessions, mean over the devices; the staggered and age-part values of the run). Over ten years of weekly writes the age part is at most 3.94 % with 16 slots, and the rule would need 39 slots to keep it within 1 % (Eq. (4) only, not simulated)\"; for another cell the same sentence with its condition, its slot count, its data set and device model (named; not \"secondary setting\", which collides with the secondary label) and its numbers of statements.eq4_numbers; for std9 \"the newest session\" in place of \"the newest five sessions\"; <x>, <x at>: largest_abs_mean_signed and largest_abs_mean_at, <y>, <y at>: farthest_bound_signed and farthest_bound_at of the primary contrast of the cell; <secondary size>: the size of its secondary contrast as statements.wording.secondary_with_primary gives it (4 decimals, labels.size)",
+   "NOT ADEQUATE": "\"In the <condition> condition (<data set>, <device model>), merging sessions into <n> slots by the merge rule of E3.9 (simulated) changed <metric> by <x> pp (90 % interval [<lo>, <hi>] pp, entirely beyond the 1 pp margin; 30 device seeds) relative to one slot per session, with gains measured at the evaluation; with the gains held on the per-session clock the label was <secondary label> (<secondary size>)\" (<condition>, <data set>, <device model>, <n>: those of the cell, named as in the ADEQUATE sentence; <metric>, <x>, <lo>, <hi>: outside_largest of the primary contrast of the cell, the interval with the largest |mean| among those entirely outside the margin, named as in labels.size, its signed mean and 90 % bounds; <secondary size> as in the ADEQUATE sentence; 4 decimals, labels.size), with the size of the primary contrast, and the slot counts and cells where the label was ADEQUATE, if any",
+   "NOT SHOWN": "\"In the <condition> condition (<data set>, <device model>), merging sessions into <n> slots by the merge rule of E3.9 (simulated) could not be shown to stay within 1 pp of one slot per session with gains measured at the evaluation (<metric>: <x> pp, 90 % bound <y> pp; 30 device seeds); with the gains held on the per-session clock the label was <secondary label> (<secondary size>)\" (<condition>, <data set>, <device model>, <n>: those of the cell, named as in the ADEQUATE sentence; <metric>: farthest_bound_at of the primary contrast of the cell, the interval whose bound lies farthest from 0, named as in labels.size; <x>: the signed mean of that interval, farthest_bound_interval_mean; <y>: that bound with its sign, farthest_bound_signed; <secondary size> as in the ADEQUATE sentence; 4 decimals, labels.size), with the size of the primary contrast; NOT SHOWN is not called a loss, for either contrast",
+   "eq4_only": "Eq. (4) describes only the age part of the gain error of merging, with one mean drift exponent (single devices drift faster or slower, so the simulated age part of one device can exceed the bound); the whole simulated error also contains the drift differences between the columns of a group that a group gain cannot follow (present with simultaneous write as well). A sentence never calls an Eq. (4) number a bound of the whole gain error",
+   "secondary_with_primary": "every sentence that states the primary label of a cell also states the secondary label of the same cell and its size: \"<k> of 35 intervals inside, largest |mean| <x2> pp (<x2 at>)\" (inside, largest_abs_mean_signed and largest_abs_mean_at of the secondary contrast), followed, when the secondary label is NOT ADEQUATE, by \"; entirely outside: <metric2> <x3> pp [<lo3>, <hi3>]\" (its outside_largest) and, when it is NOT SHOWN, by \"; farthest 90 % bound <y2> pp (<y2 at>)\" (farthest_bound_signed and farthest_bound_at); where the two labels differ, both are named and neither is dropped"
+  },
+  "eq4_numbers": {
+   "note": "Eq. (4) only (published mu_eff 0.0557 of CIFAR-100, t_0 = 20 s; not simulated): the age part of the gain error of merging at the widest merge of each schedule, and the slots the merge rule needs to keep it within 1 % (mu_eff 0.0557/0.0581). Every ADEQUATE sentence quotes the numbers of its own condition and slot count; an every_cell sentence quotes those of its n",
+   "c41": {
+    "8 slots": "3.94 %",
+    "16 slots": "1.11 %",
+    "32 slots": "0.24 %",
+    "slots_for_1_pct": "18"
+   },
+   "std9": {
+    "4 slots": "3.94 %",
+    "8 slots": "0.75 %",
+    "slots_for_1_pct": "8"
+   },
+   "10 years (522 weekly writes)": {
+    "4 slots": "18.79 %",
+    "8 slots": "8.03 %",
+    "16 slots": "3.94 %",
+    "32 slots": "1.26 %",
+    "slots_for_1_pct": "39"
+   }
+  },
+  "every_cell": "\"n slots were adequate in every tested cell\" only if the primary label is ADEQUATE in every cell with n slots (both data sets, both settings, every condition with n slots), with the secondary labels of the same cells in the same sentence and the conditions named (41 or 9 weekly sessions); otherwise the cells and their labels are named",
+  "formula": "the formula and its design values may be stated as properties of Eq. (4); agreement of Eq. (4) with the simulated gain error is stated only with both numbers and names the part compared (the age part or the whole error)",
+  "ten_years": "E3.9 simulates 280 days at most; statements about 10 years rest on Eq. (4) and the merge rule only and say so. The slot count to quote for 1 % over 10 years of weekly writes is that of the rule (39 for mu_eff 0.0557/0.0581): the formula (37/38) and the cover (30) are lower than what the online rule needs and are not sufficient counts; the widest merge of 10 years has the Eq. (4) bound (age part) 18.79 % with 4 slots, 8.03 % with 8 slots, 3.94 % with 16 slots, 1.26 % with 32 slots",
+  "other": "the secondary label, the controls, the gain errors and the costs are descriptions with their intervals, not tests"
+ },
+ "known_before_freezing": {
+  "published_c41": "E3 part S grid point c1 (CIFAR-100, CL2N + PCMLike, device seeds 0-9; results/E3_decision_cifar100.json): H - S1 base accuracy 1 h after the last write 3.535 pp (SE 0.237); S2 - Hs 28 of 28 tests inside +-1 pp, largest |mean| 0.309 pp (to_younger 3 days); S1 - H largest |mean| 12.83 pp; bias removed 97.6 %; all-class accuracy at 1 h S1 43.89, S2 44.87, Hs 44.84 %; newest-session accuracy (1 class, 100 images) of S2 at 1 h, per seed 8-21 % (results/e3_cifar100_S.npz). No log-clock policy and no merging were ever simulated in this condition",
+  "published_std9": "E2 (seeds 0-9; Table 3 of the manuscript): S2 - Hs largest |mean| 0.69 pp on CIFAR-100 (1 of 28 tests outside), 0.43 pp on miniImageNet; S2r1.2_p0 within 1 pp of S2 at all four phases. E3.6 run T (seeds 10-19, results/E36_summary_<dataset>.json), S2r1.2_p0 - Hs: cifar100 PCMLike 24 of 28 inside, largest |mean| 0.97 pp; cifar100 Hermes 1 of 28 inside, largest |mean| 2.56 pp; mini_imagenet PCMLike 28 of 28 inside, largest |mean| 0.40 pp; mini_imagenet Hermes 28 of 28 inside, largest |mean| 0.68 pp; held clock gain error without merging (mean, largest): cifar100 PCMLike 1.22 %, 4.90 %; cifar100 Hermes 0.89 %, 4.20 %; mini_imagenet PCMLike 0.83 %, 2.90 %; mini_imagenet Hermes 0.77 %, 2.26 %",
+  "hardware": "Table 5 of the manuscript (slots, lanes, score bits & pre-layout area, tt and ss fmax & post-layout cell area, utilization, tt and ss fmax, slew/cap violations, worst hold, energy): B1: 16, 1, 8 & 83,096 & 100.3 & 48.1 && 93,314 & 35.5 & 104.0 & 51.2 & 109/12 & +0.036 & 289.0, 140.4, 171.2 | B5: 8, 1, 8 & 49,609 & 116.9 & 60.2 && 54,601 & 45.9 & 111.9 & 56.2 & 0/0 & +0.063 & 156.8, 75.7, 97.8 | B6: 32, 1, 8 & 151,080 & 89.5 & 42.9 && 175,890 & 25.0 & 86.5 & 42.2 & 294/34 & +0.007 & 640.9, 267.3, 317.3. Only B5 (8 slots) meets every check after layout; the unit has no merge logic, and its clock table has 86 entries (10.2 years)",
+  "revision_plan": "item Z22: by Eq. (4), keeping the gain error of merging within 1 % over 10 years of weekly writes needs about 30-36 slots (the formula gives 35-37; a direct count over 522 weekly writes gave 30)",
+  "slot_count_correction": "correction of the numbers of item Z22 (design values below; 10 years = 522 weekly writes, 1 %, mu_eff 0.0557/0.0581, t_0 = 20 s): the 30 of item Z22 is the static cover at the last write (30/30), a lower bound for any merge rule; the formula with the slot of the newest session gives 37/38; the online merge rule of E3.9 needs 39/39 slots, because a merge cannot be undone and the spans of old groups keep shrinking after they are formed. The 35-37 of item Z22 leaves out the slot of the newest session",
+  "design_values": {
+   "merge_schedules_mu_0.0557": {
+    "c41": {
+     "8": {
+      "final_groups": "0-15 16-23 24-31 32-35 36-37 38 39 40",
+      "merges": 33,
+      "widest_merge": "at write 30: sessions 28-29, span 2.0000",
+      "eq4_bound_at_widest_merge_pct": 3.9362,
+      "eq4_column_weighted_after_last_write_1min_pct": 2.3851,
+      "eq4_column_weighted_largest_over_schedule_pct": 2.9669
+     },
+     "16": {
+      "final_groups": "0-7 8-11 12-15 16-19 20-23 24-25 26-27 28-29 30-31 32-33 34-35 36 37 38 39 40",
+      "merges": 25,
+      "widest_merge": "at write 39: sessions 0-7, span 1.2188",
+      "eq4_bound_at_widest_merge_pct": 1.108,
+      "eq4_column_weighted_after_last_write_1min_pct": 1.0142,
+      "eq4_column_weighted_largest_over_schedule_pct": 1.0431
+     },
+     "32": {
+      "final_groups": "0-1 2-3 4-5 6-7 8-9 10-11 12-13 14-15 16-17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40",
+      "merges": 9,
+      "widest_merge": "at write 40: sessions 16-17, span 1.0435",
+      "eq4_bound_at_widest_merge_pct": 0.2373,
+      "eq4_column_weighted_after_last_write_1min_pct": 0.1388,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.1741
+     }
+    },
+    "std9": {
+     "4": {
+      "final_groups": "0-3 4-5 6-7 8",
+      "merges": 5,
+      "widest_merge": "at write 6: sessions 4-5, span 2.0000",
+      "eq4_bound_at_widest_merge_pct": 3.9362,
+      "eq4_column_weighted_after_last_write_1min_pct": 2.3104,
+      "eq4_column_weighted_largest_over_schedule_pct": 2.7605
+     },
+     "8": {
+      "final_groups": "0-1 2 3 4 5 6 7 8",
+      "merges": 1,
+      "widest_merge": "at write 8: sessions 0-1, span 1.1429",
+      "eq4_bound_at_widest_merge_pct": 0.7465,
+      "eq4_column_weighted_after_last_write_1min_pct": 0.6887,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.6887
+     }
+    },
+    "10 years (522 weekly writes)": {
+     "4": {
+      "merges": 518,
+      "widest_merge": "at write 520, span 22.0000",
+      "eq4_bound_at_widest_merge_pct": 18.7879,
+      "eq4_bound_after_last_write_pct": 18.6998,
+      "eq4_column_weighted_largest_over_schedule_pct": 13.2154
+     },
+     "8": {
+      "merges": 514,
+      "widest_merge": "at write 447, span 4.0000",
+      "eq4_bound_at_widest_merge_pct": 8.0275,
+      "eq4_bound_after_last_write_pct": 6.2314,
+      "eq4_column_weighted_largest_over_schedule_pct": 4.6866
+     },
+     "16": {
+      "merges": 506,
+      "widest_merge": "at write 510, span 2.0000",
+      "eq4_bound_at_widest_merge_pct": 3.9362,
+      "eq4_bound_after_last_write_pct": 3.1269,
+      "eq4_column_weighted_largest_over_schedule_pct": 1.93
+     },
+     "32": {
+      "merges": 490,
+      "widest_merge": "at write 506, span 1.2510",
+      "eq4_bound_at_widest_merge_pct": 1.2552,
+      "eq4_bound_after_last_write_pct": 1.191,
+      "eq4_column_weighted_largest_over_schedule_pct": 0.648
+     }
+    }
+   },
+   "slots_needed": "slot_formula.design_values",
+   "reading": "computed from the write times alone (t_0 = 20 s; values for mu_eff 0.0557/0.0581): for 10 years of weekly writes at 1 % the formula gives 37/38 slots and the cover at the last write 30/30 (the direct count of the revision plan), but the online merge rule of E3.9 needs 39/39, because a merge cannot be undone and the spans of old groups keep shrinking. In c41 at 1 %: formula 22/23, cover 16/16, rule 18/18; the widest Eq. (4) bound at a merge is 3.94 % with 8 slots, 1.11 % with 16 slots, 0.24 % with 32 slots in c41 and 3.94 % with 4 slots, 0.75 % with 8 slots in std9"
+  },
+  "attainability": "published 41-session arrays (results/e3_cifar100_S.npz, CIFAR-100, CL2N + PCM-like, device seeds 0-9, IND), 90 % half-widths with 10 devices at the 7 offsets: newest five sessions together, S2 - Hs 0.38-0.61 pp (means -1.18 to -0.50 pp); S2c - S2 (a change of grouping only, as a merge is) 0.84-1.47 pp (means -0.42 to +0.70 pp); the 28 tests of S2 - Hs at most 0.11 pp (largest |mean| 0.31 pp). Review 1 reported (its own synthetic task, not rerun by the author) newest-five half-widths of S2_m16 - S2 of 0.11-0.28 pp and of S2_m8 - S2 of 0.19-0.39 pp on a synthetic 41-session task whose S2c - S2 half-widths were 0.18-0.45 pp, 1.5-3 times narrower than on the real features. With 10 devices the newest-session intervals could therefore reach the size of the margin, and NOT SHOWN by width alone was a live outcome. The plan uses 30 devices, which multiplies every half-width by about 0.535 (t(0.95, 29) / t(0.95, 9) / sqrt(3)); on these arrays that gives S2 - Hs 0.21-0.33 pp and S2c - S2 0.45-0.79 pp for the newest five sessions, so ADEQUATE needs |mean| below about 0.21-0.55 pp at every offset if a merge widens the intervals as a change of grouping does here. NOT SHOWN therefore remains a live outcome with 30 devices, most of all with 8 slots (the widest merges)",
+  "review_1": "blind pre-freeze review of draft 1: DO NOT FREEZE. Must: (1) a tie went to the older pair, which has the larger Eq. (4) bound under any t_0 > 0 and gave larger Eq. (4) errors where the ties change the groups (c41 with 8 slots, std9 with 4, 10 years with 8 and 16; corrected count of review 2; the 10-year schedule with 4 slots, added in draft 4, is the exception: there the older-pair rule gives the smaller column-weighted values, design.ages_and_ties); (2) a primary label could be stated without the secondary one, although the unit holds its gains on a clock (the labels differed in 4 of 10 synthetic CIFAR-100 cells); (3) nothing blocked generalizing an ADEQUATE label (16 slots do not keep the Eq. (4) bound within 1 % even in c41). Should: the attainability of the newest-session intervals; the joint-clock argument; the newest-session sentence; NOT SHOWN for both contrasts. Optional: stream keys without the condition; a harder miniImageNet synthetic file; calibration counts. Draft 2: ties to the younger pair; the secondary label and size with every primary label; generalization and the formula or cover as a slot count not allowed, Eq. (4) numbers with every ADEQUATE sentence; 30 device seeds; the texts. The review's numbers were checked by the author with own code (schedules, final groups, Eq. (4) values, half-widths) before the changes",
+  "review_2": "blind pre-freeze review of draft 2: DO NOT FREEZE; code, statistics, tie rule and regressions found correct (own exact-rational schedules, 4328 recomputed values per output, a 30-device run). Must: (1) the ADEQUATE sentence called the Eq. (4) number a bound of the whole gain error of merging, which Eq. (4) does not model (in the code test the whole noise-free error was 4.39 %, the age part 0.87 %); (2) Eq. (4) numbers existed only for c41 with 16 slots; (3) stale text: depends_on.statistics (10 seeds only), the seeds in the docstring of e39_simulation.py, the seed range printed in the header. Should: the 30-device projection of the attainability; a recorded 30-device code test; \"the oldest sessions into the 16 slots of the unit\" (the unit has no merge logic, and with 8 slots sessions 36-37 merge). Optional: the tie counts; the name at an exact tie of the largest |mean| (the last name in sort order); the margin not checked against e3_config.json. Draft 3: the age part named in every Eq. (4) sentence and not_allowed; numbers per cell (statements.eq4_numbers); the texts and the seed header; the attainability with 30 devices; ties counted; the first interval in the order of the tests named at an exact tie; the margin checked. The review's numbers were checked by the author with own code (tie counts, widest bounds, rule counts) before the changes",
+  "review_3": "blind pre-freeze review of draft 3: DO NOT FREEZE; code, statistics, regressions and the other items of review 2 found correct (the plan regenerated byte-identical; draft-2 and draft-3 synthetic arrays bit-identical; own schedules, ties, bounds and rule counts). Must: the ten-year clause of the ADEQUATE sentence had no number for 4 slots (std9). Should: \"is at most\" for the ten-year bound; the age part also in purpose and design.which; the mu_eff of the design values named as used for every cell; the size of the primary label in the sentence. Optional: the tie note for 10 years with 32 slots; the name at a tie that rounding breaks (compare the reported 4 decimals); templates (std9 newest session, the metric to name, the Eq. (4) slot counts in not_allowed, \"secondary setting\"); Eq. (4) has one mean exponent; the self-test of seed_ranges, the tie name and the margin stop. Draft 4: all of these; the review's 18.79 % (19.67 % with mu 0.0581) for 4 slots over 10 years checked by the author with own code",
+  "review_4": "blind pre-freeze review of draft 4: DO NOT FREEZE; code, numbers and regressions found correct (the 4-slot ten-year bound and \"is at most\" checked over every merge and evaluation instant of the nine schedules; the plan regenerated byte-identical; draft-4 and draft-3 arrays bit-identical; self-test 18 of 18; R1 and R2 5 of 5 IDENTICAL). Must: the NOT ADEQUATE sentence named the interval with the farthest bound, which can cross the margin (a narrow test entirely outside beside a wider newest-session interval across it). Should: the 10-year schedule with 4 slots missing in design.ages_and_ties, where the rule gives the larger column-weighted values (the rule is greedy); <x> and <y> of NOT SHOWN and NOT ADEQUATE undefined (the text printed the largest |mean| of another interval and an unsigned bound). Optional: the tie of self-test check 10 did not separate a comparison with rounding from one without; labels.size without the naming rule, and the ADEQUATE sentence without interval names; \"the accuracy of the accuracy of the newest session\" for std9; 2-decimal quotes; the draft-3 outputs overwritten when they were moved. Draft 5: outside_largest (the interval with the largest |mean| among those entirely outside) emitted by adequacy() and named by the NOT ADEQUATE sentence; the signed values of the size; self-test checks 6 and 10 extended; the texts; separate folders for the moved outputs. The review's findings were checked by the author with own code (a constructed NOT ADEQUATE cell; the 28 ties and the tie_rule row of the 10-year schedule with 4 slots) before the changes",
+  "review_5": "blind pre-freeze review of draft 5: FREEZE; no number or label changed (bit for bit and by own recomputation of 260 record fields and 2800 interval values per output from the arrays; 7 constructed cells with 10 and 30 devices; the 10-year schedule with 4 slots by exact fractions; self-test 18 of 18; R1 and R2 5 of 5 IDENTICAL). Should: the NOT ADEQUATE and NOT SHOWN sentences fitted only the 16-slot cells (no condition, data set, device model or contrast; \"newest\" not said to be five sessions in c41); the secondary clause named no interval entirely outside or farthest bound. Optional: labels decided on unrounded bounds while quotes have 4 decimals (a bound at -1.00003 quoted as -1.0000); the lower bound at an exact tie only; self-test check 6 had one outside interval per cell (two wrong codings of outside_largest passed); the version; 2-decimal unsigned values in the code-test summary. Draft 6: all of these (the sentences for every cell with the fields of the primary contrast; the secondary size per its label; the naming and the 6-decimal rule near the margin in labels.size; check 6 with two outside intervals and a larger one across the margin; version v6; signed 4-decimal values in the code-test summary); no change of e39_simulation.py",
+  "synthetic_code_test": {
+   "what": "code test of this draft (synthetic class vectors and queries; no number here is a result): e39_selftest.py, 18 of 18 checks passed; one end-to-end run of e39_simulation.py per data set on synthetic features of the real sizes (60 + 8 x 5 classes, 100 test images per class; 64 dimensions for CIFAR-100, 512 for miniImageNet) with the code-test device seeds 900-909 and synthetic reference files written by the frozen engines",
+   "cifar100": {
+    "wall_time_s_one_thread": 120,
+    "regression": {
+     "R1 c41 CL2N PCMLike": "IDENTICAL",
+     "R2 std9 CL2N PCMLike": "IDENTICAL",
+     "R2 std9 CL2N Hermes": "IDENTICAL"
+    },
+    "software_accuracy_c41_pct": {
+     "base": 93.85,
+     "novel": 77.925,
+     "all": 87.48
+    },
+    "primary_labels": {
+     "c41_CL2N_PCMLike 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.5625 pp, acc_novel 1 min; farthest bound +0.7261 pp, acc_novel 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.6050 pp, acc_novel 1 day; farthest bound +0.8280 pp, acc_novel 1 day)",
+     "c41_CL2N_PCMLike 16 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.1875 pp, acc_novel 1 h; farthest bound -0.4816 pp, newest 1 day); secondary ADEQUATE (35/35 inside; largest |mean| -0.2000 pp, acc_novel 7 days; farthest bound -0.4636 pp, newest 1 min)",
+     "c41_CL2N_PCMLike 32 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.1800 pp, newest 3 days; farthest bound -0.3702 pp, newest 1 day); secondary ADEQUATE (35/35 inside; largest |mean| +0.2400 pp, newest 10 min; farthest bound +0.5010 pp, newest 10 min)",
+     "c41_CL2N_Hermes 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| -0.2300 pp, acc_novel 6 h; farthest bound -0.5369 pp, newest 1 h); secondary NOT SHOWN (32/35 inside; largest |mean| -0.7000 pp, newest 1 h; farthest bound -1.1381 pp, newest 6 h)",
+     "c41_CL2N_Hermes 16 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| -0.6025 pp, acc_novel 3 days; farthest bound -0.7682 pp, acc_novel 3 days); secondary NOT SHOWN (32/35 inside; largest |mean| -0.9350 pp, acc_novel 3 days; farthest bound -1.1194 pp, acc_novel 3 days)",
+     "c41_CL2N_Hermes 32 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| -0.1525 pp, acc_novel 6 h; farthest bound -0.3058 pp, acc_novel 6 h); secondary ADEQUATE (35/35 inside; largest |mean| -0.1400 pp, newest 1 min; farthest bound -0.2947 pp, acc_novel 6 h)",
+     "std9_CL2N_PCMLike 4 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.5025 pp, acc_novel 6 h; farthest bound +0.6679 pp, acc_novel 6 h); secondary NOT SHOWN (33/35 inside; largest |mean| +0.7925 pp, acc_novel 1 day; farthest bound +1.0691 pp, acc_novel 3 days)",
+     "std9_CL2N_PCMLike 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| -0.1200 pp, newest 1 h; farthest bound -0.3029 pp, newest 1 h); secondary ADEQUATE (35/35 inside; largest |mean| -0.5800 pp, newest 1 h; farthest bound -0.7804 pp, newest 1 h)",
+     "std9_CL2N_Hermes 4 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.3025 pp, acc_novel 10 min; farthest bound +0.4830 pp, acc_novel 10 min); secondary ADEQUATE (35/35 inside; largest |mean| -0.6400 pp, newest 1 min; farthest bound +0.8609 pp, acc_novel 3 days)",
+     "std9_CL2N_Hermes 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| -0.1825 pp, acc_novel 1 day; farthest bound -0.2990 pp, acc_novel 1 day); secondary ADEQUATE (35/35 inside; largest |mean| -0.7500 pp, acc_novel 1 min; farthest bound -0.9036 pp, acc_novel 6 h)"
+    },
+    "observation": "c41, CL2N + PCMLike, 16 slots, 1 h after the last write, noise-free gain error of merging (largest over the sessions, mean over the devices): staggered 4.39 %, simultaneous write with the same groups 4.59 %, age part 0.87 % against 0.89 % by Eq. (4) with the fitted mu_eff 0.0491"
+   },
+   "mini_imagenet": {
+    "wall_time_s_one_thread": 275,
+    "regression": {
+     "R2 std9 CL2N PCMLike": "IDENTICAL",
+     "R2 std9 CL2N Hermes": "IDENTICAL"
+    },
+    "software_accuracy_c41_pct": {
+     "base": 100.0,
+     "novel": 100.0,
+     "all": 100.0
+    },
+    "primary_labels": {
+     "c41_CL2N_PCMLike 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "c41_CL2N_PCMLike 16 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "c41_CL2N_PCMLike 32 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "c41_CL2N_Hermes 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "c41_CL2N_Hermes 16 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "c41_CL2N_Hermes 32 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "std9_CL2N_PCMLike 4 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "std9_CL2N_PCMLike 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "std9_CL2N_Hermes 4 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)",
+     "std9_CL2N_Hermes 8 slots": "primary ADEQUATE (35/35 inside, 0 entirely outside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min); secondary ADEQUATE (35/35 inside; largest |mean| +0.0000 pp, acc_base 1 min; farthest bound +0.0000 pp, acc_base 1 min)"
+    },
+    "observation": "c41, CL2N + PCMLike, 16 slots, 1 h after the last write, noise-free gain error of merging (largest over the sessions, mean over the devices): staggered 2.94 %, simultaneous write with the same groups 2.50 %, age part 0.91 % against 0.98 % by Eq. (4) with the fitted mu_eff 0.0538",
+    "note": "these synthetic class vectors are separable (software accuracy 100 %): every policy predicted every test image correctly, so all accuracy differences were 0 and this run checks only the code paths, the gain errors and the runtime"
+   },
+   "thirty_devices": "the 30-device path of the driver end to end: e39_simulation.py on the synthetic CIFAR-100 features with the code-test seeds 900-909 taken three times (30 devices; the seed list of the plan changed in memory only, by a wrapper that changes nothing else; no regression, R3 passed): every interval through paired_n, q1_block and stat with the 29-df quantiles of the plan; finished in 184 s; labels of the primary cell ADEQUATE | ADEQUATE (synthetic, no result)",
+   "reading": "with one column per session (c41) the noise-free gain error of merging was dominated by differences between the drift of single columns, which a session gain of a one-column session corrects and a group gain does not; that part is also present with simultaneous write. The age part followed Eq. (4) closely (see observation). None of these numbers is a result"
+  },
+  "regression_on_the_real_features": {
+   "final": {
+    "when": "2026-11-27 17:22 JST",
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "what": "R1 and R2 alone (functions regression_c41 and regression_std9 of e39_simulation.py), real features, published seeds 0-9",
+    "checks": {
+     "cifar100 R1 c41 CL2N PCMLike": {
+      "result": "IDENTICAL",
+      "values": 62090,
+      "file_matches": true,
+      "mismatching": []
+     },
+     "cifar100 R2 std9 CL2N PCMLike": {
+      "result": "IDENTICAL",
+      "values": 21630,
+      "file_matches": true,
+      "mismatching": [],
+      "gain_group_vs_published_windows_file_largest_relative_difference": 4.440892098500626e-16
+     },
+     "cifar100 R2 std9 CL2N Hermes": {
+      "result": "IDENTICAL",
+      "values": 21630,
+      "file_matches": true,
+      "mismatching": [],
+      "gain_group_vs_published_windows_file_largest_relative_difference": 4.440892098500626e-16
+     },
+     "mini_imagenet R2 std9 CL2N PCMLike": {
+      "result": "IDENTICAL",
+      "values": 21630,
+      "file_matches": true,
+      "mismatching": [],
+      "gain_group_vs_published_windows_file_largest_relative_difference": 4.440892098500626e-16
+     },
+     "mini_imagenet R2 std9 CL2N Hermes": {
+      "result": "IDENTICAL",
+      "values": 21630,
+      "file_matches": true,
+      "mismatching": [],
+      "gain_group_vs_published_windows_file_largest_relative_difference": 4.440892098500626e-16
+     }
+    }
+   },
+   "first_attempt": {
+    "when": "2026-11-27 02:51 JST",
+    "result": {
+     "cifar100 R1 c41 CL2N PCMLike": "IDENTICAL",
+     "cifar100 R2 std9 CL2N PCMLike": "DIFFERENT (gain_group)",
+     "cifar100 R2 std9 CL2N Hermes": "DIFFERENT (gain_group)",
+     "mini_imagenet R2 std9 CL2N PCMLike": "DIFFERENT (gain_group)",
+     "mini_imagenet R2 std9 CL2N Hermes": "DIFFERENT (gain_group)"
+    },
+    "reading": "the first attempt compared gain_group with the published E2 files and found it different in the last bits only (all accuracy arrays identical); R2 was then defined as above (accuracies against the published files, gain_group against the Linux rerun of E2)",
+    "diagnosis": [
+     "cifar100 PCMLike results: identical False, values differing 28 of 630, largest relative difference 4.44e-16",
+     "cifar100 PCMLike results_linux: identical True, values differing 0 of 630, largest relative difference 0.00e+00",
+     "cifar100 Hermes results: identical False, values differing 27 of 630, largest relative difference 4.44e-16",
+     "cifar100 Hermes results_linux: identical True, values differing 0 of 630, largest relative difference 0.00e+00",
+     "mini_imagenet PCMLike results: identical False, values differing 18 of 630, largest relative difference 4.44e-16",
+     "mini_imagenet PCMLike results_linux: identical True, values differing 0 of 630, largest relative difference 0.00e+00",
+     "mini_imagenet Hermes results: identical False, values differing 26 of 630, largest relative difference 4.44e-16",
+     "mini_imagenet Hermes results_linux: identical True, values differing 0 of 630, largest relative difference 0.00e+00"
+    ]
+   }
+  },
+  "nothing_else": "on the real features only the regression checks R1 and R2 were run, alone (the functions of e39_simulation.py, no other part of the driver), with the published seeds 0-9: they reproduce published arrays and give no new number. Nothing was run with the device seeds 350-359 or 400-419"
+ },
+ "outcomes_fixed_by_the_design": "the groups, the merges and the Eq. (4) values depend only on the plan (listed in known_before_freezing.design_values); the newest session has its own slot in every cell; final groups: c41 8 slots: 0-15 16-23 24-31 32-35 36-37 38 39 40; c41 16 slots: 0-7 8-11 12-15 16-19 20-23 24-25 26-27 28-29 30-31 32-33 34-35 36 37 38 39 40; c41 32 slots: 0-1 2-3 4-5 6-7 8-9 10-11 12-13 14-15 16-17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40; std9 4 slots: 0-3 4-5 6-7 8; std9 8 slots: 0-1 2 3 4 5 6 7 8",
+ "not_allowed": [
+  "running the driver on the real features while this plan is a draft, or with other device seeds",
+  "changing the merge rule, the slot counts, the conditions, the settings, the seeds, the labels or the contrasts after the first run on the real features with the device seeds of the plan",
+  "reporting the secondary label in place of the primary one, or leaving out cells: every cell is reported",
+  "stating the primary label of a cell without the secondary label and size of the same cell",
+  "calling a result of E3.9 a confirmation of an earlier finding, or using it to change a verdict of E2-E3.6",
+  "claims about 10 years from the simulation",
+  "any statement that a number of slots suffices beyond the simulated schedules (41 or 9 weekly sessions, at most 280 days), for any memory, or in general (for example \"16 slots suffice\"); an ADEQUATE label is a statement about the simulated schedule only and is followed by the Eq. (4) numbers of its own cell (statements.eq4_numbers) and by the simulated whole and age-part gain errors of merging of the same cell; the slot counts of statements.eq4_numbers, stated as Eq. (4) values (not simulated), are not such a statement",
+  "calling an Eq. (4) number a bound of the whole gain error of merging (it describes the age part only, statements.wording.eq4_only), or describing the merge rule as part of the synthesized unit",
+  "quoting the formula or the cover as the number of slots needed by the unit (the rule count is the one the merge rule needs)"
+ ],
+ "not_included": {
+  "representations_benchmarks": "L2, CUB-200, ImageNet, TEEN class vectors (as runs D, I, W of E3.6)",
+  "other_rules": "other merge rules (merging into the base session, fixed log-age bins, non-adjacent groups, ages with t_0, ties to the older pair: only its Eq. (4) values are listed, slot_formula.tie_rule), other clocks of a merged group (of its oldest member, restarted at the merge), merging without a calibration at the merge",
+  "joint_clock": "the joint clock that the revised rule uses under temperature (every clock event of any session reads all groups) is not simulated with merging. Under it all held gains come from one instant and no group is read later than on the clock of its youngest member, but this does not bound its accuracy cost by the secondary contrast: without merging, the joint clock lowered the newest session by 0.4-1.3 pp against the per-session clock in E6 (post hoc, CIFAR-100, PCM-like), and E6.3 part J measures this pre-specified. With merging the joint clock lies between the primary and the secondary contrast in its staleness; no bound is claimed",
+  "other_schedules": "schedules longer than 280 days (10 years only through the formula), intervals other than weekly, other classes per session in c41",
+  "other_policies": "per-column or per-block gains, open-loop gains and full reprogramming with merging",
+  "hardware": "the logic of merging (comparing spans, adding references) is not described at the register-transfer level nor synthesized",
+  "periphery_temperature": "E8 and E6"
+ }
+}

@@ -1,0 +1,16 @@
+# runstamp: 2026-11-28 04:04:53 JST (started 2026-11-28 04:04:44)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e351_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  episode 0 through the episode path = the E3.5 path (build_task_general on the whole file)
+PASS  a random episode is the E9 episode; the same draws on both backbones for the same labels
+PASS  draws of episodes 1-50 = the draws recorded in the E9 runs file
+PASS  input_checks accepts consistent files and refuses each inconsistency
+PASS  harm helpers = E3.6R (hm, rel_diff); label tables of B1, B2, B3 and the H1 partition (both sides, boundaries); H1 sentence only for CL2N + PCMLike in the setting loop
+PASS  evaluate351: B3 removal, per-episode counts of E3.5, standard-split values of the harm report
+PASS  routing: predictions = the engine's own (96 vectors, 4 settings, episodes 0 and 2), my routing = rt.routing, a change is detected, the shares add up
+PASS  independent recomputation of the harm report, the H1 cases and sentences, the routing summary and B1-B3 (standard split unlike every episode)
+8 of 8 checks passed (8 s)
+
+# exit status: 0 | wall time: 9 s

@@ -1,0 +1,11 @@
+E8.2 cifar100, part E2 | config e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+
+Device seeds 240-249.
+
+
+
+[E2] CL2N + PCMLike, random episodes of E9, one noise stream, two-way intervals
+  S ideal                  bias +5.73 [+5.39, +6.08] | S2 removal 97.5 %, 28 of 28 inside, newest S2 - Hs -1.17 [-1.45, -0.89]
+  S B                      bias +6.23 [+5.91, +6.56] | S2 removal 98.3 %, 28 of 28 inside, newest S2 - Hs -0.85 [-1.09, -0.61]
+  C B dev_9_0.5            bias +6.23 [+5.91, +6.56] | S2 removal 98.4 %, 28 of 28 inside, newest S2 - Hs -0.86 [-1.11, -0.60] | S2 against its reference: accuracy 28/28, age effect 28/28, newest +0.07 [+0.00, +0.13], all-class +0.00 [-0.01, +0.01], bias +0.00 [+0.00, +0.00]
+  labels: T7 C B dev_9_0.5: ADEQUATE

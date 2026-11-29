@@ -1,0 +1,28 @@
+# runstamp: 2026-11-25 17:50:03 JST (started 2026-11-25 17:38:29)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e82_simulation.py --dataset cifar100 --part EH
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e82_config.json: PCM_DriftAge E8.2 frozen plan v1 | SHA-256 (canonical) e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+regression (cells of E8.1, device seeds [50, 51]): CL2N PCMLike (4 cells) IDENTICAL, CL2N Hermes (3 cells) IDENTICAL
+  episode 10: done
+  episode 20: done
+  episode 30: done
+  episode 40: done
+  episode 50: done
+
+E8.2 cifar100, part EH | config e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+
+Device seeds 240-249.
+
+
+
+[EH] CL2N + Hermes, random episodes of E9, one noise stream, two-way intervals
+  S ideal                  bias +6.23 [+5.83, +6.63] | S2 removal 96.4 %, 28 of 28 inside, newest S2 - Hs -2.44 [-3.05, -1.83]
+  S A                      bias +5.59 [+5.23, +5.96] | S2 removal 93.9 %, 23 of 28 inside, newest S2 - Hs -2.88 [-3.50, -2.25]
+  S B                      bias +7.09 [+6.67, +7.51] | S2 removal 93.0 %, 14 of 28 inside, newest S2 - Hs -3.10 [-3.92, -2.28]
+  labels: ideal on Hermes: PRESENT AND REMOVED (removal 96.4 %); T4 on Hermes S A: PERSISTS AND IS REMOVED (removal 93.9 % against 96.4 % on the ideal path); T4 on Hermes S B: PERSISTS AND IS REMOVED (removal 93.0 % against 96.4 % on the ideal path)
+
+E8.2 part EH finished (693 s).
+
+# exit status: 0 | wall time: 693 s

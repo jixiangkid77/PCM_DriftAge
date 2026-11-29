@@ -1,0 +1,29 @@
+# started: 2026-11-29 01:12:51 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e38_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e38_selftest: plan d91c7b9c6a189459bb2481d84076f81e5dc413a9a39d00827858cc97bc289684 | frozen: 2026-11-29 01:12 JST, after the blind pr
+PASS 1 program38 with headroom 1 = e2_sim.program bit for bit
+PASS 2 program38 with headroom 1.25 = independent targets, noise and exponents; largest base target at 0.8 g_max; clipping counted
+PASS 3 targets, mean exponent and open-loop tables: headroom 1 = e3_sim bit for bit (nominal = or != true), headroom 1.25 = independent
+PASS 4 run_cell with headroom 1 = the part-S pipeline of e3_sim bit for bit (drift_scale 1 and 1.5); mapping restored; nesting refused
+PASS 5 simulate_last38 = an independent simulation of S0, S1, H, S2, Hs (IND) for h1.25 and d1.5
+PASS 6 cell_record = independent statistics (g0, SE1, 28 tests, r_max and its test, reading, removal, SE2, newest residual and levels); thresholds at their boundaries
+PASS 6b paired contrasts = independent recomputation of every field (pre-specified triples with direction and margin, values-only intervals without direction, the 28 per-test contrasts, counts, |newest|, point values); pairing check
+PASS 6c paired_contrast on constructed per-seed vectors: 90 % against 95 % interval, the margin flag from the interval (not from |mean|), not shown inside the margin, no direction on a reported data set
+PASS 7 labels against independent numbers (T1-T3, T3_inside, reading, T4 to 4 decimals); all three cells counted in all tested conditions on CIFAR-100; paired control never a statement; miniImageNet never counted
+PASS 7b every sentence equals an independent rebuild from the arrays (T1-T4 of the three cells, both contrasts, the quoted cells)
+PASS 7c every wording branch exactly (labels, removal near 90 %, signed zero, quote labels; direction up / down and not shown inside and outside the margin, the reported form)
+PASS 7d wording(), the labels line and the all-tested-conditions line = the independent rebuild (CIFAR-100: all tested conditions holding and failing at each cell; miniImageNet: reported forms only, no direction word, not judged)
+PASS 8 identities: every constructed failure detected, the runs pass, OL2 != OL2t allowed at drift_scale 1.5
+PASS 9 regressions R1, R2, R3 pass on synthetic references of the frozen engines and fail on one changed value, other rows, another drift_scale, another plan, other features
+PASS 9b quoted cells ref, d1.25, d2, E2 = decision file (else stop); each of the six compared fields changed in turn is caught
+PASS 10 refusals and the arguments inside main(): DRAFT, before any feature is read, wrong plan hash, pinned code changed, margin not that of e3_config.json, contrast not against default, paired control not the E2 setting, quoted cell not a part-S drift cell, plan seeds overlap the code-test seeds, code test outside the seeds 900-909, code test without references, real (pinned) features in a code test, outputs already written, failed regression writes nothing, unpaired cells stop the run and write nothing, main passes each cell its own headroom and drift_scale and the right same_mapping flag
+PASS 11 end to end on synthetic features (both data sets): outputs, cells = direct calls, contrasts and records recomputed, no statement, rerun refused
+PASS 12b the wording label, the header and statements_count at every combination (code test or real run, CIFAR-100 or miniImageNet)
+PASS 12 plan: seeds 450-459 unused elsewhere and disjoint, cells and contrasts, quoted and R3 cells, e3 values, code pins, wording
+19 of 19 checks passed
+
+# finished: 2026-11-29 01:13:29 JST
+# exit status: 0 | wall time: 38 s

@@ -1,0 +1,13 @@
+# runstamp: 2026-11-29 03:45:22 JST (started 2026-11-29 03:30:08)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e86_simulation.py --part cells --block 2/3
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e86_config.json: PCM_DriftAge E8.6 plan (the cells of E8.1 on the features of the second backbone) v1 | SHA-256 (canonical) 88a07f2ced294b6902319fa7a8321b90775ddefaa73e833defde0ba0347bc761 | frozen: 2026-11-29 03:02 JST, after the blind pre-freeze reviews 1-2 (round 2: DO NOT FREEZE on the label list of the aggregate and three self-test gaps) and the incident before the freeze recorded in incidents_before_freeze; the round-2 fixes checked by me with seven targeted mutants of the aggregate decision (descriptive cells counted, NOT EVALUATED in holds and in the differing list, the E8.6 T3 level, the T4 read quote rows, the same test), all caught, the unchanged copy passing 14 of 14; and before any run on the real features with the device seeds 440-449. The device seeds 430-439 were used once before the freeze (block 1/3, deleted unread) and never again. The code was tested on synthetic features only.
+C-FSCIL features 5cb82b81b6ee4345..., novel-class training features 18826df671417be5..., CEC features (regressions R1, R2) e0a2c84f71455f7f...
+regression: R1 CL2N PCMLike IDENTICAL, R1 CL2N Hermes IDENTICAL, R2 CL2N PCMLike IDENTICAL, R2 CL2N Hermes IDENTICAL, R3 CL2N PCMLike IDENTICAL, R3 CL2N Hermes IDENTICAL, R4 CL2N PCMLike IDENTICAL, R4 CL2N Hermes IDENTICAL, D draws IDENTICAL (53 s)
+block 2 of 3: CL2N_PCMLike, parts C (22 cells); device seeds 440-449
+CL2N + PCMLike: 22 cells done (857 s)
+block 2 of 3 written (914 s)
+
+# exit status: 0 | wall time: 914 s

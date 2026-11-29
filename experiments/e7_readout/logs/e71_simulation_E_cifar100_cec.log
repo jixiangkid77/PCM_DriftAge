@@ -1,0 +1,196 @@
+# runstamp: 2026-11-25 06:48:48 JST (started 2026-11-25 06:17:39)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e71_simulation.py --features cifar100_cec --part E
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e71_config.json: PCM_DriftAge E7.1 frozen plan v1 | SHA-256 (canonical) d7f6859f007a52915abe21a55d19475b294931e223d8a1d4b66c4a3e6374163e
+regression against the E7 result file (seeds 90-99): episode 1 CL2N PCMLike IDENTICAL, episode 2 CL2N PCMLike IDENTICAL
+model CL2N + Hermes: done (301 s)
+mu_const CL2N + Hermes: done (311 s)
+g_indep CL2N + Hermes: done (313 s)
+sig0 CL2N + Hermes: done (317 s)
+nu_const CL2N + Hermes: done (305 s)
+rn0 CL2N + Hermes: done (307 s)
+
+E7.1 cifar100_cec, part E | config d7f6859f007a52915abe21a55d19475b294931e223d8a1d4b66c4a3e6374163e
+
+Device seeds 140-149; S - H: staggered minus simultaneous with the same estimator; tests: 90 % interval inside +-1 pp. score and colscore are not realizable.
+
+
+[model] [CL2N + Hermes] random episodes 1-50 of E9 (column exponents: episode 1)
+  per-column mean exponent (model, no random numbers), spread over the columns of a session (sd, x1e3): w**2-weighted 3.95, |w|-weighted 0.56
+  estimator | fail/28 | newest S - H [90 %] at 1 min, 1 h, 7 days              | staggered 1 h: base / older / newest / all
+        abs |       0 |  -3.29,     -2.60 [-3.17, -2.03],  -0.80 |  64.76 /  12.25 /   8.50 /  43.57
+       proj |       0 |  -0.83,     -0.65 [-0.97, -0.33],  -0.19 |  61.30 /  17.71 /  15.00 /  43.73
+      score |       0 |  -0.79,     -0.59 [-0.82, -0.36],  -0.16 |  61.21 /  17.80 /  15.08 /  43.71
+        col |       0 |  -2.99,     -2.39 [-2.93, -1.86],  -0.80 |  65.38 /  12.29 /   8.62 /  43.96
+    colproj |       0 |  -0.45,     -0.28 [-0.46, -0.10],  -0.12 |  63.90 /  16.51 /  13.92 /  44.81
+   colscore |       0 |  -0.44,     -0.31 [-0.44, -0.17],  -0.13 |  63.81 /  16.40 /  13.95 /  44.73
+        rms |       0 |  +0.37,     +0.45 [+0.14, +0.76],  +0.25 |  60.89 /  18.10 /  16.42 /  43.69
+        cnd |       0 |  +0.73,     +0.73 [+0.48, +0.98],  +0.32 |  64.23 /  16.99 /  15.37 /  45.25
+     colrms |       0 |  +0.66,     +0.73 [+0.51, +0.96],  +0.29 |  63.60 /  16.63 /  15.02 /  44.73
+     score0 |       0 |  -0.68,     -0.67 [-0.90, -0.44],  -0.20 |  61.13 /  17.90 /  15.69 /  43.73
+  colscore0 |       0 |  -0.41,     -0.34 [-0.45, -0.23],  -0.10 |  64.28 /  16.80 /  14.84 /  45.19
+  spread of the per-column score gain within a session at 1 h (%, S | H), sessions 0..8: 9.69 5.68 5.42 5.14 5.44 5.28 4.64 4.61 2.99 | 9.69 5.74 5.54 5.34 5.77 5.73 5.17 5.44 5.38
+  the same without read noise (colscore0 / score0): 7.87 4.58 4.38 4.29 4.57 4.32 3.56 3.48 1.09 | 7.87 4.64 4.52 4.52 4.94 4.82 4.18 4.46 4.45
+  newest-session spread S - H (%): with read noise 1 min -2.69 [-3.11, -2.28], 1 h -2.40 [-2.73, -2.06], 7 days -0.89 [-1.01, -0.77]; without -3.36 [-3.72, -3.00]; oldest novel session without -0.07 [-0.07, -0.06]
+  impostor sd of the newest columns S - H at 1 h (% of the true score): +0.20 [+0.11, +0.29]
+  contrasts of the newest-session difference at 1 h (pp): colscore0 - score0 +0.33 [+0.16, +0.50]; colrms - score0 +1.40 [+1.15, +1.65]; colscore - score +0.28 [+0.11, +0.45]; score0 - score -0.08 [-0.16, -0.00]
+  cosine(calibration read, reference read) at 1 h, S: 0.9799 0.9823 0.9827 0.9831 0.9838 0.9839 0.9851 0.9861 0.9933
+  newest-query margin S - H at 1 h (% of the true score): score +0.13 [+0.07, +0.19], colscore +0.12 [+0.07, +0.17], score0 +0.08 [+0.02, +0.13], colscore0 +0.07 [+0.03, +0.11]
+  wrong newest-session queries at 1 h with score (% of the queries: into base / older novel / newest), S 55.29, 26.85, 2.78 | H 54.06, 27.48, 2.78
+  wrong newest-session queries at 1 h with colscore (% of the queries: into base / older novel / newest), S 58.05, 25.50, 2.50 | H 57.45, 25.66, 2.63
+  wrong newest-session queries at 1 h with score0 (% of the queries: into base / older novel / newest), S 54.77, 26.64, 2.91 | H 53.47, 27.24, 2.93
+  wrong newest-session queries at 1 h with colscore0 (% of the queries: into base / older novel / newest), S 57.06, 25.46, 2.64 | H 56.43, 25.64, 2.75
+
+[mu_const] [CL2N + Hermes] random episodes 1-50 of E9 (column exponents: episode 1)
+  per-column mean exponent (model, no random numbers), spread over the columns of a session (sd, x1e3): w**2-weighted 0.00, |w|-weighted 0.00
+  estimator | fail/28 | newest S - H [90 %] at 1 min, 1 h, 7 days              | staggered 1 h: base / older / newest / all
+        abs |       0 |  +0.14,     +0.23 [+0.13, +0.32],  +0.10 |  64.88 /  16.34 /  14.60 /  45.38
+       proj |       0 |  -0.18,     -0.11 [-0.24, +0.01],  -0.05 |  65.19 /  15.89 /  13.73 /  45.36
+      score |       0 |  -0.20,     -0.11 [-0.22, -0.00],  -0.05 |  65.19 /  15.88 /  13.69 /  45.36
+        col |       0 |  +0.13,     +0.26 [+0.11, +0.41],  +0.11 |  65.06 /  16.30 /  14.50 /  45.47
+    colproj |       0 |  -0.07,     -0.06 [-0.13, +0.00],  -0.04 |  65.34 /  15.56 /  13.39 /  45.32
+   colscore |       0 |  -0.12,     -0.10 [-0.18, -0.02],  -0.04 |  65.30 /  15.57 /  13.49 /  45.30
+        rms |       0 |  +0.91,     +0.88 [+0.71, +1.05],  +0.35 |  65.13 /  15.87 /  14.66 /  45.37
+        cnd |       0 |  +1.00,     +0.95 [+0.81, +1.09],  +0.35 |  65.96 /  15.82 /  14.61 /  45.84
+     colrms |       0 |  +0.95,     +0.87 [+0.74, +0.99],  +0.33 |  65.24 /  15.55 /  14.28 /  45.30
+     score0 |       0 |  -0.13,     -0.17 [-0.29, -0.05],  -0.04 |  65.09 /  16.03 /  14.39 /  45.39
+  colscore0 |       0 |  -0.08,     -0.14 [-0.22, -0.06],  +0.01 |  65.77 /  16.00 /  14.39 /  45.78
+  spread of the per-column score gain within a session at 1 h (%, S | H), sessions 0..8: 6.26 4.23 4.04 3.88 4.09 3.86 3.69 3.84 2.87 | 6.26 4.26 4.10 3.99 4.27 4.08 3.99 4.35 4.08
+  the same without read noise (colscore0 / score0): 3.73 2.75 2.58 2.62 2.77 2.44 2.27 2.34 0.68 | 3.73 2.79 2.66 2.75 2.99 2.72 2.66 2.99 2.77
+  newest-session spread S - H (%): with read noise 1 min -1.33 [-1.59, -1.07], 1 h -1.21 [-1.40, -1.02], 7 days -0.47 [-0.50, -0.44]; without -2.09 [-2.21, -1.96]; oldest novel session without -0.04 [-0.04, -0.04]
+  impostor sd of the newest columns S - H at 1 h (% of the true score): -0.15 [-0.22, -0.08]
+  contrasts of the newest-session difference at 1 h (pp): colscore0 - score0 +0.03 [-0.05, +0.10]; colrms - score0 +1.04 [+0.89, +1.19]; colscore - score +0.01 [-0.12, +0.13]; score0 - score -0.06 [-0.14, +0.02]
+  cosine(calibration read, reference read) at 1 h, S: 0.9854 0.9835 0.9837 0.9839 0.9847 0.9849 0.9859 0.9866 0.9934
+  newest-query margin S - H at 1 h (% of the true score): score +0.13 [+0.08, +0.19], colscore +0.10 [+0.06, +0.15], score0 +0.07 [+0.03, +0.11], colscore0 +0.04 [+0.01, +0.08]
+  wrong newest-session queries at 1 h with score (% of the queries: into base / older novel / newest), S 60.28, 23.70, 2.33 | H 60.06, 23.72, 2.42
+  wrong newest-session queries at 1 h with colscore (% of the queries: into base / older novel / newest), S 60.87, 23.32, 2.31 | H 60.65, 23.36, 2.40
+  wrong newest-session queries at 1 h with score0 (% of the queries: into base / older novel / newest), S 59.54, 23.61, 2.46 | H 59.28, 23.58, 2.58
+  wrong newest-session queries at 1 h with colscore0 (% of the queries: into base / older novel / newest), S 59.76, 23.37, 2.48 | H 59.57, 23.35, 2.56
+
+[g_indep] [CL2N + Hermes] random episodes 1-50 of E9 (column exponents: episode 1)
+  per-column mean exponent (model, no random numbers), spread over the columns of a session (sd, x1e3): w**2-weighted 0.00, |w|-weighted 0.00
+  estimator | fail/28 | newest S - H [90 %] at 1 min, 1 h, 7 days              | staggered 1 h: base / older / newest / all
+        abs |       0 |  -0.45,     -0.34 [-0.50, -0.19],  -0.11 |  62.60 /  16.12 /  13.88 /  43.90
+       proj |       0 |  -0.33,     -0.28 [-0.43, -0.13],  -0.11 |  62.75 /  15.96 /  13.71 /  43.92
+      score |       0 |  -0.37,     -0.30 [-0.43, -0.18],  -0.11 |  62.75 /  15.94 /  13.61 /  43.91
+        col |       0 |  -0.41,     -0.26 [-0.46, -0.06],  -0.08 |  63.80 /  16.20 /  13.98 /  44.65
+    colproj |       0 |  -0.20,     -0.16 [-0.26, -0.07],  -0.09 |  64.91 /  15.54 /  13.30 /  45.05
+   colscore |       0 |  -0.23,     -0.13 [-0.21, -0.06],  -0.04 |  64.82 /  15.54 /  13.42 /  45.00
+        rms |       0 |  +1.05,     +1.01 [+0.81, +1.22],  +0.37 |  62.57 /  16.07 /  15.07 /  43.92
+        cnd |       0 |  +1.19,     +1.10 [+0.95, +1.26],  +0.41 |  65.52 /  15.77 /  14.79 /  45.57
+     colrms |       0 |  +1.07,     +1.00 [+0.86, +1.14],  +0.37 |  64.79 /  15.50 /  14.45 /  45.02
+     score0 |       0 |  -0.31,     -0.31 [-0.44, -0.19],  -0.09 |  62.64 /  16.07 /  14.33 /  43.93
+  colscore0 |       0 |  -0.15,     -0.20 [-0.27, -0.12],  -0.03 |  65.28 /  15.96 /  14.33 /  45.47
+  spread of the per-column score gain within a session at 1 h (%, S | H), sessions 0..8: 9.97 5.73 5.25 5.12 5.41 5.11 4.70 4.78 3.00 | 9.97 5.79 5.37 5.32 5.73 5.52 5.24 5.68 5.35
+  the same without read noise (colscore0 / score0): 8.61 4.63 4.25 4.33 4.48 4.05 3.65 3.70 1.10 | 8.61 4.69 4.39 4.56 4.84 4.52 4.28 4.74 4.43
+  newest-session spread S - H (%): with read noise 1 min -2.59 [-2.98, -2.19], 1 h -2.35 [-2.64, -2.07], 7 days -0.87 [-0.94, -0.79]; without -3.34 [-3.59, -3.08]; oldest novel session without -0.07 [-0.07, -0.06]
+  impostor sd of the newest columns S - H at 1 h (% of the true score): -0.21 [-0.30, -0.12]
+  contrasts of the newest-session difference at 1 h (pp): colscore0 - score0 +0.12 [+0.03, +0.21]; colrms - score0 +1.31 [+1.14, +1.49]; colscore - score +0.17 [+0.06, +0.28]; score0 - score -0.01 [-0.06, +0.04]
+  cosine(calibration read, reference read) at 1 h, S: 0.9822 0.9799 0.9802 0.9807 0.9813 0.9820 0.9830 0.9842 0.9932
+  newest-query margin S - H at 1 h (% of the true score): score +0.21 [+0.14, +0.27], colscore +0.14 [+0.09, +0.20], score0 +0.14 [+0.08, +0.19], colscore0 +0.08 [+0.04, +0.12]
+  wrong newest-session queries at 1 h with score (% of the queries: into base / older novel / newest), S 59.73, 24.35, 2.31 | H 59.13, 24.48, 2.48
+  wrong newest-session queries at 1 h with colscore (% of the queries: into base / older novel / newest), S 60.80, 23.49, 2.29 | H 60.46, 23.56, 2.43
+  wrong newest-session queries at 1 h with score0 (% of the queries: into base / older novel / newest), S 59.01, 24.19, 2.47 | H 58.40, 24.30, 2.65
+  wrong newest-session queries at 1 h with colscore0 (% of the queries: into base / older novel / newest), S 59.70, 23.51, 2.45 | H 59.33, 23.55, 2.59
+
+[sig0] [CL2N + Hermes] random episodes 1-50 of E9 (column exponents: episode 1)
+  per-column mean exponent (model, no random numbers), spread over the columns of a session (sd, x1e3): w**2-weighted 3.95, |w|-weighted 0.56
+  estimator | fail/28 | newest S - H [90 %] at 1 min, 1 h, 7 days              | staggered 1 h: base / older / newest / all
+        abs |       0 |  -3.18,     -2.51 [-3.03, -1.99],  -0.89 |  65.66 /  11.93 /   8.25 /  43.98
+       proj |       0 |  -0.79,     -0.62 [-0.90, -0.34],  -0.22 |  62.01 /  17.92 /  15.16 /  44.24
+      score |       0 |  -0.72,     -0.57 [-0.77, -0.36],  -0.17 |  61.90 /  18.04 /  15.30 /  44.22
+        col |       0 |  -2.99,     -2.41 [-2.91, -1.91],  -0.84 |  65.90 /  11.99 /   8.30 /  44.15
+    colproj |       0 |  -0.41,     -0.32 [-0.47, -0.17],  -0.11 |  63.98 /  16.60 /  14.01 /  44.90
+   colscore |       0 |  -0.41,     -0.28 [-0.40, -0.17],  -0.11 |  63.86 /  16.48 /  14.06 /  44.79
+        rms |       0 |  -0.38,     -0.25 [-0.52, +0.01],  -0.04 |  61.51 /  18.51 /  16.04 /  44.19
+        cnd |       0 |  -0.06,     -0.01 [-0.18, +0.16],  +0.01 |  64.27 /  17.26 /  14.93 /  45.35
+     colrms |       0 |  -0.02,     +0.01 [-0.17, +0.18],  +0.02 |  63.64 /  16.87 /  14.56 /  44.82
+     score0 |       0 |  -0.65,     -0.57 [-0.80, -0.34],  -0.16 |  61.83 /  18.14 /  15.89 /  44.24
+  colscore0 |       0 |  -0.32,     -0.31 [-0.42, -0.20],  -0.10 |  64.44 /  16.90 /  14.92 /  45.32
+  spread of the per-column score gain within a session at 1 h (%, S | H), sessions 0..8: 8.90 4.80 4.64 4.38 4.69 4.54 4.03 3.98 2.91 | 8.90 4.85 4.74 4.53 4.94 4.89 4.42 4.61 4.59
+  the same without read noise (colscore0 / score0): 6.90 3.59 3.54 3.35 3.68 3.41 2.72 2.72 0.82 | 6.90 3.65 3.65 3.54 3.99 3.82 3.21 3.52 3.40
+  newest-session spread S - H (%): with read noise 1 min -1.94 [-2.37, -1.51], 1 h -1.67 [-2.04, -1.31], 7 days -0.66 [-0.80, -0.52]; without -2.58 [-3.01, -2.15]; oldest novel session without -0.05 [-0.06, -0.05]
+  impostor sd of the newest columns S - H at 1 h (% of the true score): +0.32 [+0.24, +0.40]
+  contrasts of the newest-session difference at 1 h (pp): colscore0 - score0 +0.26 [+0.07, +0.45]; colrms - score0 +0.58 [+0.33, +0.83]; colscore - score +0.28 [+0.12, +0.44]; score0 - score -0.00 [-0.06, +0.06]
+  cosine(calibration read, reference read) at 1 h, S: 0.9845 0.9904 0.9906 0.9913 0.9911 0.9911 0.9916 0.9921 0.9940
+  newest-query margin S - H at 1 h (% of the true score): score +0.03 [-0.02, +0.07], colscore +0.05 [+0.01, +0.09], score0 +0.01 [-0.04, +0.06], colscore0 +0.04 [-0.00, +0.08]
+  wrong newest-session queries at 1 h with score (% of the queries: into base / older novel / newest), S 55.19, 26.67, 2.84 | H 54.02, 27.33, 2.79
+  wrong newest-session queries at 1 h with colscore (% of the queries: into base / older novel / newest), S 57.94, 25.47, 2.53 | H 57.39, 25.66, 2.60
+  wrong newest-session queries at 1 h with score0 (% of the queries: into base / older novel / newest), S 54.76, 26.39, 2.96 | H 53.58, 27.07, 2.90
+  wrong newest-session queries at 1 h with colscore0 (% of the queries: into base / older novel / newest), S 56.93, 25.45, 2.70 | H 56.40, 25.64, 2.74
+
+[nu_const] [CL2N + Hermes] random episodes 1-50 of E9 (column exponents: episode 1)
+  per-column mean exponent (model, no random numbers), spread over the columns of a session (sd, x1e3): w**2-weighted 0.00, |w|-weighted 0.00
+  estimator | fail/28 | newest S - H [90 %] at 1 min, 1 h, 7 days              | staggered 1 h: base / older / newest / all
+        abs |       0 |  -0.02,     +0.01 [-0.04, +0.05],  -0.02 |  66.03 /  16.02 /  13.99 /  45.93
+       proj |       0 |  -0.04,     -0.03 [-0.08, +0.02],  -0.01 |  66.05 /  15.98 /  13.88 /  45.91
+      score |       0 |  -0.04,     -0.01 [-0.06, +0.05],  -0.01 |  66.03 /  16.00 /  13.91 /  45.92
+        col |       0 |  -0.04,     -0.00 [-0.06, +0.06],  -0.03 |  65.79 /  16.02 /  13.96 /  45.78
+    colproj |       0 |  -0.05,     -0.04 [-0.08, +0.00],  -0.03 |  65.40 /  15.70 /  13.55 /  45.41
+   colscore |       0 |  -0.07,     -0.03 [-0.08, +0.02],  -0.03 |  65.36 /  15.72 /  13.65 /  45.40
+        rms |       0 |  +0.09,     +0.07 [+0.00, +0.13],  +0.01 |  66.03 /  15.99 /  13.97 /  45.92
+        cnd |       0 |  +0.04,     +0.07 [+0.01, +0.12],  +0.01 |  66.11 /  15.98 /  13.91 /  45.95
+     colrms |       0 |  +0.07,     +0.06 [+0.02, +0.11],  +0.02 |  65.38 /  15.68 /  13.62 /  45.40
+     score0 |       0 |  -0.01,     -0.03 [-0.07, +0.00],  +0.00 |  65.94 /  16.16 /  14.55 /  45.95
+  colscore0 |       0 |  -0.01,     -0.03 [-0.07, +0.00],  +0.00 |  65.94 /  16.16 /  14.55 /  45.95
+  spread of the per-column score gain within a session at 1 h (%, S | H), sessions 0..8: 4.97 3.02 2.94 2.85 2.89 2.90 2.79 2.89 2.79 | 4.97 3.02 2.95 2.87 2.91 2.92 2.83 2.96 3.02
+  the same without read noise (colscore0 / score0): 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 | 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+  newest-session spread S - H (%): with read noise 1 min -0.30 [-0.34, -0.26], 1 h -0.23 [-0.25, -0.21], 7 days -0.07 [-0.08, -0.06]; without +0.00 [-0.00, +0.00]; oldest novel session without +0.00 [-0.00, +0.00]
+  impostor sd of the newest columns S - H at 1 h (% of the true score): -0.00 [-0.02, +0.01]
+  contrasts of the newest-session difference at 1 h (pp): colscore0 - score0 +0.00 [+0.00, +0.00]; colrms - score0 +0.09 [+0.05, +0.14]; colscore - score -0.02 [-0.06, +0.01]; score0 - score -0.03 [-0.08, +0.03]
+  cosine(calibration read, reference read) at 1 h, S: 0.9940 0.9933 0.9931 0.9935 0.9936 0.9933 0.9933 0.9936 0.9941
+  newest-query margin S - H at 1 h (% of the true score): score +0.04 [+0.00, +0.07], colscore +0.03 [-0.01, +0.06], score0 +0.01 [-0.02, +0.04], colscore0 +0.01 [-0.02, +0.04]
+  wrong newest-session queries at 1 h with score (% of the queries: into base / older novel / newest), S 60.16, 23.51, 2.42 | H 60.11, 23.55, 2.42
+  wrong newest-session queries at 1 h with colscore (% of the queries: into base / older novel / newest), S 60.62, 23.37, 2.36 | H 60.54, 23.40, 2.38
+  wrong newest-session queries at 1 h with score0 (% of the queries: into base / older novel / newest), S 59.53, 23.37, 2.54 | H 59.48, 23.38, 2.56
+  wrong newest-session queries at 1 h with colscore0 (% of the queries: into base / older novel / newest), S 59.53, 23.37, 2.54 | H 59.48, 23.38, 2.56
+
+[rn0] [CL2N + Hermes] random episodes 1-50 of E9 (column exponents: episode 1)
+  per-column mean exponent (model, no random numbers), spread over the columns of a session (sd, x1e3): w**2-weighted 3.95, |w|-weighted 0.56
+  estimator | fail/28 | newest S - H [90 %] at 1 min, 1 h, 7 days              | staggered 1 h: base / older / newest / all
+        abs |       0 |  -3.44,     -2.75 [-3.34, -2.16],  -0.89 |  65.70 /  12.36 /   8.82 /  44.19
+       proj |       0 |  -0.86,     -0.70 [-1.02, -0.37],  -0.22 |  62.18 /  18.07 /  15.68 /  44.41
+      score |       0 |  -0.76,     -0.61 [-0.86, -0.36],  -0.19 |  62.10 /  18.13 /  15.78 /  44.39
+        col |       0 |  -3.23,     -2.56 [-3.11, -2.01],  -0.83 |  66.45 /  12.41 /   9.01 /  44.66
+    colproj |       0 |  -0.39,     -0.34 [-0.48, -0.21],  -0.14 |  65.50 /  17.07 /  14.98 /  46.02
+   colscore |       0 |  -0.43,     -0.35 [-0.45, -0.25],  -0.13 |  65.37 /  16.93 /  14.92 /  45.90
+        rms |       0 |  +0.31,     +0.39 [+0.07, +0.71],  +0.20 |  61.78 /  18.45 /  17.07 /  44.38
+        cnd |       0 |  +0.76,     +0.75 [+0.54, +0.97],  +0.31 |  66.02 /  17.48 /  16.11 /  46.53
+     colrms |       0 |  +0.74,     +0.71 [+0.54, +0.88],  +0.28 |  65.31 /  17.29 /  16.21 /  46.05
+     score0 |       0 |  -0.76,     -0.61 [-0.86, -0.36],  -0.19 |  62.10 /  18.13 /  15.78 /  44.39
+  colscore0 |       0 |  -0.43,     -0.35 [-0.45, -0.25],  -0.13 |  65.37 /  16.93 /  14.92 /  45.90
+  spread of the per-column score gain within a session at 1 h (%, S | H), sessions 0..8: 7.87 4.58 4.38 4.29 4.57 4.32 3.56 3.48 1.09 | 7.87 4.64 4.52 4.52 4.94 4.82 4.18 4.46 4.45
+  the same without read noise (colscore0 / score0): 7.87 4.58 4.38 4.29 4.57 4.32 3.56 3.48 1.09 | 7.87 4.64 4.52 4.52 4.94 4.82 4.18 4.46 4.45
+  newest-session spread S - H (%): with read noise 1 min -4.45 [-4.93, -3.98], 1 h -3.36 [-3.72, -3.00], 7 days -1.05 [-1.17, -0.94]; without -3.36 [-3.72, -3.00]; oldest novel session without -0.07 [-0.07, -0.06]
+  impostor sd of the newest columns S - H at 1 h (% of the true score): +0.20 [+0.12, +0.28]
+  contrasts of the newest-session difference at 1 h (pp): colscore0 - score0 +0.26 [+0.04, +0.48]; colrms - score0 +1.32 [+1.03, +1.61]; colscore - score +0.26 [+0.04, +0.48]; score0 - score +0.00 [+0.00, +0.00]
+  cosine(calibration read, reference read) at 1 h, S: 0.9851 0.9887 0.9893 0.9894 0.9898 0.9906 0.9913 0.9925 0.9992
+  newest-query margin S - H at 1 h (% of the true score): score +0.07 [+0.05, +0.10], colscore +0.06 [+0.05, +0.07], score0 +0.07 [+0.05, +0.10], colscore0 +0.06 [+0.05, +0.07]
+  wrong newest-session queries at 1 h with score (% of the queries: into base / older novel / newest), S 54.74, 26.58, 2.90 | H 53.49, 27.20, 2.93
+  wrong newest-session queries at 1 h with colscore (% of the queries: into base / older novel / newest), S 57.14, 25.27, 2.67 | H 56.54, 25.43, 2.76
+  wrong newest-session queries at 1 h with score0 (% of the queries: into base / older novel / newest), S 54.74, 26.58, 2.90 | H 53.49, 27.20, 2.93
+  wrong newest-session queries at 1 h with colscore0 (% of the queries: into base / older novel / newest), S 57.14, 25.27, 2.67 | H 56.54, 25.43, 2.76
+
+C1 [CL2N + Hermes] (reported with the same rule): colscore0 under model: newest S - H at 1 h -0.34 [-0.45, -0.23] pp, 0 of 28 failing; score0 under the model -0.67 [-0.90, -0.44] pp, 0 failing -> NOT EVALUATED (score0 under the model does not fail here)
+
+C1 [CL2N + Hermes] (reported with the same rule): colscore under model: newest S - H at 1 h -0.31 [-0.44, -0.17] pp, 0 of 28 failing; score under the model -0.59 [-0.82, -0.36] pp, 0 failing -> NOT EVALUATED (score under the model does not fail here)
+
+C1 [CL2N + Hermes] (reported with the same rule): colrms under model: newest S - H at 1 h +0.73 [+0.51, +0.96] pp, 0 of 28 failing; score0 under the model -0.67 [-0.90, -0.44] pp, 0 failing -> NOT EVALUATED (score0 under the model does not fail here)
+
+C1 [CL2N + Hermes] (reported with the same rule): score0 under model: newest S - H at 1 h -0.67 [-0.90, -0.44] pp, 0 of 28 failing; score under the model -0.59 [-0.82, -0.36] pp, 0 failing -> NOT EVALUATED (score under the model does not fail here)
+
+C2 [CL2N + Hermes] (reported with the same rule): score0 under g_indep: newest S - H at 1 h -0.31 [-0.44, -0.19] pp, 0 of 28 failing; score0 under the model -0.67 [-0.90, -0.44] pp, 0 failing -> NOT EVALUATED (score0 under the model does not fail here)
+
+C2 [CL2N + Hermes] (reported with the same rule): score0 under mu_const: newest S - H at 1 h -0.17 [-0.29, -0.05] pp, 0 of 28 failing; score0 under the model -0.67 [-0.90, -0.44] pp, 0 failing -> NOT EVALUATED (score0 under the model does not fail here)
+
+C2 [CL2N + Hermes] (reported with the same rule): score under g_indep: newest S - H at 1 h -0.30 [-0.43, -0.18] pp, 0 of 28 failing; score under the model -0.59 [-0.82, -0.36] pp, 0 failing -> NOT EVALUATED (score under the model does not fail here)
+
+C2 [CL2N + Hermes] (reported with the same rule): score0 under nu_const: newest S - H at 1 h -0.03 [-0.07, +0.00] pp, 0 of 28 failing; score0 under the model -0.67 [-0.90, -0.44] pp, 0 failing -> NOT EVALUATED (score0 under the model does not fail here)
+
+C2 [CL2N + Hermes] (reported with the same rule): score0 under rn0: newest S - H at 1 h -0.61 [-0.86, -0.36] pp, 0 of 28 failing; score0 under the model -0.67 [-0.90, -0.44] pp, 0 failing -> NOT EVALUATED (score0 under the model does not fail here)
+
+E7.1 part E finished (1869 s).
+
+# exit status: 0 | wall time: 1869 s

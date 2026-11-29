@@ -1,0 +1,47 @@
+# runstamp: 2026-11-29 16:20:31 JST (started 2026-11-29 16:20:30)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e64_simulation.py --plan_sha256 0f94058b53bdefc3539f98b9c8e6dadc67344811e84e1b1fbd048eda4ce1ce99 --dataset mini_imagenet --setting 0 --merge 4
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e64_config.json: PCM_DriftAge E6.4 plan v2 | SHA-256 (canonical) 0f94058b53bdefc3539f98b9c8e6dadc67344811e84e1b1fbd048eda4ce1ce99 | frozen: 2026-11-29 15:20 JST, after the self-test (17 checks), the end-to-end code test on synthetic features, the mutation check of the driver (62 of 62 planted errors caught) and the recomputation of the known-before values by a second independent computation; the self-test was then changed in its checks 11 and 12 so that it also runs on the frozen plan, and the planted error that removes the DRAFT refusal was caught again; no separate blind pre-freeze review was made; before any run on the real features with the device seeds of the plan (460-489); on the real features only the regressions with the published E6.3 device seeds 360 and 380 were run
+
+E6.4 miniImageNet, CL2N + PCMLike | plan 0f94058b53bdefc3539f98b9c8e6dadc67344811e84e1b1fbd048eda4ce1ce99
+Device seeds: 460-489 (30 devices).
+Regression (E6.3 part A, device seeds [360, 380], 308 arrays): IDENTICAL
+Reads within 1 ms served by one read: 0 (largest gap 0.00e+00 s)
+
+Average A (the statement quantity): mode | scope | E/NE/NS ON AVERAGE of scenarios | newest A lowest (scenario) | highest | all-class A lowest | highest
+th0.25_d10_r1.1 | after_60s | 22/0/0 of 22 | -0.24 [-0.33, -0.15] (S lg2018 flat0.21 +20) | -0.11 [-0.18, -0.04] (R lg2018 ramp0.3-0.04 +20 in 120 min) | -0.00 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 +20) | +0.00 [-0.00, +0.01] (G lg2018 flat0.21 5 phase 90)
+th0.25_d10_r1.1 | all | 22/0/0 of 22 | -0.64 [-0.73, -0.56] (S lg2018 ramp0.3-0.04 +40 onset 10 min) | -0.11 [-0.17, -0.04] (S lg2018 ramp0.3-0.04 -20) | -0.01 [-0.02, -0.00] (S lg2018 flat0.21 +40 onset 10 min) | +0.00 [-0.00, +0.01] (G lg2018 flat0.21 5 phase 90)
+th0.5_d10_r1.1 | after_60s | 22/0/0 of 22 | -0.32 [-0.40, -0.25] (G lg2018 ramp0.3-0.04 10 phase 0) | -0.12 [-0.18, -0.05] (S lg2018 ramp0.3-0.04 -20) | -0.00 [-0.01, +0.00] (G lg2018 ramp0.3-0.04 10 phase 0) | +0.00 [-0.00, +0.01] (G lg2018 ramp0.3-0.04 5 phase 90)
+th0.5_d10_r1.1 | all | 22/0/0 of 22 | -0.64 [-0.73, -0.56] (S lg2018 ramp0.3-0.04 +40 onset 10 min) | -0.11 [-0.17, -0.04] (S lg2018 ramp0.3-0.04 -20) | -0.01 [-0.02, -0.00] (S lg2018 flat0.21 +40 onset 10 min) | +0.00 [-0.00, +0.01] (G lg2018 ramp0.3-0.04 5 phase 90)
+th0.25_d0.5_r1.05 | after_60s | 22/0/0 of 22 | -0.16 [-0.24, -0.08] (G lg2018 ramp0.3-0.04 10 phase 0) | -0.07 [-0.13, -0.00] (S lg2018 ramp0.3-0.04 -20) | -0.00 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20) | +0.00 [-0.00, +0.01] (R lg2018 flat0.21 +20 in 120 min)
+th0.25_d0.5_r1.05 | all | 22/0/0 of 22 | -0.16 [-0.24, -0.08] (G lg2018 ramp0.3-0.04 10 phase 0) | -0.07 [-0.13, -0.00] (S lg2018 ramp0.3-0.04 -20) | -0.01 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20) | +0.00 [-0.00, +0.01] (R lg2018 flat0.21 +20 in 120 min)
+joint | after_60s | 8/12/2 of 22 | -3.27 [-3.38, -3.16] (R lg2018 ramp0.3-0.04 +40 in 10 min) | -0.15 [-0.22, -0.09] (S lg2018 ramp0.3-0.04 -20) | -0.08 [-0.09, -0.07] (S lg2018 flat0.21 +40) | -0.00 [-0.01, +0.01] (S lg2018 flat0.21 -20)
+joint | all | 10/10/2 of 22 | -4.19 [-4.30, -4.08] (S lg2018 ramp0.3-0.04 +40) | -0.07 [-0.15, +0.01] (S lg2018 flat0.21 -20) | -0.11 [-0.13, -0.10] (S lg2018 ramp0.3-0.04 +40) | +0.01 [-0.00, +0.01] (S lg2018 flat0.21 -20)
+clock | after_60s | 0/22/0 of 22 | -25.50 [-25.91, -25.09] (S lg2018 ramp0.3-0.04 +40 onset 10 min) | +13.92 [+13.74, +14.11] (S lg2018 flat0.21 -20) | -3.08 [-3.13, -3.03] (E lg2018 flat0.21 -20 1 day) | -0.41 [-0.43, -0.40] (E lg2018 flat0.21 +40 1 h)
+clock | all | 0/22/0 of 22 | -24.29 [-24.67, -23.90] (R lg2018 ramp0.3-0.04 +40 in 10 min) | +13.54 [+13.36, +13.71] (S lg2018 flat0.21 -20) | -2.84 [-2.88, -2.79] (E lg2018 flat0.21 -20 1 day) | -0.39 [-0.40, -0.37] (E lg2018 flat0.21 +40 1 h)
+
+Step transient (newest D at the first evaluated instant after the step, mean over the phases): mode | n | lowest (scenario, s after the step) | highest
+th0.25_d10_r1.1 | 8 | -5.56 [-5.99, -5.13] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9) | +0.08 [-0.18, +0.34] (S lg2018 ramp0.3-0.04 +20, 60)
+th0.5_d10_r1.1 | 8 | -5.56 [-5.99, -5.13] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9) | +0.08 [-0.18, +0.34] (S lg2018 ramp0.3-0.04 +20, 60)
+th0.25_d0.5_r1.05 | 8 | -0.06 [-0.33, +0.20] (S lg2018 flat0.21 +40 onset 10 min, 9.9) | +0.13 [-0.17, +0.43] (S lg2018 ramp0.3-0.04 +40, 9.9)
+joint | 8 | -12.48 [-12.90, -12.06] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9) | +1.31 [+1.05, +1.58] (S lg2018 flat0.21 -20, 60)
+clock | 8 | -12.07 [-12.46, -11.69] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9) | +9.67 [+9.33, +10.01] (S lg2018 flat0.21 -20, 60)
+
+Per instant (reported, not the statement): mode | scope | E/NE/NS of scenarios | newest D lowest (scenario, phase, instant s) | highest | N
+th0.25_d10_r1.1 | after_60s | 14/0/8 of 22 | -1.08 [-1.48, -0.68] (G lg2018 ramp0.3-0.04 10 phase 0, 2, 1749.8) | +0.53 [+0.05, +1.02] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 1, 604799) | 1056
+th0.25_d10_r1.1 | all | 10/6/6 of 22 | -5.56 [-5.99, -5.13] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 0, 9.9) | +0.53 [+0.05, +1.02] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 1, 604799) | 1128
+th0.5_d10_r1.1 | after_60s | 13/1/8 of 22 | -1.27 [-1.54, -1.00] (G lg2018 ramp0.3-0.04 10 phase 0, 3, 4535.9) | +0.53 [+0.05, +1.02] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 1, 604799) | 1056
+th0.5_d10_r1.1 | all | 9/7/6 of 22 | -5.56 [-5.99, -5.13] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 0, 9.9) | +0.53 [+0.05, +1.02] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 1, 604799) | 1128
+th0.25_d0.5_r1.05 | after_60s | 18/0/4 of 22 | -1.04 [-1.37, -0.71] (G lg2018 flat0.21 5 phase 90, 2, 3600) | +0.52 [+0.13, +0.91] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 3, 604799) | 1056
+th0.25_d0.5_r1.05 | all | 18/0/4 of 22 | -1.04 [-1.37, -0.71] (G lg2018 flat0.21 5 phase 90, 2, 3600) | +0.52 [+0.13, +0.91] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 3, 604799) | 1128
+joint | after_60s | 1/20/1 of 22 | -18.98 [-19.61, -18.35] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 2, 83.3) | +2.62 [+2.34, +2.90] (E lg2018 ramp0.3-0.04 +40 1 h, 1, 3600) | 1056
+joint | all | 0/21/1 of 22 | -18.98 [-19.61, -18.35] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 2, 83.3) | +2.62 [+2.34, +2.90] (E lg2018 ramp0.3-0.04 +40 1 h, 1, 3600) | 1128
+clock | after_60s | 0/22/0 of 22 | -28.87 [-29.58, -28.17] (R lg2018 ramp0.3-0.04 +40 in 10 min, 0, 3600) | +33.23 [+32.56, +33.91] (S lg2018 flat0.21 -20, 0, 600) | 1056
+clock | all | 0/22/0 of 22 | -28.87 [-29.58, -28.17] (R lg2018 ramp0.3-0.04 +40 in 10 min, 0, 3600) | +33.23 [+32.56, +33.91] (S lg2018 flat0.21 -20, 0, 600) | 1128
+
+A run record is not a statement; the statement is the combined record of both data sets (E64_S<setting>_statement).
+
+
+# exit status: 0 | wall time: 1 s

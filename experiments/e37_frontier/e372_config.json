@@ -1,0 +1,353 @@
+{
+ "name": "PCM_DriftAge E3.7.2 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-25 JST, after E3.7.1 and its review, before any simulation on device seeds 80-89. The code was tested on synthetic features only.",
+ "purpose": "E3.7.1 (seeds 70-79) showed that S2 with two constants can be matched, device by device, to the base and newest-session accuracy of the uncompensated classifier S1, with a small difference on the other novel sessions. Its test of one pair fixed in advance failed the rule by 0.2 pp on the newest session, and the review traced this to rounding the pair to a grid whose step is coarser than the margin; it also pointed out that the trajectories over time, not the distance to S1, are the evidence for control: with a fixed pair the accuracies of S2 hardly moved from 1 minute to 7 days while those of S1 moved by tens of points, and that a table of pairs on the time since the last write would follow S1. Those readings were made after the fact. E3.7.2 states them in advance and tests them on new devices and on random episodes, with pairs written into this plan and not rounded to a grid.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e37_config_sha256": "9adf29c754c531756ec6e92d4876b5840af43f5d25ad700529a084a53625fe69",
+  "e371_config_sha256": "cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e37_frontier/e37_sim.py": "fd9bbb087618e16be3042db9608e1d6e3cf876a77d38f73faa3a1472d290c0e6",
+   "e37_frontier/e371_sim.py": "e61d6bd1c557bc70ad86c0eb5a9ff60224a47a0fc4d914a7194be2d0e50e54c5",
+   "e37_frontier/e372_simulation.py": "a84ba4651be190140d614eb8ee5ec25f580796fd6fb26a91b45231700d82b048"
+  },
+  "engine": "e371_sim.py unchanged (simulate, pair_acc, grid_acc, summarise)",
+  "rules": "e2_rules.paired (t, 9 degrees of freedom) over devices; e9_sim.two_way for part E"
+ },
+ "common": {
+  "seeds": [
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89
+  ],
+  "seeds_note": "device seeds 80-89 were never used before",
+  "setting": "the primary setting (CL2N + PCMLike) of each feature set",
+  "pairs": {
+   "cifar100_cec": {
+    "standard": [
+     [
+      1.0671,
+      1.6997
+     ],
+     [
+      1.0615,
+      1.5251
+     ],
+     [
+      1.0667,
+      1.3853
+     ],
+     [
+      1.0643,
+      1.2631
+     ],
+     [
+      1.0612,
+      1.1841
+     ],
+     [
+      1.0589,
+      1.1219
+     ],
+     [
+      1.0595,
+      1.0732
+     ]
+    ],
+    "formula": {
+     "g": 1.0628,
+     "nu": 0.05006,
+     "tau_s": 2490461.0
+    },
+    "episodes": {
+     "1 h": [
+      1.0751,
+      1.3783
+     ],
+     "1 day": [
+      1.0697,
+      1.1771
+     ],
+     "7 days": [
+      1.0625,
+      1.0764
+     ]
+    }
+   },
+   "mini_imagenet_cec": {
+    "standard": [
+     [
+      1.0864,
+      1.7711
+     ],
+     [
+      1.0854,
+      1.5585
+     ],
+     [
+      1.0818,
+      1.4099
+     ],
+     [
+      1.079,
+      1.2784
+     ],
+     [
+      1.0741,
+      1.1939
+     ],
+     [
+      1.0686,
+      1.1287
+     ],
+     [
+      1.0608,
+      1.0855
+     ]
+    ],
+    "formula": {
+     "g": 1.0766,
+     "nu": 0.05329,
+     "tau_s": 2474623.0
+    },
+    "episodes": {
+     "1 h": [
+      1.0598,
+      1.4403
+     ],
+     "1 day": [
+      1.0597,
+      1.1992
+     ],
+     "7 days": [
+      1.0489,
+      1.0878
+     ]
+    }
+   },
+   "cifar100_cfscil": {
+    "standard": [
+     [
+      1.0371,
+      1.6547
+     ],
+     [
+      1.0367,
+      1.4985
+     ],
+     [
+      1.0359,
+      1.3709
+     ],
+     [
+      1.0366,
+      1.2557
+     ],
+     [
+      1.0341,
+      1.1781
+     ],
+     [
+      1.0319,
+      1.1187
+     ],
+     [
+      1.0267,
+      1.0832
+     ]
+    ],
+    "formula": {
+     "g": 1.0341,
+     "nu": 0.04677,
+     "tau_s": 3021042.0
+    }
+   }
+  },
+  "pairs_note": "g is one constant on the scores of all novel columns, h a second one on the columns of the newest session. 'standard': for each of the 7 evaluation offsets the mean over the 10 devices of the pairs matched in E3.7.1 part A (standard split, seeds 70-79), rounded to 4 decimals; its fixed pair is the entry of 1 h. 'formula': g = the mean of the 7 standard g, h = (t / tau_s) ** (-nu) with nu and tau_s from a straight-line fit of ln h on ln t over the 7 standard pairs (t = time since the last write in seconds): three numbers; it has no fixed pair. 'episodes' (CEC sets): the mean matched pair over episodes 1-25 and the 10 devices of E3.7.1 part E at 1 h, 1 day and 7 days; its fixed pair is the entry of 1 h and its table has these three offsets only. The script recomputes all of them from the E3.7.1 result files and stops if they differ from the plan. The standard pairs were matched on the test queries of the standard split, so part A (same split, new devices) tests transfer across devices only and part E transfer to other novel classes, class orders and support images; the episode pairs are judged on episodes 26-50, which they were not taken from (the test images of the 100 classes are the same everywhere)",
+  "margins_pp": {
+   "cifar100_cec": {
+    "base": 1.0,
+    "older": 1.0,
+    "newest": 4.0
+   },
+   "mini_imagenet_cec": {
+    "base": 1.0,
+    "older": 1.0,
+    "newest": 2.3
+   },
+   "cifar100_cfscil": {
+    "base": 1.0,
+    "older": 1.0,
+    "newest": 3.3
+   }
+  },
+  "margins_note": "for K3. Each margin is the larger of 1 pp and 10 % of the mean range of that accuracy of S1 over the 7 offsets on seeds 70-79 (newest: 39.6, 22.7 and 33 pp; base about 10, 3 and 5 pp). A flat 1 pp on the newest session cannot be met with 10 devices however good the table is: the newest-session accuracy changes by 39 (1 h) to 167 (7 days) pp per unit of h and the matched h differs between devices with a standard deviation of about 0.015",
+  "near_g_steps": [
+   -0.04,
+   -0.03,
+   -0.02,
+   -0.01,
+   0.0,
+   0.01,
+   0.02,
+   0.03,
+   0.04
+  ],
+  "near_h_steps": [
+   -0.1,
+   -0.0875,
+   -0.075,
+   -0.0625,
+   -0.05,
+   -0.0375,
+   -0.025,
+   -0.0125,
+   0.0,
+   0.0125,
+   0.025,
+   0.0375,
+   0.05,
+   0.0625,
+   0.075,
+   0.0875,
+   0.1
+  ],
+  "evaluation": "as E3.7.1: after the last write, 7 offsets, plain class vectors, ideal periphery, exact calibration reads; nothing is matched or interpolated: every number is the accuracy of one classifier"
+ },
+ "parts": {
+  "A": {
+   "note": "standard split, new devices, all three feature sets, variants standard and formula"
+  },
+  "E": {
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "held_out_episodes": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "regression_episode": 1,
+   "regression_seeds": [
+    20,
+    21
+   ],
+   "note": "the 50 random episodes of E9, device seeds 80-89, crossed, all 7 offsets, the two CEC feature sets, all three variants; the episode pairs are also judged on episodes 26-50 alone"
+  }
+ },
+ "statements": {
+  "accuracies": "base accuracy, accuracy over the novel sessions before the newest one ('older novel'), newest-session accuracy; all-class accuracy is reported with them",
+  "K1": "control over time (variants with a fixed pair). For every device (part E: every episode and device) the range, largest minus smallest over the 7 offsets, of each accuracy, for S1 and for S2 with the fixed pair. MORE STABLE if the lower end of the 95 % interval of the range of S1 minus the range of S2 with the fixed pair is above 0 for base accuracy and for newest-session accuracy, the two that the bias trades against each other; otherwise NOT SHOWN. The ranges of plain S2 and of the control H are printed next to them: the stability comes from the session-wise recalibration, the two constants only move the operating point. The range of one device includes read noise; the signed difference between 7 days and 1 min is reported with its interval to separate a trend from noise. Part E is the headline for the CEC sets",
+  "K2": "a pair fixed once, at 1 h, S2 with the fixed pair minus S1 in the three accuracies with 95 % intervals: A FIXED PAIR IS AT LEAST AS GOOD if the three lower ends are above -1 pp and at least one is above 0; WITHIN 1 PP OF S1 if the three lower ends are above -1 pp and none is above 0; otherwise NO FIXED PAIR SHOWN. The all-class difference with its interval is the scalar summary. Statements: part E for the standard pair (other classes than its source) and episodes 26-50 for the episode pair; part A is reported as transfer across devices",
+  "K3": "a table on the clock: S2 with the pair of each offset minus S1 at that offset. An offset TRACKS if the 95 % intervals for base and for newest-session accuracy lie inside +- their margins and the lower end for the older novel sessions is above -1 pp (a higher accuracy there is not a failure and is marked 'older better'). TRACKS AT ALL OFFSETS if every offset of the table does; otherwise DOES NOT TRACK AT ALL OFFSETS with the count. Reported with it: the number of offsets whose three mean differences are within 1 pp (base and newest in absolute value, older above -1), and in part E the standard deviation of the episode means of the newest-session difference and the share of episodes whose mean is within 1 pp. Stated for the standard table and the formula in part E, and for the episode table (3 offsets) on episodes 26-50; part A is reported",
+  "descriptive": "the trajectories; the number of pairs on a small grid around the standard fixed pair that meet the first label of K2 at 1 h and the best of them (picked on these results: a description only)",
+  "wording": "K1 MORE STABLE: the paper may say that with two constants set once the mean accuracies stay within the printed spans of the mean trajectories for a week while those of the uncompensated classifier move by the printed amounts, and that plain S2 is as stable. K2 as it comes, with its label and the all-class difference; WITHIN 1 PP OF S1 is reported as 'a pair set once reaches the operating point of the bias within 1 pp', not as an advantage. K3: if the table (or the formula) tracks, the paper may say that the trajectory of the bias can be reproduced by a table (or a three-number formula) on the time since the last write that S2 already measures, so that nothing the bias provides needs the drift; if not, it gives the offsets and sizes. Where the standard pair fails and the episode pair passes on episodes 26-50, the paper says that the pair has to come from data like those it is used on, and that the standard split is an untypical episode. None of this changes the statements of E3.7 and E3.7.1"
+ },
+ "known_before_freezing": {
+  "E3.7.1": "all results of E3.7.1 on seeds 70-79 and its review: the matched pairs by offset; with a pair rounded to the grid, S2 held base / older / newest accuracy within 56.0-56.9 / 14.8-15.5 / 62.5-64.2 % (CEC CIFAR-100, standard split), 64.4-64.7 / 10.9-11.5 / 42.0-43.4 % (miniImageNet) and 59.3-59.7 / 14.1-14.4 / 46.3-46.7 % (CIFAR-100 episodes) from 1 min to 7 days, while S1 moved from 52.4 to 62.2 % in base and from 72.4 to 32.8 % in newest-session accuracy; the rounded pair missed the rule on the episodes by the newest-session lower end (-1.21 and -1.23 pp)",
+  "design_review": "an independent review before freezing computed from the saved files of seeds 70-79 (no new simulation): (a) ranges over the 7 offsets on the standard split, base / newest (pp): CEC CIFAR-100 S1 9.99 / 39.60, fixed pair 1.59 / 3.28, plain S2 1.52 / 7.56, H 1.51 / 6.62; difference S1 - fixed +8.40 [+7.29, +9.51] and +36.32 [+31.44, +41.20]; miniImageNet +2.78 and +19.74; C-FSCIL +4.52 and +31.93. K1 is therefore expected to be MORE STABLE everywhere, and plain S2 is as stable in base accuracy. (b) Predicted K2 on the episodes at 1 h with the standard pair (base, older, newest): CEC CIFAR-100 +0.31 [+0.10, +0.53], -0.24 [-0.57, +0.09], -0.07 [-0.39, +0.24]; miniImageNet -0.42 [-0.53, -0.31], +1.29 [+1.06, +1.53], -0.51 [-0.75, -0.27]. So the lower ends are expected above -1 pp; whether one is above 0 hangs on a base lower end of +0.10 on CIFAR-100 (a new set of 10 devices moves it by about 0.15) and, on miniImageNet, on the older sessions, where the gain comes from the standard-split g being about 2 standard deviations of episode means above the episode g: a shift along the trade, not dominance. On the standard split itself the three differences are near 0, so 'none above 0' is expected in part A. (c) Mean matched pairs over the episodes of E3.7.1 at 1 h / 1 day / 7 days: CIFAR-100 (1.0745, 1.3805), (1.0698, 1.1776), (1.0623, 1.0777); miniImageNet (1.0586, 1.4409), (1.0594, 1.1986), (1.0484, 1.0876); standard deviation of episode means 0.005-0.011 in g and 0.007-0.013 in h. (d) With a flat 1 pp margin the first version of K3 would have failed on both CEC sets for reasons that say nothing about the table: on miniImageNet because the older sessions come out higher (+1.29 [+1.06, +1.53] at 1 h on episodes, +0.86 [+0.56, +1.15] at 1 min in-sample), on CIFAR-100 because the newest-session interval over 10 devices is wider than 1 pp from 1 day on ([-0.88, +1.27], [-2.13, +2.00], [-1.67, +1.59] in-sample at 1 day, 3 days, 7 days; predicted on episodes -0.06 [-1.09, +0.96] at 1 day and -1.09 [-2.11, -0.06] at 7 days). Predicted share of episodes whose mean newest-session difference is within 1 pp: 72 % at 1 day, 50 % at 7 days (CIFAR-100). (e) ln h is linear in ln t on all three sets (slope per decade -0.115 / -0.123 / -0.108, largest error in h 0.008-0.009) and g is nearly constant. (f) The regression block of this script was run on the real features with the seeds of E3.6 / E3.5, 70-71 and 20-21 only, and passed. It led to: the margins of K3 and its one-sided older condition, the three labels of K2, the episode pairs judged on episodes 26-50, the formula, plain S2 and H next to K1, the signed 7 days - 1 min differences, the per-episode numbers",
+  "nothing_else": "no simulation on seeds 80-89; no simulation with the unrounded pairs, the episode pairs or the formula"
+ },
+ "not_allowed": [
+  "changing the pairs, seeds, margins or labels after the first run on the real features",
+  "quoting the best pair of the small grid as fixed in advance",
+  "replacing a statement of E3.7 or E3.7.1"
+ ],
+ "not_included": {
+  "schedule_between_offsets": "the tables have the evaluation offsets only; the formula covers the times in between but is evaluated at the 7 offsets",
+  "matching": "no per-device matching (E3.7.1)",
+  "episodes_on_cfscil": "needs a feature extraction of the novel training images with that backbone",
+  "peripherals": "ideal (E8, E8.1)",
+  "other_settings": "primary setting only"
+ }
+}

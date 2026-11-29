@@ -1,0 +1,839 @@
+{
+ "name": "PCM_DriftAge E8.6 plan (the cells of E8.1 on the features of the second backbone)",
+ "version": "v1",
+ "frozen": "2026-11-29 03:02 JST, after the blind pre-freeze reviews 1-2 (round 2: DO NOT FREEZE on the label list of the aggregate and three self-test gaps) and the incident before the freeze recorded in incidents_before_freeze; the round-2 fixes checked by me with seven targeted mutants of the aggregate decision (descriptive cells counted, NOT EVALUATED in holds and in the differing list, the E8.6 T3 level, the T4 read quote rows, the same test), all caught, the unchanged copy passing 14 of 14; and before any run on the real features with the device seeds 440-449. The device seeds 430-439 were used once before the freeze (block 1/3, deleted unread) and never again. The code was tested on synthetic features only.",
+ "purpose": "E8.1 judged the peripheral circuits (input range of converter B, static column mismatch, the 19 calibration reads, converters and reads on random episodes) on the CEC features only. The post-run review of E3.5 (open item 3: the E8.1 cells on these features) and the closure audit (section 4) list it as open; e351_config.json not_included.e81_cells_on_these_features names it a separate run. E8.6 runs the cells of E8.1, unchanged, on the C-FSCIL features of E3.5 / E3.5.1 with new devices, so that the periphery requirements of E8.1 are reported on a second backbone. It is a replication fixed in advance; it changes no verdict of E8.1, E3.5 or E3.5.1",
+ "closes": [
+  "reviewer 1, comment 5 (periphery): whether the E8.1 requirements hold with a second backbone",
+  "reviewer 2, question 3f (other backbones): the periphery part",
+  "post-run review of E3.5, open item 3; closure audit, section 4, item \"E8.1 cells on the C-FSCIL features\""
+ ],
+ "depends_on": {
+  "configs": {
+   "e3": {
+    "path": "e3_sens/e3_config.json",
+    "canonical_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141"
+   },
+   "e36": {
+    "path": "e3_sens/e36_config.json",
+    "canonical_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56"
+   },
+   "e36r": {
+    "path": "e3_sens/e36r_config.json",
+    "canonical_sha256": "d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb"
+   },
+   "e8": {
+    "path": "e8_periph/e8_config.json",
+    "canonical_sha256": "f016a174235225fdf1f3953ca36ae43259d3d4a9f70505bcb5fc5fd7e6b60477"
+   },
+   "e81": {
+    "path": "e8_periph/e81_config.json",
+    "canonical_sha256": "f8c7c5c341769013ce7b8575680720dead63bb9499632c02aad1e7052d24cc4f"
+   },
+   "e9": {
+    "path": "e9_sampling/e9_config.json",
+    "canonical_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca"
+   },
+   "e35": {
+    "path": "e35_backbone/e35_config.json",
+    "canonical_sha256": "795910dd7fe2c8168554313195a09fad939ac07119c429567a0c9814804a1667"
+   },
+   "e351": {
+    "path": "e35_backbone/e351_config.json",
+    "canonical_sha256": "89ceafdd3de465b5eff01d3b8fa5d3d7c4aad929bf8c9fd7642b047a3adf4cf6"
+   }
+  },
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e3_sens/e36r_reports.py": "c7785eb0f2a926c51273979181f12a04e40c6e8f374d763d9a3bab234ed213d9",
+   "e35_backbone/e351_selftest.py": "4eab6c2d93d233eb80f395cf45be1a3b1a5ce0e9302992d16e02ef7476ea7dbe",
+   "e35_backbone/e351_simulation.py": "1d2d2d57338d4675323525773331fd180dec44579a11c36cb912e461e3c4dd5a",
+   "e35_backbone/e351_routing.py": "baee37329f1f3b6283eeb959884a457393f99eaceab5448432c428c849d4f407",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e8_periph/e86_simulation.py": "9263e491082029d462dcc1202ff92f8e8e99ae4dbb087a93ed5fa6f2c463cf1a",
+   "e8_periph/e86_selftest.py": "b7767ebc2498d44de15d69249677fc01decb1a5ebc3589b1e7b0b0bd0a7ac1e8"
+  },
+  "inputs": {
+   "feat": {
+    "path": "e35_backbone/features/features_cifar100_cfscil.npz"
+   },
+   "novel": {
+    "path": "e35_backbone/features/features_cifar100_cfscil_novel_train.npz"
+   },
+   "cec": {
+    "path": "e1_fscil/features/features_cifar100_cec.npz"
+   },
+   "e8_runs": {
+    "path": "e8_periph/results/e8_cifar100_runs.npz",
+    "sha256": "3a7875ef62e292b5b6546f01e5a511f3beb3b078b10f09f8bf0e64e6e92fa5df"
+   },
+   "e81_runs": {
+    "path": "e8_periph/results/e81_cells_cifar100_runs.npz",
+    "sha256": "b604719523d767b8ed2c2c6db678c292d63a9c5c8fa636c1ebeee2cef476865e"
+   },
+   "e81_cells_json": {
+    "path": "e8_periph/results/E81_cells_cifar100.json",
+    "sha256": "d72c6e5bdfdfe0c69c6ab46d6f2635bd1d17c92dcbb1db18d52742f259a85618"
+   },
+   "e81_episodes_json": {
+    "path": "e8_periph/results/E81_episodes_cifar100.json",
+    "sha256": "14fe56606188f931cdcfba600a3e6f9c0449dd0db2ecaa926ecfad38f5ab199b"
+   },
+   "e35_runs": {
+    "path": "e35_backbone/results/e35_cifar100_runs.npz",
+    "sha256": "52cd9ea1b46332bd3596ea95d34bc6165bdd35744c2a4786020db3963e3441ba"
+   },
+   "e351_runs": {
+    "path": "e35_backbone/results/e351_cifar100_runs.npz",
+    "sha256": "1fdf13ca7b41f98266c548b6ec424c1cd3c9d9c4cfc221843d3a3141f98e6fe9"
+   }
+  },
+  "from_e81_config": "parts R, M, C, E (cells, levels, policies, metrics, noise streams), statements T1-T4 and rule_note (copied unchanged; checked by e86_selftest.py), n_streams, the two settings and the statement setting",
+  "from_e36_config": "evaluation offsets, decision offset (1 h), device parameters, weekly write days (run T)",
+  "from_e9_config": "episode_base_seed and the episode builder (e9_sim.draw_episode, episode_features, build_task), e9_sim.two_way",
+  "from_e35_config": "the C-FSCIL standard features (features_cifar100_cfscil.npz, the network of E3.5 step 1)",
+  "from_e351_config": "the C-FSCIL novel-class training features (E3.5 step 2; accepted by E3.5.1 with its input checks) and the recorded draws of the 50 episodes",
+  "from_e36r_config": "definitions.relative_difference and the wording rule of items.E35 (no new verdict with a relative margin)",
+  "rules": "e3_config.json: bias present (>= 2 pp and > 2 SE), removal threshold 0.9, margin 1 pp, t quantiles of 9 degrees of freedom; e9_sim.two_way for part E"
+ },
+ "features_sha256": {
+  "cifar100_cfscil": "5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb",
+  "cifar100_cfscil_novel_train": "18826df671417be5cdb727941a24a13d51f909af7edb74642c89128d2eba65e9",
+  "cifar100_cec": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35"
+ },
+ "features_note": "array hashes (SHA-256 of the arrays in sorted key order). cifar100_cfscil is the hash that the E3.5 and E3.5.1 result files record and e351_config.json pins (e35_config.json itself pins no hash: it accepted the file by its step-1 manifest); cifar100_cfscil_novel_train is pinned by e351_config.json novel_features.sha256_of_arrays; cifar100_cec (regressions R1, R2 only) is pinned by e36_config.json. The novel-class file was accepted by the input checks of E3.5.1, which are not repeated: the hash identifies the same file",
+ "standard_features_shapes": {
+  "train_base_feats": [
+   30000,
+   512
+  ],
+  "train_base_labels": [
+   30000
+  ],
+  "train_base_index": [
+   30000
+  ],
+  "session_feats": [
+   8,
+   25,
+   512
+  ],
+  "session_labels": [
+   8,
+   25
+  ],
+  "session_index": [
+   8,
+   25
+  ],
+  "test_feats": [
+   10000,
+   512
+  ],
+  "test_labels": [
+   10000
+  ],
+  "ckpt_fc": [
+   0,
+   512
+  ]
+ },
+ "novel_features_shape": [
+  20000,
+  512
+ ],
+ "common": {
+  "seeds": [
+   440,
+   441,
+   442,
+   443,
+   444,
+   445,
+   446,
+   447,
+   448,
+   449
+  ],
+  "seeds_note": "device seeds 440-449 are new: no *_config.json of the tree lists them, nor the retired seeds 430-439 (checked by the generator when this file was written). 430-439 were the seeds of an earlier draft of this plan; they are retired (seeds_retired, incidents_before_freeze): used once before the freeze (block 1/3, deleted unread), never used again",
+  "seeds_retired": [
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439
+  ],
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_regression": [
+   40,
+   41
+  ],
+  "regression": "cells S ideal, S A, S B and C ideal dev_8_0.5 of E8 on device seeds 40 and 41, all offsets, all policies and metrics and the gain errors: must be bit-identical to the E8 result file",
+  "n_streams": 4,
+  "streams_note": "4 converter-noise streams per device in parts R, M, C (averaged before any statistic), 1 in part E",
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike"
+   ],
+   [
+    "CL2N",
+    "Hermes"
+   ]
+  ],
+  "statement_setting": "CL2N + PCMLike (the first); the Hermes setting is reported only",
+  "policies": [
+   "S1",
+   "H",
+   "S2",
+   "Hs",
+   "CNd",
+   "HCNd",
+   "F"
+  ],
+  "evaluation": "as E8: after the last write, 7 offsets, plain class vectors; controls read with the same calibration read as their policy and the same converter noise and the same static column errors",
+  "episode_base_seed": 20261124,
+  "dataset": "CIFAR-100 only (C-FSCIL was trained on CIFAR-100 only)",
+  "split": "parts R, M, C: the standard split; part E: random episodes 1-50 of E9 (the standard split is not part of E)"
+ },
+ "parts": {
+  "R": {
+   "in_k": [
+    1.5,
+    2,
+    4,
+    6,
+    8,
+    12
+   ],
+   "clip_k": 3,
+   "note": "primary setting only. Converter B with an input range of k standard deviations of the base-class training inputs and the output bound (and its noise, a fixed share of the range) scaled by 3 / k, so that the output range follows the input range; k = 3 is cell S B, the converter of E8. Bmax = converter B with every query scaled by its own largest |x| and the output bound of E8 (no clipping, as converter A does). 'clip' = ideal score path with the inputs clipped at 3 standard deviations (clipping alone; descriptive, not part of T2). A small range clips more inputs (the share of clipped input elements is recorded), a large range uses less of the 8-bit input resolution"
+  },
+  "M": {
+   "score_paths": [
+    "M8",
+    "A"
+   ],
+   "col_off_steps": [
+    0.5,
+    1,
+    2,
+    4
+   ],
+   "col_gain_sd": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+   ],
+   "both": [
+    1,
+    0.01
+   ],
+   "single_chip_newest_sd_pp": 1.0,
+   "note": "primary setting only. Static errors of the score-path converter of every column, drawn once per device (the levels are nested: the same draw scaled): an offset with the given standard deviation in output steps of that converter, a relative gain error with the given standard deviation, and one cell with both. 0.5-2 steps and 0.5-2 % stand for a trimmed converter, 4 steps and 5 % for an untrimmed one. They act before the rounding and are the same for every read, policy and control. The step of M8 is 1/127 of the largest fresh score. The step of converter A is coarse for these scores (largest output 5.8 of 12; median margin between the two best classes 4.6 steps on CIFAR-100 and 11.6 on miniImageNet), so an offset in steps of A is harsh. The errors are on the score path only: the calibration read does not see them and no policy corrects them, the control has them too"
+  },
+  "C": {
+   "cal_reads": [
+    "rowA_64",
+    "dev_8_0",
+    "dev_8_0.5",
+    "dev_8_1",
+    "dev_9_0",
+    "dev_9_0.5",
+    "dev_9_1",
+    "dev_10_0",
+    "dev_10_0.5",
+    "dev_10_1",
+    "dev_8_0.64",
+    "dev_8_0.64_o-1",
+    "dev_8_0.64_o-0.5",
+    "dev_8_0.64_o+0.5",
+    "dev_8_0.64_o+1",
+    "dev_10_0.5_o-2",
+    "dev_10_0.5_o-1",
+    "dev_10_0.5_o+1",
+    "dev_10_0.5_o+2"
+   ],
+   "cal_reads_with_score_A": [
+    "dev_8_0.64",
+    "dev_9_0.5",
+    "dev_10_0.5"
+   ],
+   "gain_12_read": "dev_8_0.64",
+   "note": "both settings. Reads as defined in E8. dev_8_0.64 is what converter A gives behind an analog gain of 12 (the 8-bit grid with 0.64 steps of noise that e8_config.json named); one step of column offset of converter A is 0.5 step of that grid, so its offset cells cover +-2 steps of A. Offsets of -2 to +2 steps at 10 bits are -0.5 to +0.5 steps at 8 bits. Offsets are static and identical in the reference and in the current read, as in E8; an offset that changes between the two is a gain error of that session (budget: part G of E8). The size of the programmed weights in 8-bit steps is recorded so that the requirement can be stated relative to the mean |w|"
+  },
+  "E": {
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "read_episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "representation": "CL2N",
+   "device_model": "PCMLike",
+   "threshold_pp": 2.0,
+   "n_streams": 1,
+   "cells": [
+    "S ideal",
+    "S A",
+    "S B"
+   ],
+   "read_cells": [
+    "C ideal dev_8_0.64",
+    "C ideal dev_10_0.5"
+   ],
+   "note": "the 50 random episodes of E9 (same draws as E9 and E3.5.1: e9_sim.draw_episode with the episode base seed of E9) on the C-FSCIL features (standard split of E3.5, novel-class training features of E3.5.1) and device seeds 440-449, crossed, one converter-noise stream; two-way intervals with e9_sim.two_way. Converter B as in E8 (3 standard deviations of the base-class training inputs of these features). The two reads on episodes 1-10 only"
+  }
+ },
+ "statements": {
+  "T1": "a calibration read is ADEQUATE if, against exact reads on the same score path, over the 10 devices: (a) the 90 % interval of the paired difference of S2 lies inside +-1 pp for base, novel, all-class and newest-session accuracy at the 7 offsets (28 intervals, two-sided); (b) the 90 % interval of the paired difference of S2 - Hs lies inside +-1 pp for the 28 tests of the Q1 form (acc_base, acc_novel, capture, to_younger at 7 offsets) and the removal of S2 is >= 0.9; for the 3 reads also run with score path A, the same there. Stated for each of the 19 reads on the primary setting. Reported with it: for each noise level (0, 0.5, 1 step) the smallest b in 8, 9, 10 such that dev_b and every listed read with more bits and no more noise are adequate (none if a 10-bit read fails); whether the inference converter behind a gain of 12 is adequate without offset and at each offset; which failing reads would have passed the one-sided rule of E8; and, descriptive, the share of the 40 single noise streams whose newest-session difference exceeds 1 pp",
+  "T2": "for converter B at every input range with matched output range (1.5, 2, 3, 4, 6, 8, 12 standard deviations) and for Bmax, with exact reads, one of three outcomes: PRESENT AND REMOVED (e3_rules.g0_effect present and S2 removal >= 0.9), PRESENT AND NOT REMOVED, or BELOW 2 PP (the bias itself is below the threshold of e3_rules; removal is then not judged; the interval and whether its lower end is above 0 are given). Only PRESENT AND NOT REMOVED limits the claim about converters. The bias, the clipped share of the inputs and of the outputs are reported at every range",
+  "T3": "for each level of column mismatch on a score path, against the same path without it, over the 10 devices: REMOVAL UNAFFECTED if the 90 % interval of the paired difference of S2 - Hs lies inside +-1 pp for the 28 Q1 tests and removal >= 0.9; NO TRIMMING NEEDED if in addition the 28 two-sided accuracy intervals of S2 (as T1 a) are inside and the standard deviation over the devices of the newest-session change of S2 at 1 h is <= 1 pp (a chip has one realization, so the spread counts, not only the mean). For each path the largest offset level and the largest gain level such that it and every smaller level pass, for both labels (0 if the smallest fails). Reported with it: the same accuracy intervals for the control Hs, so that a cost that the control also pays is not read as a requirement of S2, and the bias at every level",
+  "T4": "over the 50 random episodes and 10 devices (two-way). Whether the bias is present on average with ideal peripherals is the result of E9 and is not decided again; if the ideal cell on these devices is not PRESENT (lower end of the two-way 95 % interval > 2 pp) T4 is NOT EVALUATED. For converters A and B: PERSISTS if the lower end of its own two-way 95 % interval is > 2 pp (then AND IS REMOVED if the removal computed from the two-way means of the 28 Q1 differences is >= 0.9, otherwise NOT REMOVED); DOES NOT PERSIST if not and the two-way 95 % interval of the paired difference to the ideal path on the same episode and device lies below 0; otherwise INCONCLUSIVE. For the two reads (episodes 1-10): the number of the 28 two-way 90 % intervals of S2(read) - S2(exact) inside +-1 pp",
+  "rule_note": "T2 uses the rule of e3_rules (mean >= 2 pp and > 2 SE) because it is on the standard split as E8; T4 uses the rule of E9 (lower end of the two-way 95 % interval > 2 pp)",
+  "descriptive": "everything else: levels, CNd under every cell, gain errors, the spread of single noise streams, the clipping cell, the Hermes setting (parts S and C only)",
+  "unchanged": "T1-T4 are those of e81_config.json, word for word, evaluated by the frozen functions e81_simulation.statements (T1-T3) and the expressions of e81_simulation.episodes_part (T4, reproduced in e86_simulation.evaluate_episodes and checked against it by the self-test), with the absolute +-1 pp margin, so that the labels are comparable with E8.1 on CEC. No new verdict with a relative margin (e36r_config.json wording E35)",
+  "T3_code_note": "e81_simulation.statements computes \"no trimming needed up to\" from accuracy and device spread only, while the T3 text says \"in addition\" to removal unaffected. The frozen code decides the label; E8.6 reports next to it the level as the text reads it (no_trimming_needed_up_to_as_written); on CEC the two agree at every level of E8.1 (E81_cells_*.json). The paper quotes the as-written level, with the level of the frozen code beside it, named as the frozen label of E8.1 (wording_T3)",
+  "paper_read": "dev_9_0.5: the read the paper describes by the E8.1 wording (smallest adequate on both data sets: CIFAR-100 {'0': 8, '0.5': 8, '1': 9}, miniImageNet {'0': 8, '0.5': 9, '1': 10}; used as such by E8.2 T7). Its T1 label on C-FSCIL is quoted first; all 19 reads are reported"
+ },
+ "relative_difference": {
+  "definition": "e36r_config.json definitions.relative_difference: 100 mean(d) / mean(C) (%), interval 100 [lo95(d), hi95(d)] / mean(C); the +-1 pp margin is 100 / mean(C) % of the control. Next to it the 90 % interval of the label in the same units, 100 [lo90(d), hi90(d)] / mean(C)",
+  "where": "next to every newest-session and novel-accuracy interval of a label: T1 (both families, also with score path A), T3 (every mismatch cell), the reads of T4 (two-way); reported also for S2 - Hs (newest session) of every cell and, in part E, S2 - Hs on the newest session and on novel accuracy at 1 h for every converter cell",
+  "control": {
+   "S2_accuracy": "S2 in the reference cell (exact reads on the same score path), mean over the devices (part E: two-way mean)",
+   "age_effect": "Hs in the reference cell (the control policy with exact reads on the same score path)",
+   "control_accuracy": "Hs in the reference cell",
+   "S2 - Hs in one cell": "Hs in that cell (the pair of E3.6R)"
+  },
+  "status": "descriptive: a relative difference never changes a label"
+ },
+ "floor": {
+  "level_pct": 10.0,
+  "condition": "the control mean of an accuracy (base, novel, all-class, newest session) at some offset is at or below 10 % (then the +-1 pp margin is at least 10 % of the control)",
+  "mark": "floor: the +-1 pp margin is >= 10 % of the control",
+  "applies_to": "a passing label (T1 ADEQUATE, T3 REMOVAL UNAFFECTED or NO TRIMMING NEEDED and their \"up to\" levels, a T4 read with all intervals inside) whose tests include such a metric; the mark lists the metrics. T2 and the converter labels of T4 use no margin and carry no mark. Reported for both settings",
+  "why": "E3.5 (standard split, devices 30-39) had controls of 6.99 % (novel, Hs) and 8.58 % (newest, Hs) at 1 h on CL2N + PCMLike, 9.5 % (newest, Hs) on CL2N + Hermes, and the lowest S2 levels over the offsets (the control of T1 (a)) 6.82 / 7.86 % (novel / newest, PCMLike) and 6.67 / 5.8 % (Hermes); E3.5.1 (episodes, devices 370-379) 5.94 % (newest, Hs; episode means 1.24 to 11.94 %). There the absolute margin is 10.5 to 16.8 % of the control. On CL2N + Hermes of E3.5 the newest-session difference S2 - Hs was -3.04 [-3.51, -2.57] pp at 1 h, -32.0 % of the control, while all 28 Q1-form tests of S2 - Hs lay inside +-1 pp: the Q1 tests contain no newest-session test, so a loss of a third of the newest session relative to its control was invisible to the absolute rule (the post-run review of E3.5, item 2, called it a floor effect). In E8.6 the age-effect family is the Q1 form and has no newest-session test either; the S2_accuracy family has one. On CEC (E8.1, devices 50-59, S ideal at 1 h) the controls were 15.057 / 15.64 % (S2 novel / newest, PCMLike) and 11.652 / 10.24 % (Hermes). 10 % is the level at which the margin is a tenth of the control: below it a label inside the margin can hide a relative loss larger than one tenth. The level is chosen from these records before any E8.6 run; it is not tuned to E8.6",
+  "wording": "a label with the mark is quoted only with its quote rows, never as \"within 1 pp\" alone. The quote rows are written by the driver (field quote in the JSON, lines \"quote\" in the text): for every cell, score path and family the label rests on, and every metric of that family at or below the floor level, the relative difference (mean and 90 % interval in % of the control) and the control's level at 1 h and at the offset with the largest |relative mean| (the first of equal ones). What a label rests on: T1 of a read: S2_accuracy and age_effect on the ideal path, and for dev_8_0.64, dev_9_0.5 and dev_10_0.5 also on score path A; a T1 summary (smallest adequate bits for a noise level; the gain-12 read with or without offset): the union of the marks and quote rows of the reads it rests on (for the bits: every dev_bb_nn with bb >= the bits and nn <= the noise, as e81_simulation.statements selects them); T3 of a mismatch cell, on its own score path (M8 or A): REMOVAL UNAFFECTED: age_effect; NO TRIMMING NEEDED by the frozen code: S2_accuracy; NO TRIMMING NEEDED as written: S2_accuracy and age_effect; a T3 \"up to\" level: the union over the passing cells up to that level; a T4 read: S2 with the read minus S2 with exact reads, two-way, on the ideal path. The age-effect family has no newest-session test (the Q1 form)"
+ },
+ "side_by_side": {
+  "what": "the labels of E8.1 on CEC (CIFAR-100, devices 50-59, e8_periph/results/E81_*_cifar100.json) next to the E8.6 labels: T1 per read, the smallest adequate bits, the gain-12 read, T2 per cell, T3 levels (frozen code and as written), T4 per converter and read, and the E8.1 control levels; and, descriptive, E8.1 relative differences in the units of E8.6 (the T1 rows at 1 h of every score path and family, computed from e81_cells_cifar100_runs.npz with the statements of E81_cells_cifar100.json, no simulation)",
+  "rule": "quoted next to each other, never pooled; no test between backbones (the devices, 50-59 against 440-449, and the features differ). The text may say that a label is the same or not the same on the two backbones; it does not say that a requirement is stricter or looser on one backbone, and it does not attribute a difference of labels to the backbone"
+ },
+ "incidents_before_freeze": [
+  "On 2026-11-28, during the mutation check of the draft plan, a mutant of e86_simulation.py with the DRAFT refusal disabled made the DRAFT check of the self-test run block 1 of 3 of the cells (parts S, R, M, CL2N + PCMLike) on the real C-FSCIL features with the device seeds then planned, 430-439. The whole self-test call of that mutant took 1582 s. The self-test sent the stdout of the driver to a null device (call_main), and the mutation harness kept only the names of the failing checks, so no number of that run was shown or logged. The mutation scratch tree linked results/ to the real folder, so the block file e8_periph/results/e86_cells_cifar100_block1of3.npz was written there at 17:36:49 JST. We did not open it, and no code and no person read it; we recorded its SHA-256 (3d586fb97e9c964afb1e410e5e5cbf7200afe5d53ce65ab2d041f01208ee09e3) and deleted it (17:41 JST). No other output of that run exists. Every other mutant self-test of that round (M01-M21 before it, M23-M30 after it) was refused by the DRAFT check before any feature load and before any access to results/. We retire seeds 430-439 (seeds_retired): they were used once before the freeze (block 1/3, deleted unread) and are never used again; this plan uses 440-449",
+  "What changed after the incident. (1) Seeds and record: device seeds 430-439 -> 440-449, the fields seeds_retired and incidents_before_freeze, and the frozen and nothing_else texts. (2) Self-test guards: the DRAFT check stops any feature load (call_main with no_features); an exception in checks 10-12 is a failed check, not a crash; the retired-seeds rule (retired_seed_problems) is checked on the plan and on two constructed bad plans; the checks of the controls of every cell, of the read controls of part E and of the T3 \"up to\" summaries were added after three mutants survived. (3) Mutation harness: real folders of links instead of links to folders; the old scratch trees with a link to the real results folder were deleted. (4) Fixes of the pre-freeze review, round 1: the driver builds the class vectors and the input sd once and passes them to the regressions and to the run, refuses retired seeds and an unblocked call while block files exist, writes the quote rows of floor.wording and the marks of the T1 summaries and of the as-written T3 levels, gives the E8.1 relative differences in the side by side and the aggregate (--part aggregate, wording_aggregate); the plan texts floor.why, floor.wording, wording_T3, wording_T4, wording_aggregate, expectations and side_by_side; and the self-test checks of these. The cells, policies, statements, floor level and relative-difference definition did not change",
+  "Fixes of the pre-freeze review, round 2: the aggregate compares the 20 labels named in wording_aggregate.labels (the descriptive clipping cell, counts false, is no longer compared), lists a NOT EVALUATED T4 label as such, and carries the quote rows; the T1 summaries carry quote rows; the part E read lines are written by reads_text; main() takes the input sd from input_sd(); the wording of seeds_retired, the runtime figures, and the self-test checks of these (the aggregate on constructed records, every block identity at the merge, a Hermes row, the T3 quote values, the text outputs)"
+ ],
+ "regression": {
+  "R1": {
+   "what": "cells S ideal, S A, S B and C ideal dev_8_0.5 of E8 on device seeds 40 and 41, all offsets, all policies and metrics and the gain errors: must be bit-identical to the E8 result file (as e81_simulation.main does it), through the E8.1 engine",
+   "seeds": [
+    40,
+    41
+   ]
+  },
+  "R2": {
+   "what": "cells of E8.1 on the CEC features through the E8.1 engine against e8_periph/results/e81_cells_cifar100_runs.npz: every metric, the single noise streams and the gain errors of the listed cells at the rows of the seeds (it checks the new score paths of e81_sim: matched input range, per-query scaling, clipping, column mismatch, and the reads on score paths ideal and A)",
+   "seeds": [
+    50,
+    51
+   ],
+   "cells": {
+    "CL2N_PCMLike": [
+     "R B 1.5 sd",
+     "R Bmax",
+     "R clip 3 sd",
+     "M M8 gain 0.02",
+     "M A off 1",
+     "C ideal dev_9_0.5",
+     "C A dev_9_0.5"
+    ],
+    "CL2N_Hermes": [
+     "C ideal dev_8_0.64"
+    ]
+   }
+  },
+  "R3": {
+   "what": "the ideal cell (exact reads) on the C-FSCIL standard split through the E8.1 engine, both settings, the 7 policies and 6 metrics at 7 offsets, against e35_backbone/results/e35_cifar100_runs.npz (read model IND; newest = acc_sess of the last session)",
+   "seeds": [
+    30,
+    31
+   ]
+  },
+  "R4": {
+   "what": "the ideal cell on random episode 1 of the C-FSCIL features (e9_sim.episode_features with the novel-class training features, build_task) through the E8.1 engine, both settings, against e35_backbone/results/e351_cifar100_runs.npz at (episode 1, rows of the seeds), and its draws against the draws recorded there",
+   "episode": 1,
+   "seeds": [
+    370,
+    371
+   ]
+  },
+  "D": "the class order and support images of every random episode of part E (1-50) equal the draws recorded in e351_cifar100_runs.npz (E3.5.1 checked them against E9)",
+  "when": "every call (each block and the merge, both parts) runs R1-R4 and D before any new number; if one is not identical the driver stops and writes nothing. The check that the outputs (or the block file) already exist comes first. --regressions_only runs them while the plan is a DRAFT (published seeds only) and writes nothing",
+  "code_tests": {
+   "R1_seeds": [
+    901,
+    904
+   ],
+   "R2_seeds": [
+    902,
+    907
+   ],
+   "R3_seeds": [
+    903,
+    908
+   ],
+   "R4_episode": 2,
+   "R4_seeds": [
+    900,
+    909
+   ],
+   "read_episodes": [
+    1,
+    2
+   ],
+   "note": "on synthetic inputs and synthetic reference files built with the published engines (e8_sim.simulate_periph for R1, e81_sim.simulate_periph81 for R2, e36_sim.simulate_last36 for R3 and R4) and device seeds 900-909 (e86_selftest.py --make_synthetic)"
+  }
+ },
+ "blocks": {
+  "cells": [
+   {
+    "setting": "CL2N_PCMLike",
+    "parts": [
+     "S",
+     "R",
+     "M"
+    ]
+   },
+   {
+    "setting": "CL2N_PCMLike",
+    "parts": [
+     "C"
+    ]
+   },
+   {
+    "setting": "CL2N_Hermes",
+    "parts": [
+     "S",
+     "C"
+    ]
+   }
+  ],
+  "episodes": {
+   "n": 2,
+   "how": "numpy.array_split of the episode list 1-50 (episodes 1-25 with the reads, 26-50)"
+  },
+  "why": "every cell and every episode uses its own random streams (keyed by device, offset and noise stream, not by its position), so the merged arrays equal one long run; checked by the self-test (cells and episodes) and the code test (blocks against one run). An unblocked call is refused while block files of that part exist, and a block call while the outputs of that part exist"
+ },
+ "runtime": {
+  "measured_per_cell": "2026-11-28, synthetic 512-dimensional stand-in, one device, 4 noise streams, idle machine: S ideal 1.1 s, S A 8.9 s, C ideal dev_8_0.5 3.4 s, M A off 1 9.1 s, R B 2 sd 7.2 s (E8.1 on the 64-dimensional CEC features: 944 s for all cells, 702 s for part E)",
+  "measured_code_test": "2026-11-28, full-size synthetic inputs, device seeds 900-909, with a second job on the other CPU: cells block 1/3 (CL2N + PCMLike, parts S, R, M) 1599 s, block 2/3 (CL2N + PCMLike, part C) 961 s, block 3/3 (CL2N + Hermes) 1094 s, merge 55 s (each call includes about 54 s of regressions); part E with 4 episodes: block 1/2 (episodes 1-2 with the reads) 164 s, block 2/2 (3-4) 140 s, merge 54 s",
+  "expected_real": "cells: one call without blocks took 4871 s (81 min) in the code test under load (about 60 min on a free CPU), hence the 3 blocks (2057 / 1160 / 1585 s under a load of about 3, i.e. about 55 / 31 / 42 min at 1.6x). Part E, extrapolated from the 4-episode code test under the same load (blocks 280 / 224 s, merge 66 s: about 79 s per plain episode and 28 s more per read episode, 54 s of regressions): block 1/2 (25 episodes, 10 with reads) about 39 min, block 2/2 about 34 min, i.e. about 62 and 54 min at 1.6x; merge about 2 min. Sources: work/e86/syn2/cells_block*of3.log, episodes_block*of2.log, episodes_merge.log, cells_one.log (the 't' lines). Every call of the plan stays under 2 h at 1.6x; the unblocked cells call would not (about 130 min at 1.6x), and the driver refuses it once a block exists",
+  "decided": "cells in the 3 blocks of blocks.cells and the merge (--part cells --block 1/3 ... 3/3, --merge 3); part E in 2 blocks and the merge (--part episodes --block 1/2, 2/2, --merge 2)",
+  "measured_code_test_review1": "2026-11-28, driver of the review round 1, full-size synthetic inputs, device seeds 900-909, load average about 3 on 2 CPUs (a second job and the mutation check running): cells block 1/3 2057 s, block 2/3 1160 s, block 3/3 1585 s, merge 89 s; one unblocked cells call 4871 s (equal to the merged blocks); part E (4 episodes) block 1/2 280 s, block 2/2 224 s, merge 66 s, one run 404 s; aggregate under 1 s"
+ },
+ "known_before_freezing": {
+  "E81_CEC": {
+   "CL2N_PCMLike": {
+    "T1_adequate_reads": [
+     "dev_8_0",
+     "dev_8_0.5",
+     "dev_9_0",
+     "dev_9_0.5",
+     "dev_9_1",
+     "dev_10_0",
+     "dev_10_0.5",
+     "dev_10_1"
+    ],
+    "T1_smallest_adequate_bits_by_noise": {
+     "0": 8,
+     "0.5": 8,
+     "1": 9
+    },
+    "levels_S_ideal_1h_pct": {
+     "S2": {
+      "acc_novel": 15.057,
+      "newest": 15.64
+     },
+     "Hs": {
+      "acc_novel": 15.312,
+      "newest": 17.86
+     }
+    },
+    "T2_not_removed": [],
+    "T2_below_2pp": [],
+    "T2_bias_S_B": 8.55,
+    "T3": {
+     "M8": {
+      "removal_unaffected_up_to": {
+       "offset_steps": 4,
+       "gain_sd": 0.05
+      },
+      "no_trimming_needed_up_to": {
+       "offset_steps": 0.0,
+       "gain_sd": 0.005
+      }
+     },
+     "A": {
+      "removal_unaffected_up_to": {
+       "offset_steps": 2,
+       "gain_sd": 0.05
+      },
+      "no_trimming_needed_up_to": {
+       "offset_steps": 0.0,
+       "gain_sd": 0.01
+      }
+     }
+    }
+   },
+   "CL2N_Hermes": {
+    "T1_adequate_reads": [],
+    "T1_smallest_adequate_bits_by_noise": {
+     "0": null,
+     "0.5": null,
+     "1": null
+    },
+    "levels_S_ideal_1h_pct": {
+     "S2": {
+      "acc_novel": 11.652,
+      "newest": 10.24
+     },
+     "Hs": {
+      "acc_novel": 12.948,
+      "newest": 19.74
+     }
+    }
+   },
+   "episodes_T4": {
+    "ideal_present": true,
+    "by_converter": {
+     "S A": "PERSISTS AND IS REMOVED",
+     "S B": "PERSISTS AND IS REMOVED"
+    },
+    "reads_all_intervals_inside": {
+     "C ideal dev_8_0.64": true,
+     "C ideal dev_10_0.5": true
+    }
+   },
+   "episodes_bias_two_way": {
+    "S ideal": {
+     "mean": 5.57,
+     "lo95": 5.21,
+     "hi95": 5.93
+    },
+    "S A": {
+     "mean": 4.97,
+     "lo95": 4.66,
+     "hi95": 5.27
+    },
+    "S B": {
+     "mean": 6.21,
+     "lo95": 5.86,
+     "hi95": 6.57
+    }
+   },
+   "miniImageNet_T1_smallest_adequate_bits_by_noise": {
+    "0": 8,
+    "0.5": 9,
+    "1": 10
+   },
+   "source": "e8_periph/results/E81_cells_cifar100.json, E81_episodes_cifar100.json, E81_cells_mini_imagenet.json (CEC features, device seeds 50-59)"
+  },
+  "E35_CFSCIL_standard_split": {
+   "CL2N_PCMLike": {
+    "software_pct": {
+     "base": 76.117,
+     "novel": 6.825,
+     "all": 48.4
+    },
+    "bias_1h": {
+     "mean": 4.2,
+     "lo95": 4.12,
+     "hi95": 4.28
+    },
+    "levels_1h_pct": {
+     "S2": {
+      "acc_novel": 6.93,
+      "newest": 8.26
+     },
+     "Hs": {
+      "acc_novel": 6.99,
+      "newest": 8.58
+     }
+    },
+    "newest_S2_minus_Hs_1h": {
+     "mean": -0.32,
+     "lo90": -0.47,
+     "hi90": -0.17,
+     "relative_pct": -3.7,
+     "margin_pct": 11.7
+    },
+    "lowest_control_over_offsets_pct": {
+     "acc_novel": 6.92,
+     "newest": 8.42
+    },
+    "lowest_S2_over_offsets_pct": {
+     "acc_novel": 6.82,
+     "newest": 7.86
+    }
+   },
+   "CL2N_Hermes": {
+    "software_pct": {
+     "base": 76.117,
+     "novel": 6.825,
+     "all": 48.4
+    },
+    "bias_1h": {
+     "mean": 4.74,
+     "lo95": 4.65,
+     "hi95": 4.82
+    },
+    "levels_1h_pct": {
+     "S2": {
+      "acc_novel": 6.8,
+      "newest": 6.46
+     },
+     "Hs": {
+      "acc_novel": 7.31,
+      "newest": 9.5
+     }
+    },
+    "newest_S2_minus_Hs_1h": {
+     "mean": -3.04,
+     "lo90": -3.51,
+     "hi90": -2.57,
+     "relative_pct": -32.0,
+     "margin_pct": 10.5
+    },
+    "lowest_control_over_offsets_pct": {
+     "acc_novel": 7.2,
+     "newest": 9.36
+    },
+    "lowest_S2_over_offsets_pct": {
+     "acc_novel": 6.67,
+     "newest": 5.8
+    }
+   },
+   "source": "e35_backbone/results/E35_summary_cifar100.json (standard split, device seeds 30-39, policy_means_pct and against_control, IND)"
+  },
+  "E351_CFSCIL_episodes": {
+   "CL2N_PCMLike": {
+    "V1_bias_1h": {
+     "mean": 2.4,
+     "lo95": 2.15,
+     "hi95": 2.66,
+     "episode_min": 1.07,
+     "episode_max": 3.68,
+     "outcome": "PRESENT ON AVERAGE",
+     "sd_device": 0.03,
+     "sd_episode": 0.8
+    },
+    "software_novel_pct": {
+     "mean": 6.55,
+     "episode_min": 5.1,
+     "episode_max": 7.72
+    },
+    "novel_levels_1h_pct": {
+     "S1": 9.99,
+     "H": 6.54,
+     "S2": 6.52
+    },
+    "newest_S2_minus_Hs_1h": {
+     "mean": -0.18,
+     "control_pct": 5.94,
+     "control_episode_min": 1.24,
+     "control_episode_max": 11.94,
+     "relative_pct": -3.1,
+     "margin_pct": 16.8
+    },
+    "routing_SW_novel_to_base_pct": {
+     "mean": 85.51,
+     "standard_split": 84.8
+    }
+   },
+   "CL2N_Hermes": {
+    "V1_bias_1h": {
+     "mean": 3.23,
+     "lo95": 2.94,
+     "hi95": 3.52,
+     "episode_min": 1.54,
+     "episode_max": 4.86,
+     "outcome": "PRESENT ON AVERAGE",
+     "sd_device": 0.04,
+     "sd_episode": 0.91
+    },
+    "software_novel_pct": {
+     "mean": 6.55,
+     "episode_min": 5.1,
+     "episode_max": 7.72
+    },
+    "novel_levels_1h_pct": {
+     "S1": 11.1,
+     "H": 7.05,
+     "S2": 6.56
+    },
+    "newest_S2_minus_Hs_1h": {
+     "mean": -1.24,
+     "control_pct": 6.2,
+     "control_episode_min": 1.3,
+     "control_episode_max": 12.32,
+     "relative_pct": -20.0,
+     "margin_pct": 16.1
+    }
+   },
+   "source": "e35_backbone/results/E351_summary_cifar100.json (random episodes 1-50, device seeds 370-379, two-way, IND)"
+  },
+  "nothing_else": "on the C-FSCIL features: the regressions R3 and R4 (the ideal cell with exact reads on published seeds, reproducing published arrays) and one run of block 1/3 of the cells (parts S, R, M, CL2N + PCMLike) with the retired seeds 430-439, deleted unread (incidents_before_freeze); no other E8.1 cell on these features and no run with device seeds 440-449"
+ },
+ "expectations": [
+  "expectations, not results: on C-FSCIL the controls of novel and newest-session accuracy lie at about 6-10 % (E3.5, E3.5.1), so a FLOOR mark is expected on most passing T1 and T3 labels of both settings",
+  "absolute differences shrink with the level of the accuracy: at controls of 6-10 % the paired differences in pp are smaller than at the 15-18 % of CEC, so the +-1 pp labels are expected to pass at least as often on C-FSCIL as on CEC. A label that is the same on both backbones is therefore weak evidence that a requirement carries over; the relative differences and the FLOOR marks carry that information",
+  "the bias with ideal periphery over the episodes was 2.4 [2.15, 2.66] pp on devices 370-379 (E3.5.1, two-way), close to the 2 pp threshold of T4; converter A lowered the bias by about 0.6 pp on CEC (E8.1 part E). The E3.5.1 standard deviation of the ideal bias over devices was 0.03 pp against 0.8 pp over episodes, and part E uses the same episodes, so NOT EVALUATED (ideal not PRESENT on devices 440-449) is unlikely; DOES NOT PERSIST or INCONCLUSIVE for converter A is plausible, which by the E8.1 wording limits the claim about converters on this backbone",
+  "on the standard split the bias was 4.2 pp (E3.5), so T2 (rule of e3_rules on the standard split) is expected to find the bias present under converter B at most ranges; BELOW 2 PP is possible at a range that lowers it",
+  "the C-FSCIL features have 512 dimensions against 64 of CEC: the converter steps and the input statistics differ, so T1 and T3 levels may differ from E8.1 in either direction"
+ ],
+ "wording": [
+  "every E8.6 label is quoted with its backbone, its devices (440-449) and next to the E8.1 label on CEC (devices 50-59)",
+  "the read of the paper (dev_9_0.5) is reported with its T1 label on C-FSCIL; if it is NOT ADEQUATE there, the paper says so next to the E8.1 label and does not describe the read as sufficient on the second backbone",
+  "a label with the FLOOR mark is quoted only with its quote rows (floor.wording)",
+  "T2 PRESENT AND NOT REMOVED at some range, and T4 DOES NOT PERSIST / NOT REMOVED for a converter, limit the claim about converters on this backbone, as in E8.1; INCONCLUSIVE and NOT EVALUATED are reported as such",
+  "the Hermes setting is reported only, with its relative differences and marks",
+  "not allowed: pooling E8.1 and E8.6, a test or a claimed difference between backbones, a verdict with a relative margin, calling a relative difference a verdict"
+ ],
+ "wording_T3": "the paper quotes the T3 level of NO TRIMMING NEEDED as the T3 text reads it (no_trimming_needed_up_to_as_written: accuracy, device spread and removal unaffected at the level and every smaller one), and next to it the level of the frozen code (no_trimming_needed_up_to), named as the frozen label of E8.1; if the two differ, both are given and the difference is named; a marked level is quoted with its quote rows",
+ "wording_T4": "a T4 label other than PERSISTS AND IS REMOVED is quoted with the ideal bias on devices 440-449 (two-way mean and 95 % interval), the bias minus ideal of that converter (two-way mean and 95 % interval), and the E3.5.1 bias with ideal periphery, 2.4 [2.15, 2.66] pp (devices 370-379). NOT EVALUATED leaves the E3.5.1 verdicts (V1 PRESENT ON AVERAGE, B1 REPLICATED ON AVERAGE) untouched; it is not a statement that the bias is absent",
+ "wording_aggregate": {
+  "paper_read": "dev_9_0.5",
+  "labels": [
+   "T1 dev_9_0.5",
+   "T1 smallest adequate bits by noise",
+   "T2 S B",
+   "T2 R B 1.5 sd",
+   "T2 R B 2 sd",
+   "T2 R B 4 sd",
+   "T2 R B 6 sd",
+   "T2 R B 8 sd",
+   "T2 R B 12 sd",
+   "T2 R Bmax",
+   "T3 M8 removal_unaffected_up_to",
+   "T3 M8 no_trimming_needed_up_to",
+   "T3 M8 no_trimming_needed_up_to_as_written",
+   "T3 A removal_unaffected_up_to",
+   "T3 A no_trimming_needed_up_to",
+   "T3 A no_trimming_needed_up_to_as_written",
+   "T4 S A",
+   "T4 S B",
+   "T4 read C ideal dev_8_0.64",
+   "T4 read C ideal dev_10_0.5"
+  ],
+  "n_labels": 20,
+  "labels_note": "the 20 labels above, on the primary setting, in this order: T1 of dev_9_0.5, the smallest adequate bits by noise, T2 of every cell that counts (S B, converter B at 1.5-12 standard deviations and Bmax; the clipping cell R clip 3 sd is descriptive, counts false in E8.1 and parts.R, and is not compared), the T3 levels of both score paths (removal unaffected, no trimming needed by the frozen code and as written) and T4 (both converters and both reads); computed by the driver (--part aggregate) from the records of the two parts and the E8.1 result files; the driver stops if the compared names are not these",
+  "sentence": "The E8.1 periphery requirements hold on C-FSCIL (CIFAR-100, devices 440-449), with the +-1 pp margin of E8.1.",
+  "rule": "the sentence is allowed only if every label listed above is the same on C-FSCIL as on CEC in E8.1 (holds: true); it is followed by the FLOOR marks of the compared E8.6 labels and their quote rows. Otherwise no aggregate sentence is written and the text lists the labels that differ, each with both labels. A T4 label that is NOT EVALUATED on C-FSCIL is not a differing periphery label: it is listed as NOT EVALUATED (not_evaluated), quoted as wording_T4 prescribes, and no aggregate sentence is written",
+  "otherwise": "The E8.1 periphery labels that differ on C-FSCIL (CIFAR-100, devices 440-449):",
+  "not_evaluated": "Not evaluated on C-FSCIL (quoted as wording_T4 prescribes):",
+  "forbidden": "any other aggregate sentence about the E8.1 requirements on C-FSCIL (\"largely hold\", \"mostly the same\", \"hold except ...\", \"replicated\", \"confirmed\" or similar), and an aggregate over a subset of the listed labels"
+ },
+ "not_allowed": [
+  "changing cells, seeds, settings, statements, the floor level or the relative-difference definition after the first run on the real features",
+  "replacing a verdict of E8.1, E3.5 or E3.5.1 by one of E8.6: all are reported, each with the criterion it was frozen with",
+  "dropping blocks, cells or episodes"
+ ],
+ "not_included": {
+  "miniImageNet": "no C-FSCIL network on miniImageNet (e35_config.json not_included.other_datasets)",
+  "parts_S_G_N_I_of_E8": "E8 parts on these features are not run except the four score-path cells of part S that E8.1 repeats",
+  "E82_E83_E85": "the later periphery experiments (E8.2 reads on episodes, E8.3 IR drop, E8.5) on these features",
+  "second_training_seed": "one trained network, one checkpoint (as E3.5.1): every interval is conditional on it",
+  "other_policies": "the 7 policies of E8.1 only; S2r1.2_p0 and the rest of the 19 of E3.6 are not in the engine of E8.1"
+ }
+}

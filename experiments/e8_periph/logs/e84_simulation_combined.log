@@ -1,0 +1,12 @@
+# runstamp: 2026-11-28 06:13:55 JST (started 2026-11-28 06:13:55)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e84_simulation.py --combine
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e84_config.json: PCM_DriftAge E8.4 frozen plan v1 | SHA-256 (canonical) 7a9fbfc687e398409bc2954fef1c08f8985a23bb7cfcadb9e1542c8901ed5b53
+E8.4 both data sets | config 7a9fbfc687e398409bc2954fef1c08f8985a23bb7cfcadb9e1542c8901ed5b53
+  requirement shift: requirement: At 9 bits the requirement on the offset follows from miniImageNet: up to 0.039 % of the full-scale weight (0.1 LSB) (the smaller of the stated tolerances; CIFAR-100: up to 0.059 % of the full-scale weight (0.15 LSB); miniImageNet: up to 0.039 % of the full-scale weight (0.1 LSB)).
+  requirement shift10: requirement: At 10 bits the requirement on the offset follows from miniImageNet: up to 0.059 % of the full-scale weight (0.3 LSB) (the smaller of the stated tolerances; CIFAR-100: up to 0.078 % of the full-scale weight (0.4 LSB); miniImageNet: up to 0.059 % of the full-scale weight (0.3 LSB)).
+  about the same at 9 and 10 bits on both data sets: True: On both data sets the stated offset tolerances at 9 and 10 bits are about the same in % of the full-scale weight, and so are the E8.4 levels without the cap of E8.2.
+
+# exit status: 0 | wall time: 0 s

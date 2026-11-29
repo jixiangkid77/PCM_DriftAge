@@ -1,0 +1,12 @@
+# runstamp: 2026-11-24 18:52:49 JST (started 2026-11-24 18:52:49)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e9_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  episode 0 = e1_2_g0_simulation.build_task
+PASS  an episode is a relabelling with freshly drawn support images
+PASS  episodes are reproducible and distinct
+PASS  two_way recovers known components and reduces to the one-way interval (1.95 1.00 0.50)
+4 of 4 checks passed
+
+# exit status: 0 | wall time: 0 s

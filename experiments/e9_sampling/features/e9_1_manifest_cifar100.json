@@ -1,0 +1,48 @@
+{
+  "dataset": "cifar100",
+  "ckpt": "session0_max_acc7455_cos.pth",
+  "ckpt_sha256": "7329a7b568fe19832e20022758bbb6637e26bdef2677e397dd761f438e6e9fc9",
+  "published_features_file": "features_cifar100_cec.npz",
+  "published_features_sha256": "1da4c97e2b1e88fd8715f061b24b362318998488c5e5caf6cd94c9e532acce1d",
+  "e1_1_script_sha256": "3fbcc6584346da3d5750d24ee587c0a9be74bd40716d05c33802fce98b05612a",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "device": "Tesla T4"
+  },
+  "data_md5": {
+    "train": "16019d7e3df5f24257cddd939b257f8d",
+    "test": "f0ef6b0ae62326f3e7ffdfab6717acfc",
+    "meta": "7973b15100ade9c7d40fb424638fde48"
+  },
+  "data_md5_matches_official": true,
+  "tolerances": {
+    "FEATURE_TOL": 0.001,
+    "MEAN_COS_MIN": 0.999999
+  },
+  "checks": {
+    "n_images": 20000,
+    "feature_shape": [
+      20000,
+      64
+    ],
+    "images_per_class_min_max": [
+      500,
+      500
+    ],
+    "all_classes_have_500": true,
+    "feature_min": 0.0,
+    "all_finite": true,
+    "published_shots_inside_extracted_set": true,
+    "published_shot_labels_equal": true,
+    "published_shot_features_bitwise_equal": false,
+    "published_shot_features_max_abs_diff": 0.0005919039249420166,
+    "published_class_mean_cosine_min": 0.999999819943294
+  },
+  "features_file": "features_cifar100_cec_novel_train.npz",
+  "features_sha256_of_arrays": "a6a6be4439b898d375d72f8874aff825aa7dd000813461f3bc526c596393a197",
+  "wall_time_s": 6.1
+}

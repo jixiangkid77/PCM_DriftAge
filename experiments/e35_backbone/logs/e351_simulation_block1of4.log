@@ -1,0 +1,18 @@
+# runstamp: 2026-11-28 04:29:27 JST (started 2026-11-28 04:05:06)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e351_simulation.py --block 1/4
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e351_config.json: PCM_DriftAge E3.5.1 plan (random episodes of E9 on the second backbone) v1 | SHA-256 (canonical) 89ceafdd3de465b5eff01d3b8fa5d3d7c4aad929bf8c9fd7642b047a3adf4cf6 | frozen: 2026-11-28 04:04 JST, after the blind pre-freeze reviews 1-2 (round 2: DO NOT FREEZE; the plan versions 3 and 4 checked by the same reviewer: FREEZE) and before any run on a random episode of the C-FSCIL features or with the device seeds 370-379; only the self-test, the regressions on the published CEC and E3.5 files and the synthetic code test (device seeds 900-909) were run
+C-FSCIL features 5cb82b81b6ee4345... | CEC features e0a2c84f71455f7f..., a6a6be4439b898d3...
+input checks: manifest: 500 images per class ok, manifest: finite features ok, manifest: index equals E9.1 ok, manifest: labels equal E9.1 ok, manifest: published shots inside the extracted set ok, manifest: published shot labels ok, manifest: published shot features within FEATURE_TOL ok, manifest: published class means within MEAN_COS_MIN ok, manifest: official data md5 ok, manifest: tolerances are those of the plan ok, manifest: checkpoint SHA-256 equals that of the step-1 manifest ok, manifest: checkpoint iteration ok, manifest: array hash equals the file ok, step-1 manifest: array hash equals the standard features ok, manifest: published features file SHA-256 equals the file ok, manifest: E9.1 file SHA-256 equals the file ok, plan: array hash (if pinned) ok, arrays: names, shapes and types ok, arrays: finite ok, arrays: 500 images of each novel class, no other class ok, arrays: index and labels equal the E9.1 file ok, arrays: the standard support images are inside ok, arrays: standard support labels ok, arrays: standard support features within FEATURE_TOL of the step-1 file ok, arrays: standard class means, cosine >= MEAN_COS_MIN ok
+novel-class training features 18826df671417be5... ((20000, 512)); standard 5-shot images: largest difference 1.12e-05, class-mean cosine 1.0000000
+regression: R1 CL2N PCMLike IDENTICAL, RT1 CL2N PCMLike IDENTICAL, R1 L2 PCMLike IDENTICAL, RT1 L2 PCMLike IDENTICAL, R1 CL2N Hermes IDENTICAL, RT1 CL2N Hermes IDENTICAL, R1 L2 Hermes IDENTICAL, RT1 L2 Hermes IDENTICAL, R2 CL2N PCMLike IDENTICAL, RT2 CL2N PCMLike IDENTICAL, R2 L2 PCMLike IDENTICAL, RT2 L2 PCMLike IDENTICAL, R2 CL2N Hermes IDENTICAL, RT2 CL2N Hermes IDENTICAL, R2 L2 Hermes IDENTICAL, RT2 L2 Hermes IDENTICAL, D draws IDENTICAL (133 s)
+block 1 of 4: episodes 0-12; device seeds 370-379
+CL2N + PCMLike: 13 episodes done (287 s)
+L2 + PCMLike: 13 episodes done (336 s)
+CL2N + Hermes: 13 episodes done (357 s)
+L2 + Hermes: 13 episodes done (346 s)
+block 1 of 4 written (1461 s)
+
+# exit status: 0 | wall time: 1461 s

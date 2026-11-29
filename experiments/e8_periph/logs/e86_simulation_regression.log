@@ -1,0 +1,12 @@
+# runstamp: 2026-11-29 02:50:37 JST (started 2026-11-29 02:49:47)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e86_simulation.py --part cells --regressions_only
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e86_config.json: PCM_DriftAge E8.6 plan (the cells of E8.1 on the features of the second backbone) v1 | SHA-256 (canonical) 836871fbf85c9d383d0e6d33e45b9510295d5f7f56d8d43864fb4af4ac109eaf | frozen: DRAFT: not frozen. Built by work/e86/make_config86.py. Run so far: the self-test, the regressions on the published files (--regressions_only), the synthetic code test (device seeds 900-909), and one run of block 1/3 of the cells (parts S, R, M, CL2N + PCMLike) on the C-FSCIL features with the retired seeds 430-439, made by a mutant during the mutation check and deleted unread (incidents_before_freeze). No run with device seeds 440-449
+C-FSCIL features 5cb82b81b6ee4345..., novel-class training features 18826df671417be5..., CEC features (regressions R1, R2) e0a2c84f71455f7f...
+regression: R1 CL2N PCMLike IDENTICAL, R1 CL2N Hermes IDENTICAL, R2 CL2N PCMLike IDENTICAL, R2 CL2N Hermes IDENTICAL, R3 CL2N PCMLike IDENTICAL, R3 CL2N Hermes IDENTICAL, R4 CL2N PCMLike IDENTICAL, R4 CL2N Hermes IDENTICAL, D draws IDENTICAL (48 s)
+
+regressions only: all checks IDENTICAL; nothing was written (49 s).
+
+# exit status: 0 | wall time: 49 s

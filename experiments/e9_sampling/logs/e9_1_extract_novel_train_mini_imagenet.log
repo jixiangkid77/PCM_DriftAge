@@ -1,0 +1,56 @@
+# runstamp: 2026-11-24 16:18:15 JST (started 2026-11-24 16:16:31)
+# env: python 3.13.16 | Linux x86_64 | numpy 2.4.6 | matplotlib 3.10.0 | torch 2.14.1+cu130 | torchvision 0.29.1+cu130 | BLAS scipy-openblas 0.3.31.188.0
+# script: e9_1_extract_novel_train.py --dataset mini_imagenet --ckpt /content/drive/MyDrive/PCM_DriftAge/cec_params/miniimagenet/session0_max_acc70367_cos.pth --data_root /content/data
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=2
+
+encoder loaded: 120 tensors, feature size 512, device cuda (Tesla T4)
+{
+  "dataset": "mini_imagenet",
+  "ckpt": "session0_max_acc70367_cos.pth",
+  "ckpt_sha256": "24dbc2cb612fa62205218ac06ca70871ac276f6ce6c94d583c7d3574275c6fdc",
+  "published_features_file": "features_mini_imagenet_cec.npz",
+  "published_features_sha256": "fbb334b2f94cbb11e55239f6c513f8eb3fd228292fac73edc697aa92af414f31",
+  "e1_1_script_sha256": "3fbcc6584346da3d5750d24ee587c0a9be74bd40716d05c33802fce98b05612a",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "device": "Tesla T4"
+  },
+  "data_md5": {
+    "split/train.csv": "f4d601b472316a7f9a4d6c6194680aff"
+  },
+  "tolerances": {
+    "FEATURE_TOL": 0.001,
+    "MEAN_COS_MIN": 0.999999
+  },
+  "checks": {
+    "n_images": 20000,
+    "feature_shape": [
+      20000,
+      512
+    ],
+    "images_per_class_min_max": [
+      500,
+      500
+    ],
+    "all_classes_have_500": true,
+    "feature_min": 0.0,
+    "all_finite": true,
+    "published_shots_inside_extracted_set": true,
+    "published_shot_labels_equal": true,
+    "published_shot_features_bitwise_equal": false,
+    "published_shot_features_max_abs_diff": 0.00023260712623596191,
+    "published_class_mean_cosine_min": 0.9999999113032605
+  },
+  "features_file": "features_mini_imagenet_cec_novel_train.npz",
+  "features_sha256_of_arrays": "eea656bfd3195262554e435d369b8086f2cb6b164a3afc70199435fc28ecb8a5",
+  "wall_time_s": 98.9
+}
+
+E9.1 checks: OK
+saved /content/PCM_DriftAge/experiments/e9_sampling/features/features_mini_imagenet_cec_novel_train.npz
+
+# exit status: 0 | wall time: 104 s

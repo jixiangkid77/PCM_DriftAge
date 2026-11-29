@@ -1,0 +1,7 @@
+E3.6R SW cifar100 | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35
+software accuracy base / novel / all 67.70 / 16.40 / 47.18 %
+  older novel queries (3500): correct 16.5 %, to base 57.5 %, to older novel 40.8 %, to newest 1.7 %; margin quantiles -0.294, -0.124, -0.025, +0.064, +0.192; flip gain quantiles 0.728, 0.900, 1.042, 1.239, 1.715
+  newest-session queries (500): correct 16.0 %, to base 65.0 %, to older novel 18.0 %, to newest 17.0 %; margin quantiles -0.241, -0.114, -0.037, +0.030, +0.178; flip gain quantiles 0.748, 0.950, 1.063, 1.195, 1.524
+  all novel queries (4000): correct 16.4 %, to base 58.5 %, to older novel 38.0 %, to newest 3.6 %; margin quantiles -0.289, -0.122, -0.027, +0.060, +0.192; flip gain quantiles 0.729, 0.904, 1.045, 1.230, 1.698
+  older novel queries against the newest session: into the newest 1.7 %; newest gain quantiles 1.123, 1.499, 2.044, 3.499, 12.838; at or below {'1': 0.016934306569343065, '1.1': 0.04145985401459854, '1.25': 0.11416058394160584, '1.5': 0.2513868613138686, '2': 0.48145985401459857}
+  base queries (6000): to novel classes 10.8 %, to the newest 1.4 %

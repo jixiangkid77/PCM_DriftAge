@@ -1,0 +1,91 @@
+# runstamp: 2026-11-25 01:56:51 JST (started 2026-11-25 01:39:58)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e371_simulation.py --features mini_imagenet_cec --part E
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e371_config.json: PCM_DriftAge E3.7.1 frozen plan v1 | SHA-256 (canonical) cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0
+regression: CL2N PCMLike IDENTICAL, E3.7 curve of S2, two devices IDENTICAL, episode 1 of E9 IDENTICAL
+  episode 1: done
+  episode 2: done
+  episode 3: done
+  episode 4: done
+  episode 5: done
+  episode 6: done
+  episode 7: done
+  episode 8: done
+  episode 9: done
+  episode 10: done
+  episode 11: done
+  episode 12: done
+  episode 13: done
+  episode 14: done
+  episode 15: done
+  episode 16: done
+  episode 17: done
+  episode 18: done
+  episode 19: done
+  episode 20: done
+  episode 21: done
+  episode 22: done
+  episode 23: done
+  episode 24: done
+  episode 25: done
+  episode 26: done
+  episode 27: done
+  episode 28: done
+  episode 29: done
+  episode 30: done
+  episode 31: done
+  episode 32: done
+  episode 33: done
+  episode 34: done
+  episode 35: done
+  episode 36: done
+  episode 37: done
+  episode 38: done
+  episode 39: done
+  episode 40: done
+  episode 41: done
+  episode 42: done
+  episode 43: done
+  episode 44: done
+  episode 45: done
+  episode 46: done
+  episode 47: done
+  episode 48: done
+  episode 49: done
+  episode 50: done
+
+E3.7.1 mini_imagenet_cec, part E | config cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0
+
+Device seeds 70-79; g 0.50 to 1.80, h 0.500 to 3.000; intervals over the devices (part E: over episodes and devices).
+
+
+
+[E] CL2N + PCMLike, random episodes 1-50 of E9, two-way intervals; fixed pairs: software (1.1, 1.3), from_part_A (1.08, 1.4)
+  1 h: G2 older novel sessions +0.11 [+0.01, +0.21] pp, all-class +0.04 [+0.00, +0.07] pp, mean pair (1.059, 1.441), cells: 100.0 % ok, 54 % of the episode means positive -> DOMINATED
+     evaluated exactly at each pair: older +0.11 [+0.02, +0.20] -> DOMINATED; base +0.01 [+0.00, +0.01], newest +0.01 [-0.01, +0.04]
+     session by session (1 ... newest): +2.50; +2.26; +1.51; +0.73; -0.39; -1.51; -4.32; -0.00 | next-to-newest session: -4.32 [-4.75, -3.89]
+     G3 one gain: novel +2.53 [+2.26, +2.80] pp -> DOMINATED; newest -24.11 [-25.41, -22.81]; S1 wins above a newest-session weight of 0.208 (uniform 0.125)
+     G5 fixed pair software minus S1: base -0.29 [-0.43, -0.16], older novel +2.90 [+2.64, +3.17], newest -5.31 [-5.78, -4.84], all-class +0.57 [+0.53, +0.62] pp -> not shown
+     G5 fixed pair from_part_A minus S1: base -0.32 [-0.43, -0.21], older novel +1.29 [+1.05, +1.53], newest -0.99 [-1.23, -0.75], all-class +0.21 [+0.18, +0.25] pp -> not shown
+     G6 matched on the even-numbered queries, evaluated on the odd-numbered: base +0.00 [-0.02, +0.02], older +0.10 [+0.01, +0.19], newest +0.01 [-0.07, +0.08] (100.0 % matched) -> CONFIRMS
+  1 day: G2 older novel sessions +0.15 [+0.07, +0.22] pp, all-class +0.05 [+0.02, +0.08] pp, mean pair (1.059, 1.199), cells: 100.0 % ok, 72 % of the episode means positive -> DOMINATED
+     evaluated exactly at each pair: older +0.15 [+0.07, +0.22] -> DOMINATED; base +0.00 [-0.00, +0.01], newest +0.01 [-0.02, +0.05]
+     session by session (1 ... newest): +2.75; +2.39; +1.86; +0.62; -0.45; -1.77; -4.37; +0.00 | next-to-newest session: -4.37 [-4.74, -4.01]
+     G3 one gain: novel +0.65 [+0.49, +0.81] pp -> DOMINATED; newest -12.38 [-13.16, -11.60]; S1 wins above a newest-session weight of 0.169 (uniform 0.125)
+     G5 fixed pair software minus S1: base -1.55 [-1.68, -1.42], older novel +1.08 [+0.88, +1.28], newest +8.01 [+7.20, +8.82], all-class -0.15 [-0.21, -0.09] pp -> not shown
+     G5 fixed pair from_part_A minus S1: base -1.60 [-1.75, -1.45], older novel -0.53 [-0.72, -0.34], newest +12.37 [+11.30, +13.44], all-class -0.53 [-0.60, -0.45] pp -> not shown
+     G6 matched on the even-numbered queries, evaluated on the odd-numbered: base -0.01 [-0.04, +0.01], older +0.16 [+0.08, +0.25], newest +0.01 [-0.11, +0.13] (100.0 % matched) -> CONFIRMS
+  7 days: G2 older novel sessions +0.06 [-0.02, +0.14] pp, all-class +0.02 [-0.01, +0.05] pp, mean pair (1.048, 1.088), cells: 100.0 % ok, 58 % of the episode means positive -> UNDECIDED (no difference larger than 0.5 pp)
+     evaluated exactly at each pair: older +0.05 [-0.03, +0.13] -> UNDECIDED (no difference larger than 0.5 pp); base +0.00 [+0.00, +0.01], newest +0.02 [-0.01, +0.04]
+     session by session (1 ... newest): +2.19; +1.73; +1.24; +0.55; -0.65; -1.60; -3.05; +0.00 | next-to-newest session: -3.05 [-3.32, -2.78]
+     G3 one gain: novel +0.16 [+0.07, +0.26] pp -> DOMINATED; newest -5.59 [-6.12, -5.07]; S1 wins above a newest-session weight of 0.150 (uniform 0.125)
+     G5 fixed pair software minus S1: base -2.30 [-2.46, -2.15], older novel +0.78 [+0.55, +1.01], newest +16.02 [+14.70, +17.35], all-class -0.31 [-0.40, -0.22] pp -> not shown
+     G5 fixed pair from_part_A minus S1: base -2.36 [-2.54, -2.18], older novel -0.81 [-1.05, -0.57], newest +20.27 [+18.70, +21.84], all-class -0.69 [-0.80, -0.57] pp -> not shown
+     G6 matched on the even-numbered queries, evaluated on the odd-numbered: base +0.00 [-0.02, +0.02], older +0.04 [-0.04, +0.12], newest +0.06 [-0.04, +0.16] (100.0 % matched) -> does not confirm
+  G5 statement (pair from part A, 1 h): NO FIXED PAIR SHOWN
+
+E3.7.1 part E finished (1013 s).
+
+# exit status: 0 | wall time: 1013 s

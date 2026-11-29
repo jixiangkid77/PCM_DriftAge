@@ -1,0 +1,13 @@
+# started: 2026-11-24 16:26:52 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  simulate_last36 = e33_sim.simulate_last33 for the 17 E3.3 policies (every array)
+PASS  S2r1.2_p0 = e2_sim.simulate at the last session (every metric, both read models)
+PASS  col_step_s = 0 changes nothing; column_offsets example
+PASS  no drift, no read noise: column-by-column write = simultaneous write; held clock gain = fresh gain
+4 of 4 checks passed
+
+# finished: 2026-11-24 16:26:53 JST
+# exit status: 0 | wall time: 1 s

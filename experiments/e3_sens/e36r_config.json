@@ -1,0 +1,1365 @@
+{
+ "name": "PCM_DriftAge E3.6R frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-27 23:28 JST, after the blind pre-freeze reviews 1-3 (round 3: FREEZE conditional on the ImageNet regression log; the log came back from Google Colab IDENTICAL and is recorded in known_before_freezing.regression_run) and before any computation of a new statistic on the real files; only the regressions were run",
+ "purpose": "Descriptive tables that only re-read frozen result files. The plan of E3.6 (e36_config.json, not_included.analysis_of_existing_files) left the per-write deficits, the three-way session metrics and the harmonic-mean decomposition to a separate reporting script, which was never written; the closure audit of the revision found these and five more tables missing. E3.6R produces them from the arrays already saved: Z5 the per-write table; Z12 base / older novel / newest accuracy with software and F as common references; R2C4 the consolidated table; R1Q3d the decomposition of the harmonic mean on CUB-200 and ImageNet; R2Q3d the spread of the per-column gains inside a session against the spread of the session gains; E35 the harm report of the second backbone; E37 trajectories, per-session table and the 7-day deviation of E3.7.1 / E3.7.2; CNdr whether the arrays hold a fair control for CNdr1.2_p0. These items run no simulation, use no device seed and no feature file (e36r_reports.py). Two pre-specified parts compute new numbers after the freeze, each with its own script and regression: CNdr_run, the two clock policies run on the simultaneous-write array as controls (e36r_cndr.py, device seeds 300-309, run by the author), and SW, where the software classifier puts the novel queries and how far they are from the base classes (e36r_software.py, deterministic, no device seed; ImageNet on Google Colab run by the author). No earlier verdict or published number is changed.",
+ "closes": {
+  "Z5": "self-review Z5 (headline at the largest write); revision plan sections 6.1 Z5 and 5.2 R2-C5",
+  "Z12": "self-review Z12 (metrics) and Z7",
+  "R2C4": "Reviewer 2, comment 4 (consolidated table for the column-normalization comparison)",
+  "R1Q3d": "Reviewer 1, question 3d (HM on CUB-200 and ImageNet)",
+  "R2Q3d": "Reviewer 2, additional question 3d (within-session drift variability)",
+  "E35": "post-run review of E3.5 (harm measures; relative tolerance; closure audit, section 4)",
+  "E37": "post-run reviews of E3.7.1 / E3.7.2 (trajectories of the fixed pair, per-session table; closure audit, section 4)",
+  "CNdr": "open item 2 of E3.6 (is HCNd the right control of CNdr1.2_p0): what the E3.6 arrays say",
+  "CNdr_run": "open item 2 of E3.6: the controls held on the clock (Hsr1.2_p0, HCNdr1.2_p0), run after the freeze",
+  "SW": "Reviewer 1, question 3d (distribution of the margin; share of novel queries that the software assigns to base classes), run after the freeze"
+ },
+ "depends_on": {
+  "configs": {
+   "e2": {
+    "path": "e2_comp/e2_config.json",
+    "canonical_sha256": "9366857abc08896a52c895d119686a907e34171d1036f8fa6abcc195114113b5"
+   },
+   "e3": {
+    "path": "e3_sens/e3_config.json",
+    "canonical_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141"
+   },
+   "e33": {
+    "path": "e3_sens/e33_config.json",
+    "canonical_sha256": "ff9b6c475ce949591f137c9ec7c508c6debb608260b7bae28f8fa44440e655cd"
+   },
+   "e34": {
+    "path": "e3_sens/e34_config.json",
+    "canonical_sha256": "b600e9ad70b593c03d655cdd8cc8370ca7c9170660b7135093f6e489f0c170ef"
+   },
+   "e35": {
+    "path": "e35_backbone/e35_config.json",
+    "canonical_sha256": "795910dd7fe2c8168554313195a09fad939ac07119c429567a0c9814804a1667"
+   },
+   "e36": {
+    "path": "e3_sens/e36_config.json",
+    "canonical_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56"
+   },
+   "e371": {
+    "path": "e37_frontier/e371_config.json",
+    "canonical_sha256": "cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0"
+   },
+   "e372": {
+    "path": "e37_frontier/e372_config.json",
+    "canonical_sha256": "a7e5fed4f8dcc4f75568a79f7d9d059d4fdb27c053efb1dcebc96e999dc5ef18"
+   },
+   "e4": {
+    "path": "e4_hw/e4_config.json",
+    "canonical_sha256": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22"
+   },
+   "e51": {
+    "path": "e5_cost/e51_config.json",
+    "canonical_sha256": "ad58a5c388ebc1f99d2d14eccd12b572e68c40f0f329e75da0c296c320fe5b59"
+   },
+   "e7": {
+    "path": "e7_readout/e7_config.json",
+    "canonical_sha256": "6d19fdf11370501cdf0548c62892ba2fb943efea9a6ce2de23aca896bf278073"
+   },
+   "e71": {
+    "path": "e7_readout/e71_config.json",
+    "canonical_sha256": "d7f6859f007a52915abe21a55d19475b294931e223d8a1d4b66c4a3e6374163e"
+   },
+   "e9": {
+    "path": "e9_sampling/e9_config.json",
+    "canonical_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca"
+   }
+  },
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e32_rules.py": "1d2ab77744653e270e1acb74fbbd698dfd58f34d55811207d065d5e2b0a0c21f",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_rules.py": "e559f8d4b2a16dc8c01ce82edfdc35a368124c64fe8804d9f6b72f11ed2c120d",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e3_sens/e36_simulation.py": "8999a64f558ce9fb2f2bb3fac2a7a9d0338264dc20904cae078e3b80ced2fe0a",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e37_frontier/e37_sim.py": "fd9bbb087618e16be3042db9608e1d6e3cf876a77d38f73faa3a1472d290c0e6",
+   "e37_frontier/e371_sim.py": "e61d6bd1c557bc70ad86c0eb5a9ff60224a47a0fc4d914a7194be2d0e50e54c5",
+   "e3_sens/e34_data.py": "3acc7af12deeeadb29133c5f8670edda17b6f8970cc8c89a270402b41282f26e",
+   "e1_fscil/e1_1_extract_features_imagenet.py": "53e482474fdbb1a466e07d798b898a673a52653438ff1875e972f522dc050ae6",
+   "e3_sens/e36r_reports.py": "c7785eb0f2a926c51273979181f12a04e40c6e8f374d763d9a3bab234ed213d9",
+   "e3_sens/e36r_sim.py": "0599dae411620d7b18f467bf3edc4f8924660ed2f40c4f6948651505c0732e1d",
+   "e3_sens/e36r_cndr.py": "ec7c48a9c4db00bcafabca454e77a83019a29ef6806ac1b71435596d67dc96d6",
+   "e3_sens/e36r_software.py": "9a8503a29d15db80775144a6e79db3d3a06d415e1a203c980b81c63ccbf3a84d",
+   "e3_sens/e36r_selftest.py": "841a4eda89945ace92c57fe14b18a83d85a4bea94955e3448b194a02a6ef0ba2",
+   "e3_sens/run_step.py": "5e5e4810b7d4643738a76f74f28030cf4482b8ef4e6c15eff0078bbb16f80e13"
+  },
+  "inputs": {
+   "e2_cifar100_npz": {
+    "path": "e2_comp/results/e2_cifar100_CL2N_PCMLike.npz",
+    "sha256": "c28c7f7e34f569720bb88439be72b9601f38ec37f02cc713c8b3348e3948e915",
+    "role": "E2, seeds 0-9, every write evaluated (Z5, R1Q3d quoted numbers)"
+   },
+   "e2_mini_imagenet_npz": {
+    "path": "e2_comp/results/e2_mini_imagenet_CL2N_PCMLike.npz",
+    "sha256": "67478ecf3d28873abbeb19a03bafe642040df80dc13f3a1e17f9abc142972f66",
+    "role": "as above, miniImageNet"
+   },
+   "e2_cifar100_json": {
+    "path": "e2_comp/results/E2_decision_cifar100.json",
+    "sha256": "6223d328b7a5344a7984ad895f23f864e0048b25a0f8f616369bf7435e6bbf4c",
+    "role": "regression"
+   },
+   "e2_mini_imagenet_json": {
+    "path": "e2_comp/results/E2_replication_mini_imagenet.json",
+    "sha256": "d5b36f84d65688bf369d3505c02db67b3f1984e0b13f91c6eeadefae774dfeea",
+    "role": "regression"
+   },
+   "e36_cifar100_npz": {
+    "path": "e3_sens/results/e36_cifar100_runs.npz",
+    "sha256": "210c128fcff1a5633f17486532af49b83875ee308e11a1563f30c8408d9a8db4",
+    "role": "E3.6 run T, seeds 10-19 (Z12, R2C4, R1Q3d context, E35 comparison, CNdr)"
+   },
+   "e36_mini_imagenet_npz": {
+    "path": "e3_sens/results/e36_mini_imagenet_runs.npz",
+    "sha256": "ec5f85b8ea7f2ad7dfa4e7b784a3d43507e6b34db1c6989f8df7f378c2c60c3d",
+    "role": "as above, miniImageNet"
+   },
+   "e36_cifar100_json": {
+    "path": "e3_sens/results/E36_summary_cifar100.json",
+    "sha256": "aeb0accbc9acab1a18aafa2e9358c8921ce8308dd658e84b16c63f47a41c8f73",
+    "role": "regression"
+   },
+   "e36_mini_imagenet_json": {
+    "path": "e3_sens/results/E36_summary_mini_imagenet.json",
+    "sha256": "b0c125044e6cce2669c61226c7b925e5c44cedb388331d95850fcf1c16282f83",
+    "role": "regression"
+   },
+   "e34_cub200_npz": {
+    "path": "e3_sens/results/e34_cub200_runs.npz",
+    "sha256": "d8dec4ff1767c3c42662d7bfdaea11518dc8d97bc0f0195e280dd1e0196f1311",
+    "role": "E3.4, seeds 10-19 (R1Q3d)"
+   },
+   "e34_imagenet_npz": {
+    "path": "e3_sens/results/e34_imagenet_runs.npz",
+    "sha256": "c1607e80fefe445527b9f9a94f9bee3caa1d29afa7779b663d9bd5704c113584",
+    "role": "E3.4, seeds 10-19 (R1Q3d)"
+   },
+   "e34_cub200_json": {
+    "path": "e3_sens/results/E34_decision_cub200.json",
+    "sha256": "b0c7373fd44ed77d863eae0ef7e8931f13b4cbb140f311b5280c850ce68c1bec",
+    "role": "regression"
+   },
+   "e34_imagenet_json": {
+    "path": "e3_sens/results/E34_decision_imagenet.json",
+    "sha256": "86cc177cbb6c975bbb99b2001277f016c1e0dd2dce6535f7661ea6b0bfe2f613",
+    "role": "regression"
+   },
+   "e35_cifar100_npz": {
+    "path": "e35_backbone/results/e35_cifar100_runs.npz",
+    "sha256": "52cd9ea1b46332bd3596ea95d34bc6165bdd35744c2a4786020db3963e3441ba",
+    "role": "E3.5, C-FSCIL features, seeds 30-39 (E35)"
+   },
+   "e35_cifar100_json": {
+    "path": "e35_backbone/results/E35_summary_cifar100.json",
+    "sha256": "32ce2dc10987882fa6d0934584901710a2be68f1c56d3799ad40e301812b48a5",
+    "role": "regression"
+   },
+   "e9_cifar100_npz": {
+    "path": "e9_sampling/results/e9_cifar100_runs.npz",
+    "sha256": "e7ec7fd582e3b1b2b291d1c298ec9457bf2b2fb54a743ef30741688caf0a3d27",
+    "role": "E9, 50 episodes x seeds 20-29 (Z12)"
+   },
+   "e9_mini_imagenet_npz": {
+    "path": "e9_sampling/results/e9_mini_imagenet_runs.npz",
+    "sha256": "344e13ad7a80e3b07548f7dfc37bbab7b58952947902847fe93d4f1a90d246b6",
+    "role": "as above, miniImageNet"
+   },
+   "e9_cifar100_json": {
+    "path": "e9_sampling/results/E9_summary_cifar100.json",
+    "sha256": "131e4caef37e83205099889833ef27df6a4fa66d159a58eb157d91d203b5058b",
+    "role": "regression"
+   },
+   "e9_mini_imagenet_json": {
+    "path": "e9_sampling/results/E9_summary_mini_imagenet.json",
+    "sha256": "5be860936d65dfaa0746d6f5f2b0be402767016ba14f22bd79caa559aceef93b",
+    "role": "regression"
+   },
+   "e51_cifar100_npz": {
+    "path": "e5_cost/results/e51_cifar100_runs.npz",
+    "sha256": "fa1ac46029d3d23f38fd6a0caa923eaa7d99813bfe8cec2dc5b4c0f40deb505d",
+    "role": "E5.1, seeds 10-19, every write (Z5 newest on seeds 10-19, R2C4 refresh row)"
+   },
+   "e51_mini_imagenet_npz": {
+    "path": "e5_cost/results/e51_mini_imagenet_runs.npz",
+    "sha256": "34ef58045af70cde71d6ee3cb1a71ed69aa67c2665b87dac766a1bbdc5ba2860",
+    "role": "as above, miniImageNet"
+   },
+   "e51_cifar100_json": {
+    "path": "e5_cost/results/E51_summary_cifar100.json",
+    "sha256": "06bd81fab09075e98feb38122f5d8e90ff80a60758a33b1560172c3ac047c0c0",
+    "role": "weights programmed (R2C4); regression"
+   },
+   "e51_mini_imagenet_json": {
+    "path": "e5_cost/results/E51_summary_mini_imagenet.json",
+    "sha256": "d1ca240d616c17ca586e02be80b7864eb3e84058f76acb244cd1b5c2ffc14a25",
+    "role": "as above, miniImageNet"
+   },
+   "e4c_json": {
+    "path": "e4_hw/results/E4_partC_cost.json",
+    "sha256": "227836bcae985dfd31aa160f47f99390a8c0698cad145b6d6c6d7eabe52b0839",
+    "role": "reads and state bits (R2C4)"
+   },
+   "e7s_cifar100_cec_json": {
+    "path": "e7_readout/results/E7_S_cifar100_cec.json",
+    "sha256": "258857f4ee14f49216723774c133343b5b5830b7da8e8bf0e27e5d9efd3dc05b",
+    "role": "software three-way reference of the standard split (Z12, R2C4); analytic session gains (R2Q3d)"
+   },
+   "e7s_mini_imagenet_cec_json": {
+    "path": "e7_readout/results/E7_S_mini_imagenet_cec.json",
+    "sha256": "d460a6c79bd098b35787efe20c652e69366ed2e265f82541af5321836520162a",
+    "role": "as above, miniImageNet"
+   },
+   "e7s_cifar100_cfscil_json": {
+    "path": "e7_readout/results/E7_S_cifar100_cfscil.json",
+    "sha256": "61b01dce1769c818d77ac3c70cf90458c515a934f1ede87c1812003ce9e52333",
+    "role": "analytic session gains, C-FSCIL features (R2Q3d)"
+   },
+   "e7e_cifar100_cec_json": {
+    "path": "e7_readout/results/E7_E_cifar100_cec.json",
+    "sha256": "f4b426bee6096c9c604fbb9c7864af49aeeb022d0d16d261761af1499fe389c6",
+    "role": "software older / newest means over the 50 episodes (Z12)"
+   },
+   "e7e_mini_imagenet_cec_json": {
+    "path": "e7_readout/results/E7_E_mini_imagenet_cec.json",
+    "sha256": "c8bd2765ed56fece3f98791cd96aada4b5fe3b1088d0e653fba0786c016268fe",
+    "role": "as above, miniImageNet"
+   },
+   "e71s_cifar100_cec_npz": {
+    "path": "e7_readout/results/e71_S_cifar100_cec_runs.npz",
+    "sha256": "8c31be896759b7e4b8cbc7834f5e3877044238bddaa1390837d1d21c34e28e20",
+    "role": "E7.1 part S, devices 140-239 (R2Q3d)"
+   },
+   "e71s_mini_imagenet_cec_npz": {
+    "path": "e7_readout/results/e71_S_mini_imagenet_cec_runs.npz",
+    "sha256": "739b5afd5f8e7018b2a23b8fe00e1d8b66d429a24719bfd7436bd951605e277f",
+    "role": "as above, miniImageNet"
+   },
+   "e71s_cifar100_cfscil_npz": {
+    "path": "e7_readout/results/e71_S_cifar100_cfscil_runs.npz",
+    "sha256": "d787fe74c22912b2e333852001343d23f47025a62fc724c51beaac3e832cefde",
+    "role": "as above, C-FSCIL features (R2Q3d, E35 errors)"
+   },
+   "e71s_cifar100_cec_json": {
+    "path": "e7_readout/results/E71_S_cifar100_cec.json",
+    "sha256": "6b347918b180c679093600e9072c031f6f3efbd0d76c02360c2637b5000d3711",
+    "role": "regression"
+   },
+   "e71s_mini_imagenet_cec_json": {
+    "path": "e7_readout/results/E71_S_mini_imagenet_cec.json",
+    "sha256": "be1b0bf7a0a72ecf2a3bf4403e1ac298b614bbdee5e4ba6b7027a8cf77ae633d",
+    "role": "regression"
+   },
+   "e71s_cifar100_cfscil_json": {
+    "path": "e7_readout/results/E71_S_cifar100_cfscil.json",
+    "sha256": "4856520a381510842bfc445340150f8174eff71130cdd795046cb4fdfd074ce6",
+    "role": "regression"
+   },
+   "e372a_cifar100_cec_npz": {
+    "path": "e37_frontier/results/e372_A_cifar100_cec_runs.npz",
+    "sha256": "d1364439db6257c509e0bd20b35fcfb44ca9f6d3839571c1b4899357eaf10d86",
+    "role": "E3.7.2 part A, devices 80-89 (E37)"
+   },
+   "e372a_mini_imagenet_cec_npz": {
+    "path": "e37_frontier/results/e372_A_mini_imagenet_cec_runs.npz",
+    "sha256": "8eaa057d6660659973e519470682287ae2c2c696b2feac1eb6c9eff5643280cc",
+    "role": "as above, miniImageNet"
+   },
+   "e372a_cifar100_cfscil_npz": {
+    "path": "e37_frontier/results/e372_A_cifar100_cfscil_runs.npz",
+    "sha256": "cb364bb5742167ec5f76084d3e95321041c63a21880db83f0dc0f4c9e1213997",
+    "role": "as above, C-FSCIL features"
+   },
+   "e372e_cifar100_cec_npz": {
+    "path": "e37_frontier/results/e372_E_cifar100_cec_runs.npz",
+    "sha256": "3a583f1cd31c5cf0ddbb69102fa737f3c628f01121257bf7161581985a60ab5e",
+    "role": "E3.7.2 part E, 50 episodes x devices 80-89 (E37)"
+   },
+   "e372e_mini_imagenet_cec_npz": {
+    "path": "e37_frontier/results/e372_E_mini_imagenet_cec_runs.npz",
+    "sha256": "bd2c28b750d28188a706aa8525797a6d23fdca4d256f1633cce406f005685305",
+    "role": "as above, miniImageNet"
+   },
+   "e372a_cifar100_cec_json": {
+    "path": "e37_frontier/results/E372_A_cifar100_cec.json",
+    "sha256": "3387cadc98ac01504e0e1ae328e0d462f2b586cd5ae3cda47faa56c3c3135a73",
+    "role": "regression"
+   },
+   "e372a_mini_imagenet_cec_json": {
+    "path": "e37_frontier/results/E372_A_mini_imagenet_cec.json",
+    "sha256": "42cf4be0407d258085df235d417b49455dc4e3fc884ad21f36326a4b98e345e2",
+    "role": "regression"
+   },
+   "e372a_cifar100_cfscil_json": {
+    "path": "e37_frontier/results/E372_A_cifar100_cfscil.json",
+    "sha256": "76f036a8e8c2396b97275659967c50fe3a2d1a1b36e0ca4d26649cd444a1db29",
+    "role": "regression"
+   },
+   "e372e_cifar100_cec_json": {
+    "path": "e37_frontier/results/E372_E_cifar100_cec.json",
+    "sha256": "d26dd5e0a324b03cb711383266f4414265743b249c6c6ed447d2e01cb48ac313",
+    "role": "regression"
+   },
+   "e372e_mini_imagenet_cec_json": {
+    "path": "e37_frontier/results/E372_E_mini_imagenet_cec.json",
+    "sha256": "adcafd89e1c2a8c3553610386e186389ee8c517eb8818eaae8485e336611a7fe",
+    "role": "regression"
+   },
+   "e372_per_session_json": {
+    "path": "e37_frontier/results/E372_per_session.json",
+    "sha256": "4471296885761a05767cc793896c0e8dd5e9c55929348ca4ad7a70fa18a6e5ef",
+    "role": "regression"
+   },
+   "e371a_cifar100_cec_npz": {
+    "path": "e37_frontier/results/e371_A_cifar100_cec_runs.npz",
+    "sha256": "4124b3578ce10b83964d9b45050b7e32a277d99203b9ae16f3bbaf2459433cd6",
+    "role": "E3.7.1 part A, devices 70-79: S1, grid of pairs, matched pairs (E37 7-day diagnostics)"
+   },
+   "e371e_cifar100_cec_npz": {
+    "path": "e37_frontier/results/e371_E_cifar100_cec_runs.npz",
+    "sha256": "f7082e606b2268530a292e1accd596d0efa07a2c69e57f53fae78140ff83bd6d",
+    "role": "E3.7.1 part E, 50 episodes x devices 70-79: S1 (E37 7-day diagnostics)"
+   }
+  },
+  "note": "configs: canonical SHA-256 of the frozen plans whose rules or parameters are used (t quantiles, margins, offsets, write days, episodes); code: LF-normalized SHA-256 of every code file the driver imports, including itself and its self-test (the driver also stops if an imported module of the tree is not pinned); inputs: SHA-256 of the raw bytes of every result file read. e36r_reports.py stops if any of them differs. On the real files the driver reads nothing else"
+ },
+ "common": {
+  "read_model": "IND (index 0 of the read-model axis) everywhere; S1, H and F do not depend on it (one gain for the whole array leaves the argmax unchanged)",
+  "decision_offset": "1 h",
+  "offsets": [
+   "1 min",
+   "10 min",
+   "1 h",
+   "6 h",
+   "1 day",
+   "3 days",
+   "7 days"
+  ],
+  "units": "the arrays hold fractions; levels are given in %, differences in pp",
+  "device_sets": {
+   "E2": "0-9",
+   "E3.6, E3.3, E3.4, E5.1": "10-19",
+   "E9": "20-29 x episodes 1-50 (episode 0, the standard split, is not part of an episode statistic)",
+   "E3.5": "30-39",
+   "E3.7.1": "70-79",
+   "E3.7.2": "80-89",
+   "E7.1": "140-239",
+   "E3.6R CNdr_run": "300-309 (never used before; its regression re-runs 10-19 for the 19 policies of E3.6 only; code tests 900-909)",
+   "E3.6R SW": "none (no device)"
+  },
+  "setting": "the primary setting CL2N + PCMLike unless an item names others",
+  "session_sizes_expected": {
+   "cifar100": [
+    6000,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+   ],
+   "mini_imagenet": [
+    6000,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+   ],
+   "imagenet": [
+    15000,
+    1250,
+    1250,
+    1250,
+    1250,
+    1250,
+    1250,
+    1250,
+    1250
+   ]
+  },
+  "test_set_sizes": {
+   "cifar100": 10000,
+   "mini_imagenet": 10000,
+   "cub200": 5794,
+   "imagenet": 25000
+  },
+  "test_set_sizes_sources": {
+   "cifar100, mini_imagenet": "q_sessions of the E2 files (checked in the regression)",
+   "cub200": "e1_fscil/features/e1_1_manifest_cub200.json, sanity_checks.counts.n_test",
+   "imagenet": "e34_config.json, datasets.imagenet: 600 base classes, 8 sessions of 50, 25 test images per class"
+  }
+ },
+ "definitions": {
+  "n_s": "number of test queries of session s (0 = base classes). Recovered from the arrays of each data set (primary setting, every device, read model, policy and offset): every value of acc_sess[..., s] is the reduced fraction c / n_s (Fraction.limit_denominator(100000)), n_s = least common multiple of the denominators. Accepted only if acc_sess[..., 0] equals acc_base (1e-12), sum_s>=1 n_s acc_sess[s] = N_novel acc_novel and sum_s n_s acc_sess[s] = N acc_all to 1e-6 queries at every entry, the denominators of acc_novel and acc_all divide the totals, and the sizes equal common.session_sizes_expected (CIFAR-100, miniImageNet, ImageNet) and sum to common.test_set_sizes (CUB-200 has 11 to 30 test images per class). The first three episodes of E9 must give the CIFAR-100 sizes. Otherwise the driver stops",
+  "base": "acc_base (= acc_sess[..., 0]); per device",
+  "older": "accuracy on the test queries of the novel sessions before the newest: sum_{s=1}^{K-1} n_s acc_sess[s] / sum_{s=1}^{K-1} n_s (e371_sim.summarise); with equal sizes the plain mean over the sessions (as E2 reallocation.older_mean, E7 old_novel, E3.7 older)",
+  "newest": "acc_sess[..., K], the classes of the last write",
+  "novel, all": "acc_novel, acc_all as stored (the query-weighted means of the sessions)",
+  "level": "mean over the devices of a per-device accuracy (%); 95 % interval mean +- t(0.975, n - 1) SE, SE = sd(ddof 1) / sqrt(n); also the 90 % interval",
+  "difference": "per-device paired difference a - b (pp, same devices and draws), statistic as level (e2_rules.paired for 10 devices)",
+  "two_way": "for [episode, device] arrays: e9_sim.two_way over episodes 1-50 x the 10 devices (crossed random effects; df = min(9, Satterthwaite)), as E9 and E3.7.2",
+  "welch": "difference of the means of two independent sets of devices (no device in both): SE = sqrt(s_a^2 / n_a + s_b^2 / n_b), 95 % interval with t(0.975, 9). 9 degrees of freedom is the conservative choice min(n_a, n_b) - 1 (n_a = n_b = 10; the Welch-Satterthwaite df lies between 9 and n_a + n_b - 2 = 18, so t(0.975, 9) gives the widest interval). Used only where the plan lists it in comparisons.welch; arms that share devices get the paired interval",
+  "minus_software": "level minus the software accuracy (the class vectors without PCM, a constant per split or episode); on the episodes per episode for base, novel and all-class (E9 acc_nodrift) and as a difference of means for older and newest (E7 part E gives only their means)",
+  "HM": "harmonic mean of base and novel accuracy of one device, 2 b n / (b + n) (%), as e2_rules.harmonic_mean; reported as the mean over the devices; the HM of the mean accuracies is given next to it and named so",
+  "shapley3": "exact decomposition of HM(X) - HM(Y) of one device into a base, an older-novel and a newest-session part: f(b, o, e) = HM(b, (N_o o + n_K e) / (N_o + n_K)); the part of a factor is the mean over the 6 orders of switching the factors from Y to X of the change of f at that factor (Shapley value); the parts add up to the difference exactly. Mean over the devices with the 95 % interval",
+  "shapley2": "the same with the two factors base and novel (2 orders)",
+  "sensitivity": "dHM/db = 2 n^2 / (b + n)^2 and dHM/dn = 2 b^2 / (b + n)^2 at the device means of the reference Y (dimensionless), with the linear parts dHM/db (b_X - b_Y) and dHM/dn (n_X - n_Y)",
+  "older_into_newest": "share of the test queries of the older novel sessions predicted into the newest session: (old_to_new N_old - capture n_0) / N_o, with old_to_new the share of the queries of sessions 0 .. K-1 predicted into the newest session and capture that of the base queries (e2_sim), N_old = n_0 + N_o; per device",
+  "capture_share_of_base_loss": "(capture_X - capture_Y) / (b_Y - b_X), ratio of the device means; only when X loses base accuracy",
+  "older_newest_balance": "-(o_X - o_Y) N_o / ((e_X - e_Y) n_K): correct older-novel queries lost per correct newest-session query gained, ratio of the device means",
+  "worst_over_offsets": "for a policy and an accuracy: the smallest mean over the devices among the 7 offsets, with that offset",
+  "relative_difference": "a difference d (pp) between a policy and its control C on one accuracy, relative to the control: 100 mean(d) / mean(C) (%), interval 100 [lo95(d), hi95(d)] / mean(C) (mean(C) treated as a constant); the +-1 pp margin is 100 / mean(C) % of the control accuracy",
+  "spread_within": "E7.1 part S, devices 140-239, variant \"model\": spread0 = sd (ddof 1) over the columns of a session of the per-column score gain from reads without read noise divided by the session score gain (colscore0 / score0); spread = the same with read noise (colscore / score); per session, scenario S (staggered) and H (simultaneous), offset; % ; mean over the devices with the 95 % interval (t of 99 df, e71_config.json common.t_quantiles). Summaries: base (session 0), older (per device the plain mean over sessions 1 .. K-1), newest, all sessions (plain mean over the K + 1 sessions)",
+  "spread_between": "E7 analytic session gains (e7_sim.analytic_gains, no random numbers), per scenario and offset: coefficient of variation over the sessions 0 .. K, 100 sd(ddof 1) / mean (%), for the weightings sq (w^2-weighted mean drift factor, approximately what the true-class score asks for) and abs (|w|-weighted, the readout of S2); also max / min and newest / base",
+  "between_over_within": "spread_between (cv) divided by the all-session mean of spread0, per scenario and offset (both without read noise)",
+  "bilinear": "the accuracy at a pair (g, h) between grid values of E3.7.1: bilinear interpolation in g and h (the randomized classifier of e371_sim.match_two, whose accuracy is exactly the interpolated one)",
+  "slope_h": "the derivative in h of the bilinear surface at (g, h): difference of the two grid rows in h that bracket h, at g interpolated linearly, divided by the step (pp per unit of h)"
+ },
+ "comparisons": {
+  "rule": "a difference of two arms on the same devices (same seeds and draws) gets the paired interval (definitions.difference, e2_rules.paired, t(0.975, 9)); a difference of two independent device sets gets definitions.welch (t(0.975, 9), the conservative min(n_a, n_b) - 1); [episode, device] arrays get definitions.two_way; where nothing varies over devices there is no interval. The lists below name every comparison of E3.6R; the regression checks that the device sets of the Welch comparisons are disjoint",
+  "paired": [
+   "Z5: H - S1 (base), S2 - Hs (newest) and the 28 tests, E2 devices 0-9; S2 - Hs (newest) from E5.1, none/S2 - control/S2, devices 10-19",
+   "Z12: minus F and minus software (a constant of the split) on devices 10-19",
+   "R2C4: residual against the own control (e3_rules.q1_block; newest minus control at 1 h), devices 10-19; refresh rows: newest minus control as stored by E5.1 (paired, devices 10-19)",
+   "R1Q3d: S1 - H and S2 - H with their decompositions, per device, devices 10-19; the E2 rows of CIFAR-100 and miniImageNet the same on devices 0-9 (never pooled with 10-19)",
+   "R2C4: every row minus H and minus F at 1 h, devices 10-19 (refresh rows: E5.1 minus H of E3.6 run T and minus E5.1 full/global)",
+   "E35: S1 - H, the newest-session differences to the control and the HM per device, devices 30-39 (the CEC values on devices 10-19 are shown next to them, not differenced)",
+   "E37: C1 the table minus S1 on devices 80-89; C3 the bilinear table minus S1 on devices 70-79; the per-session table of E3.7.2 part A, devices 80-89",
+   "CNdr (E3.6 arrays, devices 10-19) and CNdr_run (devices 300-309): every pair of a policy and a control"
+  ],
+  "welch": [
+   "E37 C2: S1 at 7 days, devices 80-89 (E3.7.2 part A) minus devices 70-79 (E3.7.1 part A)",
+   "E37 C2b: the table at 7 days on devices 80-89 minus the bilinear table on devices 70-79",
+   "E37 episodes C2: S1 at 7 days, E3.7.2 part E (devices 80-89) minus E3.7.1 part E (devices 70-79), on the per-device means over the same 50 episodes (the episodes are shared, so their effect cancels in the difference; the devices are not)"
+  ],
+  "two_way": [
+   "Z12 on the 50 episodes of E9 (devices 20-29): levels, minus software (base, novel, all-class), minus F",
+   "E37 part E (devices 80-89): trajectories, per-session table, episodes C1"
+  ],
+  "one_group": [
+   "every level: mean over the devices with t(0.975, n - 1), n = 10 (E7.1: n = 100, t of 99 degrees of freedom)",
+   "E37 C4: the slope on devices 70-79"
+  ],
+  "no_interval": [
+   "R2Q3d spread_between (analytic, no random number) and between_over_within",
+   "SW (deterministic: no device)",
+   "Z5 summaries across the writes (8 points of one split, not replicates; see wording)",
+   "worst over the offsets",
+   "Z12 on the episodes: older and newest minus software (E7 part E saved their means only)",
+   "CNdr_run counts next to the E3.6 counts (other devices: two counts side by side, no difference)",
+   "R1Q3d: the HM of the mean base and novel accuracies and its difference for each contrast (functions of the means, printed next to the mean of the per-device HM)"
+  ]
+ },
+ "items": {
+  "Z5": {
+   "what": "after each write k = 2..9 of the standard split at 1 h: H - S1 base accuracy (the bias), S2 - Hs on the newest session, the number of the 28 tests of the Q1 form (S2 - Hs; acc_base, acc_novel, capture, to_younger x 7 offsets after that write; e2_rules.equivalence_block, IND, 90 % interval inside +-1 pp); E2 is the only result with every write evaluated for S1, H, S2 and Hs (seeds 0-9). The newest-session column also on seeds 10-19 from E5.1 (rows none/S2 - control/S2; E5.1 saves no capture or to_younger and no S1 or H). Summaries: smallest and largest bias, the write of the largest, the rank of write 9, the number of writes with all 28 tests inside, and the means over the writes 2-9 of the per-device values",
+   "datasets": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "offset": "1 h",
+   "test_metrics": [
+    "acc_base",
+    "acc_novel",
+    "capture",
+    "to_younger"
+   ],
+   "e51_setting": "CL2N_PCMLike"
+  },
+  "Z12": {
+   "what": "base, older novel, newest, all-class and novel accuracy at 1 h after the last write for the policies below, each as a level, minus software and minus F; standard split (E3.6 run T, devices 10-19; software three-way from E7 part S, checked against E3.6) and the 50 episodes of E9 (devices 20-29, two-way intervals; software base / novel / all per episode from E9, older and newest as means from E7 part E, checked to be the same episodes)",
+   "datasets": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "offset": "1 h",
+   "policies": [
+    "S1",
+    "S2",
+    "S2r1.2_p0",
+    "S3",
+    "CNd",
+    "CNdr1.2_p0",
+    "F",
+    "H",
+    "Hs"
+   ]
+  },
+  "R2C4": {
+   "what": "one table per data set, devices 10-19, 1 h after the last write, IND: all-class, base, older novel and newest accuracy with 95 % intervals; the worst of each over the 7 offsets; the residual against the own simultaneous-write control (tests inside +-1 pp, r_max, newest at 1 h; e3_rules.q1_block); reads over the 63 days (the first write to 7 days after the last); weights programmed over the 9 writes (E5.1); state bits (E4 part C) and area (E4 part C, with its status: synthesized, lower bound or not in the files); the paired differences of every row from H and from F at 1 h (same devices and draws; refresh rows: their E5.1 values minus H of E3.6 run T and minus the E5.1 row full/global, which is F); the role of the row; what the policy needs (derived from its definition). Every cell names its source file and field; a cell the files do not give says so. Rows: software, F, H, Hs, HCNd, S1, S3, S2, S2c, S2r1.2_p0, CNd, CNs, CNdr1.2_p0, and every refresh schedule of E5.1 (refresh_rows: age28, every4, every2, base and full, each with S2 and with CNd as the compensation, in the order of E5.1), each with its own numbers and its programmed-weight count. No refresh row is marked as preferred: the plan of E5.1 names no primary schedule (e51_config.json statements_allowed: \"the schedules are compared as a cost-benefit list, none is recommended on these numbers alone\"). full/global of E5.1 is F (the regression checks that it equals F of E3.6 after the 9th write, as none/S2, none/CNd, control/S2 and control/CNd equal S2, CNd, Hs and HCNd: E5.1 is on the devices and draws of E3.6)",
+   "datasets": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "offset": "1 h",
+   "rows": [
+    "software",
+    "F",
+    "H",
+    "Hs",
+    "HCNd",
+    "S1",
+    "S3",
+    "S2",
+    "S2c",
+    "S2r1.2_p0",
+    "CNd",
+    "CNs",
+    "CNdr1.2_p0"
+   ],
+   "roles": {
+    "software": "reference (no phase change memory)",
+    "F": "policy: full reprogramming at every session",
+    "H": "simultaneous-write control (not realizable in FSCIL)",
+    "Hs": "simultaneous-write control (not realizable in FSCIL)",
+    "HCNd": "simultaneous-write control (not realizable in FSCIL)",
+    "S1": "policy",
+    "S3": "policy",
+    "S2": "policy",
+    "S2c": "policy",
+    "S2r1.2_p0": "policy (the clock of the manuscript)",
+    "CNd": "policy",
+    "CNs": "policy",
+    "CNdr1.2_p0": "policy (CNd on the clock)",
+    "refresh rows": "refresh schedule of E5.1 (none preferred)"
+   },
+   "clock_rows": [
+    "S2r1.2_p0",
+    "CNdr1.2_p0"
+   ],
+   "needs": {
+    "software": "not applicable (no phase change memory)",
+    "F": "a digital copy of every class vector (or a read-back of every column) and a write of every column at every session",
+    "H": "not realizable (all classes known at day 0)",
+    "Hs": "not realizable (all classes known at day 0)",
+    "HCNd": "not realizable (all classes known at day 0)",
+    "S1": "nothing: a global gain changes no prediction",
+    "S3": "a reference read-out per session; a read of every session 60 s after each write",
+    "S2": "a reference read-out per session; a read of every session before every evaluation (a trigger)",
+    "S2c": "a reference read-out per column; a read of every column before every evaluation (a trigger)",
+    "S2r1.2_p0": "a reference read-out, the programming instant and the clock index per session; a clock that keeps time while unpowered",
+    "CNd": "the L2 norm of every column read before every evaluation (a trigger); no reference, no time stamp",
+    "CNs": "the L2 norm of every session read before every evaluation (a trigger); no reference, no time stamp",
+    "CNdr1.2_p0": "a factor per column, the programming instant and the clock index per session; a clock that keeps time while unpowered",
+    "refresh rows": "those of its compensation (S2 or CNd), and the class vectors of the refreshed columns (a digital copy or a read-back)"
+   },
+   "refresh_rows": [
+    "age28/S2",
+    "age28/CNd",
+    "every4/S2",
+    "every4/CNd",
+    "every2/S2",
+    "every2/CNd",
+    "base/S2",
+    "base/CNd",
+    "full/S2",
+    "full/CNd"
+   ],
+   "refresh_note": "E5.1 refresh schedule after the 9th write (devices 10-19, the devices and draws of E3.6); every schedule listed, none preferred (E5.1 recommends none on these numbers alone); older novel = (K novel - newest) / (K - 1) (equal session sizes); residual: newest minus control/S2 or control/CNd at 1 h as stored by E5.1 (no capture or to_younger: no 28-test count)",
+   "controls": [
+    [
+     "S1",
+     "H"
+    ],
+    [
+     "S2",
+     "Hs"
+    ],
+    [
+     "S2c",
+     "Hc"
+    ],
+    [
+     "S2r1.2_p0",
+     "Hs"
+    ],
+    [
+     "S3",
+     "Hs"
+    ],
+    [
+     "CNd",
+     "HCNd"
+    ],
+    [
+     "CNs",
+     "HCNs"
+    ],
+    [
+     "CNdr1.2_p0",
+     "HCNd"
+    ]
+   ],
+   "controls_note": "S2r1.2_p0 and CNdr1.2_p0 against controls that are not held on the clock (marked in the cell); CNdr_run gives the same rule on the simultaneous array",
+   "reads_rules": {
+    "software": "none",
+    "H, Hs, HCNd": "not applicable (simultaneous-write controls)",
+    "S1, F": "one gain for the whole array leaves every prediction unchanged: no read is needed; measuring the gain would take per_eval_array_reads per evaluation",
+    "S2, S2c, refresh rows with S2": "per_eval_array_reads per evaluation (\"every evaluation\" is not a frequency)",
+    "CNd, CNs, refresh rows with CNd": "cnd_array_reads_per_eval per evaluation",
+    "S3": "one calibration 60 s after each of the 9 writes, each a read of all rows: 9 x per_eval_array_reads (derived)",
+    "S2r1.2_p0": "E4 part C: reads_total calibrations; array_reads_per_weight (per-weight readout) or array_reads_one_read; and the break-even: per-evaluation calibration reads fewer weights than the clock only below array_reads_per_weight / per_eval_array_reads evaluations in the 63 days (derived)",
+    "CNdr1.2_p0": "the clock reads of S2r1.2_p0 (e36_config.json, policies.CNdr1.2_p0), per-weight only: an L2 norm cannot use the one-read read-out (E4 part C, C4), so array_reads_one_read is not applicable"
+   },
+   "programmed_rules": {
+    "F": "E5.1 row full/global",
+    "refresh rows": "the E5.1 row of the same name",
+    "other policies": "E5.1 row none/S2 (every column once; the simultaneous-write controls write the same columns once)"
+   },
+   "state_rules": {
+    "software": "none",
+    "H, Hs, HCNd": "not applicable (simultaneous-write controls)",
+    "S1": "none needed (a global gain changes no prediction)",
+    "S2r1.2_p0": "E4 part C rule_state_bits_implemented / rule_state_bits_minimal",
+    "S2c": "E4 part C s2c_state_bits_implemented / s2c_state_bits_minimal (per column)",
+    "CNd, refresh rows with CNd": "cnd_factor_bits",
+    "CNdr1.2_p0": "cnd_factor_bits; the state of its clock is not costed",
+    "others": "not in the files"
+   },
+   "area_rules": {
+    "S2r1.2_p0": "E4 part C area_one_lane_um2 and area_per_additional_lane_um2: the rule synthesized, pre-layout sum of cell areas",
+    "CNd, CNdr1.2_p0, refresh rows with CNd": "cnd_register_area_um2: a lower bound (registers of the factors only; the datapath is not synthesized; for CNdr1.2_p0 the clock is not costed)",
+    "S2c": "s2c_register_area_um2_implemented / minimal: a lower bound (registers only)",
+    "software": "not applicable",
+    "H, Hs, HCNd": "not applicable (simultaneous-write controls)",
+    "S1": "none needed (a global gain changes no prediction)",
+    "others": "not in the files",
+    "note": "the area of the updated unit and of the CNd normalizer synthesized by the same flow is E4.4, not these files"
+   },
+   "differences": "every row minus H and minus F at 1 h, paired over devices 10-19 (run T of E3.6: same devices and draws; refresh rows: their E5.1 values minus H of E3.6 run T, and minus E5.1 full/global, which is F; E5.1 runs on the devices and draws of run T, which the regression checks for five rows)"
+  },
+  "R1Q3d": {
+   "what": "levels of S1, H and S2 (base, older, newest, novel, HM, capture, older_into_newest) and the contrasts S1 - H and S2 - H with their exact HM decompositions (shapley3, shapley2), sensitivities and linear parts, capture_share_of_base_loss and older_newest_balance; CUB-200 and ImageNet from E3.4 and, for comparison on the same devices 10-19, CIFAR-100 and miniImageNet from E3.6 run T; primary setting, IND, 1 h",
+   "datasets": [
+    "cub200",
+    "imagenet",
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "policies": [
+    "S1",
+    "H",
+    "S2"
+   ],
+   "contrasts": [
+    [
+     "S1",
+     "H"
+    ],
+    [
+     "S2",
+     "H"
+    ]
+   ],
+   "datasets_e2": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "e2_rows": "CIFAR-100 and miniImageNet also from E2 (devices 0-9, after the 9th write: the runs behind the HM numbers of the manuscript), printed next to the rows of E3.6 run T (devices 10-19); the two device sets are never pooled",
+   "hm_of_means": "next to the mean of the per-device HM, the HM of the mean base and novel accuracies (and its difference for each contrast), as in E35"
+  },
+  "R2Q3d": {
+   "what": "spread_within (spread0 and spread) and spread_between (sq, abs) with their ratio, at 1 h, 1 day and 7 days, scenarios S and H",
+   "feature_sets": [
+    "cifar100_cec",
+    "mini_imagenet_cec",
+    "cifar100_cfscil"
+   ],
+   "settings": [
+    "CL2N_PCMLike",
+    "CL2N_Hermes"
+   ],
+   "offsets": [
+    "1 h",
+    "1 day",
+    "7 days"
+   ],
+   "weightings": [
+    "sq",
+    "abs"
+   ]
+  },
+  "E35": {
+   "what": "C-FSCIL features (E3.5, devices 30-39), 4 settings, 1 h unless stated: software accuracy; S1 - H all-class accuracy; HM per policy (mean of the per-device HM and HM of the means); the newest-session difference to the control as relative_difference at every offset for the pairs below, next to the same at 1 h on the CEC features (E3.6 run T, devices 10-19); and, because the E3.5 files hold no prediction of a class, where the wrong newest-session queries go on the same features from E7.1 (devices 140-239, errors at 1 h for the four gains, S and H: wrong and predicted into a base class, an older novel session or another class of the newest session, each in % of all newest-session queries)",
+   "settings": [
+    "CL2N_PCMLike",
+    "L2_PCMLike",
+    "CL2N_Hermes",
+    "L2_Hermes"
+   ],
+   "policies_hm": [
+    "S1",
+    "H",
+    "S2",
+    "Hs",
+    "S2r1.2_p0",
+    "CNd",
+    "F"
+   ],
+   "newest_pairs": [
+    [
+     "S2",
+     "Hs"
+    ],
+    [
+     "S2r1.2_p0",
+     "Hs"
+    ],
+    [
+     "S2c",
+     "Hc"
+    ],
+    [
+     "CNd",
+     "HCNd"
+    ],
+    [
+     "CNdr1.2_p0",
+     "HCNd"
+    ]
+   ],
+   "errors_settings": [
+    "CL2N_PCMLike",
+    "L2_PCMLike",
+    "CL2N_Hermes",
+    "L2_Hermes"
+   ]
+  },
+  "E37": {
+   "what": "(a) trajectories over the 7 offsets of base, older, newest and all-class accuracy for S1, plain S2, H and S2 with the fixed pair of the standard split (and, on the episodes, with the episode pair), from E3.7.2 (devices 80-89; part A standard split, interval over devices; part E 50 episodes, two-way interval); (b) per session 0 .. K, S2 with the table of pairs (the clock-scheduled pair: one pair per offset) minus S1 at 1 h, standard and formula tables, A and E; (c) the 7-day deviation of the newest session on CIFAR-100 (CEC): C1 the per-device values on devices 80-89 (median, number below 0, statistic); C2 S1 on devices 80-89 minus S1 on devices 70-79 (welch); C2b the table on devices 80-89 minus the table on devices 70-79 evaluated by bilinear interpolation of the E3.7.1 grid (welch); C3 in sample: the table minus S1 on devices 70-79 (bilinear, paired), with the interpolation gap (two - two_exact of E3.7.1 at 7 days, mean and largest absolute); C4 slope_h of the newest-session accuracy at the 7-day pair on devices 70-79 and the sd over those devices of the matched h at 7 days (pair array of E3.7.1); C5 slope x sd as the predicted sd of a per-device deviation and its value over sqrt(10), against the observed sd of C1; on the episodes C1 (two_way) and C2 (S1 of E3.7.2 part E minus S1 of E3.7.1 part E at 7 days, welch on the per-device means over the same 50 episodes)",
+   "trajectories": {
+    "A": [
+     "cifar100_cec",
+     "mini_imagenet_cec",
+     "cifar100_cfscil"
+    ],
+    "E": [
+     "cifar100_cec",
+     "mini_imagenet_cec"
+    ],
+    "series": {
+     "A": [
+      "S1",
+      "S2",
+      "H",
+      "standard_fixed"
+     ],
+     "E": [
+      "S1",
+      "S2",
+      "H",
+      "standard_fixed",
+      "episodes_fixed"
+     ]
+    }
+   },
+   "per_session": {
+    "offset": "1 h",
+    "variants": [
+     "standard_table",
+     "formula_table"
+    ]
+   },
+   "seven_day": {
+    "offset": "7 days",
+    "session": 8,
+    "reading_limit_pp": 1.0,
+    "readings": {
+     "PAIR": "|C3 - C1| <= 1 pp and the 95 % interval of C3 below 0: the deviation is already there on the devices the pair was taken from (the mean of the matched pairs does not give the mean accuracy where the newest session is steep in h)",
+     "DEVICES": "the 95 % interval of C3 contains 0 and that of C2 is above 0 (S1 higher on the new devices) or that of C2b below 0 (the table lower on the new devices): the deviation comes with the new devices",
+     "NOT RESOLVED": "otherwise. The 7-day deviation is then reported with all the diagnostics (C1-C5 and the episode numbers) as a stated limitation (not_resolved_limitation), and no cause is named. What is missing is the per-device matched h at 7 days on the new devices (not saved: the near grid of E3.7.2 spans h 1.2853-1.4853 around the 1-h pair, the 7-day pair has h 1.0732; proposed_new_runs.seven_day_matched_h, not run in this revision)"
+    },
+    "not_resolved_limitation": "At 7 days after the last write, S2 with the table of pairs differs from S1 on the newest session of CIFAR-100 (CEC) by C1 (devices 80-89; on the 50 episodes by the episode C1). The saved arrays do not resolve whether this comes from the pair (the in-sample check C3 on devices 70-79) or from the devices (C2, C2b): we report the diagnostics and list the cause as a limitation; resolving it needs the per-device matched h at 7 days on new devices, which this revision does not run",
+    "note": "a reading of descriptive diagnostics, not a test; reported with all the numbers it uses; the 1 pp limit of PAIR is kept as written"
+   }
+  },
+  "CNdr": {
+   "what": "from the E3.6 arrays: the 28 tests counted inside +-1 pp, r_max and the newest session at 1 h for the control pairs below (4 settings); whether a simultaneous-write control held on the same clock is in the files",
+   "datasets": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "settings": [
+    "CL2N_PCMLike",
+    "L2_PCMLike",
+    "CL2N_Hermes",
+    "L2_Hermes"
+   ],
+   "pairs": [
+    [
+     "CNdr1.2_p0",
+     "HCNd"
+    ],
+    [
+     "CNd",
+     "HCNd"
+    ],
+    [
+     "S2r1.2_p0",
+     "Hs"
+    ],
+    [
+     "S2",
+     "Hs"
+    ]
+   ],
+   "fair_controls": [
+    "HCNdr1.2_p0",
+    "Hsr1.2_p0"
+   ]
+  },
+  "CNdr_run": {
+   "status": "pre-specified part of E3.6R; run by the author after the freeze (device seeds 300-309); before the freeze only the engine checks and the regression (seeds 10-19) may run",
+   "why": "CNdr1.2_p0 - HCNd compares a policy whose factors are held on the clock of the rule with a control whose factors are measured again at every evaluation, so it mixes the different ages of the columns with the holding of the factors between clock reads. E3.6 found 22 of 28 tests inside for CNdr1.2_p0 - HCNd against 28 of 28 for CNd - HCNd (CIFAR-100, primary). The control of a clock policy is the same rule applied to the simultaneous-write array, as Hs is S2 applied to it: one clock per session from its programming, which in that array is the first write time for every session. That control holds its factors as the policy does, and all its columns have the same age, so with a drift common to all devices its holding error is common to all columns and changes no prediction (engine check 4). The difference between policy and control is then the effect of staggered programming under the same holding rule. Draft 1 read the simultaneous array at the instants of the staggered clocks instead; review 1 showed that such a control has a holding error between its base and its novel sessions of its own (its novel columns are old at their reads and hardly drift while held), and it was replaced before any run on the real features",
+   "policies": "the 19 of E3.6 (e36_sim.simulate_last36, unchanged) and two new ones from e3_sens/e36r_sim.py: Hsr1.2_p0 and HCNdr1.2_p0, the rules of S2r1.2_p0 and CNdr1.2_p0 on the simultaneous-write array (every column written at the first write time, as H, Hs and HCNd): every session is read at 60 s and 60 s x 1.2^m after the first write time and holds its gain (Hsr1.2_p0: mean |w| against the reference read, as Hs) or its factors 1 / L2 norm (HCNdr1.2_p0, as HCNd) until the next read. The read that session j of the control uses at an evaluation takes the random draws of the clock read that session j of the staggered array uses then (e36_sim.CLOCK_STREAM = e2_sim.STREAM_LOG0, keyed by seed, session and calibration index of the staggered clock): the read noise of policy and control is paired, and the base session, written at the first write time in both arrays, gets the same reads; nothing else changes (programming, evaluation reads and reference reads of e36_sim). Because the draws follow the calibration index of the staggered clock, a read that the control holds over several evaluations can take new noise where the staggered index changes (for example one read of the first-write clock serves 1 min to 6 h while the newest session of the staggered array takes several); each evaluation has the read-noise distribution of the rule, and no statistic spans offsets",
+   "engine_checks": "before every run, on a synthetic task (e36r_sim.synthetic_task, seeds 900-909): (1) the 19 policies equal e36_sim.simulate_last36 bit for bit and the pass of e36r_sim recomputes Hs and HCNd bit for bit; (2) with equal write times the simultaneous array is the staggered one: Hsr1.2_p0 = S2r1.2_p0, HCNdr1.2_p0 = CNdr1.2_p0, Hs = S2, HCNd = CNd; (3) without drift and read noise Hsr1.2_p0 = Hs and HCNdr1.2_p0 = HCNd; (4) with one drift exponent for all devices and no read noise, Hsr1.2_p0 and HCNdr1.2_p0 give the predictions of Hs and HCNd exactly (the holding error of the control is common to all columns), while the staggered CNdr1.2_p0 differs from CNd; (5) check 4 with the Hermes model. Any failure: stop",
+   "regression": "then, on the real features: device seeds 10-19, the 19 policies of E3.6 equal e3_sens/results/e36_<dataset>_runs.npz run T bit for bit in the 4 settings (every metric, both read models), and the recomputed Hs and HCNd equal them; no new policy is computed. Any difference: stop, nothing written",
+   "configs": [
+    "e3",
+    "e36"
+   ],
+   "datasets": [
+    "cifar100",
+    "mini_imagenet"
+   ],
+   "features": "e1_fscil/features/features_<dataset>_cec.npz, SHA-256 of the arrays as e36_config.json features_sha256",
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike",
+     "primary"
+    ],
+    [
+     "L2",
+     "PCMLike",
+     "native"
+    ],
+    [
+     "CL2N",
+     "Hermes",
+     "secondary"
+    ],
+    [
+     "L2",
+     "Hermes",
+     "secondary"
+    ]
+   ],
+   "schedule": "run T of E3.6: write days of e36_config.json runs.T.write_days, evaluation after the last write at the 7 offsets of e36_config.json, read models IND and SAME saved; statistics on IND",
+   "seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+   ],
+   "seeds_regression": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "seeds_code_test": [
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909
+   ],
+   "pairs": {
+    "same_rule_control": [
+     [
+      "CNdr1.2_p0",
+      "HCNdr1.2_p0"
+     ],
+     [
+      "S2r1.2_p0",
+      "Hsr1.2_p0"
+     ]
+    ],
+    "e36_control": [
+     [
+      "CNdr1.2_p0",
+      "HCNd"
+     ],
+     [
+      "S2r1.2_p0",
+      "Hs"
+     ]
+    ],
+    "reference": [
+     [
+      "CNd",
+      "HCNd"
+     ],
+     [
+      "S2",
+      "Hs"
+     ]
+    ],
+    "holding": [
+     [
+      "HCNdr1.2_p0",
+      "HCNd"
+     ],
+     [
+      "Hsr1.2_p0",
+      "Hs"
+     ]
+    ],
+    "bias": [
+     [
+      "S1",
+      "H"
+     ]
+    ]
+   },
+   "level_policies": [
+    "S1",
+    "H",
+    "F",
+    "S2",
+    "Hs",
+    "S2r1.2_p0",
+    "Hsr1.2_p0",
+    "CNd",
+    "HCNd",
+    "CNdr1.2_p0",
+    "HCNdr1.2_p0"
+   ],
+   "e36_pairs_quoted": [
+    "CNdr1.2_p0 - HCNd",
+    "CNd - HCNd",
+    "S2r1.2_p0 - Hs",
+    "S2 - Hs"
+   ],
+   "labels": {
+    "ALL 28 INSIDE": "all 28 tests of the Q1 form inside +-1 pp (acc_base, acc_novel, capture, to_younger x 7 offsets; IND; 90 % interval of the paired difference; e3_rules.q1_block)",
+    "k OF 28 INSIDE": "k < 28 of those tests inside, with the tests outside named and the reading of e3_rules.q1_block"
+   },
+   "primary_setting": [
+    "CL2N",
+    "PCMLike"
+   ],
+   "statement": {
+    "counts": "the primary setting on both data sets; the other three settings are reported with the same numbers and carry no statement",
+    "policies": [
+     [
+      "CNdr1.2_p0",
+      "HCNdr1.2_p0",
+      "HCNd",
+      [
+       "CNd",
+       "HCNd"
+      ]
+     ],
+     [
+      "S2r1.2_p0",
+      "Hsr1.2_p0",
+      "Hs",
+      [
+       "S2",
+       "Hs"
+      ]
+     ]
+    ],
+    "policies_note": "[policy x, the same rule on the simultaneous array cf, E3.6 control ce (not held on the clock), [per-evaluation reference xr, its control cr]], all on devices 300-309",
+    "rule": "A: x - cf ALL 28 INSIDE on both data sets and x - ce not on at least one; B: x - cf and x - ce ALL 28 INSIDE on both; C: x - cf not ALL 28 INSIDE on at least one data set, and on every such data set at least as many tests inside as xr - cr; D: otherwise (x - cf has fewer tests inside than xr - cr on a data set)",
+    "branches": {
+     "A": "{x} has all 28 tests inside +-1 pp against the same rule on the simultaneous-write array ({cf}) on CIFAR-100 and miniImageNet (devices 300-309, CL2N + PCMLike), and fewer against {ce}, which is not held on the clock, on at least one data set (the counts and the tests outside are given); the paper gives {x} against {cf} and keeps the counts against {ce} as the comparison with a control that is not held on the clock",
+     "B": "{x} has all 28 tests inside +-1 pp against both controls, {cf} and {ce}, on CIFAR-100 and miniImageNet (devices 300-309, CL2N + PCMLike); the E3.6 counts against {ce} (devices 10-19) stay as published, next to these",
+     "C": "{x} has fewer than 28 tests inside against {cf} on at least one data set (the counts and the tests outside are given), and on each such data set not fewer than {xr} against {cr} on the same devices: against the same rule on the simultaneous array, the residual of {x} is not larger in count than that of the per-evaluation policy against its own control",
+     "D": "{x} has fewer tests inside against {cf} than {xr} against {cr} on the same devices on at least one data set (the counts and the tests outside are given): under the clock, staggered programming leaves more tests outside than under per-evaluation calibration, also against the same rule on the simultaneous array"
+    }
+   },
+   "reported": "descriptive, per data set and setting: every pair of pairs with its label, the reading, r_max, the tests outside, and the newest session minus the control at the 7 offsets (90 % intervals); levels at 1 h of level_policies; then the statement (--combine). The published counts of E3.6 (devices 10-19) of e36_pairs_quoted are read from E36_summary_<dataset>.json (pinned) and written into the outputs next to the new ones, never pooled",
+   "outputs": "results/e36r_cndr_<dataset>_runs.npz, results/E36R_cndr_<dataset>.json / .txt, results/E36R_cndr_statement.json / .txt",
+   "order": "cifar100, then mini_imagenet, then --combine (e3_sens/e36r_cndr.py; usage in its header)",
+   "size": "E3.6 took 5-7 s per setting on CIFAR-100 and 11-12 s on miniImageNet for 10 seeds and 19 policies (e3_sens/logs/e36_simulation_<dataset>.log); with two more policies and the regression (10 more seeds) about 2 minutes for CIFAR-100 and 4 for miniImageNet on one CPU"
+  },
+  "SW": {
+   "status": "pre-specified part of E3.6R; deterministic: the class vectors and queries without phase change memory, no device, no random number, no device seed. Run after the freeze: here for cifar100, mini_imagenet, cub200 and cifar100_cfscil; for imagenet by the author on the computer that holds the ImageNet feature file, with the same script and this plan (datasets.imagenet.where). Before the freeze only the regression (--regression-only) may run",
+   "what": "for the representation CL2N of each data set: the scores of every test query against every class vector, the software prediction, and the statistics of definitions for the older novel, newest and all novel queries, the base queries and every session; next to R1Q3d (CUB-200, ImageNet) and E35 (C-FSCIL)",
+   "script": "e3_sens/e36r_software.py",
+   "representation": "CL2N",
+   "definitions": {
+    "scores": "Y = Q P^T with P the unit-norm class vectors (not clipped, no phase change memory) and Q the transformed test features of e33_sim.build_task_general (ImageNet: of the split of e34_data.imagenet_split); the prediction is the argmax over all classes (= acc_nodrift of e36_sim and e34)",
+    "margin": "for a novel query: m = largest Y over the novel classes (sessions 1..K) - largest Y over the base classes; m > 0: the software puts the query into a novel class (right or wrong)",
+    "assigned": "assigned_to_base / assigned_to_older_novel / assigned_to_newest: share of the queries of a group whose software prediction is a class of that group",
+    "flip_gain": "best base score / best novel score, defined when both are positive (n_defined given): a common factor on all novel columns above it puts the query into a novel class, below it into a base class; quantiles and the shares in the bands [e_i, e_i+1) of flip_gain_edges with -inf and +inf added (numpy.histogram), over the defined queries",
+    "quantiles": "numpy.percentile with linear interpolation (its default) at quantiles_pct",
+    "newest_gain": "for an older novel query: best score outside the newest session / best newest-session score, defined when both are positive: a factor on the newest columns above it puts the query into the newest session; quantiles and the share at or below each of newest_gain_limits, over the defined queries",
+    "groups": "older novel = sessions 1..K-1, newest = session K, novel = sessions 1..K, base = session 0; per session s = 1..K: n, correct, assigned_to_base, median margin"
+   },
+   "quantiles_pct": [
+    5,
+    25,
+    50,
+    75,
+    95
+   ],
+   "flip_gain_edges": [
+    0.5,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.25,
+    1.5,
+    2.0
+   ],
+   "newest_gain_limits": [
+    1.0,
+    1.1,
+    1.25,
+    1.5,
+    2.0
+   ],
+   "datasets": {
+    "cifar100": {
+     "features": "e1_fscil/features/features_cifar100_cec.npz",
+     "features_sha256_of_arrays": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+     "n_base": 60,
+     "way": 5,
+     "expected_software_accuracy": [
+      0.677,
+      0.164,
+      0.4718
+     ],
+     "expected_from": "e3_sens/results/e36_cifar100_runs.npz: T_CL2N_PCMLike_acc_nodrift (base, novel, all-class; every device seed)"
+    },
+    "mini_imagenet": {
+     "features": "e1_fscil/features/features_mini_imagenet_cec.npz",
+     "features_sha256_of_arrays": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c",
+     "n_base": 60,
+     "way": 5,
+     "expected_software_accuracy": [
+      0.6781666666666667,
+      0.123,
+      0.4561
+     ],
+     "expected_from": "e3_sens/results/e36_mini_imagenet_runs.npz: T_CL2N_PCMLike_acc_nodrift"
+    },
+    "cub200": {
+     "features": "e1_fscil/features/features_cub200_cec.npz",
+     "features_sha256_of_arrays": "525f43a15d0e9a4b52bdda37d046ebad0fb55053d7a4e4db484b88f9fa02c058",
+     "n_base": 100,
+     "way": 10,
+     "expected_software_accuracy": [
+      0.6637569832402235,
+      0.24948805460750853,
+      0.454263030721436
+     ],
+     "expected_from": "e3_sens/results/e34_cub200_runs.npz: CL2N_PCMLike_plain_acc_nodrift"
+    },
+    "cifar100_cfscil": {
+     "features": "e35_backbone/features/features_cifar100_cfscil.npz",
+     "features_sha256_of_arrays": "5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb",
+     "n_base": 60,
+     "way": 5,
+     "expected_software_accuracy": [
+      0.7611666666666667,
+      0.06825,
+      0.484
+     ],
+     "expected_from": "e35_backbone/results/e35_cifar100_runs.npz: CL2N_PCMLike_acc_nodrift",
+     "why": "the C-FSCIL features of E3.5, for item E35: the E3.5 files hold no predicted class"
+    },
+    "imagenet": {
+     "features": "e1_fscil/features/features_imagenet_val_r18.npz",
+     "features_sha256_of_arrays": "e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0",
+     "n_base": 600,
+     "way": 50,
+     "split": {
+      "n_classes": 1000,
+      "n_base": 600,
+      "way": 50,
+      "n_sessions": 8,
+      "seed": 20260928,
+      "n_test_per_class": 25,
+      "n_base_vector_images": 20,
+      "n_shot": 5
+     },
+     "split_sha256": "0f56a61181452d7145a3eefc8a6b1716e96e83fe0f7c99e4d67eef8dcb98a5b9",
+     "split_from": "e34_config.json datasets.imagenet.split (e34_data.imagenet_split; numpy 2.4.4 was used by E3.4)",
+     "expected_software_accuracy": [
+      0.6490666666666667,
+      0.4667,
+      0.57612
+     ],
+     "expected_from": "e3_sens/results/e34_imagenet_runs.npz: CL2N_PCMLike_plain_acc_nodrift",
+     "where": "Google Colab run by the author: the ImageNet feature file is on the author's Google Drive, not in this workspace; the platform check of 2026-11-27 found Colab (python 3.13.16, numpy 2.5.3, OpenBLAS 0.3.34) bit for bit identical to this workspace, the author's Windows computer not"
+    }
+   },
+   "regression": "first: the SHA-256 of the feature arrays equals datasets.<dataset>.features_sha256_of_arrays (ImageNet also the split SHA-256 of E3.4) and the software base, novel and all-class accuracy equal expected_software_accuracy bit for bit; otherwise stop and write nothing. Before the freeze --regression-only computes only these published numbers",
+   "imagenet_run": "after the freeze, on Google Colab run by the author and in the environment of the ImageNet regression (its \"# env:\" line in known_before_freezing.regression_run): a package with the frozen plan, the pinned code files that e36r_software.py loads for ImageNet (at their paths of the tree; the same versions as in the package of the regression), run_step.py and an empty e1_fscil/features/ folder is unpacked into a new folder (on Colab: /content, outside Google Drive's project folder); the ImageNet feature file is copied into that features folder (or given with --features); in its e3_sens: python run_step.py --tag imagenet e36r_software.py --dataset imagenet. It reads only this plan, the pinned code and the feature file, stops if a pin, the array SHA-256, the split SHA-256 or the software accuracy differs, and writes results/E36R_software_imagenet.json (a few kB: the statistics and the SHA-256 of the feature file, of its arrays, of the split, of the plan and of every code file used, with the numpy version) and .txt inside that folder; nothing is written into the project folder",
+   "imagenet_before_freeze": "before the freeze, on Google Colab, from a package of the same kind with the draft plan of the regression: python run_step.py --tag regression_imagenet e36r_software.py --dataset imagenet --regression-only (the feature file in the package's features folder or given with --features), which recomputes the published software accuracy and the split SHA-256 with the numpy of that computer (E3.4 made the split with numpy 2.4.4; this workspace has 2.5.3). Its log (logs/e36r_software_regression_imagenet.log) comes back and is checked before the freeze: IDENTICAL accuracy and split, or no freeze. If it is not IDENTICAL, I look for the cause (the feature file, the environment) and repeat the regression; the plan is frozen with the ImageNet part of SW only after an IDENTICAL regression, and if none can be obtained the ImageNet part of SW is removed from the plan before the freeze (said in not_included) and its other parts are unchanged; this decision uses only the regression log",
+   "imagenet_return": "after the run, results/E36R_software_imagenet.json and .txt and logs/e36r_software_imagenet.log come back and are copied into results/ and logs/ of the tree; before any number of them is quoted, python e36r_software.py --dataset imagenet --verify results/E36R_software_imagenet.json checks the plan hash, every code pin, the array and split SHA-256, the regression and the presence of the statistics; any difference: the file is not used",
+   "outputs": "results/E36R_software_<dataset>.json / .txt",
+   "reported": "descriptive; no interval (no device varies: the numbers are exact for the split)",
+   "size": "seconds per data set (one matrix product; ImageNet 25,000 x 1,000 scores)"
+  }
+ },
+ "regression": {
+  "rule": "run before any table, on the real files only; every check must be identical (bit for bit, or as stated) or the driver stops and writes nothing; it reads published numbers only and may be run before the freeze (--regression-only)",
+  "checks": [
+   "E2 (both data sets): the 28 Q1 tests (S2 - Hs, IND) after the last write equal the decision / replication file; G0 (H - S1 base, SAME, 1 h) and the reallocation per session equal the file (its trend_slope, from np.polyfit and so from the LAPACK of the machine, to 1e-12); q_sessions give the recovered session sizes",
+   "E3.6 (both data sets): every run of the summary file is reproduced by the unchanged e36_simulation.describe from the arrays",
+   "E3.5: every setting of the summary file, the same way",
+   "E3.4 (CUB-200, ImageNet): base_1h, novel_1h, all_1h, newest_1h of every record of the decision file, with the expressions of e34_simulation.py",
+   "E9 (both data sets): levels_1h_IND_pct and software_pct of every setting, with e9_sim.two_way as in e9_simulation.py",
+   "E5.1 (both data sets): newest_minus_control (writes, last) of every row; and none/S2, none/CNd, control/S2, control/CNd and full/global after the 9th write equal S2, CNd, Hs, HCNd and F of E3.6 run T at every offset (same devices and draws)",
+   "E7 part S / part E: the software base, novel and all-class accuracy of the standard split equal E3.6 (1e-12), and their means over the episodes of part E equal the means of E9 over episodes 1-50: E7 part E holds the episodes 1..n_episodes of E9; the novel mean is identical (difference below 1e-12); the base and all-class means agree to 1e-12 where E9 clipped no weight in any episode and to 1e-4 otherwise (E7 computes the software accuracy with the clipped class vectors, e7_sim.simulate, E9 without clipping; known_discrepancies)",
+   "E7.1 (three feature sets, the settings of R2Q3d): spread_percent, spread0_percent and errors_percent of the summary",
+   "E3.7.2: the trajectories of every result block (A and E; the held-out block on episodes 26-50): the summary rounded float64 values to 2 decimals and the arrays were saved as float32, so the unrounded recomputation must lie within 0.005 + 1e-4 pp of every stored value; every entry of E372_per_session.json (computed from the saved arrays) bit for bit",
+   "E4 part C: the clock reads per session equal the E2 calibration counts of S2r1.2_p0, reads_total is their sum, array reads = reads x rows",
+   "E3.7.1 / E3.7.2 (CIFAR-100, CEC): the device sets of the Welch comparisons are disjoint sets of 10 (parts A and E), and part E of both holds the same 50 episodes (E3.7.1 meta = e372_config.json parts.E.episodes)"
+  ],
+  "other_parts": "CNdr_run and SW have their own regression (items.CNdr_run.regression, items.SW.regression), run by their scripts before any new number"
+ },
+ "known_numbers": {
+  "rule": "numbers quoted in the working notes of the revision plan, in the revision plan v1.3 and in the task of this report; recomputed by the definitions above (and, where the quote does not say which definition it used, by the alternatives listed) and compared at their printed precision; a difference is reported, it does not stop the driver",
+  "Z5": {
+   "cifar100": {
+    "bias": [
+     4.11,
+     3.17,
+     5.34,
+     3.98,
+     6.16,
+     4.98,
+     4.07,
+     8.36
+    ],
+    "newest": [
+     -0.74,
+     -1.18,
+     -0.4,
+     -0.52,
+     -1.42,
+     -1.38,
+     -1.12,
+     -2.02
+    ],
+    "all28": "nnYYYYYn"
+   },
+   "mini_imagenet": {
+    "bias": [
+     1.42,
+     2.33,
+     2.35,
+     1.99,
+     2.65,
+     2.64,
+     2.75,
+     2.85
+    ],
+    "newest": [
+     -0.86,
+     -1.4,
+     -1.74,
+     -1.28,
+     -1.36,
+     -0.7,
+     -4.58,
+     -1.26
+    ],
+    "all28": "nnnYYYnY",
+    "write8_ci95": [
+     -6.3,
+     -2.86
+    ]
+   },
+   "source": "working notes of the revision plan (blind review of 2026-11-23, items marked verified): E2 CL2N + PCMLike, seeds 0-9, IND, 1 h"
+  },
+  "R1Q3d": {
+   "table": {
+    "cifar100": {
+     "base": -8.36,
+     "novel": 5.33,
+     "newest": 46.36,
+     "older": -0.54,
+     "HM": 5.22
+    },
+    "mini_imagenet": {
+     "base": -2.85,
+     "novel": 2.94,
+     "newest": 22.1,
+     "older": 0.21,
+     "HM": 3.91
+    },
+    "cub200": {
+     "base": -5.76,
+     "novel": -7.84,
+     "newest": 27.57,
+     "older": -11.88,
+     "HM": -9.56
+    },
+    "imagenet": {
+     "base": -9.63,
+     "novel": 1.72,
+     "newest": 30.18,
+     "older": -2.35,
+     "HM": -2.77
+    }
+   },
+   "older_into_newest": {
+    "cub200": 59.5,
+    "cifar100": 18.1
+   },
+   "sensitivity": {
+    "imagenet": {
+     "dHM_dbase": 0.354,
+     "dHM_dnovel": 0.671
+    },
+    "cifar100": {
+     "dHM_dbase": 0.081
+    }
+   },
+   "levels_H": {
+    "imagenet": {
+     "base": 63.0,
+     "novel": 45.8
+    }
+   },
+   "exact_two_factor": {
+    "imagenet": {
+     "base": -3.82,
+     "novel": 1.06
+    }
+   },
+   "linear": {
+    "imagenet": {
+     "base": -3.41,
+     "novel": 1.15
+    }
+   },
+   "source": "revision plan v1.3, section 5.1 R1-Q3d (S1 - H at 1 h; CIFAR-100 and miniImageNet were computed on E2, seeds 0-9; CUB-200 and ImageNet on E3.4, seeds 10-19)"
+  },
+  "E35": {
+   "S1_minus_H_all": -0.54,
+   "HM": {
+    "S1": 20.4,
+    "H": 12.8,
+    "S2": 12.7
+   },
+   "novel_to_base_pct": 84.8,
+   "newest_S2_minus_Hs": {
+    "CL2N_Hermes": -3.04,
+    "L2_Hermes": -3.76
+   },
+   "source": "post-run review of E3.5 as quoted in the task of this report (the review itself is not on disk)"
+  },
+  "E37": {
+   "A_7days": [
+    -2.16,
+    -3.86,
+    -0.46
+   ],
+   "E_7days": -1.16,
+   "source": "post-run review of E3.7.2 as quoted in the task of this report"
+  }
+ },
+ "reported": "results/E36R_summary.json (every item with its cells and sources, the regression, the quoted numbers, the session sizes, the pins) and results/E36R_summary.txt; CNdr_run and SW: the outputs named in their items",
+ "known_before_freezing": {
+  "published": "all results of E1-E9, E3.5-E3.7.2 and E5.1 as saved in the pinned files; E3.6R re-reads and re-expresses them and computes no new simulation",
+  "seen_while_writing_the_plan": "while choosing the sources I read published summaries: the text summaries of E3.5 (all four settings), of E3.6 run T (the CIFAR-100 primary block: levels at 1 h, the counts of the control pairs, among them CNdr1.2_p0 - HCNd 22 of 28 and CNd - HCNd 28 of 28), of E3.7.2 part A (CIFAR-100, CEC) and E372_per_session.txt (every block), of E5.1 (CIFAR-100) and of E4 part C; from JSON files the E3.4 decision record of CUB-200 (primary: base_1h, novel_1h, all_1h, newest_1h of every policy), the software references of E7 part S and part E, one block of the E7 analytic gains (CIFAR-100, abs, 1 min), the E7.1 spread0_percent of CIFAR-100 CEC (S, 1 h), the E7.1 C-FSCIL text (where the wrong newest-session queries go; spread at 1 h) and one level of E9 (S2, newest, CIFAR-100). While applying the decisions on the draft (2026-11-27) I also read: the 28-test counts against the control of the four control pairs in all four settings of the E3.6 summaries (published_e36_control_counts); the software base, novel and all-class accuracy of the five feature sets from the result files named in items.SW (copied into expected_software_accuracy); the row names and the programmed-weight fields of E5.1 and the sentence of e51_config.json quoted in items.R2C4; the device seeds and episode lists of E3.7.1 / E3.7.2 part E; the split parameters of e34_config.json",
+  "regression_run": "before freezing the regression part of e36r_reports.py was run on the real files (logs/e36r_reports_regression.log, rerun 2026-11-27 after the decisions on the draft): 34 of 34 checks identical (the E5.1 link now includes full/global = F; new: the device sets of the Welch comparisons are disjoint and part E of E3.7.1 and E3.7.2 holds the same 50 episodes). Settled in the plan before freezing: the three items of known_discrepancies. The regression of CNdr_run (e36r_cndr.py --regression-only, both data sets, logs/e36r_cndr_regression_<dataset>.log, 2026-11-27, rerun on draft 3): the five engine identity checks passed, and the 19 E3.6 policies of all four settings on devices 10-19 and my Hs and HCNd are identical to the E3.6 files (8 of 8 blocks); no new policy was computed. The regression of SW (e36r_software.py --regression-only, logs/e36r_software_regression_<dataset>.log, rerun on draft 3): the software base, novel and all-class accuracies of cifar100, mini_imagenet, cub200 and cifar100_cfscil are identical to the published values; the ImageNet regression (items.SW.imagenet_before_freeze) was run by the author on Google Colab on 2026-11-27 from the package of the plan a31a9449 (logs/e36r_software_regression_imagenet.log; \"# env: python 3.13.16 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.10.0 | torch 2.14.1+cu130 | torchvision 0.29.1+cu130 | BLAS scipy-openblas 0.3.34.106.0\"; the feature file given with --features from Google Drive): array SHA-256 e71d14c8... and split SHA-256 0f56a611... as in the plan, the software base, novel and all-class accuracy and the split IDENTICAL to the published values, nothing written, exit status 0. A platform check run before it (the same arithmetic on this workspace and on that Colab runtime: numpy elementary functions, sums, matrix products, the random streams, the drift rules and the accuracies) was bit for bit identical; the author's Windows computer was not (last-bit differences in exp, log, power and matrix products), so the ImageNet run after the freeze is made on Colab (items.SW.imagenet_run)",
+  "quoted_numbers": "reproduced at their printed precision, 89 of 95 comparisons; the 6 others are alternative definitions listed next to the plan's own, and they do not reproduce the quotes. Reproduced: the 8 per-write values of the bias and of S2 - Hs on the newest session for each data set and both 28-test patterns (Z5, with the interval -6.30 to -2.86 after write 8 on miniImageNet); the R1-Q3d table of the revision plan for all four data sets, 59.5 % (CUB-200) and 18.1 % (CIFAR-100), the sensitivities 0.354 / 0.671 (ImageNet) and 0.081 (CIFAR-100), the levels of H 63.0 / 45.8 (ImageNet), the exact split -3.82 / +1.06 and the linear parts -3.41 / +1.15 (ImageNet); the E3.5 numbers -0.54, HM 20.4 / 12.8 / 12.7 and -3.04 / -3.76; the E3.7.2 7-day deviation -2.16 [-3.86, -0.46] and -1.16. Which definition the quotes used: older novel is query-weighted (CUB-200 -11.88; the plain mean over the sessions gives -11.86); the exact HM split of ImageNet is the per-device Shapley value of definitions.shapley2 (the Shapley value of the means gives +1.05 for the novel part; the two fixed orders give -3.74 / +0.98 and -3.90 / +1.13); for HM both the mean of the per-device HM and the HM of the means give the quoted values. 84.8 % is not in the E3.5 files: on the same C-FSCIL features E7.1 (devices 140-239, CL2N + PCMLike, 1 h) has 84.79 (gain score0, S), 84.84 (colscore0, S) and 84.79 (colscore0, H) % of the newest-session queries wrong and predicted into a base class; it is a share of the newest-session queries, not of all novel queries (unchanged in the rerun of 2026-11-27: 89 of 95)",
+  "session_sizes": "recovered from the arrays and checked: CIFAR-100 and miniImageNet 6000 + 8 x 500, ImageNet 15000 + 8 x 1250, CUB-200 2864, 279, 287, 298, 300, 298, 288, 297, 295, 288, 300 (sum 5794)",
+  "code_test": "the self-test (e36r_selftest.py; generators seeded 900-909) passed 13 of 13 (logs/e36r_selftest.log), among them the five engine checks of CNdr_run, the software statistics on a task with known scores, the four statement branches and the cost cells of every R2C4 row against the rules of the plan; on synthetic data only (draft 3, 2026-11-27): e36r_reports.py ran end to end on synthetic copies of the inputs, e36r_cndr.py on synthetic features of both data sets (device seeds 900-909) and --combine, e36r_software.py on synthetic features of the five data sets (ImageNet: a 40-class file in the layout of the extraction script with a reduced split, through e34_data.imagenet_split), and --verify accepted a constructed record with the pins, inputs and regression of the plan and refused a record with one code pin changed and one with a failed split check; the synthetic files were written in the working area by generators seeded 900-909",
+  "not_known": "on the real files: every table of the items Z5 (the 28-test counts per write, the summaries, the column on seeds 10-19), Z12, R2C4 (beyond the published levels and counts of E3.6 named above), R1Q3d (beyond the quoted S1 - H numbers), R2Q3d, E35 (beyond the quoted numbers and the published summary), E37 (beyond the published trajectories, the per-session table and the quoted 7-day numbers: the diagnostics C1-C5 and the reading) and CNdr (beyond the published counts); CNdr_run: no number of Hsr1.2_p0 or HCNdr1.2_p0 on any real features, device seeds 300-309 never used; SW: no statistic on any real features (only the published software accuracies, which the regression recomputes)",
+  "published_e36_control_counts": "E3.6 run T, devices 10-19, tests inside of 28 (E36_summary_<dataset>.json, runs.T_<setting>.against_control), in the order CNdr1.2_p0 - HCNd, CNd - HCNd, S2r1.2_p0 - Hs, S2 - Hs. CIFAR-100: CL2N + PCMLike 22, 28, 24, 24; L2 + PCMLike 5, 28, 12, 15; CL2N + Hermes 21, 28, 1, 3; L2 + Hermes 4, 28, 0, 0. miniImageNet: CL2N + PCMLike 23, 28, 28, 28; L2 + PCMLike 19, 28, 27, 28; CL2N + Hermes 25, 28, 28, 28; L2 + Hermes 19, 28, 24, 22. Because S2 - Hs itself is below 28 on CIFAR-100, the statement of CNdr_run compares the clock policies with their per-evaluation reference on the same devices (branches C and D)",
+  "known_discrepancies": {
+   "note": "reproducibility or definition differences between existing files, not errors; the regression allows each within the stated bound",
+   "items": [
+    "E7 clipping: E7 (e7_sim.simulate) computes the software accuracy with the clipped class vectors, E9 without clipping; where E9 clipped a weight (one of the 50 miniImageNet episodes) the software means of E7 part E differ from those of E9 by 1.3e-5 (base) and 8e-6 (all-class); the novel means are identical; the regression requires the novel mean identical, base and all-class within 1e-4, and E7 part E to hold the episodes 1-50 of E9",
+    "E3.7.2 float32 rounding: the summaries rounded float64 values to 2 decimals while the arrays were saved as float32; one value (part A, CIFAR-100, CEC, novel accuracy of S1 at 1 day) recomputes to 20.60 from the arrays against 20.61 in the summary",
+    "polyfit 1e-15: the trend_slope of the E2 reallocation (np.polyfit, the LAPACK of the machine) is not reproducible bit for bit; it differs by about 1e-15 and is compared to 1e-12"
+   ]
+  },
+  "errors_in_quotations": {
+   "note": "errors in quotations of the revision plan and of the task of this report (not in result files)",
+   "items": [
+    "revision plan v1.3, R1-Q3d table: it mixes seed sets (the CIFAR-100 and miniImageNet rows are E2, devices 0-9; the CUB-200 and ImageNet rows are E3.4, devices 10-19), and it quotes 59.5 % (CUB-200) and 18.1 % (CIFAR-100), which are levels of S1 (older-novel queries predicted into the newest session), next to S1 - H differences. E3.6R gives all four data sets on devices 10-19 and the levels and differences separately",
+    "task of this report, quoting the E3.5 review: 84.8 % is not in the E3.5 files; on the same C-FSCIL features E7.1 has 84.79-84.84 % of the newest-session queries wrong and predicted into a base class (a share of the newest-session queries, not of all novel queries)"
+   ]
+  },
+  "plan_of_the_regression_logs": "the regression logs in logs/ (e36r_reports_regression.log, e36r_cndr_regression_<dataset>.log, e36r_software_regression_<dataset>.log, e36r_selftest.log), the code test and regressions of draft 3 (work folder d3/) and the returned ImageNet log carry the plan a31a94492ccccc2b5ae24d15c14c540084038e9a4ecb22b67cf1556f14f7cb1e (DRAFT). The frozen plan differs from it only in purpose, items.SW.datasets.imagenet.where, items.SW.imagenet_before_freeze, items.SW.imagenet_run, not_included.costs, not_included.imagenet_here (where the ImageNet part runs, and the texts corrected after review 3), known_before_freezing (code_test, regression_run and this entry) and frozen; none of these is read by a computation of the code (not_included is copied into the record of the reports), and the code pins, inputs, seeds and expected values are the same"
+ },
+ "statements_allowed": "descriptions with their intervals and named sources; counts of the 28 tests named as counts; \"reading\" labels of the 7-day diagnostics as readings of descriptive numbers; for CNdr_run the one branch of items.CNdr_run.statement that its rule selects, with its counts. The pre-specified verdicts of E2-E9 stay as they are",
+ "wording": [
+  "Z5: the 8 writes are 8 points of one standard split on the same devices, not independent replicates: quote a range with the write named and the 28-test counts as counts; not allowed: an interval, a mean with a standard error or a test across the writes",
+  "Z12 and R2C4: every level with its reference (software, F) and its devices; \"per evaluation\" is not a frequency; a cell \"not in the files\" stays so and no estimate takes its place; an area marked \"lower bound\" (registers only: CNd, CNdr1.2_p0, S2c, refresh rows with CNd) is never compared with a synthesized area (S2r1.2_p0: pre-layout sum of cell areas), and no ranking of the rows by a cost is made from these cells (E4.4 synthesizes both by the same flow)",
+  "R1Q3d: the decomposition is arithmetic (where the change of HM comes from), not a cause; the statistics say where queries go, not why; the margin and the software assignment come from SW once it has run, not from these arrays",
+  "R2Q3d: spread0 and the analytic gains are model quantities without read noise; spread includes read noise; the within-session spread comes from the devices of E7.1 (named); the between-session spread of E7 is analytic and uses no device",
+  "E35: the relative differences are descriptive; not allowed: a new equivalence verdict with a relative margin; 84.8 % is quoted only as the E7.1 number on the same features, with its devices",
+  "E37: a reading is a label of descriptive numbers; \"the cause of the 7-day deviation is ...\" only with the reading PAIR or DEVICES and all the numbers it uses; with NOT RESOLVED the paper gives items.E37.seven_day.not_resolved_limitation with the diagnostics, as a stated limitation, and names no cause",
+  "CNdr: until CNdr_run has run, CNdr1.2_p0 - HCNd is described as a comparison with a control that is not held on the clock",
+  "CNdr_run: the wording of the branch its rule selects, with the counts and the tests outside; the counts of devices 300-309 and of 10-19 are never pooled",
+  "SW: descriptive numbers of the software classifier on the fixed split (no interval); \"would move into a novel class\" only for a common factor on all novel columns, as defined (flip_gain), never as a prediction of the drift result"
+ ],
+ "not_allowed": [
+  "calling any E3.6R number a pre-specified test, a confirmation or a verdict",
+  "replacing a verdict or a published number of an earlier experiment by an E3.6R number",
+  "ranking the rows of R2C4 by one column, or calling one policy better than another from their levels: two rows are compared by their paired differences from H and F and by their residuals against their own controls, with every cost column",
+  "choosing rows, data sets, offsets, policies or definitions after seeing the tables: everything listed is reported",
+  "marking a refresh schedule of E5.1 as preferred, or keeping some of them, after seeing the table",
+  "changing this file or the pinned code after the first run on the real files; a change needs a new version and is listed as a deviation",
+  "running CNdr_run on the real features with device seeds 300-309, or SW beyond its regression, before the freeze",
+  "quoting a number of CNdr_run or SW before its run after the freeze"
+ ],
+ "not_included": {
+  "e35_84_8": "the 84.8 % of the E3.5 review: the E3.5 files hold no predicted class; only E7.1 has where the wrong newest-session queries go, on the same C-FSCIL features with other devices, as a share of the newest-session queries (not of all novel queries; reported in item E35)",
+  "per_write_on_seeds_10_19": "the bias and the 28-test count after each write on seeds 10-19: E5.1 has no S1 / H rows and no capture / to_younger; only the newest-session column is given there",
+  "software_older_newest_per_episode": "E7 part E saved only the means over the episodes of the software older and newest accuracy: no interval for these two references on the episodes",
+  "seven_day_matched_h": "the per-device matched pair at 7 days on devices 80-89: not saved (see items.E37.seven_day.readings); E3.7.1 part E saved no grid, so no in-sample check on the episodes",
+  "costs": "state bits of S2, S3, CNs and F, the area of S2, S3, CNs, F and of the refresh rows with S2, and the non-volatile storage and powered clock that the references and time stamps need: not in E4 part C; reported as \"not in the files\". The clock of CNdr1.2_p0 is the clock of S2r1.2_p0, whose cost is part of the E4 unit (E4_partC_cost [A], together with the datapath of S2) and is not separated there: its state and area are reported as \"not costed\". The datapath of the CNd normalizer is to be synthesized in E4.4 (a draft plan, not run); E4.4 has no configuration with the clock of CNdr1.2_p0",
+  "per_column_abs_gain_spread": "the within-session spread of the |w| (mean |w|) per-column gain: E7.1 saved spreads for the score gains only; E7 saved session means only",
+  "other_settings": "Z5, Z12, R2C4 and R1Q3d use the primary setting CL2N + PCMLike only (Z5 and R2C4 because E2 per write and E5.1 have only it; Z12 and R1Q3d as the revision plan asks); E35, CNdr, CNdr_run and R2Q3d give more settings. The Shapley split of R1Q3d is computed on the primary setting only",
+  "software_other_representation": "SW computes the representation CL2N only (that of the primary setting); L2 is not computed",
+  "imagenet_here": "the ImageNet part of SW cannot run in this workspace (no ImageNet feature file): it runs on Google Colab run by the author (items.SW.imagenet_run)"
+ },
+ "proposed_new_runs": {
+  "seven_day_matched_h": {
+   "status": "not proposed for this revision (the closure audit lists the cause of the 7-day deviation as a limitation; with NOT RESOLVED the limitation of items.E37.seven_day is reported)",
+   "what": "S2 on a grid of h around the 7-day pair (for example 9 x 17 points as the near grid of E3.7.2) at 7 days on a new set of devices gives the per-device matched h and its spread; on devices 80-89 themselves it would reuse their seeds, which the project rules do not allow"
+  }
+ }
+}

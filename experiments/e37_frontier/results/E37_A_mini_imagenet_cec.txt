@@ -1,0 +1,52 @@
+E3.7 mini_imagenet_cec, part A | config 9adf29c754c531756ec6e92d4876b5840af43f5d25ad700529a084a53625fe69
+
+Device seeds 60-69; novel gains 0.80 to 1.60; intervals over the devices (part E: over episodes and devices).
+
+
+
+[CL2N + PCMLike] (primary)
+  at 1 h (%; base / novel / all-class / harmonic mean / newest): S1 64.47 / 14.80 / 44.60 / 24.07 / 43.46 | H 67.31 / 11.85 / 45.12 / 20.14 / 21.36 | S2 67.54 / 11.09 / 44.96 / 19.05 / 19.62 | S2 x 1.12 64.89 / 16.46 / 45.52 / 26.26 / 23.34
+  D1 S2 with the novel gain that gives the base accuracy of S1, minus S1: novel +2.35 [+1.92, +2.78] pp, all-class +0.94 [+0.77, +1.11] pp, 10 of 10 devices inside the curve -> DOMINATED
+     by offset: 1 min +5.67 [+5.45, +5.90] DOMINATED; 10 min +3.78 [+3.46, +4.11] DOMINATED; 1 h +2.35 [+1.92, +2.78] DOMINATED; 6 h +1.07 [+0.82, +1.31] DOMINATED; 1 day +0.67 [+0.38, +0.95] DOMINATED; 3 days +0.41 [+0.16, +0.66] DOMINATED; 7 days +0.02 [-0.15, +0.18] UNDECIDED
+  D3 that novel gain, by offset: 1 min 1.216, 10 min 1.171, 1 h 1.137, 6 h 1.110, 1 day 1.095, 3 days 1.080, 7 days 1.067 | places where a device curve rises with the gain: 0; largest base mismatch after interpolation 0.000 pp
+  D4 the same difference session by session at 1 h (session 0 = base): 0 +0.00 [+0.00, +0.00]; 1 +6.15 [+5.49, +6.80]; 2 +7.39 [+6.41, +8.36]; 3 +7.10 [+5.94, +8.26]; 4 +8.95 [+8.07, +9.84]; 5 +4.79 [+3.47, +6.11]; 6 +2.45 [+1.72, +3.18]; 7 +1.82 [+0.77, +2.87]; 8 -19.86 [-21.63, -18.09] | S1 higher in sessions [8]
+  D5 S2 with the fixed novel gain 1.12 minus S1 at 1 h: base +0.42 [+0.22, +0.61], novel +1.66 [+1.32, +2.00], all-class +0.91 [+0.75, +1.08], newest -20.12 [-21.83, -18.41] pp
+     by offset (base, novel): 1 min +2.45, +2.12; 10 min +1.33, +1.79; 1 h +0.42, +1.66; 6 h -0.23, +1.44; 1 day -0.69, +1.63; 3 days -1.05, +2.10; 7 days -1.38, +2.47
+  control, H against the curve of Hs (novel difference, devices inside, gain): 1 min -0.10 [-0.23, +0.02] 10/10 1.009; 10 min -0.02 [-0.16, +0.12] 10/10 1.008; 1 h -0.15 [-0.26, -0.04] 10/10 1.007; 6 h +0.03 [-0.07, +0.13] 10/10 1.011; 1 day +0.03 [-0.10, +0.17] 10/10 1.009; 3 days -0.09 [-0.24, +0.07] 10/10 1.006; 7 days -0.05 [-0.18, +0.09] 10/10 1.009
+  upper bounds (gain picked on the test queries): S2 best all-class 45.53 at gain 1.14; best harmonic mean 36.78 at gain 1.60
+
+[L2 + PCMLike] (native)
+  at 1 h (%; base / novel / all-class / harmonic mean / newest): S1 61.71 / 17.25 / 43.93 / 26.96 / 50.08 | H 66.74 / 12.56 / 45.07 / 21.14 / 16.90 | S2 67.22 / 11.24 / 44.83 / 19.26 / 14.08 | S2 x 1.12 62.82 / 18.82 / 45.22 / 28.97 / 19.32
+  D1 S2 with the novel gain that gives the base accuracy of S1, minus S1: novel +2.96 [+2.51, +3.40] pp, all-class +1.18 [+1.00, +1.36] pp, 10 of 10 devices inside the curve -> DOMINATED
+     by offset: 1 min +10.95 [+10.26, +11.64] DOMINATED; 10 min +5.84 [+5.14, +6.54] DOMINATED; 1 h +2.96 [+2.51, +3.40] DOMINATED; 6 h +0.69 [+0.36, +1.02] DOMINATED; 1 day +0.08 [-0.19, +0.35] UNDECIDED; 3 days -0.06 [-0.27, +0.14] UNDECIDED; 7 days -0.04 [-0.35, +0.28] UNDECIDED
+  D3 that novel gain, by offset: 1 min 1.323, 10 min 1.204, 1 h 1.148, 6 h 1.108, 1 day 1.090, 3 days 1.076, 7 days 1.067 | places where a device curve rises with the gain: 0; largest base mismatch after interpolation 0.000 pp
+  D4 the same difference session by session at 1 h (session 0 = base): 0 +0.00 [+0.00, +0.00]; 1 +8.38 [+7.30, +9.46]; 2 +12.49 [+11.32, +13.66]; 3 +9.65 [+8.73, +10.57]; 4 +7.74 [+6.83, +8.64]; 5 +7.82 [+6.16, +9.48]; 6 +3.02 [+1.88, +4.16]; 7 +4.18 [+2.26, +6.09]; 8 -29.64 [-30.80, -28.48] | S1 higher in sessions [8]
+  D5 S2 with the fixed novel gain 1.12 minus S1 at 1 h: base +1.10 [+0.88, +1.33], novel +1.57 [+1.20, +1.95], all-class +1.29 [+1.09, +1.49], newest -30.76 [-31.82, -29.70] pp
+     by offset (base, novel): 1 min +7.93, +3.14; 10 min +3.40, +1.76; 1 h +1.10, +1.57; 6 h -0.50, +1.40; 1 day -1.35, +1.89; 3 days -1.86, +2.44; 7 days -2.27, +3.32
+  control, H against the curve of Hs (novel difference, devices inside, gain): 1 min +0.07 [-0.02, +0.16] 10/10 1.014; 10 min -0.06 [-0.21, +0.09] 10/10 1.014; 1 h -0.12 [-0.28, +0.04] 10/10 1.010; 6 h -0.04 [-0.21, +0.13] 10/10 1.014; 1 day +0.05 [-0.07, +0.17] 10/10 1.016; 3 days +0.04 [-0.11, +0.18] 10/10 1.015; 7 days +0.08 [-0.08, +0.24] 10/10 1.016
+  upper bounds (gain picked on the test queries): S2 best all-class 45.28 at gain 1.08; best harmonic mean 36.42 at gain 1.44
+  [reported only]
+
+[CL2N + Hermes] (secondary)
+  at 1 h (%; base / novel / all-class / harmonic mean / newest): S1 63.16 / 14.43 / 43.67 / 23.49 / 48.32 | H 67.22 / 11.26 / 44.84 / 19.29 / 20.78 | S2 68.04 / 8.55 / 44.24 / 15.19 / 15.16 | S2 x 1.12 66.32 / 13.38 / 45.14 / 22.27 / 19.14
+  D1 S2 with the novel gain that gives the base accuracy of S1, minus S1: novel +4.22 [+3.77, +4.67] pp, all-class +1.69 [+1.51, +1.87] pp, 10 of 10 devices inside the curve -> DOMINATED
+     by offset: 1 min +7.02 [+6.65, +7.40] DOMINATED; 10 min +5.95 [+5.50, +6.40] DOMINATED; 1 h +4.22 [+3.77, +4.67] DOMINATED; 6 h +2.21 [+2.03, +2.39] DOMINATED; 1 day +1.14 [+0.97, +1.31] DOMINATED; 3 days +0.74 [+0.47, +1.00] DOMINATED; 7 days +0.32 [+0.08, +0.57] DOMINATED
+  D3 that novel gain, by offset: 1 min 1.363, 10 min 1.321, 1 h 1.270, 6 h 1.217, 1 day 1.185, 3 days 1.165, 7 days 1.145 | places where a device curve rises with the gain: 0; largest base mismatch after interpolation 0.000 pp
+  D4 the same difference session by session at 1 h (session 0 = base): 0 +0.00 [+0.00, +0.00]; 1 +9.65 [+8.93, +10.38]; 2 +9.93 [+8.81, +11.04]; 3 +10.77 [+9.46, +12.07]; 4 +11.29 [+10.47, +12.11]; 5 +9.30 [+8.25, +10.34]; 6 +3.96 [+3.03, +4.89]; 7 +4.55 [+3.31, +5.80]; 8 -25.68 [-26.90, -24.45] | S1 higher in sessions [8]
+  D5 S2 with the fixed novel gain 1.12 minus S1 at 1 h: base +3.16 [+3.01, +3.32], novel -1.05 [-1.28, -0.82], all-class +1.48 [+1.36, +1.59], newest -29.18 [-30.10, -28.26] pp
+     by offset (base, novel): 1 min +5.05, -0.65; 10 min +4.26, -0.81; 1 h +3.16, -1.05; 6 h +2.02, -1.29; 1 day +1.38, -1.24; 3 days +0.91, -0.98; 7 days +0.53, -0.76
+  control, H against the curve of Hs (novel difference, devices inside, gain): 1 min -0.09 [-0.17, -0.01] 10/10 1.053; 10 min +0.04 [-0.09, +0.17] 10/10 1.052; 1 h +0.01 [-0.14, +0.16] 10/10 1.052; 6 h -0.05 [-0.16, +0.05] 10/10 1.051; 1 day -0.17 [-0.26, -0.08] 10/10 1.051; 3 days -0.05 [-0.21, +0.11] 10/10 1.051; 7 days -0.03 [-0.12, +0.05] 10/10 1.053
+  upper bounds (gain picked on the test queries): S2 best all-class 45.37 at gain 1.24; best harmonic mean 35.59 at gain 1.60
+  [reported only]
+
+[L2 + Hermes] (secondary)
+  at 1 h (%; base / novel / all-class / harmonic mean / newest): S1 59.22 / 15.74 / 41.83 / 24.87 / 55.38 | H 67.19 / 10.95 / 44.69 / 18.83 / 14.64 | S2 67.99 / 8.43 / 44.17 / 14.99 / 9.22 | S2 x 1.12 64.53 / 15.65 / 44.98 / 25.19 / 14.16
+  D1 S2 with the novel gain that gives the base accuracy of S1, minus S1: novel +6.59 [+6.00, +7.17] pp, all-class +2.63 [+2.40, +2.87] pp, 10 of 10 devices inside the curve -> DOMINATED
+     by offset: 1 min +13.80 [+13.12, +14.48] DOMINATED; 10 min +10.82 [+9.96, +11.68] DOMINATED; 1 h +6.59 [+6.00, +7.17] DOMINATED; 6 h +1.86 [+1.29, +2.43] DOMINATED; 1 day +0.31 [-0.09, +0.71] UNDECIDED; 3 days -0.04 [-0.30, +0.21] UNDECIDED; 7 days -0.03 [-0.22, +0.16] UNDECIDED
+  D3 that novel gain, by offset: 1 min 1.499, 10 min 1.387, 1 h 1.270, 6 h 1.173, 1 day 1.137, 3 days 1.117, 7 days 1.104 | places where a device curve rises with the gain: 0; largest base mismatch after interpolation 0.000 pp
+  D4 the same difference session by session at 1 h (session 0 = base): 0 +0.00 [+0.00, +0.00]; 1 +12.37 [+11.26, +13.48]; 2 +18.34 [+17.15, +19.52]; 3 +16.70 [+15.81, +17.60]; 4 +11.27 [+10.64, +11.90]; 5 +14.34 [+13.51, +15.18]; 6 +7.16 [+5.94, +8.37]; 7 +8.55 [+6.22, +10.87]; 8 -36.03 [-37.62, -34.44] | S1 higher in sessions [8]
+  D5 S2 with the fixed novel gain 1.12 minus S1 at 1 h: base +5.31 [+4.85, +5.78], novel -0.09 [-0.49, +0.31], all-class +3.15 [+2.86, +3.44], newest -41.22 [-42.63, -39.81] pp
+     by offset (base, novel): 1 min +13.23, +1.70; 10 min +9.48, +0.71; 1 h +5.31, -0.09; 6 h +1.98, -0.93; 1 day +0.68, -0.59; 3 days -0.11, +0.13; 7 days -0.65, +1.02
+  control, H against the curve of Hs (novel difference, devices inside, gain): 1 min +0.01 [-0.06, +0.08] 10/10 1.025; 10 min -0.06 [-0.19, +0.06] 10/10 1.025; 1 h -0.09 [-0.20, +0.02] 10/10 1.023; 6 h -0.04 [-0.13, +0.05] 10/10 1.025; 1 day -0.07 [-0.18, +0.04] 10/10 1.025; 3 days +0.04 [-0.12, +0.19] 10/10 1.026; 7 days -0.06 [-0.12, +0.00] 10/10 1.025
+  upper bounds (gain picked on the test queries): S2 best all-class 44.99 at gain 1.10; best harmonic mean 36.11 at gain 1.52
+  [reported only]

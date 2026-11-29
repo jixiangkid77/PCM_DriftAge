@@ -1,0 +1,254 @@
+{
+ "name": "PCM_DriftAge E8.1 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-24 JST, after E8 and its review, before any simulation on device seeds 50-59. The code was tested on synthetic features; on the real features only the identity with the E8 engine was tried (CIFAR-100, CL2N + PCMLike, seed 10, five cells, two offsets).",
+ "purpose": "E8 (seeds 40-49) left four things open, found by the review of its results. Parts R and M are run on the primary setting, parts C and S on both. (R) Converter B clips the inputs at 3 standard deviations; on miniImageNet the bias rose under B, and on CIFAR-100 it stayed the same only because clipping (which raises it) and the converter (which lowers it) cancelled. The input range is a free parameter, so the statement about converters has to be made over a range of it. (M) The score path had one ideal converter for all columns; S2 multiplies the converter output, so static column offsets of old sessions are amplified. (C) The adequacy criterion of E8 was one-sided (not worse than exact reads) and accepted reads that move accuracy back to the newest session, which is the effect the paper is about; the offset cells were adequate for one sign only. E8.1 judges reads with a two-sided criterion on new devices and adds 9-bit reads, the inference converter behind a gain of 12, and offsets at 10 bits. (E) E8 used the standard split, which E9 showed to be untypical on CIFAR-100; the converter cells are repeated on the 50 random episodes of E9. E8 is not changed and both are reported.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e8_config_sha256": "f016a174235225fdf1f3953ca36ae43259d3d4a9f70505bcb5fc5fd7e6b60477",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c"
+  },
+  "from_e36_config": "features, evaluation offsets, decision offset (1 h), device parameters, weekly write days",
+  "from_e8_config": "converters A and B, calibration reads, policies, number of noise streams, random streams",
+  "from_e9_config": "episode_base_seed and the definition of a random episode (e9_sim.draw_episode); the E9.1 features of the novel training images",
+  "rules": "e3_config.json: bias present (>= 2 pp and > 2 SE), removal threshold 0.9, margin 1 pp, t quantiles of 9 degrees of freedom; e9_sim.two_way for part E"
+ },
+ "common": {
+  "seeds": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "seeds_note": "device seeds 50-59 were never used before",
+  "seeds_regression": [
+   40,
+   41
+  ],
+  "regression": "cells S ideal, S A, S B and C ideal dev_8_0.5 of E8 on device seeds 40 and 41, all offsets, all policies and metrics and the gain errors: must be bit-identical to the E8 result file",
+  "n_streams": 4,
+  "streams_note": "4 converter-noise streams per device in parts R, M, C (averaged before any statistic), 1 in part E",
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike"
+   ],
+   [
+    "CL2N",
+    "Hermes"
+   ]
+  ],
+  "statement_setting": "CL2N + PCMLike (the first); the Hermes setting is reported only",
+  "policies": [
+   "S1",
+   "H",
+   "S2",
+   "Hs",
+   "CNd",
+   "HCNd",
+   "F"
+  ],
+  "evaluation": "as E8: after the last write, 7 offsets, plain class vectors; controls read with the same calibration read as their policy and the same converter noise and the same static column errors"
+ },
+ "parts": {
+  "R": {
+   "in_k": [
+    1.5,
+    2,
+    4,
+    6,
+    8,
+    12
+   ],
+   "clip_k": 3,
+   "note": "primary setting only. Converter B with an input range of k standard deviations of the base-class training inputs and the output bound (and its noise, a fixed share of the range) scaled by 3 / k, so that the output range follows the input range; k = 3 is cell S B, the converter of E8. Bmax = converter B with every query scaled by its own largest |x| and the output bound of E8 (no clipping, as converter A does). 'clip' = ideal score path with the inputs clipped at 3 standard deviations (clipping alone; descriptive, not part of T2). A small range clips more inputs (the share of clipped input elements is recorded), a large range uses less of the 8-bit input resolution"
+  },
+  "M": {
+   "score_paths": [
+    "M8",
+    "A"
+   ],
+   "col_off_steps": [
+    0.5,
+    1,
+    2,
+    4
+   ],
+   "col_gain_sd": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+   ],
+   "both": [
+    1,
+    0.01
+   ],
+   "single_chip_newest_sd_pp": 1.0,
+   "note": "primary setting only. Static errors of the score-path converter of every column, drawn once per device (the levels are nested: the same draw scaled): an offset with the given standard deviation in output steps of that converter, a relative gain error with the given standard deviation, and one cell with both. 0.5-2 steps and 0.5-2 % stand for a trimmed converter, 4 steps and 5 % for an untrimmed one. They act before the rounding and are the same for every read, policy and control. The step of M8 is 1/127 of the largest fresh score. The step of converter A is coarse for these scores (largest output 5.8 of 12; median margin between the two best classes 4.6 steps on CIFAR-100 and 11.6 on miniImageNet), so an offset in steps of A is harsh. The errors are on the score path only: the calibration read does not see them and no policy corrects them, the control has them too"
+  },
+  "C": {
+   "cal_reads": [
+    "rowA_64",
+    "dev_8_0",
+    "dev_8_0.5",
+    "dev_8_1",
+    "dev_9_0",
+    "dev_9_0.5",
+    "dev_9_1",
+    "dev_10_0",
+    "dev_10_0.5",
+    "dev_10_1",
+    "dev_8_0.64",
+    "dev_8_0.64_o-1",
+    "dev_8_0.64_o-0.5",
+    "dev_8_0.64_o+0.5",
+    "dev_8_0.64_o+1",
+    "dev_10_0.5_o-2",
+    "dev_10_0.5_o-1",
+    "dev_10_0.5_o+1",
+    "dev_10_0.5_o+2"
+   ],
+   "cal_reads_with_score_A": [
+    "dev_8_0.64",
+    "dev_9_0.5",
+    "dev_10_0.5"
+   ],
+   "gain_12_read": "dev_8_0.64",
+   "note": "both settings. Reads as defined in E8. dev_8_0.64 is what converter A gives behind an analog gain of 12 (the 8-bit grid with 0.64 steps of noise that e8_config.json named); one step of column offset of converter A is 0.5 step of that grid, so its offset cells cover +-2 steps of A. Offsets of -2 to +2 steps at 10 bits are -0.5 to +0.5 steps at 8 bits. Offsets are static and identical in the reference and in the current read, as in E8; an offset that changes between the two is a gain error of that session (budget: part G of E8). The size of the programmed weights in 8-bit steps is recorded so that the requirement can be stated relative to the mean |w|"
+  },
+  "E": {
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "read_episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "representation": "CL2N",
+   "device_model": "PCMLike",
+   "threshold_pp": 2.0,
+   "n_streams": 1,
+   "cells": [
+    "S ideal",
+    "S A",
+    "S B"
+   ],
+   "read_cells": [
+    "C ideal dev_8_0.64",
+    "C ideal dev_10_0.5"
+   ],
+   "note": "the 50 random episodes of E9 (same draws) on device seeds 50-59, crossed, one converter-noise stream; two-way intervals with e9_sim.two_way. Converter B as in E8 (3 standard deviations). The two reads on episodes 1-10 only"
+  }
+ },
+ "statements": {
+  "T1": "a calibration read is ADEQUATE if, against exact reads on the same score path, over the 10 devices: (a) the 90 % interval of the paired difference of S2 lies inside +-1 pp for base, novel, all-class and newest-session accuracy at the 7 offsets (28 intervals, two-sided); (b) the 90 % interval of the paired difference of S2 - Hs lies inside +-1 pp for the 28 tests of the Q1 form (acc_base, acc_novel, capture, to_younger at 7 offsets) and the removal of S2 is >= 0.9; for the 3 reads also run with score path A, the same there. Stated for each of the 19 reads on the primary setting. Reported with it: for each noise level (0, 0.5, 1 step) the smallest b in 8, 9, 10 such that dev_b and every listed read with more bits and no more noise are adequate (none if a 10-bit read fails); whether the inference converter behind a gain of 12 is adequate without offset and at each offset; which failing reads would have passed the one-sided rule of E8; and, descriptive, the share of the 40 single noise streams whose newest-session difference exceeds 1 pp",
+  "T2": "for converter B at every input range with matched output range (1.5, 2, 3, 4, 6, 8, 12 standard deviations) and for Bmax, with exact reads, one of three outcomes: PRESENT AND REMOVED (e3_rules.g0_effect present and S2 removal >= 0.9), PRESENT AND NOT REMOVED, or BELOW 2 PP (the bias itself is below the threshold of e3_rules; removal is then not judged; the interval and whether its lower end is above 0 are given). Only PRESENT AND NOT REMOVED limits the claim about converters. The bias, the clipped share of the inputs and of the outputs are reported at every range",
+  "T3": "for each level of column mismatch on a score path, against the same path without it, over the 10 devices: REMOVAL UNAFFECTED if the 90 % interval of the paired difference of S2 - Hs lies inside +-1 pp for the 28 Q1 tests and removal >= 0.9; NO TRIMMING NEEDED if in addition the 28 two-sided accuracy intervals of S2 (as T1 a) are inside and the standard deviation over the devices of the newest-session change of S2 at 1 h is <= 1 pp (a chip has one realization, so the spread counts, not only the mean). For each path the largest offset level and the largest gain level such that it and every smaller level pass, for both labels (0 if the smallest fails). Reported with it: the same accuracy intervals for the control Hs, so that a cost that the control also pays is not read as a requirement of S2, and the bias at every level",
+  "T4": "over the 50 random episodes and 10 devices (two-way). Whether the bias is present on average with ideal peripherals is the result of E9 and is not decided again; if the ideal cell on these devices is not PRESENT (lower end of the two-way 95 % interval > 2 pp) T4 is NOT EVALUATED. For converters A and B: PERSISTS if the lower end of its own two-way 95 % interval is > 2 pp (then AND IS REMOVED if the removal computed from the two-way means of the 28 Q1 differences is >= 0.9, otherwise NOT REMOVED); DOES NOT PERSIST if not and the two-way 95 % interval of the paired difference to the ideal path on the same episode and device lies below 0; otherwise INCONCLUSIVE. For the two reads (episodes 1-10): the number of the 28 two-way 90 % intervals of S2(read) - S2(exact) inside +-1 pp",
+  "rule_note": "T2 uses the rule of e3_rules (mean >= 2 pp and > 2 SE) because it is on the standard split as E8; T4 uses the rule of E9 (lower end of the two-way 95 % interval > 2 pp)",
+  "descriptive": "everything else: levels, CNd under every cell, gain errors, the spread of single noise streams, the clipping cell, the Hermes setting (parts S and C only)",
+  "wording": "the calibration read described in the paper is the smallest read that is ADEQUATE by T1 on both datasets, where smallest means fewest bits and, among those, the most noise, with every listed read of more bits and no more noise also adequate; noise-free reads do not count as a description of a circuit. It is stated with its noise, the offset range in which the offset cells pass, and the weight size in steps; if no listed read is adequate on a dataset the paper says so. If T2 gives PRESENT AND NOT REMOVED at some range the abstract names the condition on the input range; BELOW 2 PP is reported as the size of the bias under that converter, not as a condition. T3: the paper states the level up to which removal is unaffected and the level up to which no trimming is needed, and says that the cost beyond it is paid with or without compensation when the control pays it too. If T4 is DOES NOT PERSIST or NOT REMOVED for a converter the claim about converters is limited accordingly; INCONCLUSIVE is reported as such"
+ },
+ "known_before_freezing": {
+  "E8": "all results of E8 on seeds 40-49, in particular: dev_8_0, dev_8_0.5, dev_10_* adequate by the one-sided rule on both datasets, dev_8_1 not on miniImageNet; dev_8_0.5 with an offset of +0.5 step not adequate on CIFAR-100 (the 10-bit offset cells of E8.1 are the same physical offsets with less noise and the two-sided rule); bias under B 8.19 (CIFAR-100) and 3.89 (miniImageNet) against 8.18 and 2.74 ideal",
+  "review_of_E8": "exploratory runs of the review on seeds 40-49, primary setting: with a two-sided test on the newest session only dev_8_0 and the 10-bit reads passed in all four settings, dev_8_0.5 failed on miniImageNet (upper limit +1.4 pp); clipping alone gave a bias of 3.94 (miniImageNet) and 9.12 (CIFAR-100), converter B with per-query scaling 2.21 and 5.84. So the direction of parts R and C is known on other devices",
+  "E9": "the ideal cell of part E is the cell of E9 on other devices, and the episode variance dominates: E9 gave 5.53 [5.17, 5.90] (CIFAR-100) and 2.86 [2.69, 3.03] (miniImageNet) over the same 50 episodes on seeds 20-29",
+  "design_review": "an independent review before freezing computed from the features alone (no device simulation): mean / median |w| in 8-bit steps, base classes 11.65 / 8.49 (CIFAR-100) and 5.20 / 3.62 (miniImageNet), novel 14.98 / 14.05 and 7.39 / 6.61; M8 median margin between the two best classes 11.7 and 14.3 steps, 6 % of the queries below 1 step; converter A: largest output 5.78 and 5.65 of 12, median margin 4.64 and 11.56 steps (noise 1.27 steps); clipped input elements at 1.5 / 2 / 3 / 4 / 6 / 8 / 12 standard deviations 7.0 / 4.6 / 2.2 / 1.0 / 0.09 / 0 / 0 % (CIFAR-100) and 5.9 / 4.3 / 2.3 / 1.3 / 0.37 / 0.10 / 0 % (miniImageNet); with the output bound of E8, ranges of 1.5 and 2 standard deviations would saturate the output on miniImageNet (13.8 and 10.9 against 10) and 8 and 12 would leave a median margin of 1.3 and 0.9 steps on CIFAR-100; median per-query largest |x| 4.1 and 7.7 standard deviations. It led to: the output range matched to the input range in part R, the three outcomes of T2, the paired form of T1 (b) instead of a comparison of counts, T3 with the control, the spread over devices and two labels, the untrimmed levels, offsets on the gain-12 read, part E on all 50 episodes with the statement on the paired difference",
+  "follow_up": "e8_periph/followup: converter code checked against aihwkit tiles; input clipping alone changes newest-session accuracy on miniImageNet from 24.20 to 30.20 % in software",
+  "nothing_else": "no simulation on seeds 50-59, none with column mismatch, none with a matched output range, none of the converter or read cells on a random episode"
+ },
+ "not_allowed": [
+  "changing cells, seeds or statements after the first run on the real features",
+  "replacing a verdict of E8 by one of E8.1: both are reported, E8.1 with the criterion it was frozen with"
+ ],
+ "not_included": {
+  "gain_quantization": "the gains are exact multiplications here; E4 showed that 8 fraction bits (11-bit gains) keep all 28 intervals within +-0.2 pp in all eight settings",
+  "reference_path_stability": "a change of the read-path gain between a session's reference read and a later read is a gain error of that session: part G of E8 is its budget",
+  "ir_drop": "data-dependent IR drop is not modelled (E8 part I: static gradient only)",
+  "converter_nonlinearity": "not modelled",
+  "temperature": "E6",
+  "other_estimators": "E7",
+  "measured_chip": "the converters are published simulator presets, not measurements"
+ }
+}

@@ -1,0 +1,76 @@
+E3.7.2 mini_imagenet_cec, part E | config a7e5fed4f8dcc4f75568a79f7d9d059d4fdb27c053efb1dcebc96e999dc5ef18
+
+Device seeds 80-89; CL2N + PCMLike; intervals over the devices (part E: over episodes and devices).
+
+
+
+[E, pairs: standard] random episodes 1-50 of E9, two-way intervals
+  pairs: fixed (1.0818, 1.4099), table [(1.0864, 1.7711), (1.0854, 1.5585), (1.0818, 1.4099), (1.079, 1.2784), (1.0741, 1.1939), (1.0686, 1.1287), (1.0608, 1.0855)]
+  mean accuracy by offset (1 min, 10 min, 1 h, 6 h, 1 day, 3 days, 7 days), %:
+     S1     base  62.2  63.5  64.4  65.3  65.7  66.1  66.3 | older   8.9  10.4  11.6  12.5  13.0  13.2  13.3 | newest  52.0  46.3  40.2  33.2  27.8  22.9  19.6 | all  43.0  44.1  44.7  45.2  45.4  45.5  45.4
+     S2     base  67.6  67.5  67.5  67.6  67.5  67.6  67.5 | older  11.7  11.7  11.8  11.6  11.6  11.6  11.7 | newest   9.7  10.3  10.9  11.2  11.5  11.6  11.9 | all  45.1  45.1  45.2  45.2  45.2  45.2  45.1
+     H      base  67.3  67.3  67.2  67.3  67.3  67.4  67.3 | older  12.1  12.2  12.2  12.2  12.1  12.1  12.1 | newest  12.4  12.6  12.6  12.5  12.8  12.4  12.4 | all  45.2  45.3  45.2  45.3  45.2  45.3  45.2
+     fixed  base  64.3  64.1  64.0  64.1  64.0  64.0  63.9 | older  12.8  12.7  12.7  12.6  12.4  12.4  12.5 | newest  38.9  39.8  40.2  40.5  41.0  40.9  41.0 | all  45.0  44.9  44.9  44.9  44.8  44.8  44.8
+     table  base  61.7  63.1  64.0  64.9  65.4  65.8  66.0 | older  10.1  11.6  12.7  13.5  13.8  13.9  13.9 | newest  51.9  46.1  40.2  33.5  28.5  23.7  20.5 | all  43.2  44.2  44.9  45.4  45.5  45.6  45.5
+  K1 range over the 7 offsets (pp), S1 / S2 with the fixed pair / plain S2 / H, and S1 minus fixed: base 4.27 / 0.89 / 0.55 / 0.57, +3.37 [+3.03, +3.72]; older 4.66 / 1.36 / 1.12 / 1.08, +3.30 [+2.98, +3.62]; newest 32.38 / 3.43 / 3.23 / 2.65, +28.95 [+27.04, +30.86] -> MORE STABLE
+     7 days minus 1 min (pp), S1 / fixed: base +4.18 [+3.86, +4.51] / -0.40 [-0.65, -0.15]; older +4.36 [+4.00, +4.72] / -0.27 [-0.49, -0.04]; newest -32.36 [-34.45, -30.26] / +2.07 [+1.44, +2.71]
+  K2 S2 with the fixed pair minus S1 at 1 h: base -0.43 [-0.53, -0.33], older novel +1.12 [+0.94, +1.31], newest +0.04 [-0.31, +0.40], all-class +0.14 [+0.10, +0.18] pp -> A FIXED PAIR IS AT LEAST AS GOOD
+  K3 S2 with the table minus S1 (base, older novel, newest; pp; margins {'base': 1.0, 'older': 1.0, 'newest': 2.3}): 7 of 7 offsets track, 7 within 1 pp on average -> TRACKS AT ALL OFFSETS
+     1 min   -0.43 [-0.57, -0.28], +1.15 [+0.96, +1.34] (older better), -0.04 [-0.23, +0.15] tracks | newest over episodes: SD 0.18, 100 % of episode means within 1 pp
+     10 min  -0.40 [-0.54, -0.27], +1.20 [+0.96, +1.44] (older better), -0.25 [-0.52, +0.01] tracks | newest over episodes: SD 0.25, 98 % of episode means within 1 pp
+     1 h     -0.43 [-0.53, -0.33], +1.12 [+0.94, +1.31] (older better), +0.04 [-0.31, +0.40] tracks | newest over episodes: SD 0.27, 100 % of episode means within 1 pp
+     6 h     -0.38 [-0.48, -0.28], +0.96 [+0.75, +1.16] (older better), +0.30 [-0.08, +0.68] tracks | newest over episodes: SD 0.33, 98 % of episode means within 1 pp
+     1 day   -0.35 [-0.46, -0.23], +0.79 [+0.54, +1.03] (older better), +0.68 [+0.27, +1.09] tracks | newest over episodes: SD 0.50, 78 % of episode means within 1 pp
+     3 days  -0.31 [-0.42, -0.21], +0.72 [+0.52, +0.92] (older better), +0.80 [+0.35, +1.24] tracks | newest over episodes: SD 0.48, 74 % of episode means within 1 pp
+     7 days  -0.32 [-0.44, -0.20], +0.65 [+0.44, +0.85] (older better), +0.85 [+0.35, +1.35] tracks | newest over episodes: SD 0.46, 62 % of episode means within 1 pp
+
+[E, pairs: formula] random episodes 1-50 of E9, two-way intervals
+  pairs: fixed None, table [(1.0766, 1.7618), (1.0766, 1.5583), (1.0766, 1.4164), (1.0766, 1.2874), (1.0766, 1.1958), (1.0766, 1.1278), (1.0766, 1.078)]
+  mean accuracy by offset (1 min, 10 min, 1 h, 6 h, 1 day, 3 days, 7 days), %:
+     S1     base  62.2  63.5  64.4  65.3  65.7  66.1  66.3 | older   8.9  10.4  11.6  12.5  13.0  13.2  13.3 | newest  52.0  46.3  40.2  33.2  27.8  22.9  19.6 | all  43.0  44.1  44.7  45.2  45.4  45.5  45.4
+     S2     base  67.6  67.5  67.5  67.6  67.5  67.6  67.5 | older  11.7  11.7  11.8  11.6  11.6  11.6  11.7 | newest   9.7  10.3  10.9  11.2  11.5  11.6  11.9 | all  45.1  45.1  45.2  45.2  45.2  45.2  45.1
+     H      base  67.3  67.3  67.2  67.3  67.3  67.4  67.3 | older  12.1  12.2  12.2  12.2  12.1  12.1  12.1 | newest  12.4  12.6  12.6  12.5  12.8  12.4  12.4 | all  45.2  45.3  45.2  45.3  45.2  45.3  45.2
+     table  base  62.1  63.3  64.1  64.9  65.3  65.6  65.7 | older   9.8  11.3  12.5  13.3  13.9  14.3  14.7 | newest  51.4  45.8  40.3  33.9  28.8  24.0  20.6 | all  43.2  44.2  44.8  45.3  45.5  45.6  45.6
+  K3 S2 with the table minus S1 (base, older novel, newest; pp; margins {'base': 1.0, 'older': 1.0, 'newest': 2.3}): 7 of 7 offsets track, 5 within 1 pp on average -> TRACKS AT ALL OFFSETS
+     1 min   -0.09 [-0.23, +0.04], +0.90 [+0.71, +1.09] (older better), -0.57 [-0.77, -0.38] tracks | newest over episodes: SD 0.24, 96 % of episode means within 1 pp
+     10 min  -0.17 [-0.30, -0.04], +0.89 [+0.66, +1.12] (older better), -0.57 [-0.85, -0.29] tracks | newest over episodes: SD 0.25, 98 % of episode means within 1 pp
+     1 h     -0.34 [-0.43, -0.24], +0.87 [+0.70, +1.05] (older better), +0.15 [-0.22, +0.51] tracks | newest over episodes: SD 0.26, 100 % of episode means within 1 pp
+     6 h     -0.37 [-0.46, -0.27], +0.79 [+0.58, +0.99] (older better), +0.73 [+0.34, +1.13] tracks | newest over episodes: SD 0.42, 80 % of episode means within 1 pp
+     1 day   -0.42 [-0.54, -0.30], +0.89 [+0.64, +1.13] (older better), +0.92 [+0.50, +1.34] tracks | newest over episodes: SD 0.55, 60 % of episode means within 1 pp
+     3 days  -0.51 [-0.62, -0.39], +1.08 [+0.86, +1.29] (older better), +1.11 [+0.66, +1.56] tracks | newest over episodes: SD 0.61, 46 % of episode means within 1 pp
+     7 days  -0.65 [-0.79, -0.52], +1.38 [+1.16, +1.60] (older better), +1.03 [+0.50, +1.56] tracks | newest over episodes: SD 0.64, 56 % of episode means within 1 pp
+
+[E, pairs: episodes] random episodes 1-50 of E9, two-way intervals
+  pairs: fixed (1.0598, 1.4403), table [None, None, (1.0598, 1.4403), None, (1.0597, 1.1992), None, (1.0489, 1.0878)]
+  mean accuracy by offset (1 min, 10 min, 1 h, 6 h, 1 day, 3 days, 7 days), %:
+     S1     base  62.2  63.5  64.4  65.3  65.7  66.1  66.3 | older   8.9  10.4  11.6  12.5  13.0  13.2  13.3 | newest  52.0  46.3  40.2  33.2  27.8  22.9  19.6 | all  43.0  44.1  44.7  45.2  45.4  45.5  45.4
+     S2     base  67.6  67.5  67.5  67.6  67.5  67.6  67.5 | older  11.7  11.7  11.8  11.6  11.6  11.6  11.7 | newest   9.7  10.3  10.9  11.2  11.5  11.6  11.9 | all  45.1  45.1  45.2  45.2  45.2  45.2  45.1
+     H      base  67.3  67.3  67.2  67.3  67.3  67.4  67.3 | older  12.1  12.2  12.2  12.2  12.1  12.1  12.1 | newest  12.4  12.6  12.6  12.5  12.8  12.4  12.4 | all  45.2  45.3  45.2  45.3  45.2  45.3  45.2
+     fixed  base  64.7  64.5  64.4  64.5  64.4  64.4  64.2 | older  11.7  11.6  11.6  11.5  11.4  11.3  11.4 | newest  39.4  40.3  40.7  41.0  41.4  41.3  41.4 | all  44.8  44.8  44.7  44.7  44.7  44.7  44.6
+     table  base  --.-  --.-  64.4  --.-  65.7  --.-  66.3 | older  --.-  --.-  11.6  --.-  13.2  --.-  13.4 | newest  --.-  --.-  40.7  --.-  28.2  --.-  20.1 | all  --.-  --.-  44.7  --.-  45.4  --.-  45.5
+  K1 range over the 7 offsets (pp), S1 / S2 with the fixed pair / plain S2 / H, and S1 minus fixed: base 4.27 / 0.84 / 0.55 / 0.57, +3.43 [+3.08, +3.77]; older 4.66 / 1.31 / 1.12 / 1.08, +3.35 [+3.03, +3.66]; newest 32.38 / 3.43 / 3.23 / 2.65, +28.95 [+27.03, +30.87] -> MORE STABLE
+     7 days minus 1 min (pp), S1 / fixed: base +4.18 [+3.86, +4.51] / -0.40 [-0.64, -0.17]; older +4.36 [+4.00, +4.72] / -0.23 [-0.45, -0.01]; newest -32.36 [-34.45, -30.26] / +2.01 [+1.36, +2.65]
+  K2 S2 with the fixed pair minus S1 at 1 h: base -0.06 [-0.15, +0.03], older novel +0.04 [-0.11, +0.19], newest +0.54 [+0.17, +0.91], all-class +0.00 [-0.04, +0.04] pp -> A FIXED PAIR IS AT LEAST AS GOOD
+  K3 S2 with the table minus S1 (base, older novel, newest; pp; margins {'base': 1.0, 'older': 1.0, 'newest': 2.3}): 3 of 3 offsets track, 3 within 1 pp on average -> TRACKS AT ALL OFFSETS
+     1 h     -0.06 [-0.15, +0.03], +0.04 [-0.11, +0.19], +0.54 [+0.17, +0.91] tracks | newest over episodes: SD 0.27, 94 % of episode means within 1 pp
+     1 day   -0.03 [-0.13, +0.07], +0.14 [-0.08, +0.37], +0.33 [-0.06, +0.73] tracks | newest over episodes: SD 0.35, 94 % of episode means within 1 pp
+     7 days  -0.06 [-0.17, +0.05], +0.12 [-0.08, +0.32], +0.43 [-0.06, +0.93] tracks | newest over episodes: SD 0.34, 96 % of episode means within 1 pp
+
+[E, pairs: episodes, on the episodes they were not taken from (26-50)]
+  pairs: fixed (1.0598, 1.4403), table [None, None, (1.0598, 1.4403), None, (1.0597, 1.1992), None, (1.0489, 1.0878)]
+  mean accuracy by offset (1 min, 10 min, 1 h, 6 h, 1 day, 3 days, 7 days), %:
+     S1     base  62.3  63.6  64.5  65.3  65.7  66.1  66.3 | older   9.1  10.5  11.7  12.6  13.1  13.3  13.4 | newest  51.6  46.1  40.5  33.8  28.5  23.7  20.5 | all  43.1  44.1  44.8  45.3  45.4  45.5  45.5
+     S2     base  67.6  67.5  67.5  67.6  67.5  67.6  67.4 | older  11.8  11.8  11.9  11.7  11.7  11.6  11.7 | newest  10.0  10.7  11.3  11.5  11.9  12.0  12.5 | all  45.2  45.2  45.2  45.2  45.2  45.2  45.2
+     H      base  67.3  67.2  67.2  67.3  67.3  67.4  67.3 | older  12.2  12.3  12.3  12.2  12.2  12.1  12.2 | newest  13.0  13.2  13.2  13.0  13.3  13.0  13.1 | all  45.3  45.3  45.3  45.3  45.3  45.3  45.3
+     fixed  base  64.7  64.5  64.4  64.5  64.4  64.4  64.3 | older  11.7  11.7  11.7  11.5  11.5  11.4  11.5 | newest  39.7  40.6  41.0  41.1  41.5  41.4  41.5 | all  44.9  44.8  44.8  44.8  44.7  44.7  44.7
+     table  base  --.-  --.-  64.4  --.-  65.6  --.-  66.2 | older  --.-  --.-  11.7  --.-  13.3  --.-  13.5 | newest  --.-  --.-  41.0  --.-  28.9  --.-  20.9 | all  --.-  --.-  44.8  --.-  45.5  --.-  45.5
+  K1 range over the 7 offsets (pp), S1 / S2 with the fixed pair / plain S2 / H, and S1 minus fixed: base 4.09 / 0.83 / 0.58 / 0.60, +3.25 [+2.86, +3.65]; older 4.62 / 1.32 / 1.14 / 1.11, +3.29 [+2.86, +3.73]; newest 31.14 / 3.14 / 3.44 / 2.92, +28.00 [+25.70, +30.29] -> MORE STABLE
+     7 days minus 1 min (pp), S1 / fixed: base +3.98 [+3.62, +4.35] / -0.37 [-0.62, -0.12]; older +4.31 [+3.81, +4.81] / -0.24 [-0.53, +0.04]; newest -31.11 [-33.57, -28.64] / +1.78 [+1.19, +2.36]
+  K2 S2 with the fixed pair minus S1 at 1 h: base -0.10 [-0.22, +0.03], older novel +0.07 [-0.14, +0.28], newest +0.54 [+0.21, +0.86], all-class -0.01 [-0.05, +0.04] pp -> A FIXED PAIR IS AT LEAST AS GOOD
+  K3 S2 with the table minus S1 (base, older novel, newest; pp; margins {'base': 1.0, 'older': 1.0, 'newest': 2.3}): 3 of 3 offsets track, 3 within 1 pp on average -> TRACKS AT ALL OFFSETS
+     1 h     -0.10 [-0.22, +0.03], +0.07 [-0.14, +0.28], +0.54 [+0.21, +0.86] tracks | newest over episodes: SD 0.23, 100 % of episode means within 1 pp
+     1 day   -0.05 [-0.18, +0.07], +0.18 [-0.08, +0.45], +0.32 [-0.05, +0.69] tracks | newest over episodes: SD 0.32, 96 % of episode means within 1 pp
+     7 days  -0.07 [-0.21, +0.07], +0.14 [-0.11, +0.39], +0.48 [-0.05, +1.00] tracks | newest over episodes: SD 0.37, 96 % of episode means within 1 pp
+
+  description: 39 of 153 pairs around the standard fixed pair meet the first label of K2 at 1 h; the best is (1.062, 1.4349), smallest lower end -0.17 pp
+  three-group rule against the full argmax: 0 mismatches

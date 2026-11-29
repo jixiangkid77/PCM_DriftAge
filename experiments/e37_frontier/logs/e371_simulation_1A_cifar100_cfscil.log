@@ -1,0 +1,100 @@
+# runstamp: 2026-11-25 01:43:12 JST (started 2026-11-25 01:39:25)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e371_simulation.py --features cifar100_cfscil --part A
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e371_config.json: PCM_DriftAge E3.7.1 frozen plan v1 | SHA-256 (canonical) cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0
+regression: CL2N PCMLike IDENTICAL, L2 PCMLike IDENTICAL, CL2N Hermes IDENTICAL, L2 Hermes IDENTICAL, E3.7 curve of S2, two devices IDENTICAL
+  after session 2: done
+  after session 4: done
+  after session 6: done
+CL2N + PCMLike: done (59 s)
+L2 + PCMLike: done (46 s)
+CL2N + Hermes: done (45 s)
+L2 + Hermes: done (47 s)
+
+E3.7.1 cifar100_cfscil, part A | config cc8942d63eac7e6a1212ff3e4e74ac2cd405021b42a76654bf81f9d0ffeea5f0
+
+Device seeds 70-79; g 0.50 to 1.80, h 0.500 to 3.000; intervals over the devices (part E: over episodes and devices).
+
+
+
+[CL2N + PCMLike] (primary)
+  at 1 h (%; base / novel / older novel / newest / all-class): S1 71.86 / 11.88 / 7.84 / 40.16 / 47.87 | H 76.07 / 6.82 / 6.72 / 7.52 / 48.37 | S2 76.06 / 6.83 / 6.76 / 7.32 / 48.37
+  G1 S2 with (g, h) at the base and newest-session accuracy of S1, minus S1: older novel sessions -0.26 [-0.39, -0.12] pp, all-class -0.09 [-0.14, -0.04] pp, mean pair (1.04, 1.37), devices: 10 ok -> NOT DOMINATED
+     evaluated exactly at each device's pair: older -0.25 [-0.38, -0.12] -> NOT DOMINATED; base +0.01 [-0.02, +0.03], newest -0.02 [-0.15, +0.11]; mean |mismatch| base 0.025, newest 0.1 pp
+     by offset: 1 min -0.31 [-0.40, -0.23] (1.04, 1.65) NOT DOMINATED; 10 min -0.33 [-0.49, -0.17] (1.04, 1.50) NOT DOMINATED; 1 h -0.26 [-0.39, -0.12] (1.04, 1.37) NOT DOMINATED; 6 h -0.25 [-0.41, -0.10] (1.04, 1.26) NOT DOMINATED; 1 day -0.36 [-0.52, -0.19] (1.03, 1.18) NOT DOMINATED; 3 days -0.25 [-0.42, -0.09] (1.03, 1.12) NOT DOMINATED; 7 days -0.20 [-0.35, -0.04] (1.03, 1.08) NOT DOMINATED
+     session by session at 1 h (1 ... newest): +1.33; +0.68; +0.27; +0.06; -0.09; -0.57; -3.47; -0.00 | next-to-newest session: -3.47 [-3.97, -2.97]
+     against S1 with a gain x on its novel columns (older novel, by offset): x = 0.9: 1 min -0.00 UNDECIDED; 10 min +0.07 UNDECIDED; 1 h -0.03 UNDECIDED; 6 h -0.03 UNDECIDED; 1 day -0.07 UNDECIDED; 3 days -0.12 UNDECIDED; 7 days +0.02 UNDECIDED | x = 1.1: 1 min -0.17 UNDECIDED; 10 min -0.04 UNDECIDED; 1 h -0.00 UNDECIDED; 6 h -0.11 UNDECIDED; 1 day -0.10 UNDECIDED; 3 days -0.08 UNDECIDED; 7 days +0.07 UNDECIDED | x = 1.2: 1 min -0.29 NOT DOMIN; 10 min -0.18 NOT DOMIN; 1 h -0.06 UNDECIDED; 6 h -0.14 UNDECIDED; 1 day -0.17 NOT DOMIN; 3 days -0.03 UNDECIDED; 7 days -0.03 UNDECIDED
+  G3 one gain (the quantity of E3.7) at 1 h: novel +2.31 [+2.10, +2.51] pp -> DOMINATED; newest -17.79 [-18.42, -17.16]; S1 wins if the newest session weighs more than 0.225 of the novel score (uniform: 0.125)
+     by offset: 1 min +2.83 [+2.65, +3.01] DOMINATED; 10 min +2.66 [+2.44, +2.88] DOMINATED; 1 h +2.31 [+2.10, +2.51] DOMINATED; 6 h +1.57 [+1.50, +1.65] DOMINATED; 1 day +0.89 [+0.75, +1.04] DOMINATED; 3 days +0.18 [+0.05, +0.31] DOMINATED; 7 days -0.01 [-0.16, +0.14] UNDECIDED (no difference larger than 0.5 pp)
+  G4 one gain against S1 with a gain x (novel, by offset; label at 1 h counts, the others describe): x = 0.9: 1 min +4.28 DOMINATED; 10 min +3.61 DOMINATED; 1 h +2.49 DOMINATED; 6 h +1.37 DOMINATED; 1 day +0.29 DOMINATED; 3 days +0.14 UNDECIDED; 7 days +0.17 DOMINATED | x = 1.1: 1 min +1.92 DOMINATED; 10 min +1.18 DOMINATED; 1 h +1.35 DOMINATED; 6 h +1.23 DOMINATED; 1 day +0.87 DOMINATED; 3 days +0.70 DOMINATED; 7 days +0.61 DOMINATED | x = 1.2: 1 min +1.96 DOMINATED; 10 min +0.82 DOMINATED; 1 h +0.64 DOMINATED; 6 h +0.67 DOMINATED; 1 day +0.54 DOMINATED; 3 days +0.42 DOMINATED; 7 days +0.18 DOMINATED
+  G5 S2 with a fixed pair minus S1 (base, older, newest; pp): software (1.04, 1.375) at 1 h: -0.12 [-0.17, -0.07], -0.14 [-0.28, -0.00], +0.44 [+0.25, +0.63]
+  G6 pair matched on the even-numbered test queries, evaluated on the odd-numbered ones (base, older, newest; pp): 1 min +0.11, -0.53 [-0.65, -0.40], +0.04 does not confirm (10/10); 10 min +0.06, -0.42 [-0.66, -0.18], -0.20 does not confirm (10/10); 1 h +0.11, -0.49 [-0.64, -0.34], -0.12 does not confirm (10/10); 6 h +0.14, -0.42 [-0.69, -0.16], -0.04 does not confirm (10/10); 1 day +0.10, -0.61 [-0.87, -0.35], +0.24 does not confirm (10/10); 3 days +0.11, -0.39 [-0.59, -0.19], +0.08 does not confirm (10/10); 7 days +0.09, -0.32 [-0.49, -0.15], +0.08 does not confirm (10/10)
+  family between S2 (0) and S1 (1) at 1 h, strength: 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5
+     base:      76.1, 75.5, 74.3, 73.0, 71.9, 71.0, 70.2
+     older:     6.8, 7.1, 7.3, 7.5, 7.8, 8.0, 8.0
+     newest:    7.3, 16.1, 25.6, 33.6, 40.2, 44.9, 50.5
+     all:       48.4, 48.6, 48.4, 48.1, 47.9, 47.6, 47.4
+  after earlier sessions at 1 h (devices drawn with the same seeds for the shorter task): after session 2: G1 older -0.04 [-0.52, +0.43] UNDECIDED, G3 novel +1.09 [+0.58, +1.60] DOMINATED; after session 4: G1 older +0.24 [+0.08, +0.39] DOMINATED, G3 novel -1.02 [-1.29, -0.75] NOT DOMINATED; after session 6: G1 older +0.18 [-0.04, +0.40] UNDECIDED (no difference larger than 0.5 pp), G3 novel +0.12 [-0.00, +0.25] UNDECIDED (no difference larger than 0.5 pp)
+
+[L2 + PCMLike] (native)
+  at 1 h (%; base / novel / older novel / newest / all-class): S1 70.95 / 13.45 / 9.09 / 43.98 / 47.95 | H 75.61 / 8.29 / 8.06 / 9.88 / 48.68 | S2 75.58 / 8.27 / 8.09 / 9.50 / 48.66
+  G1 S2 with (g, h) at the base and newest-session accuracy of S1, minus S1: older novel sessions -0.10 [-0.28, +0.08] pp, all-class -0.04 [-0.10, +0.03] pp, mean pair (1.04, 1.37), devices: 10 ok -> UNDECIDED (no difference larger than 0.5 pp)
+     evaluated exactly at each device's pair: older -0.14 [-0.31, +0.04] -> UNDECIDED (no difference larger than 0.5 pp); base +0.02 [-0.01, +0.06], newest +0.00 [-0.10, +0.10]; mean |mismatch| base 0.035, newest 0.08 pp
+     by offset: 1 min -0.21 [-0.44, +0.03] (1.04, 1.66) UNDECIDED (no difference larger than 0.5 pp); 10 min -0.06 [-0.23, +0.11] (1.04, 1.49) UNDECIDED (no difference larger than 0.5 pp); 1 h -0.10 [-0.28, +0.08] (1.04, 1.37) UNDECIDED (no difference larger than 0.5 pp); 6 h -0.18 [-0.33, -0.02] (1.04, 1.25) NOT DOMINATED; 1 day -0.11 [-0.30, +0.07] (1.04, 1.18) UNDECIDED (no difference larger than 0.5 pp); 3 days -0.21 [-0.32, -0.11] (1.03, 1.12) NOT DOMINATED; 7 days -0.18 [-0.33, -0.04] (1.03, 1.08) NOT DOMINATED
+     session by session at 1 h (1 ... newest): +1.50; +1.16; +0.39; +0.03; +0.59; -1.16; -3.22; +0.00 | next-to-newest session: -3.22 [-3.63, -2.82]
+     against S1 with a gain x on its novel columns (older novel, by offset): x = 0.9: 1 min +0.00 UNDECIDED; 10 min -0.08 UNDECIDED; 1 h +0.08 UNDECIDED; 6 h +0.03 UNDECIDED; 1 day -0.18 NOT DOMIN; 3 days +0.01 UNDECIDED; 7 days -0.05 UNDECIDED | x = 1.1: 1 min -0.00 UNDECIDED; 10 min +0.08 UNDECIDED; 1 h +0.18 UNDECIDED; 6 h +0.19 DOMINATED; 1 day +0.11 UNDECIDED; 3 days +0.22 DOMINATED; 7 days +0.13 DOMINATED | x = 1.2: 1 min -0.12 UNDECIDED; 10 min -0.04 UNDECIDED; 1 h -0.03 UNDECIDED; 6 h -0.17 NOT DOMIN; 1 day -0.16 UNDECIDED; 3 days -0.18 NOT DOMIN; 7 days -0.14 UNDECIDED
+  G3 one gain (the quantity of E3.7) at 1 h: novel +2.47 [+2.25, +2.68] pp -> DOMINATED; newest -19.33 [-20.13, -18.53]; S1 wins if the newest session weighs more than 0.224 of the novel score (uniform: 0.125)
+     by offset: 1 min +3.27 [+3.07, +3.47] DOMINATED; 10 min +2.90 [+2.70, +3.09] DOMINATED; 1 h +2.47 [+2.25, +2.68] DOMINATED; 6 h +1.91 [+1.80, +2.02] DOMINATED; 1 day +1.22 [+0.95, +1.49] DOMINATED; 3 days +0.63 [+0.41, +0.85] DOMINATED; 7 days +0.26 [+0.11, +0.41] DOMINATED
+  G4 one gain against S1 with a gain x (novel, by offset; label at 1 h counts, the others describe): x = 0.9: 1 min +4.72 DOMINATED; 10 min +3.93 DOMINATED; 1 h +3.02 DOMINATED; 6 h +2.06 DOMINATED; 1 day +0.49 DOMINATED; 3 days +0.31 DOMINATED; 7 days +0.30 DOMINATED | x = 1.1: 1 min +2.71 DOMINATED; 10 min +1.60 DOMINATED; 1 h +1.12 DOMINATED; 6 h +0.98 DOMINATED; 1 day +0.89 DOMINATED; 3 days +0.74 DOMINATED; 7 days +0.65 DOMINATED | x = 1.2: 1 min +2.40 DOMINATED; 10 min +1.28 DOMINATED; 1 h +0.71 DOMINATED; 6 h +0.48 DOMINATED; 1 day +0.57 DOMINATED; 3 days +0.52 DOMINATED; 7 days +0.36 DOMINATED
+  G5 S2 with a fixed pair minus S1 (base, older, newest; pp): software (1.04, 1.375) at 1 h: -0.12 [-0.16, -0.07], +0.10 [-0.03, +0.23], +0.20 [+0.02, +0.38]
+  G6 pair matched on the even-numbered test queries, evaluated on the odd-numbered ones (base, older, newest; pp): 1 min -0.14, -0.13 [-0.42, +0.16], +0.16 does not confirm (10/10); 10 min -0.11, -0.01 [-0.21, +0.18], +0.04 does not confirm (10/10); 1 h +0.06, -0.13 [-0.33, +0.06], -0.72 does not confirm (10/10); 6 h -0.05, +0.07 [-0.13, +0.26], -1.00 does not confirm (10/10); 1 day -0.10, -0.04 [-0.24, +0.16], -0.16 does not confirm (10/10); 3 days +0.04, -0.26 [-0.43, -0.10], +0.00 does not confirm (10/10); 7 days +0.05, -0.16 [-0.36, +0.04], -0.16 does not confirm (10/10)
+  family between S2 (0) and S1 (1) at 1 h, strength: 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5
+     base:      75.6, 75.0, 73.3, 72.0, 71.0, 70.1, 69.0
+     older:     8.1, 8.4, 8.7, 8.9, 9.1, 9.1, 9.0
+     newest:    9.5, 18.4, 29.9, 37.7, 44.0, 48.9, 55.4
+     all:       48.7, 48.9, 48.5, 48.2, 48.0, 47.7, 47.3
+  [reported only]
+
+[CL2N + Hermes] (secondary)
+  at 1 h (%; base / novel / older novel / newest / all-class): S1 70.98 / 12.89 / 8.50 / 43.64 / 47.74 | H 75.81 / 7.44 / 7.17 / 9.30 / 48.46 | S2 76.06 / 6.82 / 6.93 / 6.04 / 48.37
+  G1 S2 with (g, h) at the base and newest-session accuracy of S1, minus S1: older novel sessions -0.33 [-0.45, -0.22] pp, all-class -0.12 [-0.16, -0.08] pp, mean pair (1.05, 1.47), devices: 10 ok -> NOT DOMINATED
+     evaluated exactly at each device's pair: older -0.33 [-0.45, -0.21] -> NOT DOMINATED; base +0.00 [-0.02, +0.02], newest +0.06 [-0.09, +0.21]; mean |mismatch| base 0.023, newest 0.18 pp
+     by offset: 1 min -0.54 [-0.76, -0.33] (1.05, 1.72) NOT DOMINATED; 10 min -0.41 [-0.56, -0.26] (1.05, 1.63) NOT DOMINATED; 1 h -0.33 [-0.45, -0.22] (1.05, 1.47) NOT DOMINATED; 6 h -0.50 [-0.59, -0.42] (1.05, 1.34) NOT DOMINATED; 1 day -0.61 [-0.72, -0.50] (1.05, 1.23) NOT DOMINATED; 3 days -0.34 [-0.48, -0.20] (1.05, 1.15) NOT DOMINATED; 7 days -0.27 [-0.48, -0.07] (1.04, 1.11) NOT DOMINATED
+     session by session at 1 h (1 ... newest): +1.92; +0.98; +0.63; +0.08; -0.21; -0.90; -4.84; +0.00 | next-to-newest session: -4.84 [-5.26, -4.41]
+     against S1 with a gain x on its novel columns (older novel, by offset): x = 0.9: 1 min -0.16 UNDECIDED; 10 min -0.20 NOT DOMIN; 1 h -0.04 UNDECIDED; 6 h -0.24 NOT DOMIN; 1 day -0.18 UNDECIDED; 3 days -0.19 NOT DOMIN; 7 days -0.23 NOT DOMIN | x = 1.1: 1 min -0.20 UNDECIDED; 10 min -0.03 UNDECIDED; 1 h -0.17 NOT DOMIN; 6 h -0.19 NOT DOMIN; 1 day -0.08 UNDECIDED; 3 days -0.19 NOT DOMIN; 7 days -0.07 UNDECIDED | x = 1.2: 1 min -0.29 NOT DOMIN; 10 min -0.10 UNDECIDED; 1 h -0.17 NOT DOMIN; 6 h -0.25 NOT DOMIN; 1 day -0.25 NOT DOMIN; 3 days -0.12 UNDECIDED; 7 days -0.16 NOT DOMIN
+  G3 one gain (the quantity of E3.7) at 1 h: novel +2.33 [+2.21, +2.46] pp -> DOMINATED; newest -21.27 [-22.02, -20.53]; S1 wins if the newest session weighs more than 0.211 of the novel score (uniform: 0.125)
+     by offset: 1 min +2.50 [+2.32, +2.69] DOMINATED; 10 min +2.46 [+2.31, +2.62] DOMINATED; 1 h +2.33 [+2.21, +2.46] DOMINATED; 6 h +1.90 [+1.74, +2.06] DOMINATED; 1 day +1.16 [+0.97, +1.34] DOMINATED; 3 days +0.64 [+0.42, +0.87] DOMINATED; 7 days +0.15 [-0.07, +0.37] UNDECIDED (no difference larger than 0.5 pp)
+  G4 one gain against S1 with a gain x (novel, by offset; label at 1 h counts, the others describe): x = 0.9: 1 min +4.09 DOMINATED; 10 min +3.88 DOMINATED; 1 h +3.26 DOMINATED; 6 h +2.01 DOMINATED; 1 day +0.80 DOMINATED; 3 days +0.04 UNDECIDED; 7 days -0.02 UNDECIDED | x = 1.1: 1 min +1.87 DOMINATED; 10 min +1.30 DOMINATED; 1 h +0.97 DOMINATED; 6 h +1.00 DOMINATED; 1 day +0.77 DOMINATED; 3 days +0.58 DOMINATED; 7 days +0.42 DOMINATED | x = 1.2: 1 min +1.99 DOMINATED; 10 min +1.52 DOMINATED; 1 h +0.78 DOMINATED; 6 h +0.62 DOMINATED; 1 day +0.51 DOMINATED; 3 days +0.52 DOMINATED; 7 days +0.15 DOMINATED
+  G5 S2 with a fixed pair minus S1 (base, older, newest; pp): software (1.04, 1.375) at 1 h: +0.93 [+0.83, +1.02], -0.61 [-0.76, -0.45], -5.06 [-5.38, -4.74]
+  G6 pair matched on the even-numbered test queries, evaluated on the odd-numbered ones (base, older, newest; pp): 1 min +0.08, -0.69 [-0.88, -0.49], +0.12 does not confirm (10/10); 10 min +0.09, -0.58 [-0.81, -0.36], +0.00 does not confirm (10/10); 1 h +0.13, -0.38 [-0.57, -0.18], -0.68 does not confirm (10/10); 6 h +0.12, -0.55 [-0.76, -0.35], -0.48 does not confirm (10/10); 1 day +0.07, -0.70 [-0.89, -0.52], -0.20 does not confirm (10/10); 3 days -0.04, -0.37 [-0.54, -0.20], -0.08 does not confirm (10/10); 7 days +0.05, -0.30 [-0.53, -0.07], -0.20 does not confirm (10/10)
+  family between S2 (0) and S1 (1) at 1 h, strength: 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5
+     base:      76.1, 75.4, 73.8, 72.3, 71.0, 69.9, 68.3
+     older:     6.9, 7.3, 7.7, 8.1, 8.5, 8.7, 8.8
+     newest:    6.0, 16.1, 28.2, 36.5, 43.6, 50.5, 57.3
+     all:       48.4, 48.6, 48.4, 48.0, 47.7, 47.5, 46.9
+  [reported only]
+
+[L2 + Hermes] (secondary)
+  at 1 h (%; base / novel / older novel / newest / all-class): S1 70.17 / 14.33 / 9.61 / 47.38 / 47.84 | H 75.34 / 8.91 / 8.57 / 11.32 / 48.77 | S2 75.69 / 8.21 / 8.31 / 7.46 / 48.69
+  G1 S2 with (g, h) at the base and newest-session accuracy of S1, minus S1: older novel sessions -0.15 [-0.27, -0.03] pp, all-class -0.05 [-0.09, -0.01] pp, mean pair (1.05, 1.48), devices: 10 ok -> NOT DOMINATED
+     evaluated exactly at each device's pair: older -0.14 [-0.28, -0.00] -> NOT DOMINATED; base +0.03 [-0.00, +0.06], newest +0.00 [-0.10, +0.10]; mean |mismatch| base 0.045, newest 0.08 pp
+     by offset: 1 min -0.14 [-0.37, +0.09] (1.05, 1.72) UNDECIDED (no difference larger than 0.5 pp); 10 min -0.27 [-0.43, -0.11] (1.05, 1.63) NOT DOMINATED; 1 h -0.15 [-0.27, -0.03] (1.05, 1.48) NOT DOMINATED; 6 h -0.12 [-0.35, +0.12] (1.05, 1.33) UNDECIDED (no difference larger than 0.5 pp); 1 day -0.26 [-0.40, -0.12] (1.05, 1.23) NOT DOMINATED; 3 days -0.27 [-0.43, -0.11] (1.04, 1.15) NOT DOMINATED; 7 days -0.19 [-0.37, -0.00] (1.04, 1.10) NOT DOMINATED
+     session by session at 1 h (1 ... newest): +2.04; +1.18; +0.58; +0.04; +0.98; -1.07; -4.78; +0.00 | next-to-newest session: -4.78 [-5.10, -4.46]
+     against S1 with a gain x on its novel columns (older novel, by offset): x = 0.9: 1 min +0.02 UNDECIDED; 10 min +0.02 UNDECIDED; 1 h -0.06 UNDECIDED; 6 h +0.07 UNDECIDED; 1 day -0.42 NOT DOMIN; 3 days -0.05 UNDECIDED; 7 days -0.04 UNDECIDED | x = 1.1: 1 min +0.01 UNDECIDED; 10 min +0.17 DOMINATED; 1 h +0.09 UNDECIDED; 6 h +0.26 DOMINATED; 1 day +0.05 UNDECIDED; 3 days +0.03 UNDECIDED; 7 days +0.09 UNDECIDED | x = 1.2: 1 min -0.13 UNDECIDED; 10 min -0.30 NOT DOMIN; 1 h -0.05 UNDECIDED; 6 h -0.04 UNDECIDED; 1 day -0.19 UNDECIDED; 3 days -0.22 NOT DOMIN; 7 days -0.28 NOT DOMIN
+  G3 one gain (the quantity of E3.7) at 1 h: novel +2.50 [+2.34, +2.66] pp -> DOMINATED; newest -23.37 [-24.40, -22.35]; S1 wins if the newest session weighs more than 0.210 of the novel score (uniform: 0.125)
+     by offset: 1 min +3.25 [+3.02, +3.48] DOMINATED; 10 min +2.89 [+2.67, +3.12] DOMINATED; 1 h +2.50 [+2.34, +2.66] DOMINATED; 6 h +2.06 [+1.87, +2.26] DOMINATED; 1 day +1.31 [+1.05, +1.57] DOMINATED; 3 days +0.89 [+0.69, +1.10] DOMINATED; 7 days +0.51 [+0.34, +0.67] DOMINATED
+  G4 one gain against S1 with a gain x (novel, by offset; label at 1 h counts, the others describe): x = 0.9: 1 min +4.54 DOMINATED; 10 min +4.13 DOMINATED; 1 h +3.63 DOMINATED; 6 h +2.59 DOMINATED; 1 day +1.44 DOMINATED; 3 days +0.43 DOMINATED; 7 days +0.19 DOMINATED | x = 1.1: 1 min +2.62 DOMINATED; 10 min +2.08 DOMINATED; 1 h +1.20 DOMINATED; 6 h +0.99 DOMINATED; 1 day +0.83 DOMINATED; 3 days +0.80 DOMINATED; 7 days +0.66 DOMINATED | x = 1.2: 1 min +2.50 DOMINATED; 10 min +1.82 DOMINATED; 1 h +0.84 DOMINATED; 6 h +0.32 DOMINATED; 1 day +0.26 DOMINATED; 3 days +0.25 DOMINATED; 7 days +0.20 DOMINATED
+  G5 S2 with a fixed pair minus S1 (base, older, newest; pp): software (1.04, 1.375) at 1 h: +0.82 [+0.76, +0.88], -0.20 [-0.33, -0.07], -4.32 [-4.62, -4.02]
+  G6 pair matched on the even-numbered test queries, evaluated on the odd-numbered ones (base, older, newest; pp): 1 min -0.09, +0.04 [-0.22, +0.30], +0.00 does not confirm (10/10); 10 min -0.06, -0.18 [-0.48, +0.12], -0.08 does not confirm (10/10); 1 h -0.06, +0.07 [-0.12, +0.27], -0.36 does not confirm (10/10); 6 h -0.05, -0.02 [-0.35, +0.30], -0.64 does not confirm (10/10); 1 day -0.09, +0.01 [-0.23, +0.25], -0.64 does not confirm (10/10); 3 days -0.05, -0.14 [-0.46, +0.17], +0.12 does not confirm (10/10); 7 days -0.12, +0.07 [-0.16, +0.31], -0.04 does not confirm (10/10)
+  family between S2 (0) and S1 (1) at 1 h, strength: 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5
+     base:      75.7, 74.8, 72.8, 71.3, 70.2, 68.7, 66.7
+     older:     8.3, 8.7, 9.1, 9.6, 9.6, 9.7, 9.6
+     newest:    7.5, 18.7, 32.1, 41.3, 47.4, 55.1, 61.3
+     all:       48.7, 48.9, 48.5, 48.2, 47.8, 47.4, 46.4
+  [reported only]
+
+E3.7.1 part A finished (226 s).
+
+# exit status: 0 | wall time: 227 s

@@ -1,0 +1,16 @@
+read_liberty -ignore_miss_func cells.lib
+read_verilog netlist_e41.v
+rename swr_unit gold
+read_verilog netlist_pnr.v
+rename swr_unit gate
+hierarchy -check
+flatten gold gate
+rename -hide gold/w:*.* gate/w:*.*
+opt_clean gold gate
+async2sync
+dffunmap
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple
+equiv_induct
+equiv_status -assert

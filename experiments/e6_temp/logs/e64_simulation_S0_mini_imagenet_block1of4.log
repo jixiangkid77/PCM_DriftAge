@@ -1,0 +1,41 @@
+# runstamp: 2026-11-29 15:44:09 JST (started 2026-11-29 15:22:17)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e64_simulation.py --plan_sha256 0f94058b53bdefc3539f98b9c8e6dadc67344811e84e1b1fbd048eda4ce1ce99 --dataset mini_imagenet --setting 0 --block 1/4
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e64_config.json: PCM_DriftAge E6.4 plan v2 | SHA-256 (canonical) 0f94058b53bdefc3539f98b9c8e6dadc67344811e84e1b1fbd048eda4ce1ce99 | frozen: 2026-11-29 15:20 JST, after the self-test (17 checks), the end-to-end code test on synthetic features, the mutation check of the driver (62 of 62 planted errors caught) and the recomputation of the known-before values by a second independent computation; the self-test was then changed in its checks 11 and 12 so that it also runs on the frozen plan, and the planted error that removes the DRAFT refusal was caught again; no separate blind pre-freeze review was made; before any run on the real features with the device seeds of the plan (460-489); on the real features only the regressions with the published E6.3 device seeds 360 and 380 were run
+features: features_mini_imagenet_cec.npz | SHA-256 of arrays 4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c | the published features
+regression (E6.3 part A cells of 6 scenarios, scenario and baseline groups, device seeds [360, 380], 84 arrays against the published arrays): IDENTICAL (115 s)
+  seed 460: done
+  seed 461: done
+  seed 462: done
+  seed 463: done
+  seed 464: done
+  seed 465: done
+  seed 466: done
+  seed 467: done
+  seed 468: done
+  seed 469: done
+  seed 470: done
+  seed 471: done
+  seed 472: done
+  seed 473: done
+  seed 474: done
+  seed 475: done
+  seed 476: done
+  seed 477: done
+  seed 478: done
+  seed 479: done
+  seed 480: done
+  seed 481: done
+  seed 482: done
+  seed 483: done
+  seed 484: done
+  seed 485: done
+  seed 486: done
+  seed 487: done
+  seed 488: done
+  seed 489: done
+block 1 of 4: 6 scenarios written (1311 s, CPU 1288 s)
+
+# exit status: 0 | wall time: 1312 s

@@ -1,0 +1,34 @@
+E8.5 mini_imagenet, part E | config 5ff559b7cfd7075d3d26ffb44adf56b4557e185072a147e9cd4f1886ff132a1c
+CL2N + PCMLike, device seeds 330-339, episodes 1-50 (two-way intervals); tile without wire, readout factors T (ticks), R (half tick toward zero), V (v_read 0.4005 V); reference Q ideal; exact calibration reads
+
+  Q ideal    bias +2.86 [+2.68, +3.04] | S2 removal 97.2 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.20 / 67.41 / 10.88
+  T0 R0 V0   bias +3.07 [+2.88, +3.25] | S2 removal 97.4 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.31 / 67.22 / 11.54
+  T0 R0 V1   bias +2.86 [+2.67, +3.04] | S2 removal 97.1 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.27 / 67.35 / 11.18
+  T0 R1 V0   bias +3.07 [+2.88, +3.25] | S2 removal 98.2 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.33 / 67.19 / 11.98
+  T0 R1 V1   bias +2.86 [+2.67, +3.04] | S2 removal 98.0 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.28 / 67.32 / 11.62
+  T1 R0 V0   bias +2.94 [+2.76, +3.13] | S2 removal 98.2 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.33 / 67.24 / 11.54
+  T1 R0 V1   bias +2.74 [+2.55, +2.92] | S2 removal 98.0 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.28 / 67.37 / 11.20
+  T1 R1 V0   bias +2.95 [+2.76, +3.13] | S2 removal 99.0 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.34 / 67.21 / 11.98
+  T1 R1 V1   bias +2.74 [+2.56, +2.92] | S2 removal 98.9 %, S2 - Hs 28 of 28 inside | at 1 h S2 all / base / newest 45.30 / 67.35 / 11.62
+  T0 R0 V0 vs Q ideal      S2 accuracy 28/28 inside (widest [+0.59, +0.76]), all-class +0.11 [+0.09, +0.13]; age effect 28/28 inside (widest [+0.00, +0.02])
+  T0 R0 V1 vs Q ideal      S2 accuracy 28/28 inside (widest [+0.25, +0.38]), all-class +0.06 [+0.05, +0.08]; age effect 28/28 inside (widest [-0.00, +0.02])
+  T0 R1 V0 vs Q ideal      S2 accuracy 24/28 inside (widest [+1.17, +1.38]), all-class +0.13 [+0.11, +0.15]; age effect 28/28 inside (widest [+0.15, +0.17])
+  T0 R1 V1 vs Q ideal      S2 accuracy 28/28 inside (widest [+0.82, +1.00]), all-class +0.08 [+0.06, +0.09]; age effect 28/28 inside (widest [+0.14, +0.16])
+  T1 R0 V0 vs Q ideal      S2 accuracy 28/28 inside (widest [+0.61, +0.76]), all-class +0.13 [+0.08, +0.18]; age effect 28/28 inside (widest [+0.04, +0.24])
+  T1 R0 V1 vs Q ideal      S2 accuracy 28/28 inside (widest [+0.25, +0.40]), all-class +0.08 [+0.05, +0.11]; age effect 28/28 inside (widest [+0.03, +0.24])
+  T1 R1 V0 vs Q ideal      S2 accuracy 23/28 inside (widest [+1.17, +1.39]), all-class +0.14 [+0.09, +0.18]; age effect 28/28 inside (widest [+0.26, +0.38])
+  T1 R1 V1 vs Q ideal      S2 accuracy 28/28 inside (widest [+0.80, +0.98]), all-class +0.10 [+0.05, +0.15]; age effect 28/28 inside (widest [+0.26, +0.37])
+  T1 R1 V1 vs T0 R1 V1     S2 accuracy 28/28 inside (widest [-0.00, +0.14]), all-class +0.02 [-0.03, +0.07]; age effect 28/28 inside (widest [+0.12, +0.24])
+  T1 R0 V1 vs T0 R0 V1     S2 accuracy 28/28 inside (widest [+0.01, +0.12]), all-class +0.02 [-0.02, +0.05]; age effect 28/28 inside (widest [+0.03, +0.24])
+  T0 R1 V1 vs T0 R0 V1     S2 accuracy 28/28 inside (widest [+0.55, +0.63]), all-class +0.01 [+0.01, +0.02]; age effect 28/28 inside (widest [+0.15, +0.17])
+  T1 R1 V1 vs T1 R0 V1     S2 accuracy 28/28 inside (widest [+0.53, +0.66]), all-class +0.02 [-0.02, +0.06]; age effect 28/28 inside (widest [+0.15, +0.17])
+  T1 R1 V1 vs T1 R1 V0     S2 accuracy 28/28 inside (widest [-0.47, -0.31]), all-class -0.04 [-0.07, +0.00]; age effect 28/28 inside (widest [-0.03, +0.01])
+  rule of T8 against Q ideal (reported): T0 R0 V0: PRESENT, REMOVED, NO ADDED AGE EFFECT; T0 R0 V1: PRESENT, REMOVED, NO ADDED AGE EFFECT; T0 R1 V0: PRESENT, REMOVED, NO ADDED AGE EFFECT; T0 R1 V1: PRESENT, REMOVED, NO ADDED AGE EFFECT; T1 R0 V0: PRESENT, REMOVED, NO ADDED AGE EFFECT; T1 R0 V1: PRESENT, REMOVED, NO ADDED AGE EFFECT; T1 R1 V0: PRESENT, REMOVED, NO ADDED AGE EFFECT; T1 R1 V1: PRESENT, REMOVED, NO ADDED AGE EFFECT
+  age index (to_younger: mean over the 7 offsets of (S2 - Hs) - (S2 - Hs of Q ideal), pp) per cell: T0 R0 V0 +0.00 [-0.00, +0.00]; T0 R0 V1 -0.00 [-0.00, +0.00]; T0 R1 V0 +0.12 [+0.11, +0.12]; T0 R1 V1 +0.11 [+0.11, +0.12]; T1 R0 V0 +0.15 [+0.09, +0.20]; T1 R0 V1 +0.14 [+0.09, +0.20]; T1 R1 V0 +0.26 [+0.21, +0.32]; T1 R1 V1 +0.26 [+0.21, +0.32]
+  Yates effects of the to_younger index (margin 0.1 pp; NEGLIGIBLE possible on part E): T +0.145 (90 % [+0.102, +0.188], 95 % [+0.092, +0.198]) PRESENT; R +0.116 (90 % [+0.112, +0.120], 95 % [+0.111, +0.121]) PRESENT; V -0.003 (90 % [-0.004, -0.001], 95 % [-0.005, -0.001]) NEGLIGIBLE; TR +0.002 (90 % [-0.000, +0.003], 95 % [-0.001, +0.004]) NEGLIGIBLE; TV +0.001 (90 % [-0.000, +0.003], 95 % [-0.001, +0.003]) NEGLIGIBLE; RV +0.001 (90 % [-0.001, +0.002], 95 % [-0.001, +0.002]) NEGLIGIBLE; TRV +0.001 (90 % [-0.000, +0.003], 95 % [-0.000, +0.003]) NEGLIGIBLE
+  T10 (statement): TRUNCATION AND OTHER FACTORS | full effect F = T1 R1 V1 +0.261 (90 % [+0.216, +0.306], 95 % [+0.205, +0.317]) PRESENT | T0 R0 V0 +0.002 (90 % [-0.000, +0.004], 95 % [-0.001, +0.004]) NEGLIGIBLE; T1 R0 V1 +0.142 (90 % [+0.098, +0.186], 95 % [+0.087, +0.197]) PRESENT | share of the full effect: T0 R1 V1 43 %, T1 R0 V1 54 %, T1 R1 V0 100 %
+  (reported) acc_base index: full -0.07 [-0.09, -0.05]; effects T -0.042 NEGLIGIBLE, R -0.025 NEGLIGIBLE, V -0.001 NEGLIGIBLE, TR -0.001 NEGLIGIBLE, TV +0.000 NEGLIGIBLE, RV -0.001 NEGLIGIBLE, TRV -0.001 NEGLIGIBLE
+  (reported) acc_novel index: full +0.18 [+0.13, +0.23]; effects T +0.112 PRESENT, R +0.065 NEGLIGIBLE, V -0.003 NEGLIGIBLE, TR +0.002 NEGLIGIBLE, TV +0.002 NEGLIGIBLE, RV -0.000 NEGLIGIBLE, TRV +0.001 NEGLIGIBLE
+  (reported) capture index: full +0.07 [+0.05, +0.10]; effects T +0.022 NEGLIGIBLE, R +0.055 NEGLIGIBLE, V -0.001 NEGLIGIBLE, TR +0.000 NEGLIGIBLE, TV +0.001 NEGLIGIBLE, RV -0.001 NEGLIGIBLE, TRV -0.000 NEGLIGIBLE
+  largest |tile output| for weights scaled to max |w| = 1 (aihwkit out_bound 12): T0 R0 V0 6.074, T0 R0 V1 5.993, T0 R1 V0 6.049, T0 R1 V1 5.968, T1 R0 V0 6.054, T1 R0 V1 6.003, T1 R1 V0 6.054, T1 R1 V1 5.952
+  identity checks of the tile: all passed (largest: half step 2.0e-13, superposition 3.2e-15, loop 5.1e-14); rounding toward zero = nearest tick after half a tick toward zero: 0 of 200000000 currents differ (ties), largest 0 tick; currents of zero 0, nonzero below one tick 28994208 (14.50 %; there the half-tick shift alone is not the expected error of the truncation)

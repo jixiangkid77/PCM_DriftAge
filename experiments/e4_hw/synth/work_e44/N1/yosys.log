@@ -1,0 +1,2445 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `synth.ys' --
+
+1. Executing Verilog-2005 frontend: swr_div.v
+Parsing SystemVerilog input from `swr_div.v' to AST representation.
+Generating RTLIL representation for module `\swr_div'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: swr_lane.v
+Parsing SystemVerilog input from `swr_lane.v' to AST representation.
+Generating RTLIL representation for module `\swr_lane'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: swr_isqrt.v
+Parsing SystemVerilog input from `swr_isqrt.v' to AST representation.
+Generating RTLIL representation for module `\swr_isqrt'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: swr_cnd_lane.v
+Parsing SystemVerilog input from `swr_cnd_lane.v' to AST representation.
+Generating RTLIL representation for module `\swr_cnd_lane'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: swr_cnd.v
+Parsing SystemVerilog input from `swr_cnd.v' to AST representation.
+Generating RTLIL representation for module `\swr_cnd'.
+Successfully finished Verilog frontend.
+
+6. Executing Liberty frontend: cells.lib
+Imported 428 cell types from liberty file.
+Parameter \C_F = 100
+Parameter \P = 1
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F_G = 8
+Parameter \W_A = 32
+Parameter \X_N = 8
+
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_cnd'.
+Parameter \C_F = 100
+Parameter \P = 1
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F_G = 8
+Parameter \W_A = 32
+Parameter \X_N = 8
+Generating RTLIL representation for module `$paramod$5e6061fc044705b7c204fae084c885a3c9a273eb\swr_cnd'.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     \swr_isqrt
+Used module:     \swr_div
+Used module:     \swr_cnd_lane
+Used module:         \swr_lane
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F = 8
+
+8.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_lane'.
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F = 8
+Generating RTLIL representation for module `$paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane'.
+Parameter \W_R = 24
+
+8.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_isqrt'.
+Parameter \W_R = 24
+Generating RTLIL representation for module `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000'.
+Parameter \W_A = 32
+Parameter \F = 8
+Parameter \W_G = 11
+
+8.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_div'.
+Parameter \W_A = 32
+Parameter \F = 8
+Parameter \W_G = 11
+Generating RTLIL representation for module `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div'.
+Parameter \W_S = 8
+Parameter \W_Q = 32
+Parameter \I_G = 3
+Parameter \F = 8
+
+8.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\swr_cnd_lane'.
+Parameter \W_S = 8
+Parameter \W_Q = 32
+Parameter \I_G = 3
+Parameter \F = 8
+Generating RTLIL representation for module `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane'.
+
+8.1.6. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000
+Used module:     $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div
+Used module:     $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane
+Used module:         \swr_lane
+Parameter \W_S = 8
+Parameter \I_G = 3
+Parameter \F = 8
+Found cached RTLIL representation for module `$paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane'.
+
+8.1.7. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000
+Used module:     $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div
+Used module:     $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane
+Used module:         $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane
+
+8.1.8. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Used module:     $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000
+Used module:     $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div
+Used module:     $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane
+Used module:         $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane
+Removing unused module `\swr_cnd_lane'.
+Removing unused module `\swr_isqrt'.
+Removing unused module `\swr_lane'.
+Removing unused module `\swr_div'.
+Removed 4 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$swr_cnd.v:105$95 in module swr_cnd.
+Marked 1 switch rules as full_case in process $proc$swr_cnd.v:157$120 in module swr_cnd.
+Marked 2 switch rules as full_case in process $proc$swr_cnd_lane.v:26$156 in module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.
+Marked 2 switch rules as full_case in process $proc$swr_div.v:40$145 in module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.
+Marked 2 switch rules as full_case in process $proc$swr_isqrt.v:30$134 in module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 3 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\swr_cnd.$proc$swr_cnd.v:105$95'.
+Found async reset \rst_n in `\swr_cnd.$proc$swr_cnd.v:157$120'.
+Found async reset \rst_n in `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+Found async reset \rst_n in `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+Found async reset \rst_n in `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+     1/16: $3$lookahead\factor_f$94[1099:0]$108
+     2/16: $3$bitselwrite$pos$swr_cnd.v:143$80[31:0]$107
+     3/16: $2$lookahead\factor_f$94[1099:0]$102
+     4/16: $2$bitselwrite$pos$swr_cnd.v:143$80[31:0]$101
+     5/16: $1$lookahead\factor_f$94[1099:0]$100
+     6/16: $1$bitselwrite$pos$swr_cnd.v:143$80[31:0]$99
+     7/16: $0\div_start[0:0]
+     8/16: $0\sq_start[0:0]
+     9/16: $0\li[0:0]
+    10/16: $0\col[7:0]
+    11/16: $0\kq[31:0]
+    12/16: $0\ncols[7:0]
+    13/16: $0\nst[2:0]
+    14/16: $0\nrm_col0[6:0]
+    15/16: $0\nrm_req[0:0]
+    16/16: $0\nrm_busy[0:0]
+Creating decoders for process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+     1/3: $0\out_valid[0:0]
+     2/3: $0\out_scores[10:0]
+     3/3: $0\out_col0[6:0]
+Creating decoders for process `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+     1/1: $0\acc[31:0]
+Creating decoders for process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+     1/10: $0\done[0:0]
+     2/10: $0\cnt[5:0]
+     3/10: $0\dz[0:0]
+     4/10: $0\ovf[0:0]
+     5/10: $0\quo[11:0]
+     6/10: $0\dsr[31:0]
+     7/10: $0\rem[32:0]
+     8/10: $0\dvd[40:0]
+     9/10: $0\q[10:0]
+    10/10: $0\busy[0:0]
+Creating decoders for process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+     1/7: $0\done[0:0]
+     2/7: $0\x[47:0]
+     3/7: $0\root[23:0]
+     4/7: $0\cnt[4:0]
+     5/7: $0\rem[25:0]
+     6/7: $0\q[23:0]
+     7/7: $0\busy[0:0]
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\swr_cnd.\nrm_busy' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$396' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\nrm_req' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$401' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\nrm_col0' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$406' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\nst' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$411' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\ncols' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$416' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\kq' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$421' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\col' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$426' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\li' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$431' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\sq_start' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$436' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\div_start' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$441' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\factor_f' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$446' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.$bitselwrite$pos$swr_cnd.v:143$80' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$451' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.$lookahead\factor_f$94' using process `\swr_cnd.$proc$swr_cnd.v:105$95'.
+  created $adff cell `$procdff$456' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\out_valid' using process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+  created $adff cell `$procdff$461' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\out_col0' using process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+  created $adff cell `$procdff$466' with positive edge clock and positive level reset.
+Creating register for signal `\swr_cnd.\out_scores' using process `\swr_cnd.$proc$swr_cnd.v:157$120'.
+  created $adff cell `$procdff$471' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.\acc' using process `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+  created $adff cell `$procdff$476' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\busy' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$481' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\done' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$486' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\q' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$491' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\dvd' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$496' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\rem' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$501' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\dsr' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$506' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\quo' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$511' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\ovf' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$516' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\dz' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$521' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.\cnt' using process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+  created $adff cell `$procdff$526' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\busy' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$531' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\done' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$536' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\q' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$541' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\rem' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$546' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\cnt' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$551' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\root' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$556' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.\x' using process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+  created $adff cell `$procdff$561' with positive edge clock and positive level reset.
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\swr_cnd.$proc$swr_cnd.v:105$95'.
+Removing empty process `swr_cnd.$proc$swr_cnd.v:105$95'.
+Found and cleaned up 1 empty switch in `\swr_cnd.$proc$swr_cnd.v:157$120'.
+Removing empty process `swr_cnd.$proc$swr_cnd.v:157$120'.
+Found and cleaned up 2 empty switches in `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+Removing empty process `$paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.$proc$swr_cnd_lane.v:26$156'.
+Found and cleaned up 3 empty switches in `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+Removing empty process `$paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.$proc$swr_div.v:40$145'.
+Found and cleaned up 3 empty switches in `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+Removing empty process `$paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.$proc$swr_isqrt.v:30$134'.
+Cleaned up 16 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~38 debug messages>
+Optimizing module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.
+<suppressed ~21 debug messages>
+Optimizing module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.
+<suppressed ~14 debug messages>
+Optimizing module $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane.
+<suppressed ~1 debug messages>
+
+8.3. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Checking module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane...
+Checking module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div...
+Checking module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000...
+Checking module $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane...
+Found and reported 0 problems.
+
+8.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$ee05fb19c12da55c8281eac0da72f64a1937a70e\swr_cnd_lane.
+Deleting now unused module $paramod$ab67de811b1fe38f49f59921cf81a0229c64685c\swr_div.
+Deleting now unused module $paramod\swr_isqrt\W_R=s32'00000000000000000000000000011000.
+Deleting now unused module $paramod$c3fe52443ecdb7bd9e81a6115cf777e7bb450409\swr_lane.
+<suppressed ~4 debug messages>
+
+8.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~6 debug messages>
+
+8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 46 unused cells and 205 unused wires.
+<suppressed ~51 debug messages>
+
+8.7. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+8.8. Executing OPT pass (performing simple optimizations).
+
+8.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 185 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 166 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+8.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_div.$procmux$346: \u_div.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_div.$procmux$344: \u_div.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_sqrt.$procmux$387: \u_sqrt.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_sqrt.$procmux$385: \u_sqrt.busy -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$163.
+Removed 1 multiplexer ports.
+<suppressed ~112 debug messages>
+
+8.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 165 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+8.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+8.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 165 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.9. Executing FSM pass (extract and optimize FSM).
+
+8.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register swr_cnd.nst.
+
+8.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\nst' from module `\swr_cnd'.
+  found $adff cell for state register: $procdff$411
+  root of input selection tree: $0\nst[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $procmux$164_CMP
+  found ctrl input: $procmux$182_CMP
+  found ctrl input: $procmux$187_CMP
+  found ctrl input: $eq$swr_cnd.v:76$84_Y
+  found ctrl input: $eq$swr_cnd.v:75$81_Y
+  found ctrl input: $procmux$211_CMP
+  found ctrl input: \u_div.done
+  found ctrl input: \last_ln
+  found state code: 3'011
+  found state code: 3'001
+  found ctrl input: \u_sqrt.done
+  found state code: 3'101
+  found state code: 3'100
+  found ctrl input: $logic_and$swr_cnd.v:129$106_Y
+  found ctrl input: $lt$swr_cnd.v:121$105_Y
+  found state code: 3'010
+  found ctrl input: \nrm_start
+  found ctrl output: $procmux$164_CMP
+  found ctrl output: $procmux$182_CMP
+  found ctrl output: $procmux$187_CMP
+  found ctrl output: $eq$swr_cnd.v:76$84_Y
+  found ctrl output: $eq$swr_cnd.v:75$81_Y
+  found ctrl output: $procmux$211_CMP
+  ctrl inputs: { \u_sqrt.done \u_div.done $logic_and$swr_cnd.v:129$106_Y $lt$swr_cnd.v:121$105_Y \last_ln \nrm_start }
+  ctrl outputs: { $procmux$211_CMP $procmux$187_CMP $procmux$182_CMP $procmux$164_CMP $eq$swr_cnd.v:76$84_Y $eq$swr_cnd.v:75$81_Y $0\nst[2:0] }
+  transition:      3'000 6'-----0 ->      3'000 9'100000000
+  transition:      3'000 6'-----1 ->      3'001 9'100000001
+  transition:      3'100 6'0----- ->      3'100 9'001000100
+  transition:      3'100 6'1----- ->      3'101 9'001000101
+  transition:      3'010 6'--0--- ->      3'010 9'000010010
+  transition:      3'010 6'--1--- ->      3'011 9'000010011
+  transition:      3'001 6'---0-- ->      3'000 9'000001000
+  transition:      3'001 6'---1-- ->      3'010 9'000001010
+  transition:      3'101 6'-0---- ->      3'101 9'000100101
+  transition:      3'101 6'-1--0- ->      3'011 9'000100011
+  transition:      3'101 6'-1--1- ->      3'001 9'000100001
+  transition:      3'011 6'------ ->      3'100 9'010000100
+
+8.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\nst$566' from module `\swr_cnd'.
+
+8.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~15 debug messages>
+
+8.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\nst$566' from module `\swr_cnd'.
+  Removing unused output signal $0\nst[2:0] [0].
+  Removing unused output signal $0\nst[2:0] [1].
+  Removing unused output signal $0\nst[2:0] [2].
+
+8.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\nst$566' from module `\swr_cnd' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -----1
+  100 -> ----1-
+  010 -> ---1--
+  001 -> --1---
+  101 -> -1----
+  011 -> 1-----
+
+8.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\nst$566' from module `swr_cnd':
+-------------------------------------
+
+  Information on FSM $fsm$\nst$566 (\nst):
+
+  Number of input signals:    6
+  Number of output signals:   6
+  Number of state bits:       6
+
+  Input signals:
+    0: \nrm_start
+    1: \last_ln
+    2: $lt$swr_cnd.v:121$105_Y
+    3: $logic_and$swr_cnd.v:129$106_Y
+    4: \u_div.done
+    5: \u_sqrt.done
+
+  Output signals:
+    0: $eq$swr_cnd.v:75$81_Y
+    1: $eq$swr_cnd.v:76$84_Y
+    2: $procmux$164_CMP
+    3: $procmux$182_CMP
+    4: $procmux$187_CMP
+    5: $procmux$211_CMP
+
+  State encoding:
+    0:   6'-----1  <RESET STATE>
+    1:   6'----1-
+    2:   6'---1--
+    3:   6'--1---
+    4:   6'-1----
+    5:   6'1-----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-----0   ->     0 6'100000
+      1:     0 6'-----1   ->     3 6'100000
+      2:     1 6'0-----   ->     1 6'001000
+      3:     1 6'1-----   ->     4 6'001000
+      4:     2 6'--0---   ->     2 6'000010
+      5:     2 6'--1---   ->     5 6'000010
+      6:     3 6'---0--   ->     0 6'000001
+      7:     3 6'---1--   ->     2 6'000001
+      8:     4 6'-1--1-   ->     3 6'000100
+      9:     4 6'-0----   ->     4 6'000100
+     10:     4 6'-1--0-   ->     5 6'000100
+     11:     5 6'------   ->     1 6'010000
+
+-------------------------------------
+
+8.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\nst$566' from module `\swr_cnd'.
+
+8.10. Executing OPT pass (performing simple optimizations).
+
+8.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~9 debug messages>
+
+8.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 176 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+8.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 176 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_sqrt.$procdff$551 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\cnt[4:0], Q = \u_sqrt.cnt).
+Adding EN signal on $flatten\u_div.$procdff$511 ($adff) from module swr_cnd (D = $flatten\u_div.$0\quo[11:0], Q = \u_div.quo).
+Adding EN signal on $flatten\u_div.$procdff$491 ($adff) from module swr_cnd (D = $flatten\u_div.$ternary$swr_div.v:65$154_Y, Q = \u_div.q).
+Adding EN signal on $procdff$446 ($adff) from module swr_cnd (D = $or$swr_cnd.v:143$117_Y, Q = \factor_f).
+Adding EN signal on $procdff$396 ($adff) from module swr_cnd (D = $0\nrm_busy[0:0], Q = \nrm_busy).
+Adding EN signal on $procdff$401 ($adff) from module swr_cnd (D = $0\nrm_req[0:0], Q = \nrm_req).
+Adding EN signal on $procdff$471 ($adff) from module swr_cnd (D = \LANE[0].u_lane.u_out.rnd [18:8], Q = \out_scores).
+Adding EN signal on $procdff$406 ($adff) from module swr_cnd (D = \col [6:0], Q = \nrm_col0).
+Adding EN signal on $flatten\u_sqrt.$procdff$546 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\rem[25:0], Q = \u_sqrt.rem).
+Adding EN signal on $procdff$416 ($adff) from module swr_cnd (D = $ternary$swr_cnd.v:115$104_Y, Q = \ncols).
+Adding EN signal on $procdff$466 ($adff) from module swr_cnd (D = \inf_col0, Q = \out_col0).
+Adding EN signal on $procdff$421 ($adff) from module swr_cnd (D = \nrm_k, Q = \kq).
+Adding EN signal on $procdff$426 ($adff) from module swr_cnd (D = $0\col[7:0], Q = \col).
+Adding EN signal on $procdff$431 ($adff) from module swr_cnd (D = $0\li[0:0], Q = \li).
+Adding EN signal on $flatten\LANE[0].u_lane.$procdff$476 ($adff) from module swr_cnd (D = $flatten\LANE[0].u_lane.$0\acc[31:0], Q = \LANE[0].u_lane.acc).
+Adding EN signal on $flatten\u_div.$procdff$521 ($adff) from module swr_cnd (D = $flatten\u_div.$eq$swr_div.v:51$149_Y, Q = \u_div.dz).
+Adding EN signal on $flatten\u_sqrt.$procdff$561 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\x[47:0], Q = \u_sqrt.x).
+Adding EN signal on $flatten\u_div.$procdff$506 ($adff) from module swr_cnd (D = { 8'00000000 \u_sqrt.root }, Q = \u_div.dsr).
+Adding EN signal on $flatten\u_div.$procdff$526 ($adff) from module swr_cnd (D = $flatten\u_div.$0\cnt[5:0], Q = \u_div.cnt).
+Adding EN signal on $flatten\u_sqrt.$procdff$541 ($adff) from module swr_cnd (D = $flatten\u_sqrt.$0\q[23:0], Q = \u_sqrt.q).
+Adding EN signal on $flatten\u_div.$procdff$501 ($adff) from module swr_cnd (D = $flatten\u_div.$0\rem[32:0], Q = \u_div.rem).
+Adding EN signal on $flatten\u_sqrt.$procdff$556 ($adff) from module swr_cnd (D = { \u_sqrt.q [22:0] \u_sqrt.ge }, Q = \u_sqrt.root).
+Adding EN signal on $flatten\u_div.$procdff$496 ($adff) from module swr_cnd (D = $flatten\u_div.$0\dvd[40:0], Q = \u_div.dvd).
+Adding EN signal on $flatten\u_div.$procdff$516 ($adff) from module swr_cnd (D = $flatten\u_div.$0\ovf[0:0], Q = \u_div.ovf).
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$703 ($adffe) from module swr_cnd.
+
+8.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 18 unused cells and 31 unused wires.
+<suppressed ~19 debug messages>
+
+8.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~14 debug messages>
+
+8.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~77 debug messages>
+
+8.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 194 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+8.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+8.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~79 debug messages>
+
+8.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 182 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+8.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 33) from FF cell swr_cnd.$auto$ff.cc:337:slice$710 ($adffe).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$682 ($ne).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$680 ($ne).
+Removed top 2 bits (of 26) from FF cell swr_cnd.$auto$ff.cc:337:slice$664 ($adffe).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$657 ($ne).
+Removed top 1 bits (of 2) from port B of cell swr_cnd.$auto$simple.cc:194:make_patterns_logic$655 ($ne).
+Removed top 25 bits (of 32) from port B of cell swr_cnd.$shiftx$swr_cnd.v:90$88 ($shiftx).
+Removed top 1 bits (of 9) from port B of cell swr_cnd.$ge$swr_cnd.v:103$92 ($ge).
+Removed top 1 bits (of 8) from port B of cell swr_cnd.$gt$swr_cnd.v:115$103 ($gt).
+Removed top 28 bits (of 32) from port B of cell swr_cnd.$mul$swr_cnd.v:143$109 ($mul).
+Removed top 21 bits (of 32) from port Y of cell swr_cnd.$mul$swr_cnd.v:143$109 ($mul).
+Removed top 21 bits (of 33) from port A of cell swr_cnd.$neg$swr_cnd.v:143$111 ($neg).
+Converting cell swr_cnd.$neg$swr_cnd.v:143$111 ($neg) from signed to unsigned.
+Removed top 1 bits (of 12) from port A of cell swr_cnd.$neg$swr_cnd.v:143$111 ($neg).
+Removed top 31 bits (of 32) from port B of cell swr_cnd.$add$swr_cnd.v:145$118 ($add).
+Removed top 24 bits (of 32) from port Y of cell swr_cnd.$add$swr_cnd.v:145$118 ($add).
+Removed top 1 bits (of 8) from port A of cell swr_cnd.$lt$swr_cnd.v:81$123 ($lt).
+Removed top 1 bits (of 8) from port B of cell swr_cnd.$lt$swr_cnd.v:81$123 ($lt).
+Removed top 28 bits (of 32) from port B of cell swr_cnd.$mul$swr_cnd.v:81$124 ($mul).
+Removed top 21 bits (of 32) from port Y of cell swr_cnd.$mul$swr_cnd.v:81$124 ($mul).
+Removed top 20 bits (of 32) from port B of cell swr_cnd.$shiftx$swr_cnd.v:81$126 ($shiftx).
+Removed top 11 bits (of 20) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+Removed top 1 bits (of 20) from port Y of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+Removed top 1 bits (of 20) from port A of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+Converting cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul) from unsigned to signed.
+Removed top 12 bits (of 20) from port A of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+Removed top 8 bits (of 20) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+Removed top 1 bits (of 20) from port Y of cell swr_cnd.$flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+Removed top 16 bits (of 32) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158 ($add).
+Converting cell swr_cnd.$flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell swr_cnd.$flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul).
+Removed top 8 bits (of 16) from port B of cell swr_cnd.$flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul).
+Removed top 1 bits (of 33) from mux cell swr_cnd.$flatten\u_div.$procmux$330 ($mux).
+Removed top 1 bits (of 33) from mux cell swr_cnd.$flatten\u_div.$procmux$327 ($mux).
+Removed top 5 bits (of 6) from port B of cell swr_cnd.$flatten\u_div.$eq$swr_div.v:62$151 ($eq).
+Removed top 1 bits (of 13) from port A of cell swr_cnd.$flatten\u_div.$add$swr_div.v:38$144 ($add).
+Removed top 12 bits (of 13) from port B of cell swr_cnd.$flatten\u_div.$add$swr_div.v:38$144 ($add).
+Removed top 1 bits (of 33) from mux cell swr_cnd.$flatten\u_div.$ternary$swr_div.v:35$142 ($mux).
+Removed top 9 bits (of 33) from port B of cell swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+Removed top 1 bits (of 33) from port Y of cell swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+Removed top 1 bits (of 33) from port A of cell swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+Removed top 9 bits (of 33) from port B of cell swr_cnd.$flatten\u_div.$ge$swr_div.v:34$140 ($ge).
+Removed top 2 bits (of 26) from mux cell swr_cnd.$flatten\u_sqrt.$procmux$378 ($mux).
+Removed top 2 bits (of 26) from mux cell swr_cnd.$flatten\u_sqrt.$procmux$375 ($mux).
+Removed top 4 bits (of 5) from port B of cell swr_cnd.$flatten\u_sqrt.$eq$swr_isqrt.v:47$139 ($eq).
+Removed top 2 bits (of 26) from mux cell swr_cnd.$flatten\u_sqrt.$ternary$swr_isqrt.v:27$133 ($mux).
+Removed top 2 bits (of 26) from port Y of cell swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+Removed top 2 bits (of 26) from port A of cell swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+Removed top 2 bits (of 26) from port B of cell swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+Removed top 1 bits (of 33) from wire swr_cnd.$flatten\u_div.$procmux$327_Y.
+Removed top 1 bits (of 33) from wire swr_cnd.$flatten\u_div.$0\rem[32:0].
+Removed top 2 bits (of 26) from wire swr_cnd.$flatten\u_sqrt.$procmux$375_Y.
+Removed top 2 bits (of 26) from wire swr_cnd.$flatten\u_sqrt.$0\rem[25:0].
+Removed top 1 bits (of 33) from wire swr_cnd.$flatten\u_div.$sub$swr_div.v:35$141_Y.
+Removed top 2 bits (of 26) from wire swr_cnd.$flatten\u_sqrt.$sub$swr_isqrt.v:27$132_Y.
+Removed top 21 bits (of 32) from wire swr_cnd.$add$swr_cnd.v:143$110_Y.
+Removed top 24 bits (of 32) from wire swr_cnd.$add$swr_cnd.v:145$118_Y.
+Removed top 21 bits (of 32) from wire swr_cnd.$add$swr_cnd.v:81$125_Y.
+
+8.12. Executing PEEPOPT pass (run peephole optimizers).
+right shiftmul pattern in swr_cnd: shift=$shiftx$swr_cnd.v:81$126, mul=$mul$swr_cnd.v:81$124
+left shiftmul pattern in swr_cnd: shift=$shift$swr_cnd.v:143$112, mul=$mul$swr_cnd.v:143$109
+left shiftmul pattern in swr_cnd: shift=$shift$swr_cnd.v:143$116, mul=$mul$swr_cnd.v:143$109
+shiftpow2 pattern in swr_cnd: shift=$shiftx$swr_cnd.v:90$88, index=\li, stride=32, width=32, ways=2
+shiftpow2 pattern in swr_cnd: shift=$shiftx$swr_cnd.v:81$126, index=\inf_col0, stride=16, width=11, ways=128
+
+8.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 3 unused cells and 12 unused wires.
+<suppressed ~4 debug messages>
+
+8.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module swr_cnd:
+  creating $macc model for $flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158 ($add).
+  creating $macc model for $flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 ($mul).
+  creating $macc model for $flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129 ($add).
+  creating $macc model for $flatten\u_sqrt.$sub$swr_isqrt.v:46$138 ($sub).
+  creating $macc model for $flatten\u_div.$sub$swr_div.v:61$150 ($sub).
+  creating $macc model for $flatten\u_div.$add$swr_div.v:38$144 ($add).
+  creating $macc model for $flatten\u_div.$sub$swr_div.v:35$141 ($sub).
+  creating $macc model for $flatten\u_sqrt.$sub$swr_isqrt.v:27$132 ($sub).
+  creating $macc model for $add$swr_cnd.v:102$89 ($add).
+  creating $macc model for $add$swr_cnd.v:103$91 ($add).
+  creating $macc model for $auto$peepopt_pm.h:1040:block_9$739 ($neg).
+  creating $macc model for $auto$peepopt_pm.h:1040:block_9$736 ($neg).
+  creating $macc model for $add$swr_cnd.v:145$118 ($add).
+  creating $macc model for $add$swr_cnd.v:148$119 ($add).
+  creating $macc model for $flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155 ($mul).
+  merging $macc model for $flatten\LANE[0].u_lane.\u_out.$mul$swr_lane.v:18$128 into $flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129.
+  creating $alu model for $macc $add$swr_cnd.v:148$119.
+  creating $alu model for $macc $add$swr_cnd.v:145$118.
+  creating $alu model for $macc $auto$peepopt_pm.h:1040:block_9$736.
+  creating $alu model for $macc $auto$peepopt_pm.h:1040:block_9$739.
+  creating $alu model for $macc $add$swr_cnd.v:103$91.
+  creating $alu model for $macc $add$swr_cnd.v:102$89.
+  creating $alu model for $macc $flatten\u_sqrt.$sub$swr_isqrt.v:27$132.
+  creating $alu model for $macc $flatten\u_div.$sub$swr_div.v:35$141.
+  creating $alu model for $macc $flatten\u_div.$add$swr_div.v:38$144.
+  creating $alu model for $macc $flatten\u_div.$sub$swr_div.v:61$150.
+  creating $alu model for $macc $flatten\u_sqrt.$sub$swr_isqrt.v:46$138.
+  creating $alu model for $macc $flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158.
+  creating $macc cell for $flatten\LANE[0].u_lane.$mul$swr_cnd_lane.v:23$155: $auto$alumacc.cc:399:replace_macc$742
+  creating $macc cell for $flatten\LANE[0].u_lane.\u_out.$add$swr_lane.v:19$129: $auto$alumacc.cc:399:replace_macc$743
+  creating $alu model for $lt$swr_cnd.v:75$82 ($lt): new $alu
+  creating $alu model for $flatten\u_sqrt.$ge$swr_isqrt.v:26$131 ($ge): new $alu
+  creating $alu model for $flatten\u_div.$ge$swr_div.v:34$140 ($ge): new $alu
+  creating $alu model for $ge$swr_cnd.v:103$92 ($ge): new $alu
+  creating $alu model for $gt$swr_cnd.v:115$103 ($gt): new $alu
+  creating $alu model for $lt$swr_cnd.v:81$123 ($lt): new $alu
+  creating $alu model for $flatten\u_sqrt.$eq$swr_isqrt.v:47$139 ($eq): merged with $flatten\u_sqrt.$sub$swr_isqrt.v:46$138.
+  creating $alu model for $flatten\u_div.$eq$swr_div.v:62$151 ($eq): merged with $flatten\u_div.$sub$swr_div.v:61$150.
+  creating $alu cell for $lt$swr_cnd.v:81$123: $auto$alumacc.cc:548:replace_alu$750
+  creating $alu cell for $gt$swr_cnd.v:115$103: $auto$alumacc.cc:548:replace_alu$755
+  creating $alu cell for $ge$swr_cnd.v:103$92: $auto$alumacc.cc:548:replace_alu$766
+  creating $alu cell for $flatten\u_div.$ge$swr_div.v:34$140: $auto$alumacc.cc:548:replace_alu$779
+  creating $alu cell for $flatten\u_sqrt.$ge$swr_isqrt.v:26$131: $auto$alumacc.cc:548:replace_alu$792
+  creating $alu cell for $lt$swr_cnd.v:75$82: $auto$alumacc.cc:548:replace_alu$805
+  creating $alu cell for $flatten\LANE[0].u_lane.$add$swr_cnd_lane.v:29$158: $auto$alumacc.cc:548:replace_alu$810
+  creating $alu cell for $flatten\u_sqrt.$sub$swr_isqrt.v:46$138, $flatten\u_sqrt.$eq$swr_isqrt.v:47$139: $auto$alumacc.cc:548:replace_alu$813
+  creating $alu cell for $flatten\u_div.$sub$swr_div.v:61$150, $flatten\u_div.$eq$swr_div.v:62$151: $auto$alumacc.cc:548:replace_alu$818
+  creating $alu cell for $flatten\u_div.$add$swr_div.v:38$144: $auto$alumacc.cc:548:replace_alu$823
+  creating $alu cell for $flatten\u_div.$sub$swr_div.v:35$141: $auto$alumacc.cc:548:replace_alu$826
+  creating $alu cell for $flatten\u_sqrt.$sub$swr_isqrt.v:27$132: $auto$alumacc.cc:548:replace_alu$829
+  creating $alu cell for $add$swr_cnd.v:102$89: $auto$alumacc.cc:548:replace_alu$832
+  creating $alu cell for $add$swr_cnd.v:103$91: $auto$alumacc.cc:548:replace_alu$835
+  creating $alu cell for $auto$peepopt_pm.h:1040:block_9$739: $auto$alumacc.cc:548:replace_alu$838
+  creating $alu cell for $auto$peepopt_pm.h:1040:block_9$736: $auto$alumacc.cc:548:replace_alu$841
+  creating $alu cell for $add$swr_cnd.v:145$118: $auto$alumacc.cc:548:replace_alu$844
+  creating $alu cell for $add$swr_cnd.v:148$119: $auto$alumacc.cc:548:replace_alu$847
+  created 18 $alu and 2 $macc cells.
+
+8.15. Executing SHARE pass (SAT-based resource sharing).
+
+8.16. Executing OPT pass (performing simple optimizations).
+
+8.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~5 debug messages>
+
+8.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 201 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 200 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~5 debug messages>
+Removed a total of 1 cells.
+
+8.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~79 debug messages>
+
+8.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$717: { \u_sqrt.busy $auto$rtlil.cc:3251:Not$715 $auto$alumacc.cc:564:replace_alu$814 }
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$638: { \u_div.busy $auto$rtlil.cc:3251:Not$636 $auto$alumacc.cc:564:replace_alu$819 }
+  Optimizing cells in module \swr_cnd.
+Performed a total of 3 changes.
+
+8.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 200 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 3 unused cells and 15 unused wires.
+<suppressed ~5 debug messages>
+
+8.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+8.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 197 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.17. Executing MEMORY pass.
+
+8.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.19. Executing OPT pass (performing simple optimizations).
+
+8.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~44 debug messages>
+
+8.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 177 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 176 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 2 unused cells and 28 unused wires.
+<suppressed ~3 debug messages>
+
+8.19.5. Finished fast OPT passes.
+
+8.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.21. Executing OPT pass (performing simple optimizations).
+
+8.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~3 debug messages>
+
+8.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:0] 2'00 }, B={ \LANE[0].u_lane.acc 16'0000000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0]
+      New ports: A=\u_sqrt.x [45:0], B={ \LANE[0].u_lane.acc 14'00000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:2]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:0] 1'0 }, B={ \kq 9'000000000 }, Y=$flatten\u_div.$0\dvd[40:0]
+      New ports: A=\u_div.dvd [39:0], B={ \kq 8'00000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:1]
+      New connections: $flatten\u_div.$0\dvd[40:0] [0] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.6. Executing OPT_SHARE pass.
+
+8.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$718 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$700 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$700 ($adffe) from module swr_cnd.
+
+8.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:2] 2'00 }, B={ \LANE[0].u_lane.acc 14'00000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:2]
+      New ports: A=\u_sqrt.x [45:2], B={ \LANE[0].u_lane.acc 12'000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:4]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:1] 1'0 }, B={ \kq 8'00000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:1]
+      New ports: A=\u_div.dvd [39:1], B={ \kq 7'0000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:2]
+      New connections: $flatten\u_div.$0\dvd[40:0] [1] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.14. Executing OPT_SHARE pass.
+
+8.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$859 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$858 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$858 ($adffe) from module swr_cnd.
+
+8.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:4] 2'00 }, B={ \LANE[0].u_lane.acc 12'000000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:4]
+      New ports: A=\u_sqrt.x [45:4], B={ \LANE[0].u_lane.acc 10'0000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:6]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [5:4] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:2] 1'0 }, B={ \kq 7'0000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:2]
+      New ports: A=\u_div.dvd [39:2], B={ \kq 6'000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:3]
+      New connections: $flatten\u_div.$0\dvd[40:0] [2] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.22. Executing OPT_SHARE pass.
+
+8.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$861 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$860 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$860 ($adffe) from module swr_cnd.
+
+8.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:6] 2'00 }, B={ \LANE[0].u_lane.acc 10'0000000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:6]
+      New ports: A=\u_sqrt.x [45:6], B={ \LANE[0].u_lane.acc 8'00000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:8]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:3] 1'0 }, B={ \kq 6'000000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:3]
+      New ports: A=\u_div.dvd [39:3], B={ \kq 5'00000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:4]
+      New connections: $flatten\u_div.$0\dvd[40:0] [3] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.30. Executing OPT_SHARE pass.
+
+8.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$863 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$862 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$862 ($adffe) from module swr_cnd.
+
+8.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.34. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.35. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.36. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:8] 2'00 }, B={ \LANE[0].u_lane.acc 8'00000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:8]
+      New ports: A=\u_sqrt.x [45:8], B={ \LANE[0].u_lane.acc 6'000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:10]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [9:8] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:4] 1'0 }, B={ \kq 5'00000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:4]
+      New ports: A=\u_div.dvd [39:4], B={ \kq 4'0000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:5]
+      New connections: $flatten\u_div.$0\dvd[40:0] [4] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.38. Executing OPT_SHARE pass.
+
+8.21.39. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$865 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$864 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$864 ($adffe) from module swr_cnd.
+
+8.21.40. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.42. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.43. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.44. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:10] 2'00 }, B={ \LANE[0].u_lane.acc 6'000000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:10]
+      New ports: A=\u_sqrt.x [45:10], B={ \LANE[0].u_lane.acc 4'0000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:12]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [11:10] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:5] 1'0 }, B={ \kq 4'0000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:5]
+      New ports: A=\u_div.dvd [39:5], B={ \kq 3'000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:6]
+      New connections: $flatten\u_div.$0\dvd[40:0] [5] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.45. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.46. Executing OPT_SHARE pass.
+
+8.21.47. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$867 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$866 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$866 ($adffe) from module swr_cnd.
+
+8.21.48. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.49. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.50. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.51. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.52. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:12] 2'00 }, B={ \LANE[0].u_lane.acc 4'0000 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:12]
+      New ports: A=\u_sqrt.x [45:12], B={ \LANE[0].u_lane.acc 2'00 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:14]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [13:12] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:6] 1'0 }, B={ \kq 3'000 }, Y=$flatten\u_div.$0\dvd[40:0] [40:6]
+      New ports: A=\u_div.dvd [39:6], B={ \kq 2'00 }, Y=$flatten\u_div.$0\dvd[40:0] [40:7]
+      New connections: $flatten\u_div.$0\dvd[40:0] [6] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.53. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.54. Executing OPT_SHARE pass.
+
+8.21.55. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$869 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$868 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$868 ($adffe) from module swr_cnd.
+
+8.21.56. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.57. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.58. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.59. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.60. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_sqrt.$procmux$361:
+      Old ports: A={ \u_sqrt.x [45:14] 2'00 }, B={ \LANE[0].u_lane.acc 2'00 }, Y=$flatten\u_sqrt.$0\x[47:0] [47:14]
+      New ports: A=\u_sqrt.x [45:14], B=\LANE[0].u_lane.acc, Y=$flatten\u_sqrt.$0\x[47:0] [47:16]
+      New connections: $flatten\u_sqrt.$0\x[47:0] [15:14] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:7] 1'0 }, B={ \kq 2'00 }, Y=$flatten\u_div.$0\dvd[40:0] [40:7]
+      New ports: A=\u_div.dvd [39:7], B={ \kq 1'0 }, Y=$flatten\u_div.$0\dvd[40:0] [40:8]
+      New connections: $flatten\u_div.$0\dvd[40:0] [7] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 2 changes.
+
+8.21.61. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.62. Executing OPT_SHARE pass.
+
+8.21.63. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$871 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$870 ($adffe) from module swr_cnd.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$870 ($adffe) from module swr_cnd.
+
+8.21.64. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.65. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.66. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.67. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.68. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+    Consolidated identical input bits for $mux cell $flatten\u_div.$procmux$335:
+      Old ports: A={ \u_div.dvd [39:8] 1'0 }, B={ \kq 1'0 }, Y=$flatten\u_div.$0\dvd[40:0] [40:8]
+      New ports: A=\u_div.dvd [39:8], B=\kq, Y=$flatten\u_div.$0\dvd[40:0] [40:9]
+      New connections: $flatten\u_div.$0\dvd[40:0] [8] = 1'0
+  Optimizing cells in module \swr_cnd.
+Performed a total of 1 changes.
+
+8.21.69. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.70. Executing OPT_SHARE pass.
+
+8.21.71. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$873 ($adffe) from module swr_cnd.
+
+8.21.72. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.73. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.74. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.21.75. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \swr_cnd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+8.21.76. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \swr_cnd.
+Performed a total of 0 changes.
+
+8.21.77. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 174 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.21.78. Executing OPT_SHARE pass.
+
+8.21.79. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21.80. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+
+8.21.81. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.21.82. Finished fast OPT passes. (There is nothing left to do.)
+
+8.22. Executing TECHMAP pass (map to technology primitives).
+
+8.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$a2af9b43308e3114c3b5dd3f4dc3329b2387395d\_90_alu for cells of type $alu.
+Using template $paramod$1975a622d8ea0aa8a466317145dfb6678e53af47\_90_alu for cells of type $alu.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$bf20f0d9d6970e76e8696adf2070a12d95a8945b\_90_alu for cells of type $alu.
+Using template $paramod$d707f0beb0b2a210c8cf7f6f49d0e464a0d63ba8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$2bd81f420048247ff6903399c560fe0f8bd48ccc\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$7af98a8d3d01ff58dee4212ab52569c379e064a1\_90_alu for cells of type $alu.
+Using template $paramod$7df24b6923ebf0317038ba3e5eb00971639d3a2c\_90_alu for cells of type $alu.
+Using template $paramod$cd54e322aa4265ca236096fe4bb634aaec4e39b4\_90_alu for cells of type $alu.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { 1'0 \LANE[0].u_lane.u_out.gain } * \inf_scores (12x8 bits, signed)
+  add 19'0000000000010000000 (19 bits, unsigned)
+  add \cal_samples * \cal_samples (8x8 bits, signed)
+Using extmapper simplemap for cells of type $bmux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:44c184b32dedd94e9191020ac321f70a00d9e88c$paramod$b15f7b69a1c54fed32ec52d3bba600e620bc44a9\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:2513bbeae305f551f5005ccb59509041eefee4c8$paramod$b15f7b69a1c54fed32ec52d3bba600e620bc44a9\_90_shift_shiftx'.
+
+8.22.42. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:2513bbeae305f551f5005ccb59509041eefee4c8$paramod$b15f7b69a1c54fed32ec52d3bba600e620bc44a9\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$4228.
+    dead port 2/2 on $mux $procmux$4234.
+    dead port 2/2 on $mux $procmux$4240.
+    dead port 2/2 on $mux $procmux$4246.
+    dead port 2/2 on $mux $procmux$4252.
+    dead port 2/2 on $mux $procmux$4258.
+    dead port 2/2 on $mux $procmux$4264.
+    dead port 2/2 on $mux $procmux$4270.
+    dead port 2/2 on $mux $procmux$4276.
+    dead port 2/2 on $mux $procmux$4282.
+    dead port 2/2 on $mux $procmux$4288.
+Removed 11 multiplexer ports.
+<suppressed ~953 debug messages>
+
+8.22.43. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:2513bbeae305f551f5005ccb59509041eefee4c8$paramod$b15f7b69a1c54fed32ec52d3bba600e620bc44a9\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 16 unused wires.
+Using template $paramod$constmap:2513bbeae305f551f5005ccb59509041eefee4c8$paramod$b15f7b69a1c54fed32ec52d3bba600e620bc44a9\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010011 for cells of type $fa.
+Using template $paramod$4e6ee5eb737cf7428f8e246e911ae1dac9ae2979\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2960 debug messages>
+
+8.23. Executing OPT pass (performing simple optimizations).
+
+8.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~84462 debug messages>
+
+8.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 14761 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 14532 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 14334 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 14178 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 13963 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 13608 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 12932 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 11629 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10612 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10603 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10582 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10570 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10547 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10535 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10516 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10508 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10496 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10492 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10487 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10486 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 10485 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~12828 debug messages>
+Removed a total of 4276 cells.
+
+8.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 540 unused cells and 1519 unused wires.
+<suppressed ~541 debug messages>
+
+8.23.5. Finished fast OPT passes.
+
+8.24. Executing ABC pass (technology mapping using ABC).
+
+8.24.1. Extracting gate netlist of module `\swr_cnd' to `<abc-temp-dir>/input.blif'..
+Replacing 33 occurrences of constant undef bits with constant zero bits
+
+8.24.1.1. Executed ABC.
+Extracted 8492 gates and 9950 wires to a netlist network with 1455 inputs and 1367 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+8.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:     1122
+ABC RESULTS:            ANDNOT cells:      144
+ABC RESULTS:               MUX cells:     1331
+ABC RESULTS:              NAND cells:     2708
+ABC RESULTS:               NOR cells:      115
+ABC RESULTS:               NOT cells:       37
+ABC RESULTS:                OR cells:      229
+ABC RESULTS:             ORNOT cells:      342
+ABC RESULTS:              XNOR cells:      125
+ABC RESULTS:               XOR cells:      243
+ABC RESULTS:              ZERO cells:        1
+ABC RESULTS:        internal signals:     7128
+ABC RESULTS:           input signals:     1455
+ABC RESULTS:          output signals:     1367
+Removing temp directory.
+Removing global temp directory.
+
+8.25. Executing OPT pass (performing simple optimizations).
+
+8.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~31 debug messages>
+
+8.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 7849 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 7847 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$2934 ($_DFFE_PN0P_) from module swr_cnd.
+
+8.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 2113 unused wires.
+<suppressed ~11 debug messages>
+
+8.25.5. Rerunning OPT passes. (Removed registers in this run.)
+
+8.25.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+<suppressed ~1 debug messages>
+
+8.25.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 7845 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Removed a total of 0 cells.
+
+8.25.8. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$3777 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [759]).
+Adding EN signal on $auto$ff.cc:337:slice$3780 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [762]).
+Adding EN signal on $auto$ff.cc:337:slice$3781 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [763]).
+Adding EN signal on $auto$ff.cc:337:slice$3783 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [765]).
+Adding EN signal on $auto$ff.cc:337:slice$3784 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [766]).
+Adding EN signal on $auto$ff.cc:337:slice$3786 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [768]).
+Adding EN signal on $auto$ff.cc:337:slice$3787 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [769]).
+Adding EN signal on $auto$ff.cc:337:slice$3799 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [781]).
+Adding EN signal on $auto$ff.cc:337:slice$3802 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [784]).
+Adding EN signal on $auto$ff.cc:337:slice$3803 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [785]).
+Adding EN signal on $auto$ff.cc:337:slice$3805 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [787]).
+Adding EN signal on $auto$ff.cc:337:slice$3806 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [788]).
+Adding EN signal on $auto$ff.cc:337:slice$3808 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [790]).
+Adding EN signal on $auto$ff.cc:337:slice$3809 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [791]).
+Adding EN signal on $auto$ff.cc:337:slice$4117 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [1099]).
+Adding EN signal on $auto$ff.cc:337:slice$3865 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [847]).
+Adding EN signal on $auto$ff.cc:337:slice$3868 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [850]).
+Adding EN signal on $auto$ff.cc:337:slice$3869 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [851]).
+Adding EN signal on $auto$ff.cc:337:slice$3871 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [853]).
+Adding EN signal on $auto$ff.cc:337:slice$3872 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [854]).
+Adding EN signal on $auto$ff.cc:337:slice$3874 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [856]).
+Adding EN signal on $auto$ff.cc:337:slice$3875 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [857]).
+Adding EN signal on $auto$ff.cc:337:slice$3887 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [869]).
+Adding EN signal on $auto$ff.cc:337:slice$3890 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [872]).
+Adding EN signal on $auto$ff.cc:337:slice$3891 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [873]).
+Adding EN signal on $auto$ff.cc:337:slice$3893 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [875]).
+Adding EN signal on $auto$ff.cc:337:slice$3894 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [876]).
+Adding EN signal on $auto$ff.cc:337:slice$3896 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [878]).
+Adding EN signal on $auto$ff.cc:337:slice$3897 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [879]).
+Adding EN signal on $auto$ff.cc:337:slice$3953 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [935]).
+Adding EN signal on $auto$ff.cc:337:slice$3954 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [936]).
+Adding EN signal on $auto$ff.cc:337:slice$3955 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [937]).
+Adding EN signal on $auto$ff.cc:337:slice$3956 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [938]).
+Adding EN signal on $auto$ff.cc:337:slice$3957 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [939]).
+Adding EN signal on $auto$ff.cc:337:slice$3958 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [940]).
+Adding EN signal on $auto$ff.cc:337:slice$3959 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [941]).
+Adding EN signal on $auto$ff.cc:337:slice$3960 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [942]).
+Adding EN signal on $auto$ff.cc:337:slice$3961 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [943]).
+Adding EN signal on $auto$ff.cc:337:slice$3962 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [944]).
+Adding EN signal on $auto$ff.cc:337:slice$3963 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [945]).
+Adding EN signal on $auto$ff.cc:337:slice$3964 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [946]).
+Adding EN signal on $auto$ff.cc:337:slice$3965 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [947]).
+Adding EN signal on $auto$ff.cc:337:slice$3966 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [948]).
+Adding EN signal on $auto$ff.cc:337:slice$3967 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [949]).
+Adding EN signal on $auto$ff.cc:337:slice$3968 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [950]).
+Adding EN signal on $auto$ff.cc:337:slice$3970 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [952]).
+Adding EN signal on $auto$ff.cc:337:slice$3971 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [953]).
+Adding EN signal on $auto$ff.cc:337:slice$3973 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [955]).
+Adding EN signal on $auto$ff.cc:337:slice$3974 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [956]).
+Adding EN signal on $auto$ff.cc:337:slice$3975 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [957]).
+Adding EN signal on $auto$ff.cc:337:slice$3976 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [958]).
+Adding EN signal on $auto$ff.cc:337:slice$3977 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [959]).
+Adding EN signal on $auto$ff.cc:337:slice$3978 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [960]).
+Adding EN signal on $auto$ff.cc:337:slice$3979 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [961]).
+Adding EN signal on $auto$ff.cc:337:slice$3980 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [962]).
+Adding EN signal on $auto$ff.cc:337:slice$3981 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [963]).
+Adding EN signal on $auto$ff.cc:337:slice$3982 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [964]).
+Adding EN signal on $auto$ff.cc:337:slice$3983 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [965]).
+Adding EN signal on $auto$ff.cc:337:slice$3984 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [966]).
+Adding EN signal on $auto$ff.cc:337:slice$3985 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [967]).
+Adding EN signal on $auto$ff.cc:337:slice$4006 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [988]).
+Adding EN signal on $auto$ff.cc:337:slice$4012 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [994]).
+Adding EN signal on $auto$ff.cc:337:slice$4014 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [996]).
+Adding EN signal on $auto$ff.cc:337:slice$4015 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [997]).
+Adding EN signal on $auto$ff.cc:337:slice$4017 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [999]).
+Adding EN signal on $auto$ff.cc:337:slice$4018 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [1000]).
+Adding EN signal on $auto$ff.cc:337:slice$4046 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [1028]).
+Adding EN signal on $auto$ff.cc:337:slice$4049 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [1031]).
+Adding EN signal on $auto$ff.cc:337:slice$4050 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [1032]).
+Adding EN signal on $auto$ff.cc:337:slice$4051 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [1033]).
+Adding EN signal on $auto$ff.cc:337:slice$4053 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [1035]).
+Adding EN signal on $auto$ff.cc:337:slice$4054 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [1036]).
+Adding EN signal on $auto$ff.cc:337:slice$4055 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [1037]).
+Adding EN signal on $auto$ff.cc:337:slice$4056 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [1038]).
+Adding EN signal on $auto$ff.cc:337:slice$4058 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [1040]).
+Adding EN signal on $auto$ff.cc:337:slice$4059 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [1041]).
+Adding EN signal on $auto$ff.cc:337:slice$4061 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [1043]).
+Adding EN signal on $auto$ff.cc:337:slice$4062 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [1044]).
+Adding EN signal on $auto$ff.cc:337:slice$4063 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [1045]).
+Adding EN signal on $auto$ff.cc:337:slice$4064 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [1046]).
+Adding EN signal on $auto$ff.cc:337:slice$4065 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [1047]).
+Adding EN signal on $auto$ff.cc:337:slice$4066 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [1048]).
+Adding EN signal on $auto$ff.cc:337:slice$4067 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [1049]).
+Adding EN signal on $auto$ff.cc:337:slice$4068 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [1050]).
+Adding EN signal on $auto$ff.cc:337:slice$4069 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [1051]).
+Adding EN signal on $auto$ff.cc:337:slice$4070 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [1052]).
+Adding EN signal on $auto$ff.cc:337:slice$4071 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [1053]).
+Adding EN signal on $auto$ff.cc:337:slice$4072 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [1054]).
+Adding EN signal on $auto$ff.cc:337:slice$4073 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [1055]).
+Adding EN signal on $auto$ff.cc:337:slice$4074 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [1056]).
+Adding EN signal on $auto$ff.cc:337:slice$4075 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [1057]).
+Adding EN signal on $auto$ff.cc:337:slice$4076 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [1058]).
+Adding EN signal on $auto$ff.cc:337:slice$4077 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [1059]).
+Adding EN signal on $auto$ff.cc:337:slice$4078 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [1060]).
+Adding EN signal on $auto$ff.cc:337:slice$4080 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [1062]).
+Adding EN signal on $auto$ff.cc:337:slice$4081 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [1063]).
+Adding EN signal on $auto$ff.cc:337:slice$4083 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [1065]).
+Adding EN signal on $auto$ff.cc:337:slice$4084 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [1066]).
+Adding EN signal on $auto$ff.cc:337:slice$4106 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [1088]).
+Adding EN signal on $auto$ff.cc:337:slice$4108 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [1090]).
+Adding EN signal on $auto$ff.cc:337:slice$4110 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [1092]).
+Adding EN signal on $auto$ff.cc:337:slice$4111 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [1093]).
+Adding EN signal on $auto$ff.cc:337:slice$4112 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [1094]).
+Adding EN signal on $auto$ff.cc:337:slice$4115 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [1097]).
+Adding EN signal on $auto$ff.cc:337:slice$3018 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [0]).
+Adding EN signal on $auto$ff.cc:337:slice$3019 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [1]).
+Adding EN signal on $auto$ff.cc:337:slice$3020 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [2]).
+Adding EN signal on $auto$ff.cc:337:slice$3021 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [3]).
+Adding EN signal on $auto$ff.cc:337:slice$3022 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [4]).
+Adding EN signal on $auto$ff.cc:337:slice$3023 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [5], Q = \factor_f [5]).
+Adding EN signal on $auto$ff.cc:337:slice$3024 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [6]).
+Adding EN signal on $auto$ff.cc:337:slice$3025 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [7]).
+Adding EN signal on $auto$ff.cc:337:slice$3026 ($_DFFE_PN1P_) from module swr_cnd (D = \u_div.q [8], Q = \factor_f [8]).
+Adding EN signal on $auto$ff.cc:337:slice$3027 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [9]).
+Adding EN signal on $auto$ff.cc:337:slice$3028 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [10]).
+Adding EN signal on $auto$ff.cc:337:slice$3073 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [55]).
+Adding EN signal on $auto$ff.cc:337:slice$3076 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [58]).
+Adding EN signal on $auto$ff.cc:337:slice$3077 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [59]).
+Adding EN signal on $auto$ff.cc:337:slice$3079 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [61]).
+Adding EN signal on $auto$ff.cc:337:slice$3080 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [62]).
+Adding EN signal on $auto$ff.cc:337:slice$3082 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [64]).
+Adding EN signal on $auto$ff.cc:337:slice$3083 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [65]).
+Adding EN signal on $auto$ff.cc:337:slice$3095 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [77]).
+Adding EN signal on $auto$ff.cc:337:slice$3098 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [80]).
+Adding EN signal on $auto$ff.cc:337:slice$3099 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [81]).
+Adding EN signal on $auto$ff.cc:337:slice$3101 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [83]).
+Adding EN signal on $auto$ff.cc:337:slice$3102 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [84]).
+Adding EN signal on $auto$ff.cc:337:slice$3104 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [86]).
+Adding EN signal on $auto$ff.cc:337:slice$3105 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [87]).
+Adding EN signal on $auto$ff.cc:337:slice$3161 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [143]).
+Adding EN signal on $auto$ff.cc:337:slice$3164 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [146]).
+Adding EN signal on $auto$ff.cc:337:slice$3165 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [147]).
+Adding EN signal on $auto$ff.cc:337:slice$3167 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [149]).
+Adding EN signal on $auto$ff.cc:337:slice$3168 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [150]).
+Adding EN signal on $auto$ff.cc:337:slice$3170 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [152]).
+Adding EN signal on $auto$ff.cc:337:slice$3171 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [153]).
+Adding EN signal on $auto$ff.cc:337:slice$3183 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [165]).
+Adding EN signal on $auto$ff.cc:337:slice$3186 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [168]).
+Adding EN signal on $auto$ff.cc:337:slice$3187 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [169]).
+Adding EN signal on $auto$ff.cc:337:slice$3189 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [171]).
+Adding EN signal on $auto$ff.cc:337:slice$3190 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [172]).
+Adding EN signal on $auto$ff.cc:337:slice$3192 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [174]).
+Adding EN signal on $auto$ff.cc:337:slice$3193 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [175]).
+Adding EN signal on $auto$ff.cc:337:slice$3249 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [231]).
+Adding EN signal on $auto$ff.cc:337:slice$3250 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [232]).
+Adding EN signal on $auto$ff.cc:337:slice$3251 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [233]).
+Adding EN signal on $auto$ff.cc:337:slice$3252 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [234]).
+Adding EN signal on $auto$ff.cc:337:slice$3253 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [235]).
+Adding EN signal on $auto$ff.cc:337:slice$3254 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [5], Q = \factor_f [236]).
+Adding EN signal on $auto$ff.cc:337:slice$3255 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [237]).
+Adding EN signal on $auto$ff.cc:337:slice$3256 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [238]).
+Adding EN signal on $auto$ff.cc:337:slice$3257 ($_DFFE_PN1P_) from module swr_cnd (D = \u_div.q [8], Q = \factor_f [239]).
+Adding EN signal on $auto$ff.cc:337:slice$3258 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [240]).
+Adding EN signal on $auto$ff.cc:337:slice$3259 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [241]).
+Adding EN signal on $auto$ff.cc:337:slice$3260 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [242]).
+Adding EN signal on $auto$ff.cc:337:slice$3261 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [243]).
+Adding EN signal on $auto$ff.cc:337:slice$3262 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [244]).
+Adding EN signal on $auto$ff.cc:337:slice$3263 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [245]).
+Adding EN signal on $auto$ff.cc:337:slice$3264 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [246]).
+Adding EN signal on $auto$ff.cc:337:slice$3266 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [248]).
+Adding EN signal on $auto$ff.cc:337:slice$3267 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [249]).
+Adding EN signal on $auto$ff.cc:337:slice$3269 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [251]).
+Adding EN signal on $auto$ff.cc:337:slice$3270 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [252]).
+Adding EN signal on $auto$ff.cc:337:slice$3271 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [253]).
+Adding EN signal on $auto$ff.cc:337:slice$3272 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [254]).
+Adding EN signal on $auto$ff.cc:337:slice$3273 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [255]).
+Adding EN signal on $auto$ff.cc:337:slice$3274 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [256]).
+Adding EN signal on $auto$ff.cc:337:slice$3275 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [257]).
+Adding EN signal on $auto$ff.cc:337:slice$3276 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [5], Q = \factor_f [258]).
+Adding EN signal on $auto$ff.cc:337:slice$3277 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [259]).
+Adding EN signal on $auto$ff.cc:337:slice$3278 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [260]).
+Adding EN signal on $auto$ff.cc:337:slice$3279 ($_DFFE_PN1P_) from module swr_cnd (D = \u_div.q [8], Q = \factor_f [261]).
+Adding EN signal on $auto$ff.cc:337:slice$3280 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [262]).
+Adding EN signal on $auto$ff.cc:337:slice$3281 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [263]).
+Adding EN signal on $auto$ff.cc:337:slice$3302 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [284]).
+Adding EN signal on $auto$ff.cc:337:slice$3308 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [290]).
+Adding EN signal on $auto$ff.cc:337:slice$3310 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [292]).
+Adding EN signal on $auto$ff.cc:337:slice$3311 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [293]).
+Adding EN signal on $auto$ff.cc:337:slice$3313 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [295]).
+Adding EN signal on $auto$ff.cc:337:slice$3314 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [296]).
+Adding EN signal on $auto$ff.cc:337:slice$3337 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [319]).
+Adding EN signal on $auto$ff.cc:337:slice$3340 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [322]).
+Adding EN signal on $auto$ff.cc:337:slice$3341 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [323]).
+Adding EN signal on $auto$ff.cc:337:slice$3342 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [5], Q = \factor_f [324]).
+Adding EN signal on $auto$ff.cc:337:slice$3343 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [325]).
+Adding EN signal on $auto$ff.cc:337:slice$3344 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [326]).
+Adding EN signal on $auto$ff.cc:337:slice$3345 ($_DFFE_PN1P_) from module swr_cnd (D = \u_div.q [8], Q = \factor_f [327]).
+Adding EN signal on $auto$ff.cc:337:slice$3346 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [328]).
+Adding EN signal on $auto$ff.cc:337:slice$3347 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [329]).
+Adding EN signal on $auto$ff.cc:337:slice$3349 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [331]).
+Adding EN signal on $auto$ff.cc:337:slice$3350 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [332]).
+Adding EN signal on $auto$ff.cc:337:slice$3351 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [333]).
+Adding EN signal on $auto$ff.cc:337:slice$3352 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [334]).
+Adding EN signal on $auto$ff.cc:337:slice$3354 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [336]).
+Adding EN signal on $auto$ff.cc:337:slice$3355 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [337]).
+Adding EN signal on $auto$ff.cc:337:slice$3357 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [339]).
+Adding EN signal on $auto$ff.cc:337:slice$3358 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [340]).
+Adding EN signal on $auto$ff.cc:337:slice$3359 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [341]).
+Adding EN signal on $auto$ff.cc:337:slice$3360 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [342]).
+Adding EN signal on $auto$ff.cc:337:slice$3361 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [343]).
+Adding EN signal on $auto$ff.cc:337:slice$3362 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [344]).
+Adding EN signal on $auto$ff.cc:337:slice$3363 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [345]).
+Adding EN signal on $auto$ff.cc:337:slice$3364 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [5], Q = \factor_f [346]).
+Adding EN signal on $auto$ff.cc:337:slice$3365 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [347]).
+Adding EN signal on $auto$ff.cc:337:slice$3366 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [348]).
+Adding EN signal on $auto$ff.cc:337:slice$3367 ($_DFFE_PN1P_) from module swr_cnd (D = \u_div.q [8], Q = \factor_f [349]).
+Adding EN signal on $auto$ff.cc:337:slice$3368 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [350]).
+Adding EN signal on $auto$ff.cc:337:slice$3369 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [351]).
+Adding EN signal on $auto$ff.cc:337:slice$3370 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [352]).
+Adding EN signal on $auto$ff.cc:337:slice$3371 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [353]).
+Adding EN signal on $auto$ff.cc:337:slice$3372 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [354]).
+Adding EN signal on $auto$ff.cc:337:slice$3373 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [355]).
+Adding EN signal on $auto$ff.cc:337:slice$3374 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [356]).
+Adding EN signal on $auto$ff.cc:337:slice$3376 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [358]).
+Adding EN signal on $auto$ff.cc:337:slice$3377 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [359]).
+Adding EN signal on $auto$ff.cc:337:slice$3379 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [361]).
+Adding EN signal on $auto$ff.cc:337:slice$3380 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [362]).
+Adding EN signal on $auto$ff.cc:337:slice$3402 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [384]).
+Adding EN signal on $auto$ff.cc:337:slice$3404 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [386]).
+Adding EN signal on $auto$ff.cc:337:slice$3406 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [388]).
+Adding EN signal on $auto$ff.cc:337:slice$3407 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [389]).
+Adding EN signal on $auto$ff.cc:337:slice$3408 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [390]).
+Adding EN signal on $auto$ff.cc:337:slice$3411 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [393]).
+Adding EN signal on $auto$ff.cc:337:slice$3413 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [395]).
+Adding EN signal on $auto$ff.cc:337:slice$3414 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [396]).
+Adding EN signal on $auto$ff.cc:337:slice$3415 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [397]).
+Adding EN signal on $auto$ff.cc:337:slice$3416 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [398]).
+Adding EN signal on $auto$ff.cc:337:slice$3417 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [399]).
+Adding EN signal on $auto$ff.cc:337:slice$3418 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [400]).
+Adding EN signal on $auto$ff.cc:337:slice$3419 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [401]).
+Adding EN signal on $auto$ff.cc:337:slice$3420 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [402]).
+Adding EN signal on $auto$ff.cc:337:slice$3421 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [403]).
+Adding EN signal on $auto$ff.cc:337:slice$3422 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [404]).
+Adding EN signal on $auto$ff.cc:337:slice$3423 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [405]).
+Adding EN signal on $auto$ff.cc:337:slice$3424 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [406]).
+Adding EN signal on $auto$ff.cc:337:slice$3425 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [407]).
+Adding EN signal on $auto$ff.cc:337:slice$3426 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [408]).
+Adding EN signal on $auto$ff.cc:337:slice$3427 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [409]).
+Adding EN signal on $auto$ff.cc:337:slice$3428 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [410]).
+Adding EN signal on $auto$ff.cc:337:slice$3429 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [411]).
+Adding EN signal on $auto$ff.cc:337:slice$3430 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [412]).
+Adding EN signal on $auto$ff.cc:337:slice$3431 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [413]).
+Adding EN signal on $auto$ff.cc:337:slice$3432 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [414]).
+Adding EN signal on $auto$ff.cc:337:slice$3433 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [415]).
+Adding EN signal on $auto$ff.cc:337:slice$3434 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [416]).
+Adding EN signal on $auto$ff.cc:337:slice$3435 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [417]).
+Adding EN signal on $auto$ff.cc:337:slice$3436 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [418]).
+Adding EN signal on $auto$ff.cc:337:slice$3437 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [419]).
+Adding EN signal on $auto$ff.cc:337:slice$3438 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [420]).
+Adding EN signal on $auto$ff.cc:337:slice$3439 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [421]).
+Adding EN signal on $auto$ff.cc:337:slice$3440 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [422]).
+Adding EN signal on $auto$ff.cc:337:slice$3441 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [423]).
+Adding EN signal on $auto$ff.cc:337:slice$3442 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [424]).
+Adding EN signal on $auto$ff.cc:337:slice$3443 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [425]).
+Adding EN signal on $auto$ff.cc:337:slice$3444 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [426]).
+Adding EN signal on $auto$ff.cc:337:slice$3445 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [427]).
+Adding EN signal on $auto$ff.cc:337:slice$3446 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [428]).
+Adding EN signal on $auto$ff.cc:337:slice$3447 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [429]).
+Adding EN signal on $auto$ff.cc:337:slice$3448 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [430]).
+Adding EN signal on $auto$ff.cc:337:slice$3449 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [431]).
+Adding EN signal on $auto$ff.cc:337:slice$3450 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [432]).
+Adding EN signal on $auto$ff.cc:337:slice$3451 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [433]).
+Adding EN signal on $auto$ff.cc:337:slice$3452 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [434]).
+Adding EN signal on $auto$ff.cc:337:slice$3453 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [435]).
+Adding EN signal on $auto$ff.cc:337:slice$3454 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [436]).
+Adding EN signal on $auto$ff.cc:337:slice$3455 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [437]).
+Adding EN signal on $auto$ff.cc:337:slice$3456 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [438]).
+Adding EN signal on $auto$ff.cc:337:slice$3457 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [439]).
+Adding EN signal on $auto$ff.cc:337:slice$3458 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [440]).
+Adding EN signal on $auto$ff.cc:337:slice$3461 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [443]).
+Adding EN signal on $auto$ff.cc:337:slice$3462 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [444]).
+Adding EN signal on $auto$ff.cc:337:slice$3464 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [446]).
+Adding EN signal on $auto$ff.cc:337:slice$3465 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [447]).
+Adding EN signal on $auto$ff.cc:337:slice$3467 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [449]).
+Adding EN signal on $auto$ff.cc:337:slice$3468 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [450]).
+Adding EN signal on $auto$ff.cc:337:slice$3469 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [451]).
+Adding EN signal on $auto$ff.cc:337:slice$3470 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [452]).
+Adding EN signal on $auto$ff.cc:337:slice$3471 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [453]).
+Adding EN signal on $auto$ff.cc:337:slice$3472 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [454]).
+Adding EN signal on $auto$ff.cc:337:slice$3473 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [455]).
+Adding EN signal on $auto$ff.cc:337:slice$3474 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [456]).
+Adding EN signal on $auto$ff.cc:337:slice$3475 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [457]).
+Adding EN signal on $auto$ff.cc:337:slice$3476 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [458]).
+Adding EN signal on $auto$ff.cc:337:slice$3477 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [459]).
+Adding EN signal on $auto$ff.cc:337:slice$3478 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [460]).
+Adding EN signal on $auto$ff.cc:337:slice$3479 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [461]).
+Adding EN signal on $auto$ff.cc:337:slice$3480 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [462]).
+Adding EN signal on $auto$ff.cc:337:slice$3481 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [463]).
+Adding EN signal on $auto$ff.cc:337:slice$3482 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [464]).
+Adding EN signal on $auto$ff.cc:337:slice$3483 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [465]).
+Adding EN signal on $auto$ff.cc:337:slice$3484 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [466]).
+Adding EN signal on $auto$ff.cc:337:slice$3486 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [468]).
+Adding EN signal on $auto$ff.cc:337:slice$3487 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [469]).
+Adding EN signal on $auto$ff.cc:337:slice$3489 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [471]).
+Adding EN signal on $auto$ff.cc:337:slice$3490 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [472]).
+Adding EN signal on $auto$ff.cc:337:slice$3491 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [473]).
+Adding EN signal on $auto$ff.cc:337:slice$3492 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [474]).
+Adding EN signal on $auto$ff.cc:337:slice$3493 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [475]).
+Adding EN signal on $auto$ff.cc:337:slice$3494 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [476]).
+Adding EN signal on $auto$ff.cc:337:slice$3495 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [477]).
+Adding EN signal on $auto$ff.cc:337:slice$3496 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [478]).
+Adding EN signal on $auto$ff.cc:337:slice$3497 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [479]).
+Adding EN signal on $auto$ff.cc:337:slice$3498 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [480]).
+Adding EN signal on $auto$ff.cc:337:slice$3499 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [481]).
+Adding EN signal on $auto$ff.cc:337:slice$3501 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [483]).
+Adding EN signal on $auto$ff.cc:337:slice$3502 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [484]).
+Adding EN signal on $auto$ff.cc:337:slice$3503 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [485]).
+Adding EN signal on $auto$ff.cc:337:slice$3504 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [486]).
+Adding EN signal on $auto$ff.cc:337:slice$3505 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [487]).
+Adding EN signal on $auto$ff.cc:337:slice$3506 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [488]).
+Adding EN signal on $auto$ff.cc:337:slice$3513 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [495]).
+Adding EN signal on $auto$ff.cc:337:slice$3514 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [496]).
+Adding EN signal on $auto$ff.cc:337:slice$3515 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [497]).
+Adding EN signal on $auto$ff.cc:337:slice$3516 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [498]).
+Adding EN signal on $auto$ff.cc:337:slice$3517 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [499]).
+Adding EN signal on $auto$ff.cc:337:slice$3518 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [500]).
+Adding EN signal on $auto$ff.cc:337:slice$3519 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [501]).
+Adding EN signal on $auto$ff.cc:337:slice$3520 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [502]).
+Adding EN signal on $auto$ff.cc:337:slice$3521 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [503]).
+Adding EN signal on $auto$ff.cc:337:slice$3522 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [504]).
+Adding EN signal on $auto$ff.cc:337:slice$3523 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [505]).
+Adding EN signal on $auto$ff.cc:337:slice$3524 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [506]).
+Adding EN signal on $auto$ff.cc:337:slice$3525 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [507]).
+Adding EN signal on $auto$ff.cc:337:slice$3526 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [508]).
+Adding EN signal on $auto$ff.cc:337:slice$3527 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [509]).
+Adding EN signal on $auto$ff.cc:337:slice$3528 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [510]).
+Adding EN signal on $auto$ff.cc:337:slice$3529 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [511]).
+Adding EN signal on $auto$ff.cc:337:slice$3530 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [512]).
+Adding EN signal on $auto$ff.cc:337:slice$3531 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [513]).
+Adding EN signal on $auto$ff.cc:337:slice$3532 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [514]).
+Adding EN signal on $auto$ff.cc:337:slice$3533 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [515]).
+Adding EN signal on $auto$ff.cc:337:slice$3534 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [516]).
+Adding EN signal on $auto$ff.cc:337:slice$3535 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [517]).
+Adding EN signal on $auto$ff.cc:337:slice$3536 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [518]).
+Adding EN signal on $auto$ff.cc:337:slice$3537 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [519]).
+Adding EN signal on $auto$ff.cc:337:slice$3538 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [520]).
+Adding EN signal on $auto$ff.cc:337:slice$3539 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [521]).
+Adding EN signal on $auto$ff.cc:337:slice$3540 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [522]).
+Adding EN signal on $auto$ff.cc:337:slice$3541 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [523]).
+Adding EN signal on $auto$ff.cc:337:slice$3542 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [524]).
+Adding EN signal on $auto$ff.cc:337:slice$3543 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [525]).
+Adding EN signal on $auto$ff.cc:337:slice$3544 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [526]).
+Adding EN signal on $auto$ff.cc:337:slice$3545 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [527]).
+Adding EN signal on $auto$ff.cc:337:slice$3546 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [528]).
+Adding EN signal on $auto$ff.cc:337:slice$3547 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [529]).
+Adding EN signal on $auto$ff.cc:337:slice$3548 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [530]).
+Adding EN signal on $auto$ff.cc:337:slice$3549 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [531]).
+Adding EN signal on $auto$ff.cc:337:slice$3550 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [532]).
+Adding EN signal on $auto$ff.cc:337:slice$3551 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [533]).
+Adding EN signal on $auto$ff.cc:337:slice$3552 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [534]).
+Adding EN signal on $auto$ff.cc:337:slice$3553 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [535]).
+Adding EN signal on $auto$ff.cc:337:slice$3554 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [536]).
+Adding EN signal on $auto$ff.cc:337:slice$3555 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [537]).
+Adding EN signal on $auto$ff.cc:337:slice$3556 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [538]).
+Adding EN signal on $auto$ff.cc:337:slice$3557 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [539]).
+Adding EN signal on $auto$ff.cc:337:slice$3558 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [540]).
+Adding EN signal on $auto$ff.cc:337:slice$3559 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [541]).
+Adding EN signal on $auto$ff.cc:337:slice$3560 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [542]).
+Adding EN signal on $auto$ff.cc:337:slice$3561 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [543]).
+Adding EN signal on $auto$ff.cc:337:slice$3562 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [544]).
+Adding EN signal on $auto$ff.cc:337:slice$3563 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [545]).
+Adding EN signal on $auto$ff.cc:337:slice$3564 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [546]).
+Adding EN signal on $auto$ff.cc:337:slice$3565 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [547]).
+Adding EN signal on $auto$ff.cc:337:slice$3566 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [548]).
+Adding EN signal on $auto$ff.cc:337:slice$3567 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [549]).
+Adding EN signal on $auto$ff.cc:337:slice$3568 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [550]).
+Adding EN signal on $auto$ff.cc:337:slice$3569 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [551]).
+Adding EN signal on $auto$ff.cc:337:slice$3570 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [552]).
+Adding EN signal on $auto$ff.cc:337:slice$3571 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [553]).
+Adding EN signal on $auto$ff.cc:337:slice$3572 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [554]).
+Adding EN signal on $auto$ff.cc:337:slice$3574 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [556]).
+Adding EN signal on $auto$ff.cc:337:slice$3575 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [557]).
+Adding EN signal on $auto$ff.cc:337:slice$3578 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [560]).
+Adding EN signal on $auto$ff.cc:337:slice$3579 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [561]).
+Adding EN signal on $auto$ff.cc:337:slice$3580 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [562]).
+Adding EN signal on $auto$ff.cc:337:slice$3581 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [563]).
+Adding EN signal on $auto$ff.cc:337:slice$3582 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [564]).
+Adding EN signal on $auto$ff.cc:337:slice$3583 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [565]).
+Adding EN signal on $auto$ff.cc:337:slice$3584 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [566]).
+Adding EN signal on $auto$ff.cc:337:slice$3585 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [567]).
+Adding EN signal on $auto$ff.cc:337:slice$3586 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [568]).
+Adding EN signal on $auto$ff.cc:337:slice$3587 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [569]).
+Adding EN signal on $auto$ff.cc:337:slice$3588 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [570]).
+Adding EN signal on $auto$ff.cc:337:slice$3589 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [571]).
+Adding EN signal on $auto$ff.cc:337:slice$3601 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [583]).
+Adding EN signal on $auto$ff.cc:337:slice$3602 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [584]).
+Adding EN signal on $auto$ff.cc:337:slice$3603 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [585]).
+Adding EN signal on $auto$ff.cc:337:slice$3604 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [586]).
+Adding EN signal on $auto$ff.cc:337:slice$3605 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [587]).
+Adding EN signal on $auto$ff.cc:337:slice$3606 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [588]).
+Adding EN signal on $auto$ff.cc:337:slice$3607 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [589]).
+Adding EN signal on $auto$ff.cc:337:slice$3608 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [590]).
+Adding EN signal on $auto$ff.cc:337:slice$3609 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [591]).
+Adding EN signal on $auto$ff.cc:337:slice$3610 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [592]).
+Adding EN signal on $auto$ff.cc:337:slice$3611 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [593]).
+Adding EN signal on $auto$ff.cc:337:slice$3612 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [594]).
+Adding EN signal on $auto$ff.cc:337:slice$3613 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [595]).
+Adding EN signal on $auto$ff.cc:337:slice$3614 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [596]).
+Adding EN signal on $auto$ff.cc:337:slice$3615 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [597]).
+Adding EN signal on $auto$ff.cc:337:slice$3616 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [598]).
+Adding EN signal on $auto$ff.cc:337:slice$3617 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [599]).
+Adding EN signal on $auto$ff.cc:337:slice$3618 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [600]).
+Adding EN signal on $auto$ff.cc:337:slice$3619 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [601]).
+Adding EN signal on $auto$ff.cc:337:slice$3620 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [602]).
+Adding EN signal on $auto$ff.cc:337:slice$3621 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [603]).
+Adding EN signal on $auto$ff.cc:337:slice$3622 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [604]).
+Adding EN signal on $auto$ff.cc:337:slice$3623 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [605]).
+Adding EN signal on $auto$ff.cc:337:slice$3624 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [606]).
+Adding EN signal on $auto$ff.cc:337:slice$3625 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [607]).
+Adding EN signal on $auto$ff.cc:337:slice$3626 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [608]).
+Adding EN signal on $auto$ff.cc:337:slice$3627 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [609]).
+Adding EN signal on $auto$ff.cc:337:slice$3628 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [610]).
+Adding EN signal on $auto$ff.cc:337:slice$3629 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [611]).
+Adding EN signal on $auto$ff.cc:337:slice$3630 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [612]).
+Adding EN signal on $auto$ff.cc:337:slice$3631 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [613]).
+Adding EN signal on $auto$ff.cc:337:slice$3632 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [614]).
+Adding EN signal on $auto$ff.cc:337:slice$3633 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [615]).
+Adding EN signal on $auto$ff.cc:337:slice$3634 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [616]).
+Adding EN signal on $auto$ff.cc:337:slice$3637 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [619]).
+Adding EN signal on $auto$ff.cc:337:slice$3638 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [620]).
+Adding EN signal on $auto$ff.cc:337:slice$3640 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [622]).
+Adding EN signal on $auto$ff.cc:337:slice$3641 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [623]).
+Adding EN signal on $auto$ff.cc:337:slice$3643 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [625]).
+Adding EN signal on $auto$ff.cc:337:slice$3644 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [626]).
+Adding EN signal on $auto$ff.cc:337:slice$3645 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [627]).
+Adding EN signal on $auto$ff.cc:337:slice$3646 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [628]).
+Adding EN signal on $auto$ff.cc:337:slice$3647 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [629]).
+Adding EN signal on $auto$ff.cc:337:slice$3648 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [630]).
+Adding EN signal on $auto$ff.cc:337:slice$3649 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [631]).
+Adding EN signal on $auto$ff.cc:337:slice$3650 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [632]).
+Adding EN signal on $auto$ff.cc:337:slice$3651 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [633]).
+Adding EN signal on $auto$ff.cc:337:slice$3652 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [634]).
+Adding EN signal on $auto$ff.cc:337:slice$3653 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [635]).
+Adding EN signal on $auto$ff.cc:337:slice$3654 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [636]).
+Adding EN signal on $auto$ff.cc:337:slice$3655 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [637]).
+Adding EN signal on $auto$ff.cc:337:slice$3656 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [638]).
+Adding EN signal on $auto$ff.cc:337:slice$3657 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [639]).
+Adding EN signal on $auto$ff.cc:337:slice$3658 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [640]).
+Adding EN signal on $auto$ff.cc:337:slice$3659 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [641]).
+Adding EN signal on $auto$ff.cc:337:slice$3660 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [642]).
+Adding EN signal on $auto$ff.cc:337:slice$3662 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [644]).
+Adding EN signal on $auto$ff.cc:337:slice$3663 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [645]).
+Adding EN signal on $auto$ff.cc:337:slice$3665 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [647]).
+Adding EN signal on $auto$ff.cc:337:slice$3666 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [648]).
+Adding EN signal on $auto$ff.cc:337:slice$3667 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [649]).
+Adding EN signal on $auto$ff.cc:337:slice$3668 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [650]).
+Adding EN signal on $auto$ff.cc:337:slice$3669 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [651]).
+Adding EN signal on $auto$ff.cc:337:slice$3670 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [652]).
+Adding EN signal on $auto$ff.cc:337:slice$3671 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [653]).
+Adding EN signal on $auto$ff.cc:337:slice$3672 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [654]).
+Adding EN signal on $auto$ff.cc:337:slice$3673 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [655]).
+Adding EN signal on $auto$ff.cc:337:slice$3674 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [656]).
+Adding EN signal on $auto$ff.cc:337:slice$3675 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [657]).
+Adding EN signal on $auto$ff.cc:337:slice$3676 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [658]).
+Adding EN signal on $auto$ff.cc:337:slice$3677 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [659]).
+Adding EN signal on $auto$ff.cc:337:slice$3689 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [671]).
+Adding EN signal on $auto$ff.cc:337:slice$3690 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [672]).
+Adding EN signal on $auto$ff.cc:337:slice$3691 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [673]).
+Adding EN signal on $auto$ff.cc:337:slice$3692 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [674]).
+Adding EN signal on $auto$ff.cc:337:slice$3693 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [675]).
+Adding EN signal on $auto$ff.cc:337:slice$3694 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [676]).
+Adding EN signal on $auto$ff.cc:337:slice$3695 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [677]).
+Adding EN signal on $auto$ff.cc:337:slice$3696 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [678]).
+Adding EN signal on $auto$ff.cc:337:slice$3697 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [679]).
+Adding EN signal on $auto$ff.cc:337:slice$3698 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [680]).
+Adding EN signal on $auto$ff.cc:337:slice$3699 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [681]).
+Adding EN signal on $auto$ff.cc:337:slice$3700 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [682]).
+Adding EN signal on $auto$ff.cc:337:slice$3701 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [683]).
+Adding EN signal on $auto$ff.cc:337:slice$3702 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [684]).
+Adding EN signal on $auto$ff.cc:337:slice$3703 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [685]).
+Adding EN signal on $auto$ff.cc:337:slice$3704 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [686]).
+Adding EN signal on $auto$ff.cc:337:slice$3705 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [687]).
+Adding EN signal on $auto$ff.cc:337:slice$3706 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [688]).
+Adding EN signal on $auto$ff.cc:337:slice$3707 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [689]).
+Adding EN signal on $auto$ff.cc:337:slice$3708 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [690]).
+Adding EN signal on $auto$ff.cc:337:slice$3709 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [691]).
+Adding EN signal on $auto$ff.cc:337:slice$3710 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [692]).
+Adding EN signal on $auto$ff.cc:337:slice$3711 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6255, Q = \factor_f [693]).
+Adding EN signal on $auto$ff.cc:337:slice$3712 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6252, Q = \factor_f [694]).
+Adding EN signal on $auto$ff.cc:337:slice$3713 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6248, Q = \factor_f [695]).
+Adding EN signal on $auto$ff.cc:337:slice$3714 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6245, Q = \factor_f [696]).
+Adding EN signal on $auto$ff.cc:337:slice$3715 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6243, Q = \factor_f [697]).
+Adding EN signal on $auto$ff.cc:337:slice$3716 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6241, Q = \factor_f [698]).
+Adding EN signal on $auto$ff.cc:337:slice$3717 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6237, Q = \factor_f [699]).
+Adding EN signal on $auto$ff.cc:337:slice$3718 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6232, Q = \factor_f [700]).
+Adding EN signal on $auto$ff.cc:337:slice$3719 ($_DFFE_PN1P_) from module swr_cnd (D = $abc$101630$new_n6229, Q = \factor_f [701]).
+Adding EN signal on $auto$ff.cc:337:slice$3720 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6225, Q = \factor_f [702]).
+Adding EN signal on $auto$ff.cc:337:slice$3721 ($_DFFE_PN0P_) from module swr_cnd (D = $abc$101630$new_n6267, Q = \factor_f [703]).
+Adding EN signal on $auto$ff.cc:337:slice$3722 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [0], Q = \factor_f [704]).
+Adding EN signal on $auto$ff.cc:337:slice$3723 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [1], Q = \factor_f [705]).
+Adding EN signal on $auto$ff.cc:337:slice$3724 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [2], Q = \factor_f [706]).
+Adding EN signal on $auto$ff.cc:337:slice$3725 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [3], Q = \factor_f [707]).
+Adding EN signal on $auto$ff.cc:337:slice$3726 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [4], Q = \factor_f [708]).
+Adding EN signal on $auto$ff.cc:337:slice$3727 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [5], Q = \factor_f [709]).
+Adding EN signal on $auto$ff.cc:337:slice$3728 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [6], Q = \factor_f [710]).
+Adding EN signal on $auto$ff.cc:337:slice$3729 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [7], Q = \factor_f [711]).
+Adding EN signal on $auto$ff.cc:337:slice$3731 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [9], Q = \factor_f [713]).
+Adding EN signal on $auto$ff.cc:337:slice$3732 ($_DFFE_PN0P_) from module swr_cnd (D = \u_div.q [10], Q = \factor_f [714]).
+
+8.25.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 498 unused cells and 997 unused wires.
+<suppressed ~499 debug messages>
+
+8.25.10. Rerunning OPT passes. (Removed registers in this run.)
+
+8.25.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module swr_cnd.
+
+8.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\swr_cnd'.
+Computing hashes of 8019 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 7579 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+Computing hashes of 7430 cells of `\swr_cnd'.
+Finding duplicate cells in `\swr_cnd'.
+<suppressed ~1767 debug messages>
+Removed a total of 589 cells.
+
+8.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 0 unused cells and 589 unused wires.
+<suppressed ~1 debug messages>
+
+8.25.15. Finished fast OPT passes.
+
+8.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `swr_cnd'. Setting top module to swr_cnd.
+
+8.26.1. Analyzing design hierarchy..
+Top module:  \swr_cnd
+
+8.26.2. Analyzing design hierarchy..
+Top module:  \swr_cnd
+Removed 0 unused modules.
+
+8.27. Printing statistics.
+
+=== swr_cnd ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6042 wires
+     8110 wire bits
+       84 public wires
+     2145 public wire bits
+       17 ports
+       97 port bits
+     7430 cells
+      142   $_ANDNOT_
+     1180   $_AND_
+     1335   $_DFFE_PN0P_
+      100   $_DFFE_PN1P_
+       12   $_DFF_PN0_
+        1   $_DFF_PN1_
+      833   $_MUX_
+     2708   $_NAND_
+      115   $_NOR_
+       62   $_NOT_
+      342   $_ORNOT_
+      228   $_OR_
+      125   $_XNOR_
+      243   $_XOR_
+        4   $scopeinfo
+
+8.28. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 4 unused cells and 37 unused wires.
+<suppressed ~41 debug messages>
+
+11. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__dlxtp_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__dlxtp_1 _DLATCH_P_ (.D( D), .GATE( E), .Q( Q));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+11.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\swr_cnd':
+  mapped 1347 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 101 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_1 cells.
+
+12. Executing ABC pass (technology mapping using ABC).
+
+12.1. Extracting gate netlist of module `\swr_cnd' to `<abc-temp-dir>/input.blif'..
+
+12.1.1. Executed ABC.
+Extracted 7413 gates and 8928 wires to a netlist network with 1514 inputs and 1446 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+12.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      448
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       64
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:       49
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:       35
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       29
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:       39
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:      467
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:      142
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:       77
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:      159
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:      266
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:     1223
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       74
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       70
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      599
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:       76
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       63
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:      787
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:       49
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:       23
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:      173
+ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:      107
+ABC RESULTS:   sky130_fd_sc_hd__xor3_1 cells:        6
+ABC RESULTS:        internal signals:     5968
+ABC RESULTS:           input signals:     1514
+ABC RESULTS:          output signals:     1446
+Removing temp directory.
+Removing global temp directory.
+
+13. Executing SETUNDEF pass (replace undef values with defined constants).
+
+14. Executing HILOMAP pass (mapping to constant drivers).
+
+15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \swr_cnd..
+Removed 45 unused cells and 8955 unused wires.
+<suppressed ~49 debug messages>
+
+16. Executing CHECK pass (checking for obvious problems).
+Checking module swr_cnd...
+Found and reported 0 problems.
+
+17. Printing statistics.
+
+=== swr_cnd ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5446        - wires
+     6990        - wire bits
+       44        - public wires
+     1588        - public wire bits
+       17        - ports
+       97        - port bits
+     6850 6.99E+04 cells
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+        2   17.517   sky130_fd_sc_hd__a211o_1
+        7    52.55   sky130_fd_sc_hd__a211oi_1
+        2   20.019   sky130_fd_sc_hd__a21bo_2
+        5   37.536   sky130_fd_sc_hd__a21boi_0
+       28  210.202   sky130_fd_sc_hd__a21o_1
+      448  2242.15   sky130_fd_sc_hd__a21oi_1
+        3   30.029   sky130_fd_sc_hd__a221o_1
+       10   87.584   sky130_fd_sc_hd__a221oi_1
+       61  610.586   sky130_fd_sc_hd__a222oi_1
+       64  560.538   sky130_fd_sc_hd__a22o_1
+       11   82.579   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a2bb2oi_1
+        5   43.792   sky130_fd_sc_hd__a311oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_2
+       14   87.584   sky130_fd_sc_hd__a31oi_1
+       49   490.47   sky130_fd_sc_hd__a32o_1
+        4   35.034   sky130_fd_sc_hd__a32oi_1
+        5    31.28   sky130_fd_sc_hd__and2_0
+       35   218.96   sky130_fd_sc_hd__and2_1
+       29  181.424   sky130_fd_sc_hd__and3_1
+        1    8.758   sky130_fd_sc_hd__and3b_1
+        1    8.758   sky130_fd_sc_hd__and4_1
+        1    10.01   sky130_fd_sc_hd__and4b_1
+       39   146.39   sky130_fd_sc_hd__buf_1
+      467 1.75E+03   sky130_fd_sc_hd__clkbuf_1
+        3   11.261   sky130_fd_sc_hd__clkinv_1
+     1347 3.37E+04   sky130_fd_sc_hd__dfrtp_1
+      101 2.65E+03   sky130_fd_sc_hd__dfstp_1
+      142  533.011   sky130_fd_sc_hd__inv_1
+       77  770.739   sky130_fd_sc_hd__maj3_1
+      159 1.79E+03   sky130_fd_sc_hd__mux2_2
+       41  410.394   sky130_fd_sc_hd__mux2i_1
+      266 5.99E+03   sky130_fd_sc_hd__mux4_2
+     1223 4.59E+03   sky130_fd_sc_hd__nand2_1
+       74  462.944   sky130_fd_sc_hd__nand2b_1
+       70  350.336   sky130_fd_sc_hd__nand3_1
+        2   15.014   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+      599 2.25E+03   sky130_fd_sc_hd__nor2_1
+       76  475.456   sky130_fd_sc_hd__nor2b_1
+       63  315.302   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+       19  118.864   sky130_fd_sc_hd__nor4_1
+        2   17.517   sky130_fd_sc_hd__nor4b_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+        1    8.758   sky130_fd_sc_hd__o2111ai_1
+        6   60.058   sky130_fd_sc_hd__o211a_1
+        7    52.55   sky130_fd_sc_hd__o211ai_1
+       14  105.101   sky130_fd_sc_hd__o21a_1
+      787 3.94E+03   sky130_fd_sc_hd__o21ai_0
+        3   15.014   sky130_fd_sc_hd__o21ai_1
+        6   45.043   sky130_fd_sc_hd__o21bai_1
+        3   33.782   sky130_fd_sc_hd__o221a_2
+       11   96.342   sky130_fd_sc_hd__o221ai_1
+        4   35.034   sky130_fd_sc_hd__o22a_1
+       49  306.544   sky130_fd_sc_hd__o22ai_1
+        4   35.034   sky130_fd_sc_hd__o2bb2ai_1
+        3   30.029   sky130_fd_sc_hd__o311a_1
+        7   61.309   sky130_fd_sc_hd__o311ai_0
+        2   17.517   sky130_fd_sc_hd__o31a_1
+       23  172.666   sky130_fd_sc_hd__o31ai_1
+        2   17.517   sky130_fd_sc_hd__o32ai_1
+        3   26.275   sky130_fd_sc_hd__o41ai_1
+       16  100.096   sky130_fd_sc_hd__or2_2
+       20   125.12   sky130_fd_sc_hd__or3_1
+        1    8.758   sky130_fd_sc_hd__or3b_2
+        2   15.014   sky130_fd_sc_hd__or4_1
+      173 1.52E+03   sky130_fd_sc_hd__xnor2_1
+       21  472.954   sky130_fd_sc_hd__xnor3_1
+      107  937.149   sky130_fd_sc_hd__xor2_1
+        6  142.637   sky130_fd_sc_hd__xor3_1
+
+   Chip area for module '\swr_cnd': 69904.544000
+     of which used for sequential elements: 36361.123200 (52.02%)
+
+Renaming module \swr_cnd to \swr_unit.
+
+18. Executing Verilog backend.
+
+18.1. Executing BMUXMAP pass.
+
+18.2. Executing DEMUXMAP pass.
+Dumping module `\swr_unit'.
+
+End of script. Logfile hash: b78fb6ad36, time: 9.92s, user: 9.92s, system: 0.00s
+Yosys 0.69 (git sha1 9f75ca1f9, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 49% 2x abc (4 sec), 13% 57x opt_expr (1 sec), ...

@@ -1,0 +1,72 @@
+{
+ "name": "PCM_DriftAge E5.1 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-24 JST, before any refresh result on device seeds 10-19 was looked at. While testing the engine, seeds 10 and 11 of CIFAR-100 (CL2N + PCMLike) were simulated to try the regression check (identical); the refresh rows of that test were not printed.",
+ "purpose": "The review asked for a comparison of the rule with partial or periodic refresh (reprogramming old columns), which the submitted paper left as future work. E5.1 gives that comparison in simulation: how much accuracy and how much of the newest-session residual each schedule recovers, against the number of weights it programs. Descriptive; no verdict; the earlier verdicts are not changed.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e5_cost/e51_sim.py": "acbf8187571f52a2395fce21396f84d3c27a5a5678c48941aeb655c71350cd40",
+   "e5_cost/e51_simulation.py": "0174041d0ee6a9470334716b12be976760a79b4c7ce8c5bbf4370321edbe8266"
+  },
+  "from_e36_config": "features, evaluation offsets, decision offset (1 h), device parameters, weekly write days, device seeds 10-19"
+ },
+ "common": {
+  "settings": [
+   [
+    "CL2N",
+    "PCMLike"
+   ],
+   [
+    "CL2N",
+    "Hermes"
+   ]
+  ],
+  "datasets": [
+   "cifar100",
+   "mini_imagenet"
+  ],
+  "evaluation": "after every write k = 2..9 at the 7 offsets; read model IND; plain class vectors; ideal periphery"
+ },
+ "schedules": {
+  "none": "no refresh (the rule of the paper)",
+  "age28": "at every write, every session whose columns are 28 days old or older is reprogrammed",
+  "every4": "all columns at every 4th write",
+  "every2": "all columns at every 2nd write",
+  "base": "the base session at every write",
+  "full": "all columns at every write"
+ },
+ "compensations": {
+  "S2": "one gain per write session, mean |w| against the reference read 60 s after (re)programming",
+  "CNd": "1 / L2 norm of every column",
+  "global": "one gain for the array; only with the schedule full, where it is policy F of the paper"
+ },
+ "refresh_model": "a refreshed column keeps its programmed conductances and drift exponents; only its age restarts (the convention of policy F in E2). No new programming error, no read-back error, and the class vectors are assumed to be available for rewriting. The accuracy gains are therefore upper bounds for a real refresh; the programming counts are exact",
+ "reported": "at 1 h after each write, for every schedule and compensation: all-class, base, novel and newest-session accuracy (mean over the writes 2-9 and after the 9th write); newest-session accuracy minus the simultaneous-write control with the same compensation; all-class and base accuracy minus the same compensation without refresh; weights programmed in total and relative to no refresh. Differences are paired over the 10 devices with 95 % intervals. All offsets are saved",
+ "regression": "after the 9th write, none/S2, none/CNd, control/S2, control/CNd and full/global equal S2, CNd, Hs, HCNd and F of the E3.6 run T (4 metrics, 7 offsets, IND), bit for bit; otherwise no new number is written",
+ "known_before_freezing": {
+  "pilot": "exploratory, CIFAR-100, CL2N + PCMLike, seeds 0-9, session gains, 1 h: all-class accuracy after the 9th write 45.04 without refresh and 45.80 to 45.98 with the five schedules; newest-session difference to the control -2.02 without refresh and +0.68 to +1.24 with them; programming 2.4 to 7.2 times that of no refresh",
+  "nothing_else": "no refresh result with CNd, on miniImageNet, with the Hermes model or on seeds 10-19"
+ },
+ "statements_allowed": "descriptions with their intervals; the schedules are compared as a cost-benefit list, none is recommended on these numbers alone",
+ "not_allowed": [
+  "adding or dropping schedules after seeing results",
+  "presenting the accuracy gains as achievable without stating the refresh model"
+ ],
+ "not_included": {
+  "programming_error_on_refresh": "see refresh_model",
+  "endurance_and_energy": "only programming counts; the energy model of E5 can be applied to them",
+  "refresh_triggered_by_measured_gain": "schedules are fixed in time"
+ }
+}

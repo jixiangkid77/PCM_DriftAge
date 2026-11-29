@@ -1,0 +1,75 @@
+# runstamp: 2026-11-25 01:02:18 JST (started 2026-11-25 00:27:18)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e37_simulation.py --features mini_imagenet_cec --part E
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e37_config.json: PCM_DriftAge E3.7 frozen plan v1 | SHA-256 (canonical) 9adf29c754c531756ec6e92d4876b5840af43f5d25ad700529a084a53625fe69
+regression (novel gain 1, device seeds 10-19, against the E3.6 result file; in part E also one random episode against the E9 result file): CL2N PCMLike IDENTICAL, episode 1 CL2N PCMLike IDENTICAL
+  episode 1: done
+  episode 2: done
+  episode 3: done
+  episode 4: done
+  episode 5: done
+  episode 6: done
+  episode 7: done
+  episode 8: done
+  episode 9: done
+  episode 10: done
+  episode 11: done
+  episode 12: done
+  episode 13: done
+  episode 14: done
+  episode 15: done
+  episode 16: done
+  episode 17: done
+  episode 18: done
+  episode 19: done
+  episode 20: done
+  episode 21: done
+  episode 22: done
+  episode 23: done
+  episode 24: done
+  episode 25: done
+  episode 26: done
+  episode 27: done
+  episode 28: done
+  episode 29: done
+  episode 30: done
+  episode 31: done
+  episode 32: done
+  episode 33: done
+  episode 34: done
+  episode 35: done
+  episode 36: done
+  episode 37: done
+  episode 38: done
+  episode 39: done
+  episode 40: done
+  episode 41: done
+  episode 42: done
+  episode 43: done
+  episode 44: done
+  episode 45: done
+  episode 46: done
+  episode 47: done
+  episode 48: done
+  episode 49: done
+  episode 50: done
+
+E3.7 mini_imagenet_cec, part E | config 9adf29c754c531756ec6e92d4876b5840af43f5d25ad700529a084a53625fe69
+
+Device seeds 60-69; novel gains 0.80 to 1.60; intervals over the devices (part E: over episodes and devices).
+
+
+
+[E] CL2N + PCMLike, random episodes 1-50 of E9, two-way intervals
+  D2 S2 with the novel gain that gives the base accuracy of S1, minus S1, at 1 h: novel +2.70 [+2.38, +3.01] pp, all-class +1.08 [+0.95, +1.20] pp (episode means +0.45 to +4.88, 100 % positive; 100.0 % of the cells inside the curve) -> DOMINATED
+     by offset: 1 min +6.70 [+6.22, +7.17] DOMINATED; 10 min +4.26 [+3.83, +4.68] DOMINATED; 1 h +2.70 [+2.38, +3.01] DOMINATED; 6 h +1.40 [+1.17, +1.63] DOMINATED; 1 day +0.67 [+0.51, +0.84] DOMINATED; 3 days +0.38 [+0.25, +0.50] DOMINATED; 7 days +0.19 [+0.10, +0.27] DOMINATED
+  D3 that novel gain, by offset: 1 min 1.233, 10 min 1.177, 1 h 1.142, 6 h 1.112, 1 day 1.089, 3 days 1.074, 7 days 1.060
+  D4 session by session at 1 h (session 0 = base): 0 +0.00 [+0.00, +0.00]; 1 +8.54 [+7.34, +9.75]; 2 +9.76 [+8.46, +11.06]; 3 +8.50 [+7.21, +9.79]; 4 +6.93 [+6.03, +7.82]; 5 +6.13 [+5.21, +7.04]; 6 +3.83 [+2.99, +4.67]; 7 +1.72 [+0.85, +2.59]; 8 -23.83 [-25.21, -22.45]
+  D5 S2 with the fixed novel gain 1.12 minus S1 at 1 h: base +0.54 [+0.30, +0.78], novel +1.81 [+1.44, +2.19], all-class +1.05 [+0.93, +1.17], newest -25.01 [-26.67, -23.35] pp
+     by offset (base, novel): 1 min +2.98, +2.53; 10 min +1.47, +2.05; 1 h +0.54, +1.81; 6 h -0.25, +1.78; 1 day -0.82, +2.03; 3 days -1.19, +2.44; 7 days -1.51, +2.89
+
+E3.7 part E finished (2100 s).
+
+# exit status: 0 | wall time: 2100 s

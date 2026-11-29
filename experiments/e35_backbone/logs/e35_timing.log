@@ -1,0 +1,84 @@
+
+# started 2026-11-24 08:33:52 UTC: /usr/bin/python3 -u main.py simulation -v -ld /content/timing_log -p max_train_iter 300 -p trainstage metatrain_baseFSCIL -p average_support_vector_inference True -p batch_size_training 10 -p batch_size_inference 128 -p sharpening_activation softabs -p lr_step_size 30000 -p representation tanh -p num_ways 60 -p num_shots 5 -p data_folder data -p dataset cifar100 -p random_seed 7 -p learning_rate 0.01 -p optimizer SGD -p SGDnesterov True -p dim_features 512 -p block_architecture mini_resnet12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795509234.867565    1648 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1795509234.938036    1648 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795509237.174059    1648 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1795509237.174663    1648 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Files already downloaded and verified
+/content/cfscil/code/lib/embeddings/ResNet12.py:96: FutureWarning: `nn.init.xavier_uniform` is now deprecated in favor of `nn.init.xavier_uniform_`.
+  nn.init.xavier_uniform(m.weight)
+Parameters:
+	SGDmomentum                            0.9
+	SGDnesterov                            True
+	SGDweight_decay                        0.0005
+	allow_empty_classes                    True
+	approximate_binary_similarity          None
+	average_support_vector_inference       True
+	batch_size_inference                   128
+	batch_size_training                    10
+	bipolarize_prototypes                  False
+	block_architecture                     mini_resnet12
+	block_interface                        GAP_FC
+	check_representation_similarity        False
+	data_folder                            data
+	dataset                                cifar100
+	dataset_split                          (0.85, 0.15)
+	dense_sizes                            (1024,)
+	dim_features                           512
+	dropout                                False
+	dropout_rate                           0.0
+	dropout_rate_interm                    0.0
+	em_compression                         none
+	em_compression_nsup                    2
+	experiment_dir                         None
+	external_experiment                    False
+	fixsup_weight                          0.1
+	image_size                             (3, 84, 84)
+	inference_only                         False
+	kernel_sizes                           None
+	learning_rate                          0.01
+	log_dir                                /content/timing_log
+	loss_function                          log
+	lr_step_size                           30000
+	max_test_iter                          1000
+	max_train_iter                         300
+	max_val_iter                           20
+	maxpool_sizes                          None
+	norm_weight                            10
+	normalize_weightings                   True
+	nudging_act                            doubleexp
+	nudging_act_exp                        4
+	nudging_iter                           20
+	num_filters                            (64, 160, 320, 640)
+	num_query_inference                    128
+	num_query_training                     10
+	num_shots_inference                    5
+	num_shots_training                     5
+	num_ways_inference                     60
+	num_ways_training                      60
+	num_workers                            4
+	optimizer                              SGD
+	pretrainFC                             linear
+	random_seed                            7
+	representation                         tanh
+	resblocknorm                           none
+	resume                                 
+	retrain_act                            tanh
+	retrain_iter                           20
+	sharpening_activation                  softabs
+	sharpening_strength                    10.0
+	summary_frequency_often                250
+	summary_frequency_seldom               2500
+	summary_frequency_very_often           10
+	trainstage                             metatrain_baseFSCIL
+	validation_frequency                   500
+	with_repetition                        True
+=> no checkpoint found at '/content/timing_log'
+=> no pretrain checkpoint found at ''
+Epoch:   0%|          | 0/300 [00:00<?, ?it/s]
+Epoch:  47%|████▋     | 140/300 [00:33<00:33,  4.71it/s]
+Epoch:  93%|█████████▎| 279/300 [01:03<00:04,  4.77it/s]
+# exit status 0 | wall time 83 s

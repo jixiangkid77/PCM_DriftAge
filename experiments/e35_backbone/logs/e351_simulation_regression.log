@@ -1,0 +1,12 @@
+# runstamp: 2026-11-28 03:41:47 JST (started 2026-11-28 03:39:56)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e351_simulation.py --regressions_only
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e351_config.json: PCM_DriftAge E3.5.1 plan (random episodes of E9 on the second backbone) v1-draft | SHA-256 (canonical) c0345904885b6a0c7881912b326c4b8af0973fe3c035d81c1e0571c1dc8e14a4 | frozen: DRAFT 2026-11-28: not frozen. The code was tested on synthetic features (device seeds 900-909) and the regressions were run on the published CEC and E3.5 files; no drift simulation on a random episode of the C-FSCIL features and no simulation with device seeds 370-379 has been run
+C-FSCIL features 5cb82b81b6ee4345... | CEC features e0a2c84f71455f7f..., a6a6be4439b898d3...
+regression: R1 CL2N PCMLike IDENTICAL, RT1 CL2N PCMLike IDENTICAL, R1 L2 PCMLike IDENTICAL, RT1 L2 PCMLike IDENTICAL, R1 CL2N Hermes IDENTICAL, RT1 CL2N Hermes IDENTICAL, R1 L2 Hermes IDENTICAL, RT1 L2 Hermes IDENTICAL, R2 CL2N PCMLike IDENTICAL, RT2 CL2N PCMLike IDENTICAL, R2 L2 PCMLike IDENTICAL, RT2 L2 PCMLike IDENTICAL, R2 CL2N Hermes IDENTICAL, RT2 CL2N Hermes IDENTICAL, R2 L2 Hermes IDENTICAL, RT2 L2 Hermes IDENTICAL, D draws IDENTICAL (110 s)
+
+regressions only: all checks IDENTICAL; nothing was written (111 s).
+
+# exit status: 0 | wall time: 111 s

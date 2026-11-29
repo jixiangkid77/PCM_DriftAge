@@ -1,0 +1,46 @@
+# runstamp: 2026-11-25 03:34:12 JST (started 2026-11-25 03:34:02)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e7_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+T1 one exponent, no read noise
+  PASS  PCMLike std (largest relative error 3.3e-15, analytic 6.7e-16)
+  PASS  PCMLike {'mapping': 99.0, 'binary': None} (largest relative error 2.0e-15, analytic 4.4e-16)
+  PASS  PCMLike {'mapping': 'max', 'binary': 0.5} (largest relative error 2.0e-15, analytic 6.7e-16)
+  PASS  Hermes std (largest relative error 2.2e-15, analytic 4.4e-16)
+  PASS  Hermes {'mapping': 99.0, 'binary': None} (largest relative error 3.6e-15, analytic 4.4e-16)
+  PASS  Hermes {'mapping': 'max', 'binary': 0.5} (largest relative error 2.7e-15, analytic 7.8e-16)
+T2 exponent of the model, no spread, no noise, sign vectors
+  PASS  PCMLike level 1.0 (largest relative difference 4.2e-15, analytic 2.4e-15)
+  PASS  PCMLike level 0.5 (largest relative difference 4.2e-15, analytic 2.4e-15)
+  PASS  PCMLike level 0.12 (largest relative difference 5.1e-15, analytic 4.2e-15)
+  PASS  PCMLike level 0.1 (largest relative difference 5.3e-15, analytic 2.7e-15)
+  PASS  Hermes level 1.0 (largest relative difference 4.2e-15, analytic 2.7e-15)
+  PASS  Hermes level 0.5 (largest relative difference 5.3e-15, analytic 3.0e-15)
+  PASS  Hermes level 0.12 (largest relative difference 6.3e-15, analytic 3.1e-15)
+  PASS  Hermes level 0.1 (largest relative difference 6.7e-15, analytic 3.6e-15)
+T3 prepare
+  PASS  sign vectors: unit norm and one level 1.0 
+  PASS  a novel vector with exact zeros is refused (its other entries would sit above the level) 
+  PASS  percentile 99: clipped share of the base weights about 1 % (39 weights)
+  PASS  target statistics finite 
+T4 split2 in the engine
+  PASS  one exponent, no read noise: split2 accuracies equal those of abs exactly 
+  PASS  sign vectors: one group, the lower gain falls back to the upper gain 
+  PASS  plain vectors, exponent of the model, no noise: gain newest/base of split2 strictly between abs and proj at every offset (1 h: abs 0.66207, split2 0.67559, proj 0.69347)
+T5 b1_eval labels
+  PASS  label SUPPORTED  (got SUPPORTED, contradicted parts {'c_bin': False, 'r_bin_decision': False, 'delta': False})
+  PASS  label CONTRADICTED ['c_bin'] (got CONTRADICTED, contradicted parts {'c_bin': True, 'r_bin_decision': False, 'delta': False})
+  PASS  label CONTRADICTED ['c_bin'] (got CONTRADICTED, contradicted parts {'c_bin': True, 'r_bin_decision': False, 'delta': False})
+  PASS  label CONTRADICTED ['r_bin_decision'] (got CONTRADICTED, contradicted parts {'c_bin': False, 'r_bin_decision': True, 'delta': False})
+  PASS  label CONTRADICTED ['r_bin_decision'] (got CONTRADICTED, contradicted parts {'c_bin': False, 'r_bin_decision': True, 'delta': False})
+  PASS  label CONTRADICTED ['delta'] (got CONTRADICTED, contradicted parts {'c_bin': False, 'r_bin_decision': False, 'delta': True})
+  PASS  label INCONCLUSIVE  (got INCONCLUSIVE, contradicted parts {'c_bin': False, 'r_bin_decision': False, 'delta': False})
+  PASS  label NOT EVALUATED (P1  (got NOT EVALUATED (P1 not met), contradicted parts {'c_bin': False, 'r_bin_decision': False, 'delta': False})
+  PASS  label NOT EVALUATED (P2  (got NOT EVALUATED (P2 not met), contradicted parts {'c_bin': False, 'r_bin_decision': False, 'delta': False})
+  PASS  label NOT EVALUATED (P3  (got NOT EVALUATED (P3 not met), contradicted parts {'c_bin': False, 'r_bin_decision': False, 'delta': False})
+  PASS  episodes x devices with the two-way interval: SUPPORTED (got SUPPORTED)
+
+all tests passed
+
+# exit status: 0 | wall time: 11 s

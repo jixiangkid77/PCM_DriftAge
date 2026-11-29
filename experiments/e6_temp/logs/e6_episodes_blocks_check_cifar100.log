@@ -1,0 +1,26 @@
+# runstamp: 2026-11-26 01:52:41 JST (started 2026-11-26 01:38:24)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e6_episodes_blocks.py --dataset cifar100 --block 2/5 --results_dir check_tmp --compare results/e6_E0_cifar100_runs.npz
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e6_config.json: PCM_DriftAge E6 frozen plan v1 | SHA-256 (canonical) 0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad
+e6_episodes_blocks.py (not part of the frozen plan): SHA-256 (LF) b57c79854c7114b77d56ef1059a748e51280316ac56c70361705c9bce2daeebd
+regression ('S ideal' of E8.1, CL2N + PCMLike, device seeds [50, 51]): IDENTICAL; clock phase 0 against S2r1.2_p0 of E3.6 (device seeds [10, 11]): IDENTICAL
+block 2 of 5: episodes 11-20; device seeds 260-269; 89 cells
+  episode 11: done
+  episode 12: done
+  episode 13: done
+  episode 14: done
+  episode 15: done
+  episode 16: done
+  episode 17: done
+  episode 18: done
+  episode 19: done
+  episode 20: done
+identity checks of the temperature model: all passed (10 tasks)
+block 2 of 5 written
+comparison with e6_E0_cifar100_runs.npz, rows 10-19 (episodes 11-20), 8 arrays: IDENTICAL bit for bit
+
+total wall time 857 s
+
+# exit status: 0 | wall time: 857 s

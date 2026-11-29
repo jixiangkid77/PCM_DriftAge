@@ -1,0 +1,170 @@
+E8.1 mini_imagenet, cells | config f8c7c5c341769013ce7b8575680720dead63bb9499632c02aad1e7052d24cc4f
+
+Device seeds 50-59; intervals over the devices (part E: over episodes and devices).
+
+
+
+[CL2N + PCMLike]
+  at 1 h: bias H - S1 base [95 %] | S2: removal, intervals inside (of 28), newest - control | CNd: same | all-class S2 / CNd | S2 gain error sd base / newest, mean base / newest (%) | S2 - reference per realization: all-class mean / 5th pct, newest mean / 5th pct | clipped
+  S ideal                       +2.58 [+2.36, +2.80] |  97.9 % 28  -1.08 |  94.5 % 28  +2.78 | 44.89 / 45.30 | 0.00 / 0.00, +0.00 / +0.00 | +0.00 / +0.00, +0.00 / +0.00 | 0.0e+00
+  S A                           +2.40 [+2.27, +2.53] |  98.2 % 28  -0.64 |  95.5 % 28  +2.70 | 44.72 / 45.07 | 0.00 / 0.00, +0.00 / +0.00 | +0.01 / -0.19, -0.06 / -2.40 | 0.0e+00
+  S B                           +3.64 [+3.50, +3.78] |  98.9 % 28  -0.79 |  93.6 % 23  +3.12 | 45.46 / 45.61 | 0.00 / 0.00, +0.00 / +0.00 | +0.02 / -0.17, -0.06 / -1.03 | 0.0e+00
+  S M8                          +2.50 [+2.32, +2.67] |  98.0 % 28  -0.96 |  94.9 % 28  +3.00 | 44.91 / 45.29 | 0.00 / 0.00, +0.00 / +0.00 | +0.00 / +0.00, +0.00 / +0.00 | 0.0e+00
+  R B 1.5 sd                    +7.29 [+7.13, +7.46] |  99.1 % 28  -0.15 |  92.4 % 18  +3.96 | 44.64 / 43.97 | 0.00 / 0.00, +0.00 / +0.00 | -0.25 / -0.57, +17.06 / +13.80 | 0.0e+00
+  R B 2 sd                      +5.24 [+5.11, +5.38] |  99.1 % 28  -0.17 |  93.1 % 21  +3.71 | 45.32 / 45.14 | 0.00 / 0.00, +0.00 / +0.00 | +0.43 / +0.17, +12.36 / +9.78 | 0.0e+00
+  R B 4 sd                      +3.09 [+2.96, +3.21] |  98.3 % 28  -0.40 |  94.2 % 26  +3.14 | 45.38 / 45.65 | 0.00 / 0.00, +0.00 / +0.00 | +0.49 / +0.32, +4.68 / +3.39 | 0.0e+00
+  R B 6 sd                      +2.64 [+2.48, +2.80] |  98.2 % 28  -0.86 |  94.6 % 28  +3.27 | 45.06 / 45.45 | 0.00 / 0.00, +0.00 / +0.00 | +0.17 / +0.02, +1.30 / +0.20 | 4.2e-06
+  R B 8 sd                      +2.53 [+2.36, +2.69] |  98.2 % 28  -0.77 |  94.8 % 28  +3.04 | 44.93 / 45.32 | 0.00 / 0.00, +0.00 / +0.00 | +0.04 / -0.06, +0.32 / -0.42 | 1.7e-05
+  R B 12 sd                     +2.50 [+2.32, +2.67] |  98.1 % 28  -0.96 |  94.9 % 28  +2.96 | 44.90 / 45.30 | 0.00 / 0.00, +0.00 / +0.00 | +0.01 / -0.09, -0.08 / -0.80 | 2.7e-05
+  R Bmax                        +2.30 [+2.16, +2.45] |  97.3 % 28  +0.05 |  95.2 % 28  +2.65 | 44.83 / 45.13 | 0.00 / 0.00, +0.00 / +0.00 | -0.06 / -0.24, -0.36 / -1.81 | 0.0e+00
+  R clip 3 sd                   +3.77 [+3.61, +3.93] |  98.4 % 28  -0.70 |  93.5 % 23  +2.82 | 45.47 / 45.68 | 0.00 / 0.00, +0.00 / +0.00 | +0.58 / +0.37, +7.30 / +5.78 | 0.0e+00
+  M M8 off 0.5                  +2.52 [+2.33, +2.70] |  98.1 % 28  -0.66 |  95.0 % 28  +3.00 | 44.92 / 45.29 | 0.00 / 0.00, +0.00 / +0.00 | +0.01 / -0.14, +0.12 / -1.19 | 0.0e+00
+  M M8 off 1                    +2.53 [+2.33, +2.72] |  98.1 % 28  -0.30 |  94.9 % 28  +2.82 | 44.91 / 45.24 | 0.00 / 0.00, +0.00 / +0.00 | -0.00 / -0.19, -0.10 / -1.20 | 0.0e+00
+  M M8 off 2                    +2.48 [+2.22, +2.74] |  97.6 % 28  -0.82 |  95.9 % 28  +2.50 | 44.72 / 45.00 | 0.00 / 0.00, +0.00 / +0.00 | -0.20 / -0.55, -1.24 / -3.42 | 0.0e+00
+  M M8 off 4                    +2.27 [+1.89, +2.66] |  94.6 % 25  -1.38 |  97.5 % 28  +2.04 | 43.89 / 44.16 | 0.00 / 0.00, +0.00 / +0.00 | -1.02 / -1.60, -3.32 / -7.31 | 0.0e+00
+  M M8 gain 0.005               +2.48 [+2.31, +2.65] |  98.1 % 28  -0.94 |  94.7 % 28  +3.00 | 44.89 / 45.27 | 0.00 / 0.00, +0.00 / +0.00 | -0.02 / -0.11, -0.18 / -0.60 | 0.0e+00
+  M M8 gain 0.01                +2.44 [+2.28, +2.61] |  98.2 % 28  -0.86 |  95.0 % 28  +2.66 | 44.88 / 45.24 | 0.00 / 0.00, +0.00 / +0.00 | -0.04 / -0.13, -0.10 / -1.02 | 0.0e+00
+  M M8 gain 0.02                +2.45 [+2.27, +2.63] |  98.4 % 28  -1.00 |  95.1 % 28  +2.68 | 44.84 / 45.22 | 0.00 / 0.00, +0.00 / +0.00 | -0.07 / -0.18, -0.42 / -1.42 | 0.0e+00
+  M M8 gain 0.05                +2.55 [+2.27, +2.83] |  98.5 % 28  -0.80 |  94.7 % 28  +2.52 | 44.67 / 44.98 | 0.00 / 0.00, +0.00 / +0.00 | -0.25 / -0.46, -1.12 / -3.73 | 0.0e+00
+  M M8 off 1 gain 0.01          +2.49 [+2.31, +2.67] |  98.4 % 28  -0.64 |  94.8 % 28  +2.68 | 44.86 / 45.25 | 0.00 / 0.00, +0.00 / +0.00 | -0.06 / -0.14, -0.36 / -1.64 | 0.0e+00
+  M A off 0.5                   +2.41 [+2.26, +2.55] |  98.1 % 28  -0.53 |  95.6 % 28  +2.71 | 44.71 / 45.06 | 0.00 / 0.00, +0.00 / +0.00 | +0.01 / -0.33, -0.17 / -2.02 | 0.0e+00
+  M A off 1                     +2.44 [+2.28, +2.60] |  97.9 % 28  -0.69 |  95.9 % 28  +2.60 | 44.64 / 44.97 | 0.00 / 0.00, +0.00 / +0.00 | -0.06 / -0.47, -0.67 / -2.61 | 0.0e+00
+  M A off 2                     +2.41 [+2.15, +2.68] |  96.7 % 28  -0.97 |  97.1 % 28  +2.20 | 44.39 / 44.65 | 0.00 / 0.00, +0.00 / +0.00 | -0.31 / -0.90, -1.52 / -4.40 | 0.0e+00
+  M A off 4                     +2.16 [+1.76, +2.56] |  93.5 % 23  -1.58 |  97.3 % 28  +1.44 | 42.98 / 43.16 | 0.00 / 0.00, +0.00 / +0.00 | -1.72 / -3.07, -4.31 / -9.02 | 0.0e+00
+  M A gain 0.005                +2.37 [+2.26, +2.48] |  98.1 % 28  -0.81 |  95.5 % 28  +2.62 | 44.69 / 45.04 | 0.00 / 0.00, +0.00 / +0.00 | -0.02 / -0.27, -0.20 / -2.23 | 0.0e+00
+  M A gain 0.01                 +2.37 [+2.26, +2.48] |  98.2 % 28  -0.71 |  95.5 % 28  +2.71 | 44.68 / 45.04 | 0.00 / 0.00, +0.00 / +0.00 | -0.02 / -0.30, -0.31 / -2.60 | 0.0e+00
+  M A gain 0.02                 +2.36 [+2.25, +2.47] |  98.2 % 28  -0.72 |  95.5 % 28  +2.58 | 44.63 / 45.00 | 0.00 / 0.00, +0.00 / +0.00 | -0.07 / -0.31, -0.52 / -3.01 | 0.0e+00
+  M A gain 0.05                 +2.36 [+2.14, +2.59] |  98.0 % 28  -0.73 |  95.5 % 28  +2.46 | 44.49 / 44.81 | 0.00 / 0.00, +0.00 / +0.00 | -0.22 / -0.56, -1.22 / -5.01 | 0.0e+00
+  M A off 1 gain 0.01           +2.41 [+2.26, +2.56] |  97.8 % 28  -0.67 |  96.0 % 28  +2.65 | 44.64 / 44.96 | 0.00 / 0.00, +0.00 / +0.00 | -0.07 / -0.45, -0.59 / -3.02 | 0.0e+00
+  C ideal rowA_64               +2.58 [+2.36, +2.80] |  99.4 % 28  +0.42 |  93.1 % 26  +3.69 | 45.28 / 45.32 | 0.20 / 0.70, -6.98 / -0.90 | +0.40 / +0.19, +3.25 / +1.40 | 0.0e+00
+  C ideal dev_8_0               +2.58 [+2.36, +2.80] |  97.6 % 28  -1.26 |  94.4 % 28  +2.94 | 44.85 / 45.30 | 0.08 / 0.15, +0.76 / +0.08 | -0.04 / -0.12, -0.48 / -1.00 | 0.0e+00
+  C ideal dev_8_0.5             +2.58 [+2.36, +2.80] |  98.4 % 28  -0.54 |  94.2 % 28  +3.17 | 45.00 / 45.31 | 0.14 / 0.30, -1.83 / -0.15 | +0.11 / +0.00, +0.98 / +0.20 | 0.0e+00
+  C ideal dev_8_1               +2.58 [+2.36, +2.80] |  99.5 % 28  +0.42 |  93.2 % 26  +3.78 | 45.29 / 45.33 | 0.22 / 0.69, -6.72 / -0.72 | +0.40 / +0.19, +3.27 / +1.59 | 0.0e+00
+  C ideal dev_9_0               +2.58 [+2.36, +2.80] |  97.7 % 28  -1.14 |  94.6 % 28  +2.84 | 44.88 / 45.29 | 0.04 / 0.07, +0.20 / +0.02 | -0.01 / -0.03, -0.10 / -0.40 | 0.0e+00
+  C ideal dev_9_0.5             +2.58 [+2.36, +2.80] |  98.1 % 28  -0.84 |  94.4 % 28  +2.98 | 44.92 / 45.31 | 0.08 / 0.14, -0.63 / -0.02 | +0.03 / -0.03, +0.40 / +0.00 | 0.0e+00
+  C ideal dev_9_1               +2.58 [+2.36, +2.80] |  98.6 % 28  -0.35 |  94.4 % 28  +3.07 | 45.02 / 45.31 | 0.12 / 0.29, -2.34 / -0.22 | +0.13 / +0.01, +1.30 / +0.20 | 0.0e+00
+  C ideal dev_10_0              +2.58 [+2.36, +2.80] |  97.8 % 28  -1.14 |  94.5 % 28  +2.84 | 44.88 / 45.29 | 0.02 / 0.03, +0.05 / +0.00 | -0.00 / -0.03, -0.06 / -0.20 | 0.0e+00
+  C ideal dev_10_0.5            +2.58 [+2.36, +2.80] |  97.9 % 28  -1.06 |  94.5 % 28  +2.87 | 44.90 / 45.30 | 0.04 / 0.07, -0.22 / -0.02 | +0.01 / -0.02, +0.10 / +0.00 | 0.0e+00
+  C ideal dev_10_1              +2.58 [+2.36, +2.80] |  98.1 % 28  -0.86 |  94.6 % 28  +2.89 | 44.94 / 45.30 | 0.07 / 0.13, -0.79 / -0.07 | +0.05 / -0.02, +0.45 / +0.20 | 0.0e+00
+  C ideal dev_8_0.64            +2.58 [+2.36, +2.80] |  98.8 % 28  -0.10 |  94.1 % 27  +3.29 | 45.06 / 45.32 | 0.17 / 0.40, -3.10 / -0.28 | +0.18 / -0.01, +1.73 / +0.40 | 0.0e+00
+  C ideal dev_8_0.64_o-1        +2.58 [+2.36, +2.80] |  93.8 % 26  +3.62 |  91.3 % 24  +5.21 | 45.38 / 45.18 | 0.18 / 2.19, -11.84 / -3.34 | +0.49 / +0.25, +6.10 / +5.00 | 0.0e+00
+  C ideal dev_8_0.64_o-0.5      +2.58 [+2.36, +2.80] |  98.0 % 28  +1.39 |  92.9 % 26  +4.19 | 45.19 / 45.25 | 0.16 / 1.20, -6.95 / -1.77 | +0.30 / +0.02, +3.47 / +1.79 | 0.0e+00
+  C ideal dev_8_0.64_o+0.5      +2.58 [+2.36, +2.80] |  96.7 % 28  -1.62 |  94.7 % 28  +2.80 | 45.14 / 45.39 | 0.18 / 0.64, -2.40 / +0.96 | +0.25 / +0.10, +1.17 / -0.20 | 0.0e+00
+  C ideal dev_8_0.64_o+1        +2.58 [+2.36, +2.80] |  95.5 % 28  -2.36 |  94.6 % 28  +2.59 | 45.42 / 45.41 | 0.19 / 1.14, -5.97 / +1.86 | +0.53 / +0.29, +2.31 / +0.40 | 0.0e+00
+  C ideal dev_10_0.5_o-2        +2.58 [+2.36, +2.80] |  98.4 % 28  +1.13 |  93.6 % 26  +3.84 | 45.11 / 45.24 | 0.07 / 1.05, -5.84 / -1.62 | +0.22 / -0.08, +2.86 / +1.20 | 0.0e+00
+  C ideal dev_10_0.5_o-1        +2.58 [+2.36, +2.80] |  99.2 % 28  +0.24 |  94.0 % 27  +3.44 | 45.01 / 45.26 | 0.05 / 0.53, -2.85 / -0.80 | +0.12 / +0.03, +1.57 / +0.40 | 0.0e+00
+  C ideal dev_10_0.5_o+1        +2.58 [+2.36, +2.80] |  96.7 % 28  -2.03 |  95.0 % 28  +2.69 | 44.88 / 45.34 | 0.05 / 0.41, +0.95 / +0.65 | -0.01 / -0.05, -0.70 / -1.00 | 0.0e+00
+  C ideal dev_10_0.5_o+2        +2.58 [+2.36, +2.80] |  95.8 % 28  -2.43 |  95.3 % 28  +2.73 | 44.93 / 45.40 | 0.07 / 0.76, +0.70 / +1.23 | +0.04 / -0.02, -0.54 / -1.40 | 0.0e+00
+  C A dev_8_0.64                +2.40 [+2.27, +2.53] |  96.8 % 28  -0.68 |  94.5 % 28  +3.05 | 44.87 / 45.08 | 0.17 / 0.40, -3.10 / -0.28 | +0.17 / -0.08, +1.36 / -0.41 | 0.0e+00
+  C A dev_9_0.5                 +2.40 [+2.27, +2.53] |  97.7 % 28  -0.69 |  95.2 % 28  +2.78 | 44.75 / 45.08 | 0.08 / 0.14, -0.63 / -0.02 | +0.05 / -0.19, +0.27 / -1.64 | 0.0e+00
+  C A dev_10_0.5                +2.40 [+2.27, +2.53] |  98.6 % 28  -0.56 |  95.3 % 28  +2.79 | 44.73 / 45.07 | 0.04 / 0.07, -0.22 / -0.02 | +0.02 / -0.19, +0.06 / -2.02 | 0.0e+00
+  (the per-realization columns subtract one stream of the reference; for cells on a converter score path read the table of single noise streams instead)
+
+  single noise streams, S2 with the read minus S2 with exact reads at 1 h (newest session: share beyond +-1 pp, min, max | base min, max):
+    C ideal rowA_64             97.5 %   +0.80  +4.60 |  -1.00  -0.53
+    C ideal dev_8_0              0.0 %   -1.00  +0.00 |  +0.02  +0.18
+    C ideal dev_8_0.5           47.5 %   +0.20  +1.80 |  -0.25  -0.10
+    C ideal dev_8_1            100.0 %   +1.20  +4.20 |  -0.97  -0.52
+    C ideal dev_9_0              0.0 %   -0.40  +0.20 |  +0.00  +0.05
+    C ideal dev_9_0.5            2.5 %   -0.40  +1.20 |  -0.13  +0.00
+    C ideal dev_9_1             75.0 %   +0.20  +2.40 |  -0.37  -0.12
+    C ideal dev_10_0             0.0 %   -0.20  +0.00 |  +0.00  +0.02
+    C ideal dev_10_0.5           0.0 %   +0.00  +0.80 |  -0.08  +0.02
+    C ideal dev_10_1             0.0 %   +0.00  +1.00 |  -0.15  +0.00
+    C ideal dev_8_0.64          90.0 %   +0.20  +2.80 |  -0.52  -0.17
+    C ideal dev_8_0.64_o-1     100.0 %   +4.60  +7.40 |  -1.12  -0.62
+    C ideal dev_8_0.64_o-0.5   100.0 %   +1.40  +4.60 |  -0.78  -0.33
+    C ideal dev_8_0.64_o+0.5    70.0 %   -1.20  +2.60 |  -0.75  -0.25
+    C ideal dev_8_0.64_o+1      92.5 %   +0.20  +3.00 |  -1.47  -0.97
+    C ideal dev_10_0.5_o-2     100.0 %   +1.20  +3.80 |  -0.67  -0.30
+    C ideal dev_10_0.5_o-1      90.0 %   +0.40  +2.40 |  -0.25  -0.12
+    C ideal dev_10_0.5_o+1       2.5 %   -1.20  -0.40 |  -0.05  +0.03
+    C ideal dev_10_0.5_o+2      10.0 %   -1.60  +0.00 |  -0.18  -0.08
+    C A dev_8_0.64              77.5 %   +0.40  +2.60 |  -0.58  -0.17
+    C A dev_9_0.5                5.0 %   -0.20  +1.40 |  -0.17  +0.00
+    C A dev_10_0.5               0.0 %   -0.20  +0.80 |  -0.15  +0.00
+
+  T1 adequate reads (two-sided): dev_8_0, dev_9_0, dev_9_0.5, dev_10_0, dev_10_0.5, dev_10_1 | smallest adequate bits by noise: {'0': 8, '0.5': 9, '1': 10} | inference converter behind a gain of 12: NOT ADEQUATE without offset, with offset {'dev_8_0.64_o-1': False, 'dev_8_0.64_o-0.5': False, 'dev_8_0.64_o+0.5': False, 'dev_8_0.64_o+1': False}
+     intervals inside (accuracy of 28 / age effect of 28), removal: rowA_64 14/28 99 %, dev_8_0 28/28 98 %, dev_8_0.5 26/28 98 %, dev_8_1 14/28 99 %, dev_9_0 28/28 98 %, dev_9_0.5 28/28 98 %, dev_9_1 21/28 99 %, dev_10_0 28/28 98 %, dev_10_0.5 28/28 98 %, dev_10_1 28/28 98 %, dev_8_0.64 16/28 99 %, dev_8_0.64_o-1 9/23 94 %, dev_8_0.64_o-0.5 14/28 98 %, dev_8_0.64_o+0.5 16/28 97 %, dev_8_0.64_o+1 7/28 95 %, dev_10_0.5_o-2 14/28 98 %, dev_10_0.5_o-1 23/28 99 %, dev_10_0.5_o+1 27/28 97 %, dev_10_0.5_o+2 26/28 96 %
+     not adequate: rowA_64 (adequate by the one-sided rule of E8), dev_8_0.5 (adequate by the one-sided rule of E8), dev_8_1 (adequate by the one-sided rule of E8), dev_9_1 (adequate by the one-sided rule of E8), dev_8_0.64 (adequate by the one-sided rule of E8), dev_8_0.64_o-1, dev_8_0.64_o-0.5 (adequate by the one-sided rule of E8), dev_8_0.64_o+0.5 (adequate by the one-sided rule of E8), dev_8_0.64_o+1, dev_10_0.5_o-2 (adequate by the one-sided rule of E8), dev_10_0.5_o-1 (adequate by the one-sided rule of E8), dev_10_0.5_o+1, dev_10_0.5_o+2
+  T2 converter B over the input range: not removed at no range; bias below 2 pp at no range
+     B: +3.64 [+3.50, +3.78], removal 99 %, output clipped 0.0e+00, PRESENT AND REMOVED; B 1.5 sd: +7.29 [+7.13, +7.46], removal 99 %, output clipped 0.0e+00, PRESENT AND REMOVED; B 2 sd: +5.24 [+5.11, +5.38], removal 99 %, output clipped 0.0e+00, PRESENT AND REMOVED; B 4 sd: +3.09 [+2.96, +3.21], removal 98 %, output clipped 0.0e+00, PRESENT AND REMOVED; B 6 sd: +2.64 [+2.48, +2.80], removal 98 %, output clipped 4.2e-06, PRESENT AND REMOVED; B 8 sd: +2.53 [+2.36, +2.69], removal 98 %, output clipped 1.7e-05, PRESENT AND REMOVED; B 12 sd: +2.50 [+2.32, +2.67], removal 98 %, output clipped 2.7e-05, PRESENT AND REMOVED; Bmax: +2.30 [+2.16, +2.45], removal 97 %, output clipped 0.0e+00, PRESENT AND REMOVED; clip 3 sd: +3.77 [+3.61, +3.93], removal 98 %, output clipped 0.0e+00, PRESENT AND REMOVED
+  T3 column mismatch on score path M8: removal unaffected up to offset sd 4 steps and gain sd 0.05; no trimming needed up to offset sd 0.5 steps and gain sd 0.01
+     M M8 off 0.5             bias +2.52 | intervals inside: S2 accuracy 28/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest +0.12 (sd 0.85, -2.00 to +1.00), base -0.07 (sd 0.13), all-class +0.01 (sd 0.09)
+     M M8 off 1               bias +2.53 | intervals inside: S2 accuracy 24/28, control accuracy 21/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.10 (sd 0.88, -1.20 to +1.40), base -0.15 (sd 0.18), all-class -0.00 (sd 0.16)
+     M M8 off 2               bias +2.48 | intervals inside: S2 accuracy 18/28, control accuracy 16/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -1.24 (sd 1.82, -3.60 to +1.80), base -0.62 (sd 0.35), all-class -0.20 (sd 0.28)
+     M M8 off 4               bias +2.27 | intervals inside: S2 accuracy 0/28, control accuracy 0/28, age effect 28/28, removal 95 % | S2 change per device at the decision offset: newest -3.32 (sd 3.09, -7.40 to +0.80), base -2.17 (sd 0.75), all-class -1.02 (sd 0.48)
+     M M8 gain 0.005          bias +2.48 | intervals inside: S2 accuracy 28/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.18 (sd 0.33, -0.60 to +0.40), base +0.01 (sd 0.11), all-class -0.02 (sd 0.06)
+     M M8 gain 0.01           bias +2.44 | intervals inside: S2 accuracy 28/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.10 (sd 0.60, -1.20 to +0.80), base +0.02 (sd 0.15), all-class -0.04 (sd 0.06)
+     M M8 gain 0.02           bias +2.45 | intervals inside: S2 accuracy 27/28, control accuracy 26/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.42 (sd 0.84, -1.60 to +1.00), base +0.01 (sd 0.22), all-class -0.07 (sd 0.09)
+     M M8 gain 0.05           bias +2.55 | intervals inside: S2 accuracy 21/28, control accuracy 21/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -1.12 (sd 1.75, -4.00 to +1.00), base -0.22 (sd 0.49), all-class -0.24 (sd 0.20)
+     M M8 off 1 gain 0.01     bias +2.49 | intervals inside: S2 accuracy 22/28, control accuracy 21/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.36 (sd 0.94, -2.00 to +0.80), base -0.18 (sd 0.22), all-class -0.06 (sd 0.08)
+  T3 column mismatch on score path A: removal unaffected up to offset sd 2 steps and gain sd 0.05; no trimming needed up to offset sd 0.5 steps and gain sd 0.01
+     M A off 0.5              bias +2.41 | intervals inside: S2 accuracy 28/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.11 (sd 0.63, -1.10 to +0.60), base -0.10 (sd 0.10), all-class -0.00 (sd 0.10)
+     M A off 1                bias +2.44 | intervals inside: S2 accuracy 22/28, control accuracy 22/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.61 (sd 1.15, -2.20 to +0.65), base -0.30 (sd 0.19), all-class -0.08 (sd 0.18)
+     M A off 2                bias +2.41 | intervals inside: S2 accuracy 7/28, control accuracy 7/28, age effect 28/28, removal 97 % | S2 change per device at the decision offset: newest -1.46 (sd 2.09, -4.05 to +1.20), base -0.92 (sd 0.38), all-class -0.32 (sd 0.35)
+     M A off 4                bias +2.16 | intervals inside: S2 accuracy 0/28, control accuracy 0/28, age effect 25/28, removal 93 % | S2 change per device at the decision offset: newest -4.24 (sd 3.46, -9.00 to +0.40), base -3.38 (sd 1.01), all-class -1.73 (sd 0.62)
+     M A gain 0.005           bias +2.37 | intervals inside: S2 accuracy 28/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.14 (sd 0.27, -0.65 to +0.15), base +0.00 (sd 0.04), all-class -0.03 (sd 0.05)
+     M A gain 0.01            bias +2.37 | intervals inside: S2 accuracy 28/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.24 (sd 0.48, -1.00 to +0.35), base +0.02 (sd 0.09), all-class -0.04 (sd 0.07)
+     M A gain 0.02            bias +2.36 | intervals inside: S2 accuracy 27/28, control accuracy 28/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.45 (sd 0.98, -2.00 to +0.50), base +0.04 (sd 0.15), all-class -0.08 (sd 0.09)
+     M A gain 0.05            bias +2.36 | intervals inside: S2 accuracy 21/28, control accuracy 21/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -1.16 (sd 1.86, -4.15 to +0.85), base -0.14 (sd 0.34), all-class -0.23 (sd 0.18)
+     M A off 1 gain 0.01      bias +2.41 | intervals inside: S2 accuracy 21/28, control accuracy 21/28, age effect 28/28, removal 98 % | S2 change per device at the decision offset: newest -0.52 (sd 1.20, -2.45 to +0.80), base -0.25 (sd 0.19), all-class -0.08 (sd 0.19)
+
+[CL2N + Hermes]
+  at 1 h: bias H - S1 base [95 %] | S2: removal, intervals inside (of 28), newest - control | CNd: same | all-class S2 / CNd | S2 gain error sd base / newest, mean base / newest (%) | S2 - reference per realization: all-class mean / 5th pct, newest mean / 5th pct | clipped
+  S ideal                       +3.95 [+3.71, +4.19] |  96.9 % 28  -2.44 |  97.4 % 28  +1.96 | 44.20 / 45.31 | 0.00 / 0.00, +0.00 / +0.00 | +0.00 / +0.00, +0.00 / +0.00 | 0.0e+00
+  S A                           +3.68 [+3.49, +3.87] |  95.9 % 28  -2.23 |  98.4 % 28  +1.92 | 44.10 / 45.12 | 0.00 / 0.00, +0.00 / +0.00 | +0.03 / -0.16, -0.08 / -1.02 | 0.0e+00
+  S B                           +6.00 [+5.74, +6.26] |  97.3 % 28  -2.31 |  96.5 % 28  +2.23 | 45.07 / 45.59 | 0.00 / 0.00, +0.00 / +0.00 | -0.01 / -0.24, +0.31 / -0.61 | 0.0e+00
+  S M8                          +3.84 [+3.60, +4.09] |  96.8 % 28  -2.28 |  97.4 % 28  +1.88 | 44.23 / 45.30 | 0.00 / 0.00, +0.00 / +0.00 | +0.00 / +0.00, +0.00 / +0.00 | 0.0e+00
+  C ideal rowA_64               +3.95 [+3.71, +4.19] |  98.4 % 28  -0.69 |  95.8 % 28  +2.60 | 44.76 / 45.32 | 0.19 / 0.70, -8.80 / -0.78 | +0.55 / +0.36, +4.25 / +3.00 | 0.0e+00
+  C ideal dev_8_0               +3.95 [+3.71, +4.19] |  96.6 % 28  -2.58 |  97.3 % 28  +2.08 | 44.13 / 45.31 | 0.08 / 0.16, +1.13 / +0.10 | -0.08 / -0.11, -0.58 / -1.00 | 0.0e+00
+  C ideal dev_8_0.5             +3.95 [+3.71, +4.19] |  97.0 % 28  -2.08 |  96.8 % 28  +2.23 | 44.32 / 45.32 | 0.18 / 0.26, -2.11 / -0.13 | +0.12 / +0.05, +0.97 / +0.20 | 0.0e+00
+  C ideal dev_8_1               +3.95 [+3.71, +4.19] |  98.4 % 28  -0.77 |  95.6 % 28  +2.79 | 44.76 / 45.34 | 0.24 / 0.69, -8.47 / -0.60 | +0.55 / +0.35, +4.17 / +2.80 | 0.0e+00
+  C ideal dev_9_0               +3.95 [+3.71, +4.19] |  96.9 % 28  -2.48 |  97.3 % 28  +1.90 | 44.18 / 45.31 | 0.04 / 0.06, +0.29 / +0.01 | -0.02 / -0.05, -0.16 / -0.60 | 0.0e+00
+  C ideal dev_9_0.5             +3.95 [+3.71, +4.19] |  97.0 % 28  -2.36 |  97.3 % 28  +2.02 | 44.24 / 45.32 | 0.09 / 0.13, -0.64 / -0.07 | +0.03 / -0.01, +0.29 / +0.00 | 0.0e+00
+  C ideal dev_9_1               +3.95 [+3.71, +4.19] |  97.2 % 28  -1.85 |  96.9 % 28  +2.13 | 44.37 / 45.33 | 0.14 / 0.27, -2.78 / -0.15 | +0.16 / +0.08, +1.33 / +0.40 | 0.0e+00
+  C ideal dev_10_0              +3.95 [+3.71, +4.19] |  96.8 % 28  -2.38 |  97.3 % 28  +2.00 | 44.20 / 45.31 | 0.02 / 0.03, +0.06 / +0.00 | -0.00 / -0.02, -0.02 / -0.20 | 0.0e+00
+  C ideal dev_10_0.5            +3.95 [+3.71, +4.19] |  97.0 % 28  -2.38 |  97.4 % 28  +1.99 | 44.21 / 45.31 | 0.04 / 0.07, -0.19 / -0.01 | +0.01 / -0.01, +0.13 / +0.00 | 0.0e+00
+  C ideal dev_10_1              +3.95 [+3.71, +4.19] |  97.1 % 28  -2.29 |  97.3 % 28  +2.00 | 44.25 / 45.32 | 0.07 / 0.12, -0.83 / -0.05 | +0.05 / -0.00, +0.38 / +0.00 | 0.0e+00
+  C ideal dev_8_0.64            +3.95 [+3.71, +4.19] |  97.4 % 28  -1.77 |  96.6 % 28  +2.35 | 44.42 / 45.33 | 0.19 / 0.38, -3.74 / -0.21 | +0.21 / +0.13, +1.80 / +0.99 | 0.0e+00
+  C ideal dev_8_0.64_o-1        +3.95 [+3.71, +4.19] |  95.6 % 28  +3.80 |  93.7 % 24  +5.01 | 44.96 / 45.20 | 0.17 / 2.45, -15.20 / -3.24 | +0.76 / +0.48, +8.74 / +7.20 | 0.0e+00
+  C ideal dev_8_0.64_o-0.5      +3.95 [+3.71, +4.19] |  99.3 % 28  +0.77 |  95.3 % 28  +3.21 | 44.67 / 45.25 | 0.17 / 1.33, -9.02 / -1.72 | +0.46 / +0.28, +4.73 / +3.20 | 0.0e+00
+  C ideal dev_8_0.64_o+0.5      +3.95 [+3.71, +4.19] |  95.6 % 28  -3.69 |  97.4 % 28  +1.39 | 44.48 / 45.40 | 0.19 / 0.77, -2.46 / +1.02 | +0.28 / +0.15, +0.76 / -0.02 | 0.0e+00
+  C ideal dev_8_0.64_o+1        +3.95 [+3.71, +4.19] |  94.1 % 26  -4.89 |  97.4 % 28  +0.96 | 44.94 / 45.46 | 0.19 / 1.37, -7.13 / +2.03 | +0.73 / +0.41, +2.42 / +1.60 | 0.0e+00
+  C ideal dev_10_0.5_o-2        +3.95 [+3.71, +4.19] |  99.3 % 28  +0.33 |  96.0 % 28  +2.83 | 44.58 / 45.24 | 0.07 / 1.18, -7.81 / -1.59 | +0.37 / +0.22, +4.05 / +2.60 | 0.0e+00
+  C ideal dev_10_0.5_o-1        +3.95 [+3.71, +4.19] |  97.9 % 28  -1.09 |  96.6 % 28  +2.29 | 44.38 / 45.26 | 0.05 / 0.59, -3.86 / -0.78 | +0.17 / +0.10, +1.95 / +1.00 | 0.0e+00
+  C ideal dev_10_0.5_o+1        +3.95 [+3.71, +4.19] |  95.8 % 28  -3.41 |  97.9 % 28  +1.38 | 44.15 / 45.37 | 0.05 / 0.49, +2.01 / +0.68 | -0.06 / -0.09, -1.02 / -1.40 | 0.0e+00
+  C ideal dev_10_0.5_o+2        +3.95 [+3.71, +4.19] |  95.0 % 27  -4.32 |  98.2 % 28  +0.94 | 44.20 / 45.41 | 0.06 / 0.92, +2.19 / +1.29 | -0.01 / -0.05, -1.31 / -2.00 | 0.0e+00
+  C A dev_8_0.64                +3.68 [+3.49, +3.87] |  96.4 % 28  -1.79 |  97.5 % 28  +2.23 | 44.32 / 45.13 | 0.19 / 0.38, -3.74 / -0.21 | +0.24 / -0.01, +1.57 / +0.18 | 0.0e+00
+  C A dev_9_0.5                 +3.68 [+3.49, +3.87] |  95.8 % 28  -2.15 |  98.3 % 28  +2.02 | 44.14 / 45.12 | 0.09 / 0.13, -0.64 / -0.07 | +0.06 / -0.15, +0.15 / -0.81 | 0.0e+00
+  C A dev_10_0.5                +3.68 [+3.49, +3.87] |  95.9 % 28  -2.20 |  98.3 % 28  +1.93 | 44.11 / 45.12 | 0.04 / 0.07, -0.19 / -0.01 | +0.04 / -0.16, -0.03 / -1.02 | 0.0e+00
+  (the per-realization columns subtract one stream of the reference; for cells on a converter score path read the table of single noise streams instead)
+
+  single noise streams, S2 with the read minus S2 with exact reads at 1 h (newest session: share beyond +-1 pp, min, max | base min, max):
+    C ideal rowA_64            100.0 %   +2.80  +5.80 |  -1.32  -0.40
+    C ideal dev_8_0              0.0 %   -1.00  -0.20 |  +0.02  +0.12
+    C ideal dev_8_0.5           42.5 %   +0.20  +2.00 |  -0.40  -0.03
+    C ideal dev_8_1            100.0 %   +2.60  +6.20 |  -1.28  -0.43
+    C ideal dev_9_0              0.0 %   -0.60  +0.00 |  +0.00  +0.03
+    C ideal dev_9_0.5            0.0 %   +0.00  +1.00 |  -0.13  +0.00
+    C ideal dev_9_1             70.0 %   +0.20  +2.00 |  -0.52  -0.05
+    C ideal dev_10_0             0.0 %   -0.20  +0.00 |  +0.00  +0.03
+    C ideal dev_10_0.5           0.0 %   +0.00  +0.20 |  -0.03  +0.02
+    C ideal dev_10_1             0.0 %   +0.00  +1.00 |  -0.15  +0.00
+    C ideal dev_8_0.64          95.0 %   +0.40  +2.60 |  -0.65  -0.10
+    C ideal dev_8_0.64_o-1     100.0 %   +7.00 +10.40 |  -1.67  -0.57
+    C ideal dev_8_0.64_o-0.5   100.0 %   +3.00  +6.20 |  -1.15  -0.32
+    C ideal dev_8_0.64_o+0.5    35.0 %   -0.40  +2.00 |  -0.75  -0.17
+    C ideal dev_8_0.64_o+1     100.0 %   +1.20  +3.60 |  -1.78  -0.77
+    C ideal dev_10_0.5_o-2     100.0 %   +2.60  +5.00 |  -0.93  -0.25
+    C ideal dev_10_0.5_o-1      97.5 %   +0.80  +2.60 |  -0.52  -0.05
+    C ideal dev_10_0.5_o+1      40.0 %   -1.60  -0.40 |  +0.02  +0.10
+    C ideal dev_10_0.5_o+2      70.0 %   -2.00  -0.60 |  -0.05  +0.03
+    C A dev_8_0.64              77.5 %   +0.60  +3.60 |  -0.60  -0.15
+    C A dev_9_0.5                0.0 %   -0.20  +1.00 |  -0.22  +0.00
+    C A dev_10_0.5               0.0 %   -0.20  +0.40 |  -0.07  +0.00
+
+  T1 adequate reads (two-sided): dev_8_0, dev_9_0, dev_9_0.5, dev_10_0, dev_10_0.5, dev_10_1 | smallest adequate bits by noise: {'0': 8, '0.5': 9, '1': 10} | inference converter behind a gain of 12: NOT ADEQUATE without offset, with offset {'dev_8_0.64_o-1': False, 'dev_8_0.64_o-0.5': False, 'dev_8_0.64_o+0.5': False, 'dev_8_0.64_o+1': False}
+     intervals inside (accuracy of 28 / age effect of 28), removal: rowA_64 14/28 98 %, dev_8_0 28/28 97 %, dev_8_0.5 22/28 97 %, dev_8_1 14/28 98 %, dev_9_0 28/28 97 %, dev_9_0.5 28/28 97 %, dev_9_1 21/28 97 %, dev_10_0 28/28 97 %, dev_10_0.5 28/28 97 %, dev_10_1 28/28 97 %, dev_8_0.64 14/28 97 %, dev_8_0.64_o-1 7/19 96 %, dev_8_0.64_o-0.5 14/28 99 %, dev_8_0.64_o+0.5 16/28 96 %, dev_8_0.64_o+1 7/28 94 %, dev_10_0.5_o-2 14/28 99 %, dev_10_0.5_o-1 21/28 98 %, dev_10_0.5_o+1 24/28 96 %, dev_10_0.5_o+2 25/28 95 %
+     not adequate: rowA_64 (adequate by the one-sided rule of E8), dev_8_0.5 (adequate by the one-sided rule of E8), dev_8_1 (adequate by the one-sided rule of E8), dev_9_1 (adequate by the one-sided rule of E8), dev_8_0.64 (adequate by the one-sided rule of E8), dev_8_0.64_o-1, dev_8_0.64_o-0.5 (adequate by the one-sided rule of E8), dev_8_0.64_o+0.5 (adequate by the one-sided rule of E8), dev_8_0.64_o+1, dev_10_0.5_o-2 (adequate by the one-sided rule of E8), dev_10_0.5_o-1 (adequate by the one-sided rule of E8), dev_10_0.5_o+1, dev_10_0.5_o+2
+  [reported only]

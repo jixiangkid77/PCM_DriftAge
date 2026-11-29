@@ -123,8 +123,8 @@ def fig3():
         lo, hi = min(0, (mu - se).min()), (mu + se).max()
         pad = 0.06 * (hi - lo)
         ax.set_ylim(lo - 2.2 * pad, hi + 2.2 * pad)
-        ax.text(9, mu[-1] + se[-1] + pad * 0.4, minus(f'{mu[-1]:+.1f}'), ha='center', va='bottom')
-        ax.text(1, mu[0] - se[0] - pad * 0.4, minus(f'{mu[0]:+.1f}'), ha='center', va='top')
+        ax.text(9, mu[-1] + se[-1] + pad * 0.4, minus(f'{mu[-1]:+.2f}'), ha='center', va='bottom')      # two decimals, as the text
+        ax.text(1, mu[0] - se[0] - pad * 0.4, minus(f'{mu[0]:+.2f}'), ha='center', va='top')
     sublabels(fig, [br[0], hm[0], br[1], hm[1]],
               [f'(a) {DSNAME[DS[0]]}: accuracy per session', f'(b) {DSNAME[DS[0]]}: share of queries',
                f'(c) {DSNAME[DS[1]]}: accuracy per session', f'(d) {DSNAME[DS[1]]}: share of queries'])
@@ -327,7 +327,15 @@ def fig8():
         O = sorted(d['results'][part], key=lambda o: o['drift_scale'])
         x = [o['drift_scale'] for o in O]
         y_ol = [o['OL2_S2']['r_max'] for o in O]
-        y_t = [max(abs(t['mean']) for t in o['O3']['tests']) for o in O]
+        # the dotted curve: OL2t - S2 over the same 28 tests (Q1 form, IND) as the solid one, from the saved arrays
+        arr = np.load(as_used({'cifar100': 'e3_sens/results/e3_cifar100_S.npz', 'mini_imagenet': 'e3_sens/results/e32_mini_imagenet_O.npz'}[ds]))
+        pol = ['S0', 'S1', 'S2', 'S2c', 'S3', 'H', 'Hs', 'Hc', 'F', 'OL1', 'OL2', 'OL2t']   # policy axis of E3 parts S and O
+        if 'meta_json' in arr.files:
+            assert json.loads(str(arr['meta_json']))['policies'] == pol
+        pre = {0.5: 'd0.5', 0.8: 'd0.8', 1.0: 'ref', 1.25: 'd1.25', 2.0: 'd2'}
+        y_t = [max(float(np.abs((arr[f"{pre[o['drift_scale']]}_{m}"][:, RM, pol.index('OL2t')] - arr[f"{pre[o['drift_scale']]}_{m}"][:, RM, pol.index('S2')]).mean(0)).max()) * 100
+                   for m in ('acc_base', 'acc_novel', 'capture', 'to_younger')) for o in O]
+        assert abs(y_t[x.index(1.0)] - y_ol[x.index(1.0)]) < 1e-9, 'with the true scale equal to the nominal one, OL2t = OL2'
         filled = ds == DS[0]
         ax.plot(x, y_ol, color=INK2, ls='-', marker='D', ms=3.6, mec=INK2, mfc=INK2 if filled else 'white', zorder=3)
         ax.plot(x, y_t, color=INK2, ls=(0, (1.2, 1.2)), marker='D', ms=3.0, mec=INK2, mfc=INK2 if filled else 'white', zorder=3)

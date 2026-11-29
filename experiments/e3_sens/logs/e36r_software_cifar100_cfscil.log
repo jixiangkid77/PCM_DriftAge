@@ -1,0 +1,18 @@
+# started: 2026-11-27 23:35:23 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_software.py --dataset cifar100_cfscil
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e36r_config.json: PCM_DriftAge E3.6R frozen plan v1 | SHA-256 (canonical) d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | frozen: 2026-11-27 23:28 JST, after the blind pre-freeze reviews 1-3
+features: features_cifar100_cfscil.npz | SHA-256 of arrays 5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb
+regression: software base / novel / all-class accuracy IDENTICAL to the published values (e35_backbone/results/e35_cifar100_runs.npz: CL2N_PCMLike_acc_nodrift)
+E3.6R SW cifar100_cfscil | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | arrays 5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb
+software accuracy base / novel / all 76.12 / 6.83 / 48.40 %
+  older novel queries (3500): correct 6.7 %, to base 84.7 %, to older novel 14.6 %, to newest 0.7 %; margin quantiles -0.406, -0.224, -0.122, -0.040, +0.076; flip gain quantiles 0.849, 1.093, 1.317, 1.675, 2.573
+  newest-session queries (500): correct 7.8 %, to base 85.6 %, to older novel 6.4 %, to newest 8.0 %; margin quantiles -0.411, -0.198, -0.106, -0.028, +0.067; flip gain quantiles 0.885, 1.062, 1.229, 1.609, 2.371
+  all novel queries (4000): correct 6.8 %, to base 84.8 %, to older novel 13.6 %, to newest 1.6 %; margin quantiles -0.407, -0.221, -0.120, -0.038, +0.074; flip gain quantiles 0.853, 1.089, 1.307, 1.669, 2.546
+  older novel queries against the newest session: into the newest 0.7 %; newest gain quantiles 1.218, 2.244, 3.696, 7.167, 23.622; at or below {'1': 0.006857483601669648, '1.1': 0.018783542039355994, '1.25': 0.0569469290399523, '1.5': 0.09958258795468097, '2': 0.197376267143709}
+  base queries (6000): to novel classes 3.2 %, to the newest 0.7 %
+
+# finished: 2026-11-27 23:35:28 JST
+# exit status: 0 | wall time: 6 s

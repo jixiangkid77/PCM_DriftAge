@@ -1,0 +1,12 @@
+# started: 2026-11-27 23:03:20 JST
+# env: python 3.13.16 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.10.0 | torch 2.14.1+cu130 | torchvision 0.29.1+cu130 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_software.py --dataset imagenet --regression-only --features /content/drive/MyDrive/PCM_DriftAge/e1_fscil/features/features_imagenet_val_r18.npz
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e36r_config.json: PCM_DriftAge E3.6R frozen plan v1 | SHA-256 (canonical) a31a94492ccccc2b5ae24d15c14c540084038e9a4ecb22b67cf1556f14f7cb1e | frozen: DRAFT (not frozen)
+features: features_imagenet_val_r18.npz | SHA-256 of arrays e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0 | split 0f56a61181452d7145a3eefc8a6b1716e96e83fe0f7c99e4d67eef8dcb98a5b9
+regression: software base / novel / all-class accuracy IDENTICAL to the published values (e3_sens/results/e34_imagenet_runs.npz: CL2N_PCMLike_plain_acc_nodrift); split IDENTICAL
+regression only: no statistic computed, nothing written.
+
+# finished: 2026-11-27 23:03:30 JST
+# exit status: 0 | wall time: 10 s

@@ -1,0 +1,5 @@
+aihwkit 1.2.0
+A no noise: max |diff| 0.012955161753822775 | share differing by more than 1e-5 1e-05 | share differing by one output step 1e-05
+A noise 0.06: sd over repeats aihwkit 0.01979 mine 0.01978 | mean of repeats: max |diff| 0.02294, rms 0.00456 | top-1 agreement of the means 0.9870
+B no noise: max |diff| 7.227649834185002e-08 | share differing by more than 1e-5 0.0 | share differing by one output step 0.0
+B noise 0.04: sd over repeats aihwkit 0.01013 mine 0.01016 | mean of repeats: max |diff| 0.00974, rms 0.00232 | top-1 agreement of the means 0.9880

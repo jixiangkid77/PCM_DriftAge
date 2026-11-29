@@ -1,0 +1,514 @@
+{
+ "name": "PCM_DriftAge E3.5.1 plan (random episodes of E9 on the second backbone)",
+ "version": "v1",
+ "frozen": "2026-11-28 04:04 JST, after the blind pre-freeze reviews 1-2 (round 2: DO NOT FREEZE; the plan versions 3 and 4 checked by the same reviewer: FREEZE) and before any run on a random episode of the C-FSCIL features or with the device seeds 370-379; only the self-test, the regressions on the published CEC and E3.5 files and the synthetic code test (device seeds 900-909) were run",
+ "purpose": "E3.5 ran the C-FSCIL backbone on the standard split only. There the bias was present (B1-B3 replicated) but did little harm: software novel-class accuracy 6.83 %, S1 - H all-class accuracy -0.54 pp at 1 h. The post-run review of E3.5 asked whether this small harm is a property of the backbone (of this trained network) or of the standard split. E9 answered the same question for the CEC backbone by redrawing class order and support images (50 random episodes) crossed with 10 devices. E3.5.1 applies the E9 design, unchanged, to the C-FSCIL features. It is a robustness analysis fixed in advance; it changes no verdict of E3.5 (standard split) or of E9 (CEC backbone)",
+ "closes": "the question of the post-run review of E3.5 (small harm: backbone or split?) and the item 'sampling (resampled episodes, E9) with this backbone' that e35_config.json lists under not_included",
+ "depends_on": {
+  "configs": {
+   "e3": {
+    "path": "e3_sens/e3_config.json",
+    "canonical_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141"
+   },
+   "e36": {
+    "path": "e3_sens/e36_config.json",
+    "canonical_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56"
+   },
+   "e36r": {
+    "path": "e3_sens/e36r_config.json",
+    "canonical_sha256": "d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb"
+   },
+   "e9": {
+    "path": "e9_sampling/e9_config.json",
+    "canonical_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca"
+   },
+   "e35": {
+    "path": "e35_backbone/e35_config.json",
+    "canonical_sha256": "795910dd7fe2c8168554313195a09fad939ac07119c429567a0c9814804a1667"
+   }
+  },
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e32_sim.py": "0f3e225c617b6c934ffb1cfcd92bde04f2afaad4e8ebccbfec138b94f943436d",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e3_sens/e36_sim.py": "870354f918df50f57c99ec56e931be4d7e7d8cd491bd29d4961323bc81e9012b",
+   "e3_sens/e36_simulation.py": "8999a64f558ce9fb2f2bb3fac2a7a9d0338264dc20904cae078e3b80ced2fe0a",
+   "e3_sens/e36r_reports.py": "c7785eb0f2a926c51273979181f12a04e40c6e8f374d763d9a3bab234ed213d9",
+   "e37_frontier/e371_sim.py": "e61d6bd1c557bc70ad86c0eb5a9ff60224a47a0fc4d914a7194be2d0e50e54c5",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e9_sampling/e9_simulation.py": "ed05d45802e6d798d692faa2645a37ab6980a0c681940cefd83a8766a6a39c2e",
+   "e35_backbone/e35_simulation.py": "cb00a7072a9500cef7165def48dbd099ca6b15683f1c261d8912318b0bfe3426",
+   "e35_backbone/e35_2_extract_novel_train.py": "143941fb8a9d74e9d7267cbd5a307fdfc8609c25d2d34607a2917dbafa28497f",
+   "e35_backbone/e351_routing.py": "baee37329f1f3b6283eeb959884a457393f99eaceab5448432c428c849d4f407",
+   "e35_backbone/e351_simulation.py": "1d2d2d57338d4675323525773331fd180dec44579a11c36cb912e461e3c4dd5a",
+   "e35_backbone/e351_selftest.py": "4eab6c2d93d233eb80f395cf45be1a3b1a5ce0e9302992d16e02ef7476ea7dbe"
+  },
+  "inputs": {
+   "feat": {
+    "path": "e35_backbone/features/features_cifar100_cfscil.npz"
+   },
+   "man1": {
+    "path": "e35_backbone/features/e35_1_manifest_cifar100.json"
+   },
+   "novel": {
+    "path": "e35_backbone/features/features_cifar100_cfscil_novel_train.npz"
+   },
+   "man2": {
+    "path": "e35_backbone/features/e35_2_manifest_cifar100.json"
+   },
+   "cec": {
+    "path": "e1_fscil/features/features_cifar100_cec.npz"
+   },
+   "cec_novel": {
+    "path": "e9_sampling/features/features_cifar100_cec_novel_train.npz"
+   },
+   "e35_runs": {
+    "path": "e35_backbone/results/e35_cifar100_runs.npz"
+   },
+   "e9_runs": {
+    "path": "e9_sampling/results/e9_cifar100_runs.npz"
+   }
+  },
+  "from_e36_config": "evaluation offsets, decision offset (1 h), device parameters, representations, the 4 settings, weekly write days (run T), the 19 policies",
+  "from_e9_config": "episode_base_seed and the episode builder (e9_sim.draw_episode, episode_features, build_task), n_episodes, the statistics (e9_sim.two_way) and the statement rules V1-V4 (e9_simulation.evaluate, called unchanged)",
+  "from_e35_config": "the statements B1-B3 and their rules (e35_simulation.statements, used unchanged per episode)",
+  "from_e36r_config": "items.E35: the quantities of the harm report (software accuracy, S1 - H all-class, HM per policy, newest session relative to the control, definitions.relative_difference) and its wording rule",
+  "rules": "e3_config.json: margin 1 pp, bias threshold 2 pp and 2 SE (effect_present), removal threshold of part S (0.9), t quantiles"
+ },
+ "features_sha256": {
+  "cifar100_cfscil": "5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb",
+  "cifar100_cec": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "cifar100_cec_novel_train": "a6a6be4439b898d375d72f8874aff825aa7dd000813461f3bc526c596393a197"
+ },
+ "standard_features_shapes": {
+  "train_base_feats": [
+   30000,
+   512
+  ],
+  "train_base_labels": [
+   30000
+  ],
+  "train_base_index": [
+   30000
+  ],
+  "session_feats": [
+   8,
+   25,
+   512
+  ],
+  "session_labels": [
+   8,
+   25
+  ],
+  "session_index": [
+   8,
+   25
+  ],
+  "test_feats": [
+   10000,
+   512
+  ],
+  "test_labels": [
+   10000
+  ],
+  "ckpt_fc": [
+   0,
+   512
+  ]
+ },
+ "novel_features": {
+  "file": "e35_backbone/features/features_cifar100_cfscil_novel_train.npz",
+  "what": "E3.5 step 2 (e35_2_extract_novel_train.py, run on Google Colab on 2026-11-27): features of all 500 training images of each of the 40 novel classes from the C-FSCIL network of E3.5 step 1, same checkpoint and preprocessing; index and labels equal those of the E9.1 file",
+  "shape": [
+   20000,
+   512
+  ],
+  "per_class": 500,
+  "feature_tol": 0.0001,
+  "mean_cos_min": 0.999999,
+  "ckpt_train_iter": 69501,
+  "ckpt_sha256": "c6de67293a7e20455cf13b3e67f0c808de53734e7bd67d4e53a58c0e47dcb5e7",
+  "sha256_of_arrays": "18826df671417be5cdb727941a24a13d51f909af7edb74642c89128d2eba65e9",
+  "acceptance": "the driver uses the file only if (a) this plan is frozen (field frozen not starting with DRAFT) and (b) every check of its manifest holds as e35_2_extract_novel_train.py decides it, the checkpoint SHA-256 of the manifest equals that of the step-1 manifest, both at iteration 69501, the tolerances are the ones above, the array hash equals the manifest and this pin, and the same checks repeated on the arrays hold (shapes, finite, 500 images per class, index and labels equal the E9.1 file, standard support images inside, within FEATURE_TOL, class-mean cosine >= MEAN_COS_MIN); otherwise it stops and writes nothing",
+  "note": "as for E9.1 the 5 standard support images are not bitwise equal to the step-1 file (largest difference 1.12e-5, manifest); episode 0 therefore uses the step-1 features, and the effect of the difference on the accuracies is reported (reextraction_check), as in E9"
+ },
+ "common": {
+  "n_episodes": 50,
+  "episode_base_seed": 20261124,
+  "seeds": [
+   370,
+   371,
+   372,
+   373,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379
+  ],
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_note": "device seeds 370-379 are assigned to E3.5.1 and were never used (e39_config.json lists them as reserved for E3.5.1). Every episode is simulated on the same 10 devices (crossed design, as E9). Code tests use synthetic features and seeds 900-909 only",
+  "episode": "exactly the episodes of E9: episode 0 = the standard split (the step-1 features unchanged; a reference only, never part of a mean, an interval or a count); random episodes 1-50 with the class order and the 5 support images of every novel class that e9_sim.draw_episode gives for (episode_base_seed, e) and the labels of the E9.1 file. The step-2 file has the same index and labels, so every random episode uses the same images as in E9, represented by the C-FSCIL network. The driver checks that the draws equal those recorded in e9_cifar100_runs.npz (check D)",
+  "why_the_same_episodes": "the same draws make the CEC numbers of E9 and the C-FSCIL numbers of E3.5.1 comparable episode by episode (same classes in the same sessions, same images); only the network differs. The devices differ (20-29 against 370-379), so the CEC values are shown next to the C-FSCIL values and never differenced as paired",
+  "evaluation": "as E3-E3.6: after the last write (session 8), 7 offsets, plain class vectors, ideal periphery, e36_sim.simulate_last36 with the 19 policies, unchanged",
+  "settings": "the 4 settings of E3.5 / E3.6 (CL2N + PCMLike primary; L2 + PCMLike, CL2N + Hermes, L2 + Hermes reported); statements count on the primary setting only",
+  "dataset": "CIFAR-100 only (the only data set of E3.5)"
+ },
+ "statistics": {
+  "intervals": "e9_sim.two_way over episodes 1-50 x the 10 devices (crossed random effects; df = min(9, Satterthwaite) rounded down; fallback flag stored), as E9; the standard split on the same devices is reported next to every summary with the share of episodes below it",
+  "why": "the E9 statistics unchanged, so that the C-FSCIL intervals mean what the CEC intervals of E9 mean (interval check of e9_config.json statistics.interval_check)",
+  "scope": "conditional on this trained network (one training run, one checkpoint), the base classes and the test images (fixed); class order and support images are redrawn together (e9_config.json statistics.scope)",
+  "multiplicity": "no correction; a statement over several tests holds only if each holds (intersection-union), as E9"
+ },
+ "statements": {
+  "V1": {
+   "quantity": "H - S1 base accuracy 1 h after the last write (the G0-type effect of E2/E3). H and S1 each apply one positive gain to the whole array, so this difference is the same for both calibration-read models; the script asserts it",
+   "threshold_pp": 2.0,
+   "outcomes": "lower end of the two-way 95 % interval > 2 pp -> PRESENT ON AVERAGE; upper end < 2 pp -> BELOW THE THRESHOLD ON AVERAGE; otherwise NOT DECIDED"
+  },
+  "V2": {
+   "quantity": "number of episodes in which the per-episode rule e3_rules.g0_effect holds on the 10 devices (mean >= 2 pp and > 2 SE)",
+   "outcomes": "a count, no threshold"
+  },
+  "V3": {
+   "pairs": [
+    [
+     "S2",
+     "Hs"
+    ],
+    [
+     "S2r1.2_p0",
+     "Hs"
+    ]
+   ],
+   "quantity": "the 28 differences of the E2 Q1 form (acc_base, acc_novel, capture, to_younger x 7 offsets), IND, each with its two-way 90 % interval",
+   "outcomes": "each test is INSIDE (90 % interval inside +-1 pp), OUTSIDE (interval entirely beyond a margin) or INCONCLUSIVE. All 28 INSIDE -> EQUIVALENT ON AVERAGE; at least one OUTSIDE -> NOT EQUIVALENT ON AVERAGE; otherwise EQUIVALENCE NOT SHOWN; the tests that are not INSIDE are listed. An average can hide residuals of opposite sign in different episodes, so the standard deviation over episodes and the share of episode means inside the margin are reported for every test, with the newest-session difference at 1 h and the number of episodes in which the per-episode Q1 test is EQUIVALENT"
+  },
+  "V4": {
+   "pairs": [
+    [
+     "CNd",
+     "S2"
+    ],
+    [
+     "CNdr1.2_p0",
+     "S2r1.2_p0"
+    ]
+   ],
+   "quantity": "all-class accuracy difference at 1 h, IND",
+   "outcomes": "lower end of the two-way 95 % interval > 0 -> HIGHER ON AVERAGE; upper end < 0 -> LOWER ON AVERAGE; otherwise NO CLEAR DIFFERENCE"
+  },
+  "B1": {
+   "from": "e35_config.json statements.B1 (the bias is present)",
+   "rule": "on the episodes B1 is the V1 rule (same quantity: H - S1 base accuracy at 1 h): PRESENT ON AVERAGE -> REPLICATED ON AVERAGE; BELOW THE THRESHOLD ON AVERAGE -> NOT REPLICATED ON AVERAGE; NOT DECIDED -> NOT DECIDED",
+   "why": "the V1 rule is E9's own rule for the bias over episodes: the E3.5 rule (e3_rules.g0_effect: mean >= 2 pp and > 2 SE over 10 devices) is a rule for one split, whose SE covers device noise only; over episodes the interval must cover both sources (e9_sim.two_way), and V1 is that rule with the same 2 pp threshold. Using it keeps B1 on C-FSCIL comparable with V1 on CEC (E9)",
+   "also": "beside it the number of episodes in which the E3.5 rule (e3_rules.g0_effect on the 10 devices of the episode) holds (= V2), a description that depends on the power of 10 devices"
+  },
+  "B2": {
+   "from": "e35_config.json statements.B2 (a single global gain and calibration only at programming do not remove it)",
+   "pairs": [
+    [
+     "S1",
+     "H"
+    ],
+    [
+     "S3",
+     "Hs"
+    ]
+   ],
+   "rule": "the 28 Q1-form tests of each pair with two-way 90 % intervals and the labels of V3 (INSIDE / OUTSIDE / INCONCLUSIVE). Both pairs NOT EQUIVALENT ON AVERAGE -> REPLICATED ON AVERAGE; either pair EQUIVALENT ON AVERAGE -> NOT REPLICATED ON AVERAGE; otherwise NOT DECIDED",
+   "why": "on episodes B2 is stricter than in E3.5: there NOT EQUIVALENT needs one test failing the 10-device equivalence test; here NOT EQUIVALENT ON AVERAGE needs at least one test whose two-way 90 % interval lies entirely outside +-1 pp (E9's V3 labels, used unchanged so that B2 and V3 read the same way). S3 - Hs had r_max 1.34 pp on the standard split (5 of 28 tests failing), so for S3 - Hs EQUIVALENCE NOT SHOWN, and with it B2 NOT DECIDED, is a likely outcome; it is reported as such",
+   "also": "per pair the number of episodes in which the per-episode Q1 test of E3.5 is NOT EQUIVALENT, and the E3.5 rule B2 per episode as a count"
+  },
+  "B3": {
+   "from": "e35_config.json statements.B3 (session-wise recalibration removes it)",
+   "reference": [
+    "S1",
+    "H"
+   ],
+   "control": "Hs",
+   "policies": [
+    "S2",
+    "S2r1.2_p0"
+   ],
+   "rule": "removal = 1 - r_max(policy - Hs) / r_max(S1 - H), r_max = the largest |two-way mean| over the 28 Q1-form tests (the r_max of e3_rules.q1_block with the two-way mean in place of the 10-device mean); removal >= the removal threshold of e3_config.json parts.S (0.9) for S2 and for S2r1.2_p0 -> REPLICATED ON AVERAGE, otherwise NOT REPLICATED ON AVERAGE. Evaluated only if B1 is REPLICATED ON AVERAGE, otherwise NOT EVALUATED",
+   "also": "the per-episode removal of E3.5 (quartiles over the episodes, share at or above 0.9) and the per-episode rule B3 as a count; V3 gives the equivalence of the same two pairs"
+  },
+  "wording": {
+   "B": "the text says for each of B1-B3 whether it holds on average over the random episodes of the second backbone, next to the standard-split verdict of E3.5, which is not changed",
+   "V1_below": "if V1 is BELOW THE THRESHOLD ON AVERAGE, the text says that the bias of the standard split of the second backbone does not hold on average over episodes at the 2 pp threshold",
+   "V1_not_decided": "if V1 is NOT DECIDED, the text says that the bias is not shown to hold on average over episodes at the 2 pp threshold",
+   "headline": "as E9: the abstract and the conclusion give each C-FSCIL number as the two-way mean with its interval and the range of the episode means, and name the standard-split value as such",
+   "V3_not_equivalent": "unless V3 is EQUIVALENT ON AVERAGE for a pair, the text gives the tests that are not INSIDE and does not describe the residual of that policy as removed on average on this backbone"
+  }
+ },
+ "harm_report": {
+  "from": "e36r_config.json items.E35 (computed there on the standard split, devices 30-39); here the same quantities on the episodes with two-way intervals",
+  "what": "primary and the 3 other settings, IND, 1 h unless stated: software accuracy (base, novel, all, HM; per episode, no device); the bias H - S1 base accuracy (= V1); S1 - H all-class accuracy at 1 h and at every offset, with the share of episode means inside +-1 pp and at or below -1 pp; HM per policy (mean of the per-device HM, and the HM of the mean accuracies, named so) and HM of S1 - H; for each pair below, the newest-session difference to the control at every offset as relative_difference (definitions.relative_difference of e36r_config.json: 100 mean(d) / mean(C), interval 100 [lo, hi] / mean(C); the +-1 pp margin as % of the control), with the quartiles of the per-episode relative differences; next to it the same at 1 h on the CEC features of the same episodes (E9 arrays, devices 20-29): the bias, S1 - H all-class, the HM per policy, the components of S1 - H and S2 - S1 (base, novel, all-class, HM) and the newest-session relative difference; and the per-episode software accuracy of C-FSCIL minus CEC (no device, a description). The shares of episode means inside +-1 pp and at or below -1 pp are computed at 1 h only; at the other offsets S1 - H all-class is given with its two-way interval",
+  "policies_hm": [
+   "S1",
+   "H",
+   "S2",
+   "Hs",
+   "S2r1.2_p0",
+   "CNd",
+   "F"
+  ],
+  "component_pairs": [
+   [
+    "S1",
+    "H"
+   ],
+   [
+    "S2",
+    "S1"
+   ]
+  ],
+  "component_levels": [
+   "S1",
+   "H",
+   "S2"
+  ],
+  "components": "the structure of the harm, two-way intervals at 1 h (IND): for S1 - H and S2 - S1 the differences of base, novel, all-class and newest-session accuracy and of the HM (per device); the levels of base, novel, newest and HM of S1, H and S2. On the standard split (E3.5) S1 - H was base -4.20, novel +4.95, all-class -0.54 pp and HM 20.4 against 12.8: the age difference partly corrects a base-biased classifier (E8.1 post-run review); these components show whether that holds over episodes",
+  "routing": {
+   "what": "where the queries go at 1 h (IND) for S1, H, S2 and the software classifier (no PCM), per episode and device (e351_routing.py): (a) novel_to_base, the share of all novel queries predicted into a base class (the review's '84.8 % of novel queries are classified as base'); (b) newest_wrong, the shares of the newest-session queries that are wrong and predicted into a base class, an older novel session or another newest class (the e71_sim errors expression; on these features, standard split, devices 140-239, E7.1 gave 84.69-84.84 % into base for scenario S and 84.64-84.79 % for H with its four score estimators score, colscore, score0 and colscore0, which are not the S2 gain); (c) older_into, the shares of the older-novel queries predicted into base / older novel / newest; also base_into. Each as an episode distribution (min, quartiles, max of the episode means) with its two-way interval and the standard split as reference; and the differences S1 - H and S2 - S1 of novel_to_base, newest_wrong into base and older_into base (two-way)",
+   "predictions": "simulate_last36 keeps no prediction, so e351_routing.predictions recomputes those of S1, H and S2 (IND, offset 1 h) with exactly its reads and gain expressions. In every episode and device every derived accuracy and share that the engine stores (at 1 h, bit for bit; software: acc_nodrift) is checked against the engine, with two identities (base_into[newest] = capture; the query-weighted base and older parts into the newest session = old_to_new); a difference stops the run. These checks do not see every change of a prediction (an older query moved between base and an older session it does not postdate changes none of them), so the predictions themselves are compared with the engine's own predictions, captured from simulate_last36, in the self-test (check 8)",
+   "regression": "RT1 on episode 0 with the E3.5 devices (30-39) against e35_cifar100_runs.npz and RT2 on the R2 cells against e9_cifar100_runs.npz (see regression)",
+   "cec": "the E9 arrays hold no prediction, so the CEC side of the routing is not available on the episodes; the routing is reported for C-FSCIL only (E7.1 gives the CEC standard split)"
+  },
+  "routing_differences": [
+   [
+    "S1",
+    "H"
+   ],
+   [
+    "S2",
+    "S1"
+   ]
+  ],
+  "newest_pairs": [
+   [
+    "S2",
+    "Hs"
+   ],
+   [
+    "S2r1.2_p0",
+    "Hs"
+   ],
+   [
+    "S2c",
+    "Hc"
+   ],
+   [
+    "CNd",
+    "HCNd"
+   ],
+   [
+    "CNdr1.2_p0",
+    "HCNd"
+   ]
+  ],
+  "H1_reading": {
+   "quantity": "S1 - H all-class accuracy at 1 h: its two-way mean and 90 % interval [lo90, hi90] and the range [min, max] of the 50 episode means, with the standard-split value on the same devices (370-379). 'Harm' means a loss of all-class accuracy throughout",
+   "partition": "exactly one case holds (e351_simulation.h1_outcome): (a) lo90 > -1 and hi90 < +1 pp and min <= standard split <= max; (b) lo90 > -1 and hi90 < +1 pp and the standard split above max (direction 'above') or below min ('below'); (c) hi90 <= -1 pp and -1 pp < standard split < 0 pp; (d) lo90 >= +1 pp; (e) otherwise, including hi90 <= -1 pp with the standard split at or below -1 pp or at or above 0 pp (the premise of the case-c sentence, a small all-class harm of the standard split, fails; the record notes it as c_guard)",
+   "labels": {
+    "a": "SMALL ON AVERAGE",
+    "b": "SMALL ON AVERAGE",
+    "c": "HARM NOT SMALL ON AVERAGE",
+    "d": "ALL-CLASS GAIN ON AVERAGE",
+    "e": "NOT SHOWN SMALL"
+   },
+   "sentence_setting": "CL2N_PCMLike",
+   "sentence_setting_note": "the sentence is written for the primary setting only (where the statements count); the other three settings get the label and the numbers only. evaluate351 decides it from the setting it evaluates (e351_simulation.is_sentence_setting)",
+   "sentences": {
+    "a": "On average over the random episodes the all-class change of the age difference (S1 - H) stays within +-1 pp ({mean:+.2f} pp, 90 % interval [{lo90:+.2f}, {hi90:+.2f}] pp), and the standard split ({ss:+.2f} pp) lies inside the range of the episode means ({min:+.2f} to {max:+.2f} pp): the small all-class effect is a property of this trained network on this backbone, not of the standard split.",
+    "b": "On average over the random episodes the all-class change of the age difference (S1 - H) stays within +-1 pp ({mean:+.2f} pp, 90 % interval [{lo90:+.2f}, {hi90:+.2f}] pp); the standard split (S1 - H {ss:+.2f} pp) is {higher_lower} than every episode mean ({min:+.2f} to {max:+.2f} pp).",
+    "c": "On average over the random episodes the age difference (S1 - H) costs more than 1 pp of all-class accuracy ({mean:+.2f} pp, 90 % interval [{lo90:+.2f}, {hi90:+.2f}] pp; episode means {min:+.2f} to {max:+.2f} pp). The small all-class harm of the standard split (S1 - H -0.54 pp in E3.5, devices 30-39; {ss:+.3f} pp on the devices of E3.5.1, less harm than in {pct:.0f} % of the episodes) is therefore a property of the standard split, not of this trained network.",
+    "d": "On average over the random episodes the age difference (S1 - H) raises all-class accuracy by more than 1 pp ({mean:+.2f} pp, 90 % interval [{lo90:+.2f}, {hi90:+.2f}] pp; episode means {min:+.2f} to {max:+.2f} pp; standard split {ss:+.2f} pp).",
+    "e": null
+   },
+   "fields": "filled by the driver, never by hand: mean, lo90, hi90 = the two-way statistic of S1 - H all-class at 1 h over episodes 1-50 x devices 370-379 (pp); min, max = the smallest and largest episode mean (mean over the 10 devices); ss = the standard split on devices 370-379 (mean over the devices; printed with 3 decimals in case c, 2 elsewhere); pct = standard_split_percentile of e9_sim.two_way = 100 x (number of random episodes whose mean is strictly below ss) / 50, i.e. the share of episodes with more all-class harm than the standard split; higher_lower = 'higher' for direction above, 'lower' for direction below. Cases a and b speak of the all-class change, never of harm, whatever the sign; in case b 'higher' means a less negative (or more positive) S1 - H than every episode",
+   "case_d_note": "in case d the sentence does not say where the standard split lies; if it lies below every episode, the printed numbers (ss and the episode range) show it, and no further sentence is written",
+   "rule": "the text gives exactly the sentence that the driver prints for the primary setting (case e: no sentence) and with it always the numbers: S1 - H all-class mean with its 90 % interval, the range of the episode means, the standard-split value, and the change of the HM (S1 - H, per device) with its 95 % interval. No other sentence about backbone or split is written",
+   "status": "a reading: a label of descriptive numbers, fixed before the run so that 'small harm on this backbone' has one pre-specified meaning; not a verdict"
+  },
+  "wording": "the relative differences are descriptive (e36r_config.json wording E35): no new equivalence verdict with a relative margin. Whether the small harm is a property of this trained network or of the standard split is said only by the H1 sentence of its case. The CEC values of E9 are shown next to the C-FSCIL values, not differenced (other devices)"
+ },
+ "reported": {
+  "level_policies": [
+   "S1",
+   "S2",
+   "S2r1.2_p0",
+   "CNd",
+   "CNdr1.2_p0",
+   "H",
+   "Hs",
+   "F"
+  ],
+  "also": "every number of e9_simulation.evaluate (levels, software, bias by offset, V3 per-test spreads) for all 4 settings; the re-extraction check (the standard split with the support features of the step-2 file, primary setting, devices 370-379)"
+ },
+ "regression": {
+  "R1": {
+   "what": "episode 0 through the episode path (e9_sim.episode_features, build_task, simulate_last36) on the device seeds of E3.5, the 4 settings: every array of e35_cifar100_runs.npz (11 arrays per setting, including gain_group and clock_gain_error) bit for bit",
+   "seeds": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ]
+  },
+  "R2": {
+   "what": "the same path with the CEC features of E9 (E1.1 file and E9.1 file): every array of e9_cifar100_runs.npz at one random episode and two of the E9 device seeds, 4 settings, and the draws recorded there, bit for bit",
+   "episode": 1,
+   "seeds": [
+    20,
+    29
+   ]
+  },
+  "R2_choice": "episode 1 and device seeds 20 and 29 (the first random episode; the first and last E9 device), decided on 2026-11-28",
+  "D": "the class order and support images of episodes 1-50 equal the draws recorded in e9_cifar100_runs.npz",
+  "RT1": "routing on episode 0 (standard split) with the device seeds of E3.5 (30-39), 4 settings: the predictions of S1, H, S2 at 1 h (IND) give acc_base, acc_novel, acc_all, acc_sess, capture, old_to_new and to_younger of e35_cifar100_runs.npz bit for bit, and the software predictions its acc_nodrift. These are the standard-split numbers of the E3.5 arrays that the routing touches; the routing shares themselves are new (capture and old_to_new are the base and older-plus-base parts into the newest session)",
+  "RT2": "the same on the R2 cells (CEC features, episode 1, seeds 20 and 29) against e9_cifar100_runs.npz",
+  "RT": "in every episode and device of the run the routing predictions are checked against the engine arrays of the same simulation (same quantities); a difference stops the run",
+  "when": "every run, every block and the merge run R1, RT1, R2, RT2 and D before any new number; if one differs the driver stops and writes nothing. The check that the outputs (or the block file) already exist comes first, before any heavy step. `--regressions_only` runs them while the plan is a DRAFT (it reproduces published arrays only and writes nothing)",
+  "code_tests": {
+   "R1_seeds": [
+    901,
+    904
+   ],
+   "R2_episode": 2,
+   "R2_seeds": [
+    903,
+    907
+   ],
+   "note": "on synthetic reference files built through the E3.5 path and the E9 path with seeds 900-909 (e351_selftest.py --make_synthetic)"
+  }
+ },
+ "runtime": {
+  "measured": "E3.5: 50 s for the 4 settings x 10 devices of one split (e35_simulation.log), i.e. about 12.5 s per setting and episode with 512 features; the 51 episodes x 4 settings take about 45 min on one free CPU, plus the regressions (about 1 min)",
+  "blocks": "on a shared machine one run can exceed 1 h: the driver runs contiguous blocks of the episode list 0-50 (--block i/n, numpy.array_split, as e6_episodes_blocks.py did for E6 part E on the E9 episodes) and merges them (--merge n); every episode uses its own random streams, so the merged arrays equal one long run (checked in the code test)",
+  "decided": "4 blocks (13, 13, 13, 12 episodes) and the merge (--block 1/4 ... 4/4, --merge 4), decided on 2026-11-28",
+  "measured_with_routing": "on 2026-11-28 at a load average of about 4 on 2 CPUs: 28-35 s per setting and episode with the routing (code test and pre-freeze review); a block of 13 episodes 13 x 4 x 34 s + about 2 min of regressions = about 31 min, about 50 min at 1.6x; the merge (regressions about 2 min, re-extraction check about 1 min, evaluation) under 10 min. One unblocked run would take about 2 h (about 3 h at 1.6x), hence the blocks"
+ },
+ "known_before_freezing": {
+  "e35_standard_split": {
+   "software_pct": {
+    "base": 76.117,
+    "novel": 6.825,
+    "all": 48.4
+   },
+   "S1_minus_H_all_1h_pp": -0.54,
+   "S1_minus_H_novel_1h_pp": 4.95,
+   "newest_1h_pct": {
+    "S1": 40.56,
+    "H": 8.62,
+    "S2": 8.26,
+    "Hs": 8.58
+   },
+   "bias_1h_pp": 4.2,
+   "B1": "REPLICATED",
+   "B2": "REPLICATED (S1 - H and S3 - Hs NOT EQUIVALENT)",
+   "B3_removal_pct": {
+    "S2": 99.0,
+    "S2r1_2_p0": 97.6
+   },
+   "source": "e35_backbone/results/E35_summary_cifar100.json (policy_means_pct, IND, 1 h; statements), CL2N + PCMLike, devices 30-39"
+  },
+  "e35_review_numbers": {
+   "S1_minus_H_all": -0.54,
+   "HM": {
+    "S1": 20.4,
+    "H": 12.8,
+    "S2": 12.7
+   },
+   "novel_to_base_pct": 84.8,
+   "newest_S2_minus_Hs": {
+    "CL2N_Hermes": -3.04,
+    "L2_Hermes": -3.76
+   },
+   "source": "quoted in e36r_config.json known_numbers.E35 from the post-run review of E3.5 (HM per policy etc.)"
+  },
+  "e9_cec_same_episodes": {
+   "V1": {
+    "mean": 5.53,
+    "lo95": 5.17,
+    "hi95": 5.9,
+    "episode_min": 3.7,
+    "episode_max": 8.4,
+    "standard_split": 8.48
+   },
+   "software_novel": {
+    "mean": 16.2,
+    "episode_min": 14.85,
+    "episode_max": 17.775,
+    "standard_split": 16.4
+   },
+   "S1_minus_H_all_episode_mean": -2.37,
+   "S1_minus_H_all_standard_split": -2.9,
+   "V3": {
+    "S2 - Hs": "EQUIVALENT ON AVERAGE",
+    "S2r1.2_p0 - Hs": "EQUIVALENT ON AVERAGE"
+   },
+   "V4": {
+    "CNd - S2": "HIGHER ON AVERAGE",
+    "CNdr1.2_p0 - S2r1.2_p0": "HIGHER ON AVERAGE"
+   },
+   "source": "e9_sampling/results/E9_summary_cifar100.json, CL2N + PCMLike, devices 20-29 (the CEC backbone on the same 50 episodes)"
+  },
+  "e35_step2": "the manifest of the step-2 file (all checks OK; largest difference of the standard support features 1.12e-5, class-mean cosine >= 0.99999999); its array hash, shapes and the equality of its index and labels with the E9.1 file were verified when this plan was written. No statistic of its feature values was computed and no episode of the C-FSCIL features was built or simulated",
+  "expectation": "on the CEC backbone the standard split gave a larger bias than every random episode (E9: standard split +8.48 pp, episodes +3.70 to +8.40); on C-FSCIL the standard split may also be an extreme draw, in either direction. The software novel-class accuracy of C-FSCIL on the standard split (6.83 %) is far below that of CEC on the episodes (14.85 to 17.77 %), which suggests, but does not show, that the novel-class accuracy, and with it the room for harm, may be low on this backbone in most episodes",
+  "e81_review": "the E8.1 post-run review of E3.5 (project document, copied for this plan): the mechanism and direction replicated on the second backbone, the harm did not. Novel accuracy 6.83 %; 84.8 % of novel queries classified as base; S1 - H base -4.20, novel +4.95, all-class -0.54 pp; HM S1 20.4, H 12.8, S2 12.7; S2 brings the newest session from 40.6 % back to 8.3 % and all-class by +0.53 pp; on Hermes S2 - Hs on the newest session -3.04 / -3.76 pp (about -32 % of the control) passes the absolute margin only by a floor effect; CNd - S2 newest +0.70, +0.86, +2.46, +3.14 pp; the interval [4.12, 4.28] covers device noise only. E3.5.1 asks whether the small harm is a property of the backbone or of the standard split",
+  "e81_numbers_checked_note": "the E7.1 range below was corrected in draft 2 (pre-freeze review round 1)",
+  "e81_numbers_checked": "every number of that review that the E3.5 arrays hold was recomputed from E35_summary_cifar100.json (policy_means_pct, 1 h, IND) when this plan was written and agrees at the printed precision: S1 - H base -4.20, novel +4.95 (11.91 - 6.96), all -0.54; S2 - S1 all +0.53; newest S1 40.56, S2 8.26, Hs 8.58; S2 - Hs newest CL2N + Hermes -3.04 (-32.0 %), L2 + Hermes -3.76 (-31.5 %); CNd - S2 newest +0.70, +0.86, +2.46, +3.14; B1 4.20 [4.12, 4.28]; removal 99.0 / 97.6 %. The HM values 20.4 / 12.8 / 12.7 are those quoted in e36r_config.json; the 84.8 % is not in the E3.5 arrays (they hold no prediction): E7.1 gives 84.69-84.84 % (S) and 84.64-84.79 % (H) of the newest-session queries wrong and into base (E71_S_cifar100_cfscil.txt, model variant, CL2N + PCMLike, devices 140-239, the four score estimators score / colscore / score0 / colscore0), and the review calls it a share of all novel queries; E3.5.1 reports both quantities (routing (a) and (b))",
+  "existing_code_tests": "e35_simulation.py --synthetic and e9_simulation.py --synthetic run their code tests with the device seeds of their plans (30-39 and 20-29), not with 900-909 as the project rules ask. Both files are frozen and stay unchanged; E3.5.1 does not use them for code tests and builds its synthetic references through the same functions with seeds 900-909"
+ },
+ "not_allowed": [
+  "changing the episodes, the device seeds, the settings, the statements, the H1 reading or the harm-report quantities after the first run on the real features",
+  "dropping episodes or blocks",
+  "replacing a verdict of E3.5 or E9 by an E3.5.1 outcome",
+  "a new equivalence verdict with a relative margin",
+  "reporting only the settings or statements that come out favourably: all 4 settings, V1-V4, B1-B3 and the harm report are reported"
+ ],
+ "not_included": {
+  "other_datasets": "miniImageNet, CUB-200, ImageNet with this backbone (no network trained)",
+  "separating_order_from_support": "class order and support images are redrawn together (as E9)",
+  "second_training_seed": "one training run and one checkpoint of the C-FSCIL network (E8.1 review item 4): the intervals are conditional on this trained network; a second training seed (about 5 GPU hours) is not part of E3.5.1",
+  "e81_cells_on_these_features": "the E8.1 cells on the C-FSCIL features (open item 3 of the E8.1 review) are a separate run, not part of E3.5.1",
+  "routing_on_CEC_episodes": "the E9 arrays hold no prediction: the routing of the CEC backbone on the episodes is not computed (it would need a new simulation of E9)",
+  "evaluation_after_every_write": "only after the last write, as E3-E3.6 and E9",
+  "paired_backbone_difference": "C-FSCIL minus CEC with an interval: the devices differ, so no paired interval; only the software accuracy (no device) is differenced per episode, as a description"
+ },
+ "runs_recorded": {
+  "plan": "these runs were made under the draft-4 plan with canonical SHA-256 c0345904885b6a0c7881912b326c4b8af0973fe3c035d81c1e0571c1dc8e14a4 (identical to this file except for this field)",
+  "selftest": "python run_step.py e351_selftest.py: 9 of 9 checks passed (logs/e351_selftest.log)",
+  "mutants": "41 one-line mutants (20 of round 1, 5 for the draft-2 code, N-01..N-08 of round 2, 4 for the draft-3 code, Y-2 of round 3 adapted to the setting loop, 3 for the draft-4 code), each in a scratch copy of the tree re-pinned to the mutated file: all 41 fail a check other than the DRAFT check; the unchanged copy passes all 9",
+  "regressions": "python run_step.py --tag regression e351_simulation.py --regressions_only: R1, RT1, R2, RT2 (4 settings each) and D all IDENTICAL, 117 s (logs/e351_simulation_regression.log); nothing written",
+  "code_test": "synthetic inputs and references of draft 2 (unchanged generator), device seeds 900-909, 4 random episodes: --block 1/2 (346 s), --block 2/2 (216 s), --merge 2 (38 s); every regression IDENTICAL in every call; episode 3 run alone equals its row of the merged file (36 arrays); a second merge is refused at once"
+ }
+}

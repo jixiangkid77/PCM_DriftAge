@@ -1,0 +1,44 @@
+E3.7.2 cifar100_cfscil, part A | config a7e5fed4f8dcc4f75568a79f7d9d059d4fdb27c053efb1dcebc96e999dc5ef18
+
+Device seeds 80-89; CL2N + PCMLike; intervals over the devices (part E: over episodes and devices).
+
+
+
+[A, pairs: standard] standard split, new devices (interval over devices only)
+  pairs: fixed (1.0359, 1.3709), table [(1.0371, 1.6547), (1.0367, 1.4985), (1.0359, 1.3709), (1.0366, 1.2557), (1.0341, 1.1781), (1.0319, 1.1187), (1.0267, 1.0832)]
+  mean accuracy by offset (1 min, 10 min, 1 h, 6 h, 1 day, 3 days, 7 days), %:
+     S1     base  70.4  71.1  71.9  72.9  73.7  74.5  75.0 | older   7.3   7.6   7.8   7.8   7.9   8.0   7.8 | newest  52.0  45.4  40.7  34.3  29.1  23.1  18.6 | all  47.4  47.6  47.9  48.2  48.4  48.7  48.7
+     S2     base  76.1  76.1  76.1  76.1  76.1  76.1  76.1 | older   6.7   6.7   6.7   6.6   6.7   6.7   6.6 | newest   7.6   7.6   8.0   8.4   8.0   8.2   8.5 | all  48.4  48.4  48.4  48.4  48.4  48.4  48.4
+     H      base  76.1  76.1  76.1  76.1  76.1  76.1  76.1 | older   6.7   6.7   6.7   6.6   6.7   6.7   6.7 | newest   8.6   8.3   8.1   8.6   8.2   8.6   8.6 | all  48.4  48.4  48.4  48.4  48.4  48.4  48.4
+     fixed  base  71.9  71.9  71.8  71.9  71.8  71.9  71.8 | older   7.4   7.5   7.5   7.4   7.4   7.4   7.4 | newest  40.9  40.9  41.0  41.0  41.0  41.0  41.1 | all  47.8  47.8  47.8  47.8  47.7  47.8  47.8
+     table  base  70.4  71.1  71.8  72.9  73.7  74.6  75.1 | older   7.0   7.3   7.5   7.6   7.6   7.7   7.4 | newest  51.9  45.5  41.0  34.3  29.1  22.9  18.8 | all  47.2  47.5  47.8  48.1  48.3  48.6  48.6
+  K1 range over the 7 offsets (pp), S1 / S2 with the fixed pair / plain S2 / H, and S1 minus fixed: base 4.67 / 0.27 / 0.20 / 0.19, +4.41 [+4.34, +4.47]; older 0.73 / 0.30 / 0.30 / 0.32, +0.43 [+0.33, +0.53]; newest 33.42 / 1.24 / 1.74 / 1.66, +32.18 [+31.36, +33.00] -> MORE STABLE
+     7 days minus 1 min (pp), S1 / fixed: base +4.67 [+4.61, +4.74] / -0.09 [-0.17, -0.02]; older +0.54 [+0.46, +0.62] / -0.00 [-0.12, +0.11]; newest -33.42 [-34.08, -32.76] / +0.18 [-0.59, +0.95]
+  K2 S2 with the fixed pair minus S1 at 1 h: base -0.00 [-0.05, +0.04], older novel -0.29 [-0.41, -0.18], newest +0.28 [+0.13, +0.43], all-class -0.09 [-0.11, -0.08] pp -> A FIXED PAIR IS AT LEAST AS GOOD
+  K3 S2 with the table minus S1 (base, older novel, newest; pp; margins {'base': 1.0, 'older': 1.0, 'newest': 3.3}): 7 of 7 offsets track, 7 within 1 pp on average -> TRACKS AT ALL OFFSETS
+     1 min   -0.02 [-0.04, +0.01], -0.31 [-0.40, -0.23], -0.08 [-0.26, +0.10] tracks
+     10 min  -0.01 [-0.06, +0.05], -0.27 [-0.36, -0.17], +0.12 [-0.17, +0.41] tracks
+     1 h     -0.00 [-0.05, +0.04], -0.29 [-0.41, -0.18], +0.28 [+0.13, +0.43] tracks
+     6 h     +0.00 [-0.05, +0.05], -0.30 [-0.41, -0.19], -0.02 [-0.39, +0.35] tracks
+     1 day   +0.02 [-0.03, +0.06], -0.32 [-0.49, -0.15], +0.00 [-0.47, +0.47] tracks
+     3 days  +0.05 [+0.01, +0.09], -0.30 [-0.43, -0.17], -0.18 [-0.38, +0.02] tracks
+     7 days  +0.02 [-0.05, +0.09], -0.38 [-0.45, -0.31], +0.18 [-0.24, +0.60] tracks
+
+[A, pairs: formula] standard split, new devices (interval over devices only)
+  pairs: fixed None, table [(1.0341, 1.6593), (1.0341, 1.4899), (1.0341, 1.3701), (1.0341, 1.26), (1.0341, 1.1809), (1.0341, 1.1217), (1.0341, 1.0781)]
+  mean accuracy by offset (1 min, 10 min, 1 h, 6 h, 1 day, 3 days, 7 days), %:
+     S1     base  70.4  71.1  71.9  72.9  73.7  74.5  75.0 | older   7.3   7.6   7.8   7.8   7.9   8.0   7.8 | newest  52.0  45.4  40.7  34.3  29.1  23.1  18.6 | all  47.4  47.6  47.9  48.2  48.4  48.7  48.7
+     S2     base  76.1  76.1  76.1  76.1  76.1  76.1  76.1 | older   6.7   6.7   6.7   6.6   6.7   6.7   6.6 | newest   7.6   7.6   8.0   8.4   8.0   8.2   8.5 | all  48.4  48.4  48.4  48.4  48.4  48.4  48.4
+     H      base  76.1  76.1  76.1  76.1  76.1  76.1  76.1 | older   6.7   6.7   6.7   6.6   6.7   6.7   6.7 | newest   8.6   8.3   8.1   8.6   8.2   8.6   8.6 | all  48.4  48.4  48.4  48.4  48.4  48.4  48.4
+     table  base  70.4  71.2  71.9  72.9  73.6  74.5  75.0 | older   6.9   7.2   7.4   7.5   7.6   7.7   7.7 | newest  52.0  45.1  40.9  34.4  29.4  23.4  18.9 | all  47.2  47.5  47.8  48.1  48.3  48.6  48.6
+  K3 S2 with the table minus S1 (base, older novel, newest; pp; margins {'base': 1.0, 'older': 1.0, 'newest': 3.3}): 7 of 7 offsets track, 7 within 1 pp on average -> TRACKS AT ALL OFFSETS
+     1 min   +0.02 [-0.01, +0.05], -0.41 [-0.49, -0.34], -0.04 [-0.23, +0.15] tracks
+     10 min  +0.10 [+0.04, +0.16], -0.36 [-0.43, -0.28], -0.26 [-0.45, -0.07] tracks
+     1 h     +0.03 [-0.02, +0.08], -0.35 [-0.47, -0.22], +0.18 [-0.02, +0.38] tracks
+     6 h     +0.01 [-0.04, +0.06], -0.37 [-0.48, -0.27], +0.06 [-0.28, +0.40] tracks
+     1 day   -0.02 [-0.06, +0.03], -0.32 [-0.49, -0.15], +0.26 [-0.16, +0.68] tracks
+     3 days  -0.03 [-0.07, +0.01], -0.25 [-0.39, -0.11], +0.30 [+0.05, +0.55] tracks
+     7 days  -0.06 [-0.14, +0.01], -0.11 [-0.20, -0.02], +0.36 [-0.08, +0.80] tracks
+
+  description: 45 of 153 pairs around the standard fixed pair meet the first label of K2 at 1 h; the best is (1.046, 1.3709), smallest lower end -0.30 pp
+  three-group rule against the full argmax: 0 mismatches

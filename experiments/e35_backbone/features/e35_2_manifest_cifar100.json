@@ -1,0 +1,54 @@
+{
+  "dataset": "cifar100",
+  "backbone": "C-FSCIL ResNet-12 + FC 512 (the network of E3.5 step 1)",
+  "ckpt": "checkpoint.pth.tar",
+  "ckpt_sha256": "c6de67293a7e20455cf13b3e67f0c808de53734e7bd67d4e53a58c0e47dcb5e7",
+  "ckpt_train_iter": 69501,
+  "network_file_sha256": "d08ceab4bdd8611054342383200999fcf89aaa26d5739622008c3336be470362",
+  "published_features_file": "features_cifar100_cfscil.npz",
+  "published_features_sha256": "d0e53360ac88627748ee7f03f4bfbde0ca09c483f8ed48d561cf21303cccb18b",
+  "e91_file": "features_cifar100_cec_novel_train.npz",
+  "e91_file_sha256": "513988dc321b43ca978ec0c18fecb06424f5512754789bcd84bdbe5212f1d675",
+  "e1_1_script_sha256": "3fbcc6584346da3d5750d24ee587c0a9be74bd40716d05c33802fce98b05612a",
+  "data_md5": {
+    "train": "16019d7e3df5f24257cddd939b257f8d",
+    "test": "f0ef6b0ae62326f3e7ffdfab6717acfc",
+    "meta": "7973b15100ade9c7d40fb424638fde48"
+  },
+  "data_md5_matches_official": true,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "device": "NVIDIA L4"
+  },
+  "tolerances": {
+    "FEATURE_TOL": 0.0001,
+    "MEAN_COS_MIN": 0.999999
+  },
+  "checks": {
+    "n_images": 20000,
+    "feature_shape": [
+      20000,
+      512
+    ],
+    "images_per_class_min_max": [
+      500,
+      500
+    ],
+    "all_classes_have_500": true,
+    "all_finite": true,
+    "index_equals_e91": true,
+    "labels_equal_e91": true,
+    "published_shots_inside_extracted_set": true,
+    "published_shot_labels_equal": true,
+    "published_shot_features_bitwise_equal": false,
+    "published_shot_features_max_abs_diff": 1.1168420314788818e-05,
+    "published_class_mean_cosine_min": 0.9999999907799607
+  },
+  "features_file": "features_cifar100_cfscil_novel_train.npz",
+  "features_sha256_of_arrays": "18826df671417be5cdb727941a24a13d51f909af7edb74642c89128d2eba65e9",
+  "wall_time_s": 10.4
+}

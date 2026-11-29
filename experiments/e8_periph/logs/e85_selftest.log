@@ -1,0 +1,22 @@
+# runstamp: 2026-11-28 02:15:24 JST (started 2026-11-28 02:15:03)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e85_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  1 the readout  tick 16.0256; rounding toward zero against the nearest tick after the shift: 16 of 200082 differ (of the 41 planted exact multiples of a tick 16 differ, at k = [-19, -15, -13, -11, -10, -9, -5, -1, 1, 5, 9, 10, 11, 13, 15, 19]; other currents differing: 0); mean error in ticks: toward zero -0.5004 (negative currents +0.5004), shift -0.5000, nearest +0.0001; e83_irdrop with ticks True; zero kept by every readout True; below one tick (10773 currents) truncation and split both 0: True; zero currents counted 2
+PASS  2 the engine against e83_sim.simulate_ir (random task, device seeds 900-901)  S ideal, Q ideal, P0, P0 v0.4, P0 noADC, IR015 bit for bit: True; decomposition on the first read: {'n': 180000, 'differing': 0, 'largest_ticks': 0.0, 'zero': 0, 'below_one_tick': 20012}
+PASS  3 the half step alone (T0 R0 V0)  largest relative difference 3.1e-13
+PASS  4 Yates effects of a hand-made table  largest error 2.2e-16
+PASS  5 labels of an effect and of T10  24 of 24 cases; every label of T10 reached: True
+PASS  6 the readings of T10 on hand-made result arrays (standard split and episodes)  NEGLIGIBLE on parts ['E']; largest error of a cell index or effect 0.0032 pp; only R S: TRUNCATION; OTHER FACTORS NOT EXCLUDED; only R E: SYSTEMATIC TRUNCATION; R and T S: TRUNCATION AND OTHER FACTORS; R and T E: TRUNCATION AND OTHER FACTORS; only T S: UNRESOLVED; only T E: NOT THE TRUNCATION; nothing S: FULL EFFECT NOT PRESENT; nothing E: FULL EFFECT NOT PRESENT; case (a) S: TRUNCATION AND OTHER FACTORS; case (a) E: TRUNCATION AND OTHER FACTORS; case (b) S: TRUNCATION AND OTHER FACTORS; case (b) E: TRUNCATION AND OTHER FACTORS; episodes dominate E: TRUNCATION; OTHER FACTORS NOT EXCLUDED; case (b), cell UNRESOLVED E: TRUNCATION; OTHER FACTORS NOT EXCLUDED
+e85_config.json: PCM_DriftAge E8.5 frozen plan v1 | SHA-256 (canonical) 5ff559b7cfd7075d3d26ffb44adf56b4557e185072a147e9cd4f1886ff132a1c
+PASS  7 the self-test cannot do the real run (stubs, temporary results folder)  plan frozen; the driver stopped at: "stub"; files changed in the tree: none; files in the temporary folder: none
+PASS  8 the labels of T10 against the plan  every label named in statements.T10: True; labels containing a forbidden phrase: none; "tile adds no age effect" and "no tile effect" forbidden: True
+e85_config.json: PCM_DriftAge E8.5 frozen plan v1 | SHA-256 (canonical) 5ff559b7cfd7075d3d26ffb44adf56b4557e185072a147e9cd4f1886ff132a1c
+e85_config.json: PCM_DriftAge E8.5 frozen plan v1 | SHA-256 (canonical) 5ff559b7cfd7075d3d26ffb44adf56b4557e185072a147e9cd4f1886ff132a1c
+e85_config.json: PCM_DriftAge E8.5 frozen plan v1 | SHA-256 (canonical) 5ff559b7cfd7075d3d26ffb44adf56b4557e185072a147e9cd4f1886ff132a1c
+PASS  9 the refusals of part E in blocks  final file present: "part E has already written its final results: no block is run again: stop"; block file present: "block 1 of 2 has already written its results: it is not run again: stop"; neither: "stub"; files left: none; changed in the tree: none
+
+all self-tests passed
+
+# exit status: 0 | wall time: 21 s

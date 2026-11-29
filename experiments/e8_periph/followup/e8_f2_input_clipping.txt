@@ -1,0 +1,6 @@
+cifar100 in_range 0.3743 | share of input elements clipped 0.0219 | share of queries with at least one 0.854 | norm kept (median) 0.916
+   software, no clipping    all 47.18 base 67.70 novel 16.40 newest 16.00
+   software, inputs clipped all 47.07 base 66.47 novel 17.97 newest 15.20
+mini_imagenet in_range 0.1325 | share of input elements clipped 0.0232 | share of queries with at least one 1.000 | norm kept (median) 0.813
+   software, no clipping    all 45.61 base 67.82 novel 12.30 newest 24.20
+   software, inputs clipped all 46.20 base 66.73 novel 15.40 newest 30.20

@@ -1,0 +1,171 @@
+# runstamp: 2026-11-25 14:38:25 JST (started 2026-11-25 13:53:41)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e82_simulation.py --dataset mini_imagenet --part K --setting 0
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e82_config.json: PCM_DriftAge E8.2 frozen plan v1 | SHA-256 (canonical) e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+regression (cells of E8.1, device seeds [50, 51]): CL2N PCMLike (4 cells) IDENTICAL, CL2N Hermes (3 cells) IDENTICAL
+identity of the extended calibration path (zero errors) with dev_9_0.5: IDENTICAL
+
+E8.2 mini_imagenet, part K0 | config e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+
+Device seeds 240-249.
+
+
+
+[CL2N + PCMLike]
+  at 1 h: bias H - S1 base [95 %] | S2: removal, intervals inside (of 28), newest - control | CNd: same | all-class S2 / CNd | S2 gain error sd base / newest, mean base / newest (%) | S2 - reference per realization: all-class mean / 5th pct, newest mean / 5th pct | clipped
+  S ideal                       +2.72 [+2.41, +3.03] |  97.7 % 28  -1.02 |  94.7 % 28  +2.84 | 44.94 / 45.34 | 0.00 / 0.00, +0.00 / -0.00 | +0.00 / +0.00, +0.00 / +0.00 | 0.0e+00
+  S A                           +2.50 [+2.29, +2.72] |  96.9 % 28  -0.77 |  95.6 % 28  +2.80 | 44.79 / 45.12 | 0.00 / 0.00, +0.00 / -0.00 | -0.02 / -0.29, -0.19 / -2.22 | 0.0e+00
+  S B                           +3.76 [+3.43, +4.08] |  97.7 % 28  -0.39 |  94.1 % 23  +3.39 | 45.49 / 45.62 | 0.00 / 0.00, +0.00 / -0.00 | +0.04 / -0.15, -0.02 / -1.22 | 0.0e+00
+  M A off 1 gain 0.01           +2.44 [+2.24, +2.64] |  96.3 % 28  -0.69 |  96.5 % 28  +2.73 | 44.64 / 44.96 | 0.00 / 0.00, +0.00 / -0.00 | -0.04 / -0.26, -0.40 / -1.62 | 0.0e+00
+  M B off 1 gain 0.01           +3.66 [+3.38, +3.94] |  97.2 % 28  -0.64 |  94.7 % 24  +3.70 | 45.33 / 45.43 | 0.00 / 0.00, +0.00 / -0.00 | +0.00 / -0.22, -0.00 / -1.01 | 0.0e+00
+  C dev_9_0.5                   +2.72 [+2.41, +3.03] |  98.0 % 28  -0.98 |  94.6 % 28  +2.98 | 44.99 / 45.35 | 0.06 / 0.14, -0.64 / -0.08 | +0.04 / -0.01, +0.29 / +0.00 | 0.0e+00
+  C dev_10_0.5                  +2.72 [+2.41, +3.03] |  97.8 % 28  -1.04 |  94.8 % 28  +2.88 | 44.96 / 45.34 | 0.04 / 0.06, -0.23 / -0.01 | +0.02 / -0.01, +0.13 / -0.01 | 0.0e+00
+  C dev_11_0.5                  +2.72 [+2.41, +3.03] |  97.7 % 28  -0.96 |  94.8 % 28  +2.84 | 44.95 / 45.35 | 0.02 / 0.03, -0.09 / -0.00 | +0.00 / -0.02, +0.09 / +0.00 | 0.0e+00
+  C dev_12_0.5                  +2.72 [+2.41, +3.03] |  97.7 % 28  -0.95 |  94.7 % 28  +2.81 | 44.94 / 45.34 | 0.01 / 0.02, -0.04 / -0.00 | +0.00 / -0.01, +0.07 / +0.00 | 0.0e+00
+  C dev_9_0.5 extended path     +2.72 [+2.41, +3.03] |  98.0 % 28  -0.98 |  94.6 % 28  +2.98 | 44.99 / 45.35 | 0.06 / 0.14, -0.64 / -0.08 | +0.04 / -0.01, +0.29 / +0.00 | 0.0e+00
+  C col_offset dev_9_0.5 0.5    +2.72 [+2.41, +3.03] |  98.2 % 28  -0.84 |  94.5 % 28  +3.24 | 45.02 / 45.34 | 0.24 / 0.40, -1.33 / -0.22 | +0.07 / -0.04, +0.47 / -0.20 | 0.0e+00
+  C col_offset dev_9_0.5 1      +2.72 [+2.41, +3.03] |  98.5 % 28  -0.63 |  94.2 % 27  +3.21 | 45.09 / 45.29 | 0.50 / 0.74, -2.93 / -0.41 | +0.15 / +0.01, +1.12 / -0.40 | 0.0e+00
+  C col_offset dev_9_0.5 2      +2.72 [+2.41, +3.03] |  99.3 % 28  +0.28 |  93.7 % 26  +3.35 | 45.24 / 45.16 | 0.98 / 1.45, -7.56 / -0.88 | +0.29 / +0.12, +2.99 / +0.59 | 0.0e+00
+  C col_offset dev_9_0.5 4      +2.72 [+2.41, +3.03] |  94.9 % 25  +1.71 |  92.7 % 25  +4.00 | 45.40 / 44.66 | 1.61 / 2.83, -17.62 / -2.13 | +0.46 / +0.05, +7.69 / +5.20 | 0.0e+00
+  C col_offset dev_10_0.5 0.5   +2.72 [+2.41, +3.03] |  97.9 % 28  -0.94 |  94.7 % 28  +3.17 | 44.98 / 45.36 | 0.13 / 0.19, -0.46 / -0.09 | +0.04 / -0.02, +0.15 / -0.21 | 0.0e+00
+  C col_offset dev_10_0.5 1     +2.72 [+2.41, +3.03] |  98.0 % 28  -0.90 |  94.5 % 28  +3.21 | 45.00 / 45.35 | 0.25 / 0.35, -1.02 / -0.18 | +0.05 / -0.05, +0.32 / -0.40 | 0.0e+00
+  C col_offset dev_10_0.5 2     +2.72 [+2.41, +3.03] |  98.5 % 28  -0.70 |  94.3 % 27  +3.13 | 45.08 / 45.29 | 0.50 / 0.71, -2.70 / -0.38 | +0.14 / -0.00, +0.99 / -0.40 | 0.0e+00
+  C col_offset dev_10_0.5 4     +2.72 [+2.41, +3.03] |  99.4 % 28  +0.26 |  93.8 % 27  +3.33 | 45.23 / 45.17 | 1.00 / 1.41, -7.41 / -0.88 | +0.28 / +0.12, +2.93 / +0.60 | 0.0e+00
+  C shift dev_9_0.5 -0.5        +2.72 [+2.41, +3.03] |  99.2 % 28  -0.04 |  94.1 % 27  +3.23 | 45.12 / 45.32 | 0.08 / 0.54, -5.65 / -2.89 | +0.17 / +0.05, +1.60 / +0.60 | 0.0e+00
+  C shift dev_9_0.5 -0.25       +2.72 [+2.41, +3.03] |  98.6 % 28  -0.59 |  94.4 % 28  +3.12 | 45.05 / 45.34 | 0.07 / 0.30, -3.02 / -1.47 | +0.10 / +0.00, +0.83 / +0.20 | 0.0e+00
+  C shift dev_9_0.5 +0.25       +2.72 [+2.41, +3.03] |  97.4 % 28  -1.35 |  94.8 % 28  +2.73 | 44.95 / 45.37 | 0.07 / 0.22, +1.34 / +1.30 | +0.00 / -0.04, -0.07 / -0.40 | 0.0e+00
+  C shift dev_9_0.5 +0.5        +2.72 [+2.41, +3.03] |  96.8 % 28  -1.78 |  94.9 % 28  +2.67 | 44.93 / 45.40 | 0.08 / 0.42, +2.87 / +2.63 | -0.01 / -0.06, -0.32 / -0.80 | 0.0e+00
+  C shift10 dev_10_0.5 -1       +2.72 [+2.41, +3.03] |  99.0 % 28  -0.07 |  94.2 % 27  +3.17 | 45.10 / 45.32 | 0.05 / 0.51, -5.53 / -2.88 | +0.16 / +0.04, +1.50 / +0.60 | 0.0e+00
+  C shift10 dev_10_0.5 -0.5     +2.72 [+2.41, +3.03] |  98.5 % 28  -0.61 |  94.5 % 28  +3.08 | 45.04 / 45.34 | 0.04 / 0.27, -2.74 / -1.44 | +0.09 / -0.00, +0.74 / +0.20 | 0.0e+00
+  C shift10 dev_10_0.5 +0.5     +2.72 [+2.41, +3.03] |  97.3 % 28  -1.41 |  94.8 % 28  +2.70 | 44.92 / 45.37 | 0.04 / 0.21, +1.74 / +1.34 | -0.02 / -0.07, -0.25 / -0.60 | 0.0e+00
+  C shift10 dev_10_0.5 +1       +2.72 [+2.41, +3.03] |  96.7 % 28  -1.86 |  95.0 % 28  +2.52 | 44.91 / 45.40 | 0.05 / 0.41, +3.19 / +2.65 | -0.03 / -0.08, -0.49 / -1.00 | 0.0e+00
+  C event_offset dev_9_0.5 0.25  +2.72 [+2.41, +3.03] |  97.6 % 28  -0.83 |  94.6 % 28  +2.87 | 44.96 / 45.35 | 2.66 / 1.70, -0.56 / +0.14 | +0.02 / -0.17, +0.55 / -2.00 | 0.0e+00
+  C event_offset dev_9_0.5 0.5  +2.72 [+2.41, +3.03] |  97.3 % 28  -0.94 |  94.4 % 28  +2.96 | 44.92 / 45.37 | 5.11 / 3.36, -0.73 / +0.35 | -0.02 / -0.45, +0.53 / -4.22 | 0.0e+00
+  C event_offset dev_9_0.5 1    +2.72 [+2.41, +3.03] |  96.8 % 14  -0.96 |  94.0 % 27  +2.85 | 44.88 / 45.38 | 9.14 / 6.61, -1.64 / +0.74 | -0.06 / -0.78, +0.99 / -7.41 | 0.0e+00
+  C event_offset dev_10_0.5 0.25  +2.72 [+2.41, +3.03] |  97.7 % 28  -0.94 |  94.7 % 28  +2.86 | 44.96 / 45.35 | 1.39 / 0.85, -0.17 / +0.09 | +0.02 / -0.08, +0.26 / -0.81 | 0.0e+00
+  C event_offset dev_10_0.5 0.5  +2.72 [+2.41, +3.03] |  97.4 % 28  -0.89 |  94.6 % 28  +2.83 | 44.94 / 45.36 | 2.73 / 1.69, -0.21 / +0.17 | -0.00 / -0.18, +0.34 / -2.00 | 0.0e+00
+  C event_offset dev_10_0.5 1   +2.72 [+2.41, +3.03] |  97.1 % 28  -0.94 |  94.6 % 28  +2.85 | 44.89 / 45.37 | 5.20 / 3.35, -0.41 / +0.36 | -0.05 / -0.49, +0.35 / -4.42 | 0.0e+00
+  C col_gain dev_10_0.5 0.01    +2.72 [+2.41, +3.03] |  97.8 % 28  -1.03 |  94.4 % 28  +2.75 | 44.96 / 45.33 | 0.04 / 0.07, -0.23 / -0.01 | +0.02 / -0.02, +0.13 / -0.01 | 0.0e+00
+  C col_gain dev_10_0.5 0.05    +2.72 [+2.41, +3.03] |  97.8 % 28  -1.06 |  94.4 % 28  +2.52 | 44.96 / 44.95 | 0.04 / 0.09, -0.24 / -0.01 | +0.02 / -0.01, +0.14 / +0.00 | 0.0e+00
+  C event_gain dev_10_0.5 0.0025  +2.72 [+2.41, +3.03] |  97.8 % 28  -0.89 |  94.7 % 28  +2.90 | 44.96 / 45.35 | 0.36 / 0.28, -0.18 / +0.17 | +0.02 / -0.08, +0.28 / -0.20 | 0.0e+00
+  C event_gain dev_10_0.5 0.005  +2.72 [+2.41, +3.03] |  97.7 % 28  -0.76 |  94.7 % 28  +2.92 | 44.96 / 45.34 | 0.70 / 0.53, -0.13 / +0.33 | +0.02 / -0.16, +0.40 / -1.20 | 0.0e+00
+  C event_gain dev_10_0.5 0.01  +2.72 [+2.41, +3.03] |  97.7 % 28  -0.45 |  94.8 % 28  +2.90 | 44.94 / 45.35 | 1.40 / 1.04, -0.03 / +0.68 | -0.00 / -0.28, +0.68 / -2.00 | 0.0e+00
+  C event_gain dev_10_0.5 0.02  +2.72 [+2.41, +3.03] |  96.9 % 28  +0.04 |  94.8 % 28  +2.92 | 44.88 / 45.35 | 2.81 / 2.08, +0.20 / +1.38 | -0.07 / -0.45, +1.17 / -3.40 | 0.0e+00
+  C trend_offset dev_9_0.5 -1   +2.72 [+2.41, +3.03] |  91.4 % 14  -3.57 |  94.6 % 28  +2.98 | 44.61 / 45.35 | 0.07 / 0.14, +5.17 / -0.08 | -0.34 / -0.49, -2.77 / -3.60 | 0.0e+00
+  C trend_offset dev_9_0.5 -0.5  +2.72 [+2.41, +3.03] |  94.8 % 28  -2.15 |  94.6 % 28  +2.98 | 44.85 / 45.35 | 0.07 / 0.14, +2.10 / -0.08 | -0.10 / -0.21, -1.10 / -2.00 | 0.0e+00
+  C trend_offset dev_9_0.5 +0.5  +2.72 [+2.41, +3.03] |  97.2 % 28  +0.18 |  94.6 % 28  +2.98 | 45.09 / 45.35 | 0.07 / 0.14, -2.85 / -0.08 | +0.15 / +0.01, +1.51 / +0.60 | 0.0e+00
+  C trend_offset dev_9_0.5 +1   +2.72 [+2.41, +3.03] |  93.8 % 26  +1.28 |  94.6 % 28  +2.98 | 45.17 / 45.35 | 0.07 / 0.14, -4.67 / -0.08 | +0.22 / -0.00, +2.54 / +1.59 | 0.0e+00
+  C trend_offset dev_10_0.5 -1  +2.72 [+2.41, +3.03] |  94.6 % 28  -2.38 |  94.8 % 28  +2.88 | 44.81 / 45.34 | 0.04 / 0.06, +2.59 / -0.01 | -0.14 / -0.22, -1.39 / -2.00 | 0.0e+00
+  C trend_offset dev_10_0.5 -0.5  +2.72 [+2.41, +3.03] |  96.2 % 28  -1.59 |  94.8 % 28  +2.88 | 44.90 / 45.34 | 0.04 / 0.06, +1.12 / -0.01 | -0.04 / -0.11, -0.58 / -1.20 | 0.0e+00
+  C trend_offset dev_10_0.5 +0.5  +2.72 [+2.41, +3.03] |  99.1 % 28  -0.51 |  94.8 % 28  +2.88 | 45.03 / 45.34 | 0.03 / 0.06, -1.39 / -0.01 | +0.08 / +0.00, +0.72 / +0.20 | 0.0e+00
+  C trend_offset dev_10_0.5 +1  +2.72 [+2.41, +3.03] |  97.4 % 28  +0.08 |  94.8 % 28  +2.88 | 45.06 / 45.34 | 0.04 / 0.06, -2.41 / -0.01 | +0.12 / +0.01, +1.29 / +0.40 | 0.0e+00
+  C trend_gain dev_10_0.5 -0.01  +2.72 [+2.41, +3.03] |  99.0 % 28  -0.48 |  94.8 % 28  +2.88 | 45.02 / 45.34 | 0.04 / 0.06, -1.22 / -0.01 | +0.07 / -0.01, +0.66 / +0.20 | 0.0e+00
+  C trend_gain dev_10_0.5 -0.005  +2.72 [+2.41, +3.03] |  98.7 % 28  -0.83 |  94.8 % 28  +2.88 | 44.99 / 45.34 | 0.04 / 0.06, -0.73 / -0.01 | +0.05 / -0.00, +0.36 / +0.00 | 0.0e+00
+  C trend_gain dev_10_0.5 +0.005  +2.72 [+2.41, +3.03] |  97.0 % 28  -1.30 |  94.8 % 28  +2.88 | 44.93 / 45.34 | 0.04 / 0.06, +0.27 / -0.01 | -0.01 / -0.04, -0.16 / -0.40 | 0.0e+00
+  C trend_gain dev_10_0.5 +0.01  +2.72 [+2.41, +3.03] |  96.1 % 28  -1.61 |  94.8 % 28  +2.88 | 44.91 / 45.34 | 0.04 / 0.06, +0.76 / -0.01 | -0.04 / -0.09, -0.47 / -1.00 | 0.0e+00
+  C static_offset10 dev_10_0.5 -0.5  +2.72 [+2.41, +3.03] |  98.6 % 28  -0.57 |  94.5 % 28  +3.08 | 45.01 / 45.34 | 0.04 / 0.27, -1.43 / -0.42 | +0.06 / -0.01, +0.66 / +0.20 | 0.0e+00
+  C static_offset10 dev_10_0.5 -0.25  +2.72 [+2.41, +3.03] |  98.2 % 28  -0.89 |  94.6 % 28  +2.94 | 44.98 / 45.34 | 0.04 / 0.14, -0.79 / -0.20 | +0.04 / -0.00, +0.32 / +0.00 | 0.0e+00
+  C static_offset10 dev_10_0.5 +0.25  +2.72 [+2.41, +3.03] |  97.5 % 28  -1.24 |  94.8 % 28  +2.83 | 44.95 / 45.36 | 0.04 / 0.11, +0.22 / +0.16 | +0.00 / -0.02, -0.07 / -0.40 | 0.0e+00
+  C static_offset10 dev_10_0.5 +0.5  +2.72 [+2.41, +3.03] |  97.3 % 28  -1.45 |  94.8 % 28  +2.70 | 44.94 / 45.37 | 0.04 / 0.21, +0.56 / +0.31 | -0.00 / -0.03, -0.22 / -0.60 | 0.0e+00
+  C static_offset11 dev_11_0.5 -1  +2.72 [+2.41, +3.03] |  98.6 % 28  -0.61 |  94.5 % 28  +3.05 | 45.01 / 45.34 | 0.03 / 0.26, -1.36 / -0.40 | +0.06 / +0.01, +0.64 / +0.20 | 0.0e+00
+  C static_offset11 dev_11_0.5 -0.5  +2.72 [+2.41, +3.03] |  98.1 % 28  -0.86 |  94.6 % 28  +2.99 | 44.98 / 45.34 | 0.02 / 0.13, -0.68 / -0.21 | +0.03 / +0.00, +0.29 / +0.00 | 0.0e+00
+  C static_offset11 dev_11_0.5 +0.5  +2.72 [+2.41, +3.03] |  97.5 % 28  -1.20 |  94.8 % 28  +2.81 | 44.94 / 45.36 | 0.02 / 0.11, +0.35 / +0.16 | -0.00 / -0.03, -0.16 / -0.60 | 0.0e+00
+  C static_offset11 dev_11_0.5 +1  +2.72 [+2.41, +3.03] |  97.2 % 28  -1.41 |  94.8 % 28  +2.67 | 44.94 / 45.36 | 0.02 / 0.21, +0.66 / +0.34 | -0.01 / -0.03, -0.24 / -0.60 | 0.0e+00
+  C static_offset12 dev_12_0.5 -2  +2.72 [+2.41, +3.03] |  98.6 % 28  -0.66 |  94.6 % 28  +3.03 | 45.01 / 45.34 | 0.02 / 0.25, -1.35 / -0.40 | +0.06 / +0.01, +0.61 / +0.20 | 0.0e+00
+  C static_offset12 dev_12_0.5 -1  +2.72 [+2.41, +3.03] |  98.1 % 28  -0.88 |  94.7 % 28  +2.96 | 44.97 / 45.34 | 0.01 / 0.13, -0.66 / -0.20 | +0.03 / -0.01, +0.27 / +0.00 | 0.0e+00
+  C static_offset12 dev_12_0.5 +1  +2.72 [+2.41, +3.03] |  97.5 % 28  -1.20 |  94.8 % 28  +2.83 | 44.94 / 45.36 | 0.01 / 0.11, +0.37 / +0.17 | -0.01 / -0.02, -0.17 / -0.60 | 0.0e+00
+  C static_offset12 dev_12_0.5 +2  +2.72 [+2.41, +3.03] |  97.2 % 28  -1.39 |  94.8 % 28  +2.67 | 44.93 / 45.37 | 0.02 / 0.21, +0.68 / +0.34 | -0.01 / -0.03, -0.24 / -0.60 | 0.0e+00
+  C dnl dev_9_0.5 0.25          +2.72 [+2.41, +3.03] |  98.1 % 28  -0.81 |  94.6 % 28  +2.90 | 45.01 / 45.35 | 0.98 / 0.20, -1.04 / -0.16 | +0.07 / -0.02, +0.58 / -0.20 | 0.0e+00
+  C dnl dev_9_0.5 0.5           +2.72 [+2.41, +3.03] |  98.2 % 28  -0.66 |  94.4 % 28  +2.98 | 45.02 / 45.34 | 1.89 / 0.31, -1.52 / -0.24 | +0.08 / -0.07, +0.81 / -0.40 | 0.0e+00
+  C dnl dev_10_0.5 0.25         +2.72 [+2.41, +3.03] |  97.8 % 28  -1.04 |  94.8 % 28  +2.83 | 44.97 / 45.35 | 0.10 / 0.09, -0.39 / -0.01 | +0.03 / -0.02, +0.17 / +0.00 | 0.0e+00
+  C dnl dev_10_0.5 0.5          +2.72 [+2.41, +3.03] |  98.0 % 28  -1.03 |  94.7 % 28  +2.85 | 44.99 / 45.35 | 0.21 / 0.12, -0.61 / -0.03 | +0.04 / -0.00, +0.27 / +0.00 | 0.0e+00
+  C inl dev_9_0.5 -2            +2.72 [+2.41, +3.03] |  98.0 % 28  -0.96 |  94.6 % 28  +3.00 | 44.99 / 45.34 | 0.06 / 0.14, -0.80 / -0.14 | +0.05 / +0.00, +0.35 / +0.00 | 0.0e+00
+  C inl dev_9_0.5 -1            +2.72 [+2.41, +3.03] |  98.0 % 28  -0.96 |  94.6 % 28  +2.96 | 44.99 / 45.34 | 0.07 / 0.14, -0.72 / -0.11 | +0.04 / -0.01, +0.31 / +0.00 | 0.0e+00
+  C inl dev_9_0.5 +1            +2.72 [+2.41, +3.03] |  97.9 % 28  -1.03 |  94.7 % 28  +2.99 | 44.98 / 45.35 | 0.07 / 0.12, -0.57 / +0.00 | +0.04 / -0.01, +0.26 / +0.00 | 0.0e+00
+  C inl dev_9_0.5 +2            +2.72 [+2.41, +3.03] |  97.9 % 28  -1.06 |  94.8 % 28  +3.00 | 44.98 / 45.35 | 0.08 / 0.14, -0.49 / +0.01 | +0.04 / -0.00, +0.25 / +0.00 | 0.0e+00
+  C inl dev_10_0.5 -2           +2.72 [+2.41, +3.03] |  97.8 % 28  -0.98 |  94.7 % 28  +2.88 | 44.96 / 45.34 | 0.03 / 0.07, -0.32 / -0.06 | +0.02 / -0.01, +0.16 / +0.00 | 0.0e+00
+  C inl dev_10_0.5 -1           +2.72 [+2.41, +3.03] |  97.8 % 28  -1.03 |  94.8 % 28  +2.90 | 44.96 / 45.35 | 0.04 / 0.06, -0.27 / -0.03 | +0.02 / -0.01, +0.14 / +0.00 | 0.0e+00
+  C inl dev_10_0.5 +1           +2.72 [+2.41, +3.03] |  97.7 % 28  -0.97 |  94.8 % 28  +2.91 | 44.96 / 45.35 | 0.04 / 0.06, -0.19 / +0.00 | +0.02 / -0.01, +0.12 / +0.00 | 0.0e+00
+  C inl dev_10_0.5 +2           +2.72 [+2.41, +3.03] |  97.7 % 28  -1.00 |  94.8 % 28  +2.88 | 44.95 / 45.35 | 0.04 / 0.07, -0.15 / +0.00 | +0.01 / -0.01, +0.10 / -0.01 | 0.0e+00
+  X combA                       +2.44 [+2.24, +2.64] |  95.8 % 28  -0.56 |  96.3 % 28  +2.39 | 44.65 / 44.91 | 2.96 / 1.91, -1.42 / +0.10 | -0.03 / -0.37, +0.12 / -2.41 | 0.0e+00
+  X combB                       +3.66 [+3.38, +3.94] |  97.7 % 28  -0.04 |  94.2 % 24  +3.60 | 45.34 / 45.38 | 2.96 / 1.91, -1.42 / +0.10 | +0.02 / -0.20, +0.87 / -1.62 | 0.0e+00
+
+  T5 (statement): adequate (rule | newest within 2 pp)
+     C dev_9_0.5                        ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.0 %, newest widest [+0.26, +0.50], newest per device +0.29 (sd 0.24), all-class +0.04 | bias +2.72, CNd removal 94.6 %
+     C dev_10_0.5                       ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.13, +0.29], newest per device +0.13 (sd 0.17), all-class +0.02 | bias +2.72, CNd removal 94.8 %
+     C dev_11_0.5                       ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [+0.01, +0.16], newest per device +0.09 (sd 0.14), all-class +0.00 | bias +2.72, CNd removal 94.8 %
+     C dev_12_0.5                       ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [-0.01, +0.14], newest per device +0.07 (sd 0.13), all-class +0.00 | bias +2.72, CNd removal 94.7 %
+     C col_offset dev_9_0.5 0.5         ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.2 %, newest widest [+0.26, +0.84], newest per device +0.47 (sd 0.63), all-class +0.07 | bias +2.72, CNd removal 94.5 %
+     C col_offset dev_9_0.5 1           NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 16/28, age 28/28, removal 98.5 %, newest widest [+0.52, +1.72], newest per device +1.12 (sd 1.03), all-class +0.15 | bias +2.72, CNd removal 94.2 %
+     C col_offset dev_9_0.5 2           NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / NOT ADEQUATE | accuracy 7/28, age 28/28, removal 99.3 %, newest widest [+2.69, +4.43], newest per device +2.99 (sd 1.22), all-class +0.29 | bias +2.72, CNd removal 93.7 %
+     C col_offset dev_9_0.5 4           NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / NOT ADEQUATE | accuracy 7/28, age 21/28, removal 94.9 %, newest widest [+7.80, +10.11], newest per device +7.69 (sd 1.59), all-class +0.46 | bias +2.72, CNd removal 92.7 %
+     C col_offset dev_10_0.5 0.5        ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.9 %, newest widest [+0.06, +0.43], newest per device +0.15 (sd 0.26), all-class +0.04 | bias +2.72, CNd removal 94.7 %
+     C col_offset dev_10_0.5 1          ADEQUATE     | ADEQUATE     | CNd NOT ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.0 %, newest widest [+0.19, +0.77], newest per device +0.32 (sd 0.52), all-class +0.05 | bias +2.72, CNd removal 94.5 %
+     C col_offset dev_10_0.5 2          NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 20/28, age 28/28, removal 98.5 %, newest widest [+0.52, +1.66], newest per device +0.99 (sd 0.96), all-class +0.14 | bias +2.72, CNd removal 94.3 %
+     C col_offset dev_10_0.5 4          NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / NOT ADEQUATE | accuracy 7/28, age 28/28, removal 99.4 %, newest widest [+2.51, +4.33], newest per device +2.93 (sd 1.19), all-class +0.28 | bias +2.72, CNd removal 93.8 %
+     C shift dev_9_0.5 -0.5             NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 17/28, age 28/28, removal 99.2 %, newest widest [+1.65, +2.64], newest per device +1.60 (sd 0.68), all-class +0.17 | bias +2.72, CNd removal 94.1 %
+     C shift dev_9_0.5 -0.25            NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 24/28, age 28/28, removal 98.6 %, newest widest [+0.77, +1.34], newest per device +0.83 (sd 0.64), all-class +0.10 | bias +2.72, CNd removal 94.4 %
+     C shift dev_9_0.5 +0.25            ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.4 %, newest widest [-0.49, -0.27], newest per device -0.07 (sd 0.14), all-class +0.00 | bias +2.72, CNd removal 94.8 %
+     C shift dev_9_0.5 +0.5             NOT ADEQUATE | ADEQUATE     | CNd NOT ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 96.8 %, newest widest [-1.12, -0.79], newest per device -0.32 (sd 0.20), all-class -0.01 | bias +2.72, CNd removal 94.9 %
+     C shift10 dev_10_0.5 -1            NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 19/28, age 28/28, removal 99.0 %, newest widest [+1.62, +2.60], newest per device +1.50 (sd 0.64), all-class +0.16 | bias +2.72, CNd removal 94.2 %
+     C shift10 dev_10_0.5 -0.5          NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 25/28, age 28/28, removal 98.5 %, newest widest [+0.69, +1.11], newest per device +0.74 (sd 0.62), all-class +0.09 | bias +2.72, CNd removal 94.5 %
+     C shift10 dev_10_0.5 +0.5          ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.3 %, newest widest [-0.85, -0.53], newest per device -0.25 (sd 0.18), all-class -0.02 | bias +2.72, CNd removal 94.8 %
+     C shift10 dev_10_0.5 +1            NOT ADEQUATE | ADEQUATE     | CNd NOT ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 96.7 %, newest widest [-1.38, -0.97], newest per device -0.49 (sd 0.26), all-class -0.03 | bias +2.72, CNd removal 95.0 %
+     C event_offset dev_9_0.5 0.25      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 23/28, age 28/28, removal 97.6 %, newest widest [-0.52, +1.62], newest per device +0.55 (sd 1.84), all-class +0.02 | bias +2.72, CNd removal 94.6 %
+     C event_offset dev_9_0.5 0.5       NOT ADEQUATE | NOT ADEQUATE | CNd ADEQUATE / ADEQUATE | accuracy 20/28, age 28/28, removal 97.3 %, newest widest [-0.67, +2.58], newest per device +0.53 (sd 3.02), all-class -0.02 | bias +2.72, CNd removal 94.4 %
+     C event_offset dev_9_0.5 1         NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 12/28, age 14/28, removal 96.8 %, newest widest [-1.35, +4.91], newest per device +0.99 (sd 5.18), all-class -0.06 | bias +2.72, CNd removal 94.0 %
+     C event_offset dev_10_0.5 0.25     ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [-0.32, +0.83], newest per device +0.26 (sd 0.99), all-class +0.02 | bias +2.72, CNd removal 94.7 %
+     C event_offset dev_10_0.5 0.5      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 23/28, age 28/28, removal 97.4 %, newest widest [-0.71, +1.38], newest per device +0.34 (sd 1.80), all-class -0.00 | bias +2.72, CNd removal 94.6 %
+     C event_offset dev_10_0.5 1        NOT ADEQUATE | NOT ADEQUATE | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 97.1 %, newest widest [-0.84, +2.41], newest per device +0.35 (sd 3.08), all-class -0.05 | bias +2.72, CNd removal 94.6 %
+     C col_gain dev_10_0.5 0.01         ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.12, +0.28], newest per device +0.14 (sd 0.17), all-class +0.02 | bias +2.72, CNd removal 94.4 %
+     C col_gain dev_10_0.5 0.05         ADEQUATE     | ADEQUATE     | CNd NOT ADEQUATE / NOT ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.09, +0.29], newest per device +0.14 (sd 0.12), all-class +0.02 | bias +2.72, CNd removal 94.4 %
+     C event_gain dev_10_0.5 0.0025     ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.12, +0.71], newest per device +0.28 (sd 0.33), all-class +0.02 | bias +2.72, CNd removal 94.7 %
+     C event_gain dev_10_0.5 0.005      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 97.7 %, newest widest [+0.12, +1.00], newest per device +0.40 (sd 0.82), all-class +0.02 | bias +2.72, CNd removal 94.7 %
+     C event_gain dev_10_0.5 0.01       NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 97.7 %, newest widest [+0.19, +1.55], newest per device +0.68 (sd 1.33), all-class -0.00 | bias +2.72, CNd removal 94.8 %
+     C event_gain dev_10_0.5 0.02       NOT ADEQUATE | NOT ADEQUATE | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 96.9 %, newest widest [+0.30, +2.79], newest per device +1.17 (sd 2.04), all-class -0.07 | bias +2.72, CNd removal 94.8 %
+     C trend_offset dev_9_0.5 -1        NOT ADEQUATE | NOT ADEQUATE | CNd ADEQUATE / ADEQUATE | accuracy 14/28, age 14/28, removal 91.4 %, newest widest [-3.47, -2.14], newest per device -2.77 (sd 0.60), all-class -0.34 | bias +2.72, CNd removal 94.6 %
+     C trend_offset dev_9_0.5 -0.5      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 94.8 %, newest widest [-1.82, -1.27], newest per device -1.10 (sd 0.45), all-class -0.10 | bias +2.72, CNd removal 94.6 %
+     C trend_offset dev_9_0.5 +0.5      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 97.2 %, newest widest [+1.09, +1.93], newest per device +1.51 (sd 0.72), all-class +0.15 | bias +2.72, CNd removal 94.6 %
+     C trend_offset dev_9_0.5 +1        NOT ADEQUATE | NOT ADEQUATE | CNd ADEQUATE / ADEQUATE | accuracy 14/28, age 19/28, removal 93.8 %, newest widest [+2.21, +3.08], newest per device +2.54 (sd 0.77), all-class +0.22 | bias +2.72, CNd removal 94.6 %
+     C trend_offset dev_10_0.5 -1       NOT ADEQUATE | NOT ADEQUATE | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 94.6 %, newest widest [-2.09, -1.44], newest per device -1.39 (sd 0.43), all-class -0.14 | bias +2.72, CNd removal 94.8 %
+     C trend_offset dev_10_0.5 -0.5     NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 96.2 %, newest widest [-1.08, -0.55], newest per device -0.58 (sd 0.27), all-class -0.04 | bias +2.72, CNd removal 94.8 %
+     C trend_offset dev_10_0.5 +0.5     NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 25/28, age 28/28, removal 99.1 %, newest widest [+0.58, +1.03], newest per device +0.72 (sd 0.53), all-class +0.08 | bias +2.72, CNd removal 94.8 %
+     C trend_offset dev_10_0.5 +1       NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 97.4 %, newest widest [+0.83, +1.74], newest per device +1.29 (sd 0.78), all-class +0.12 | bias +2.72, CNd removal 94.8 %
+     C trend_gain dev_10_0.5 -0.01      NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 99.0 %, newest widest [+0.55, +1.01], newest per device +0.66 (sd 0.48), all-class +0.07 | bias +2.72, CNd removal 94.8 %
+     C trend_gain dev_10_0.5 -0.005     ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.7 %, newest widest [+0.34, +0.71], newest per device +0.36 (sd 0.22), all-class +0.05 | bias +2.72, CNd removal 94.8 %
+     C trend_gain dev_10_0.5 +0.005     ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.0 %, newest widest [-0.42, -0.06], newest per device -0.16 (sd 0.14), all-class -0.01 | bias +2.72, CNd removal 94.8 %
+     C trend_gain dev_10_0.5 +0.01      ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 96.1 %, newest widest [-0.88, -0.34], newest per device -0.47 (sd 0.23), all-class -0.04 | bias +2.72, CNd removal 94.8 %
+     C static_offset10 dev_10_0.5 -0.5  NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 26/28, age 28/28, removal 98.6 %, newest widest [+0.64, +1.09], newest per device +0.66 (sd 0.50), all-class +0.06 | bias +2.72, CNd removal 94.5 %
+     C static_offset10 dev_10_0.5 -0.25 ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.2 %, newest widest [+0.41, +0.71], newest per device +0.32 (sd 0.23), all-class +0.04 | bias +2.72, CNd removal 94.6 %
+     C static_offset10 dev_10_0.5 +0.25 ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.5 %, newest widest [-0.40, -0.18], newest per device -0.07 (sd 0.11), all-class +0.00 | bias +2.72, CNd removal 94.8 %
+     C static_offset10 dev_10_0.5 +0.5  ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.3 %, newest widest [-0.67, -0.43], newest per device -0.22 (sd 0.17), all-class -0.00 | bias +2.72, CNd removal 94.8 %
+     C static_offset11 dev_11_0.5 -1    NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 26/28, age 28/28, removal 98.6 %, newest widest [+0.62, +1.10], newest per device +0.64 (sd 0.47), all-class +0.06 | bias +2.72, CNd removal 94.5 %
+     C static_offset11 dev_11_0.5 -0.5  ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.1 %, newest widest [+0.38, +0.66], newest per device +0.29 (sd 0.18), all-class +0.03 | bias +2.72, CNd removal 94.6 %
+     C static_offset11 dev_11_0.5 +0.5  ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.5 %, newest widest [-0.51, -0.24], newest per device -0.16 (sd 0.18), all-class -0.00 | bias +2.72, CNd removal 94.8 %
+     C static_offset11 dev_11_0.5 +1    ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.2 %, newest widest [-0.80, -0.50], newest per device -0.24 (sd 0.18), all-class -0.01 | bias +2.72, CNd removal 94.8 %
+     C static_offset12 dev_12_0.5 -2    NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 26/28, age 28/28, removal 98.6 %, newest widest [+0.62, +1.11], newest per device +0.61 (sd 0.40), all-class +0.06 | bias +2.72, CNd removal 94.6 %
+     C static_offset12 dev_12_0.5 -1    ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.1 %, newest widest [+0.38, +0.66], newest per device +0.27 (sd 0.17), all-class +0.03 | bias +2.72, CNd removal 94.7 %
+     C static_offset12 dev_12_0.5 +1    ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.5 %, newest widest [-0.52, -0.24], newest per device -0.17 (sd 0.18), all-class -0.01 | bias +2.72, CNd removal 94.8 %
+     C static_offset12 dev_12_0.5 +2    ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.2 %, newest widest [-0.82, -0.50], newest per device -0.24 (sd 0.18), all-class -0.01 | bias +2.72, CNd removal 94.8 %
+     C dnl dev_9_0.5 0.25               NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 27/28, age 28/28, removal 98.1 %, newest widest [+0.02, +1.14], newest per device +0.58 (sd 0.96), all-class +0.07 | bias +2.72, CNd removal 94.6 %
+     C dnl dev_9_0.5 0.5                NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 23/28, age 28/28, removal 98.2 %, newest widest [+0.12, +1.50], newest per device +0.81 (sd 1.20), all-class +0.08 | bias +2.72, CNd removal 94.4 %
+     C dnl dev_10_0.5 0.25              ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.21, +0.40], newest per device +0.18 (sd 0.17), all-class +0.03 | bias +2.72, CNd removal 94.8 %
+     C dnl dev_10_0.5 0.5               ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.0 %, newest widest [+0.25, +0.57], newest per device +0.27 (sd 0.17), all-class +0.04 | bias +2.72, CNd removal 94.7 %
+     C inl dev_9_0.5 -2                 ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.0 %, newest widest [+0.29, +0.60], newest per device +0.35 (sd 0.27), all-class +0.05 | bias +2.72, CNd removal 94.6 %
+     C inl dev_9_0.5 -1                 ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 98.0 %, newest widest [+0.29, +0.55], newest per device +0.31 (sd 0.23), all-class +0.04 | bias +2.72, CNd removal 94.6 %
+     C inl dev_9_0.5 +1                 ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.9 %, newest widest [+0.24, +0.45], newest per device +0.26 (sd 0.20), all-class +0.04 | bias +2.72, CNd removal 94.7 %
+     C inl dev_9_0.5 +2                 ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.9 %, newest widest [+0.23, +0.42], newest per device +0.25 (sd 0.20), all-class +0.04 | bias +2.72, CNd removal 94.8 %
+     C inl dev_10_0.5 -2                ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.13, +0.30], newest per device +0.16 (sd 0.16), all-class +0.02 | bias +2.72, CNd removal 94.7 %
+     C inl dev_10_0.5 -1                ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.8 %, newest widest [+0.14, +0.28], newest per device +0.14 (sd 0.15), all-class +0.02 | bias +2.72, CNd removal 94.8 %
+     C inl dev_10_0.5 +1                ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [+0.09, +0.24], newest per device +0.12 (sd 0.15), all-class +0.02 | bias +2.72, CNd removal 94.8 %
+     C inl dev_10_0.5 +2                ADEQUATE     | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 28/28, age 28/28, removal 97.7 %, newest widest [+0.07, +0.21], newest per device +0.10 (sd 0.14), all-class +0.01 | bias +2.72, CNd removal 94.8 %
+     X combA                            NOT ADEQUATE | ADEQUATE     | CNd ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 95.8 %, newest widest [+0.37, +1.87], newest per device +0.52 (sd 1.33), all-class +0.01 | bias +2.44, CNd removal 96.3 %
+     X combB                            NOT ADEQUATE | NOT ADEQUATE | CNd NOT ADEQUATE / ADEQUATE | accuracy 21/28, age 28/28, removal 97.7 %, newest widest [+0.31, +2.03], newest per device +0.88 (sd 1.46), all-class +0.02 | bias +3.66, CNd removal 94.2 %
+     largest adequate level by family (S2 rule | S2 relaxed | CNd rule | CNd relaxed; 0 = only the error-free read, None = the error-free read is not adequate): col_offset dev_9_0.5: 0.5 | 0.5 | 0.5 | 1.0; col_offset dev_10_0.5: 1.0 | 1.0 | 0.5 | 2.0; shift dev_9_0.5: 0.0 | 0.25 | 0.25 | 0.5; shift10 dev_10_0.5: 0.0 | 0.5 | 0.5 | 1.0; event_offset dev_9_0.5: 0.0 | 0.25 | 0.5 | 1.0; event_offset dev_10_0.5: 0.25 | 0.5 | 1.0 | 1.0; col_gain dev_10_0.5: 0.05 | 0.05 | 0.01 | 0.01; event_gain dev_10_0.5: 0.0025 | 0.01 | 0.02 | 0.02; trend_offset dev_9_0.5: 0.0 | 0.5 | 1.0 | 1.0; trend_offset dev_10_0.5: 0.0 | 0.5 | 1.0 | 1.0; trend_gain dev_10_0.5: 0.005 | 0.01 | 0.01 | 0.01; static_offset10 dev_10_0.5: 0.25 | 0.5 | 0.5 | 0.5; static_offset11 dev_11_0.5: 0.5 | 1.0 | 1.0 | 1.0; static_offset12 dev_12_0.5: 1.0 | 2.0 | 2.0 | 2.0; dnl dev_9_0.5: 0.0 | 0.5 | 0.5 | 0.5; dnl dev_10_0.5: 0.5 | 0.5 | 0.5 | 0.5; inl dev_9_0.5: 2.0 | 2.0 | 2.0 | 2.0; inl dev_10_0.5: 2.0 | 2.0 | 2.0 | 2.0
+     combined cells (against the same converter with its column mismatch and exact reads): X combA: NOT ADEQUATE (relaxed ADEQUATE), bias +2.44, PRESENT AND REMOVED; X combB: NOT ADEQUATE (relaxed NOT ADEQUATE), bias +3.66, PRESENT AND REMOVED
+
+E8.2 part K0 finished (2684 s).
+
+# exit status: 0 | wall time: 2684 s

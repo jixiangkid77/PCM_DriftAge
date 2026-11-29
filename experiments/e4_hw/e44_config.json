@@ -1,0 +1,2171 @@
+{
+ "name": "PCM_DriftAge E4.4 frozen plan",
+ "version": "v1 (draft 5)",
+ "frozen": "2026-11-28 00:53 JST, after the blind pre-freeze reviews 1-3 (round 3: FREEZE; the draft-5 changes checked by the same reviewer: FREEZE, its recommendation on the rerun rule adopted in design.jobs_note) (before any run on a real configuration)",
+ "status": "draft 5 for the delta check of the third blind review (round 1: DO NOT FREEZE, the items and how each was resolved: review_1; the open questions of draft 2 and the author's decisions: open_questions_of_draft_2; round 2: DO NOT FREEZE, the items and how each was resolved: pre_freeze_review_2; round 3: FREEZE with four SHOULD items, the items and how each was resolved: known_before_freezing.pre_freeze_review_3); no E4.4 number exists on a real configuration; the author freezes the plan after the review (make_config44.py --freeze, which pins the code and the inputs) and confirms it before the run",
+ "purpose": "Two open hardware items of the revision. (a) The unit of the manuscript (E4: rtl/swr_unit.v) implements the per-session logarithmic clock; E6 and E6.1 showed that this rule fails when the temperature changes and that the rule must read all sessions at every clock event (joint calibration), read all sessions when an external comparator signals a temperature change (trigger) and then run one restarted log clock (E6.1 rule 1-3). E4.4 implements that rule in RTL (a new top that reuses the E4 modules) with an evaluation request input (rd_req: a read of all sessions before an evaluation that leaves the restart clock unchanged), checks it cycle for cycle against a cycle-level model of the RTL and its joint reads against an independent enumeration of the rule at phase 0 in idle-time scenarios, synthesizes it with the E4.1 flow (pre-layout) and lays it out with the E4.3 flow (post-layout), and reports the difference to the published unit. (b) The hardware cost of read-time column normalization (CNd) was only estimated (E4 Part C C4). E4.4 implements the CNd normalizer (squared-sum accumulator per lane, reciprocal square root, one multiply per column output, the factors) and synthesizes it per lane, so that S2 against CNd can be stated with synthesized areas and the array row reads of both implemented interfaces (read_counts). The manuscript lists both as limitations or future work (Discussion: complete the unit with triggers for recalibration after a temperature change; Section VI: the CNd cost only as register bits)",
+ "author_decisions": {
+  "A": "[A] of the abstract is always the unit with the temperature rule at the restart setting of T1: T1 for one lane and (T2 - T1) / 7 per additional lane, whatever restart setting E6.2 leads to; the restart settings T3-T5 are reported in the hardware table with their areas as \"other restart settings\", never in the abstract; the timing clause and the case of a unit that was not synthesized validly are pre-specified (reporting_rule.abstract, cases i-iii); B1 and B2 (the published unit) are given in the body next to them",
+  "restart_setting": "T1 (d0 = 10 s, r = 1.1: the restart clock of the E6.1 candidate th0.5_d10_r1.1) is the primary configuration and the only one in [A]. E6.1 labels (results/E61_S*.json, statements.everywhere = T6.5; relaxation form lg2018; adequate/borderline/not adequate cells): from 60 s after a listed change, PCMLike NO CELL NOT ADEQUATE, SOME BORDERLINE (CIFAR-100: GAIN ADEQUATE IN EVERY CELL 114/0/0 of 114; miniImageNet: NO CELL NOT ADEQUATE, SOME BORDERLINE 113/1/0 of 114), Hermes NOT IN EVERY CELL (CIFAR-100: NO CELL NOT ADEQUATE, SOME BORDERLINE 102/12/0 of 114; miniImageNet: NOT IN EVERY CELL 86/16/12 of 114); over all instants, PCMLike NOT IN EVERY CELL (CIFAR-100: NOT IN EVERY CELL 106/0/8 of 114; miniImageNet: NOT IN EVERY CELL 105/1/8 of 114), Hermes NOT IN EVERY CELL (CIFAR-100: NOT IN EVERY CELL 100/6/8 of 114; miniImageNet: NOT IN EVERY CELL 84/16/14 of 114); these labels, never \"adequate\" alone, describe the setting (not_allowed). If the frozen statements of E6.2 lead the paper to state another restart setting among T3-T5, that configuration is given in the hardware table with its area as another restart setting next to T1 (never in the abstract); a setting outside T1, T3-T5 needs a new version of this plan",
+  "evaluation_request": "per-evaluation recalibration uses rd_req (rtl/swr_unit_t.v): a one-cycle pulse that requests one joint read (it sets the pending flag as trig does) and does nothing else; it does not re-arm the restart clock. An evaluation request through trig would re-arm the restart clock (the reviewer's example: a request 9.9 s after a step would replace the restart reads at 10-19.5 s, the entries of rtl/swr_rlut.v, by reads from 19.9 s on), which is why the unit has a separate input. Every joint read, whatever requested it (an entry of a clock, trig or rd_req), pulses rd_start, on which the comparator latches its temperature, as the rule's \"temperature at the latest read of all sessions\" requires; the paper says so where it describes the unit",
+  "n3": "N3 (1024 columns) is kept, pre-layout only, with its factors in flip-flops; it is labelled so (an SRAM for the factors would be smaller and is not costed)",
+  "paths": "the final runs read the tree, the PDK files and the rules file from neutral directories (a copy of the experiment tree and of the PDK files at paths that name neither a person nor a tool vendor), so that the tool logs carry no machine path of the working area; the results do not depend on the paths (the regressions R1 and R2 run there first). Procedure: (1) copy e4_hw (without synth/work_e44), e6_temp/e61_config.json, the files of pinned_at_freeze outside e4_hw and the other files the pins of E4 name, and the PDK files to the neutral paths; (2) python3.11 synth/run_synth_e44.py --pins_digest in the tree and in the copy: the two digests (the plans and every file of pinned_at_freeze) must be equal, otherwise no job runs; every job prints the digest of the copy; (3) the jobs of design.jobs run in the copy, in their order; (4) copy-back: the results and logs named in design.jobs and synth/work_e44/ (no library copies) are copied from the copy into the tree, nothing else; (5) --pins_digest in the tree again must equal the digest of (2)"
+ },
+ "known_before_freezing": {
+  "published_unit_pre_layout": "E4.1 (results/E41_results.json, [A] of the abstract): B1 83095.9 um2 (16 slots, 1 lane, 8-bit scores), B2 131831.4 um2 (8 lanes), 6962.2 um2 per additional lane; tt worst slack B1 0.029 ns, B2 0.054 ns at 10 ns (met, no violations); ss f_max B1 48.1 MHz, B2 50.3 MHz; B1 1670 flip-flops, sequential area 41811.4 um2",
+  "published_unit_post_layout": "E4.3 (results/E43_results.json): cell area B1 93314.5 um2 at 30 % utilization (target density 0.4), B2 147854.3 um2, 7791.4 um2 per additional lane; B1 tt f_max 104.0 MHz with 109 max-slew and 12 max-capacitance violations; ladder of B1 and B2: 50 % and 40 % congested, 30 % accepted",
+  "cnd_estimate": "E4 Part C (results/E4_partC_cost.json): CNd factors 1100 bits for CIFAR-100 and miniImageNet (about 27540 um2 at 25.04 um2 per register bit, flip-flops only, a lower bound); squarer-accumulator per lane and reciprocal square root not synthesized; E4 Part C counted 64 (CIFAR-100) and 512 (miniImageNet) per-weight array reads per evaluation, which assumes the whole-array buffer; the implemented interfaces need the counts of read_counts",
+  "temperature_rule": "E6 (docs e6doc.md): the per-session clock is not adequate under the first-order temperature model (C: first failing daily amplitude 0.2 K); joint calibration with a read of all sessions and a restarted clock at temperature changes is supported. E6.1 (e6_temp/e61_config.json, results of 2026-11-26): the candidate named before its freeze, theta 0.5 K with a restart clock of ratio 1.1 and first delay 10 s (th0.5_d10_r1.1): E6.1 labels (results/E61_S*.json, statements.everywhere = T6.5; relaxation form lg2018; adequate/borderline/not adequate cells): from 60 s after a listed change, PCMLike NO CELL NOT ADEQUATE, SOME BORDERLINE (CIFAR-100: GAIN ADEQUATE IN EVERY CELL 114/0/0 of 114; miniImageNet: NO CELL NOT ADEQUATE, SOME BORDERLINE 113/1/0 of 114), Hermes NOT IN EVERY CELL (CIFAR-100: NO CELL NOT ADEQUATE, SOME BORDERLINE 102/12/0 of 114; miniImageNet: NOT IN EVERY CELL 86/16/12 of 114); over all instants, PCMLike NOT IN EVERY CELL (CIFAR-100: NOT IN EVERY CELL 106/0/8 of 114; miniImageNet: NOT IN EVERY CELL 105/1/8 of 114), Hermes NOT IN EVERY CELL (CIFAR-100: NOT IN EVERY CELL 100/6/8 of 114; miniImageNet: NOT IN EVERY CELL 84/16/14 of 114). Over all instants the not-adequate cells of PCMLike have their largest element 9.9 s after the base of the cell (families E, S: the step or the onset), 0.1 s before the first restart read at 10 s; with Hermes, family and seconds after the base: CIFAR-100 E 9.9 s, S 9.9 s; miniImageNet E 9.9 s, G 52821.7 s, G 55144.9 s, S 9.9 s, S 1017.4 s. 21-488 reads per day. E6.2 (e6_temp/e62_config.json, frozen when this plan was generated) varies theta and the restart clock: ratio 1.1 and 1.05, first delay 10 s and 0.5 s (its cells.theta_scans; the restart settings of T1, T3, T4, T5); theta is a setting of the comparator, outside the unit",
+  "builder_runs_before_freezing": [
+   "E4 RTL self-test (sim/e4_selftest_rtl.py, unchanged) rerun with Icarus Verilog 12.0 and yowasp-yosys 0.69: its report equals logs/e4_selftest_rtl_selftest.log line for line (R0)",
+   "E4.1 B5 rerun through run_synth_e41.run_config (unchanged) in the working area (R1): with Python 3.13 the netlist was identical to the pinned synth/work_e41/B5/netlist.v but three cell-area sums differed in the last digit (49608.8288 against 49608.82880000001; sum() of Python 3.12 and later uses compensated summation); with Python 3.11 (run_synth_e44.regress_pre) the record equals results/E41_results.json exactly and the netlist is as pinned, in 116 s. Hence the plan requires Python 3.11 (E4 ran 3.11.15)",
+   "E4.3 B5 rerun at its accepted level (40 %, 0.50) through run_pnr_e43.run_config (unchanged) with Python 3.11 (draft 1): a first comparison flagged only class_coverage_ns, because coverage() returns tuples and the published file holds lists (the values, recomputed from the session log, were identical); after the fix (records compared as written to a file, values and types exact) run_synth_e44.regress_post gave IDENTICAL in 910 s (layout 769 s, equivalence 134 s)",
+   "draft 1: E4.4 RTL self-test ALL PASSED and toy flow PASS (the logs of draft 1, replaced by those of draft 2)",
+   "draft 2 (2026-11-27, one after the other on the code of draft 2, code digest 4a70c4be20ba0d5d..., plan 4964550ab4b829ed...): E4.4 RTL self-test ALL PASSED (26 checks passed, 0 failed; 17 mutants of swr_unit_t.v caught on U1, U3 (34 of 34 runs); 939 s), toy flow PASS (1540 s) (the logs of draft 2, replaced by those of draft 3); a first draft-2 run of the RTL self-test (ALL PASSED, 628 s, started 2026-11-27 16:41:17 JST) came before two changes of synth/run_synth_e44.py and is not used",
+   "draft 2: R1 (run_synth_e44.regress_pre, E4.1 B5) IDENTICAL, netlist as pinned, 307 s, Python 3.11.18; R2 (run_synth_e44.regress_post, E4.3 B5 with the full ladder) IDENTICAL: attempts [[50, 0.6, 'GRT-0116'], [40, 0.5, 'accepted']], not compared ['role', 'e42_first_level', 'compare'], 1654 s (layout 1329 s, equivalence 313 s)",
+   "draft 3 (2026-11-27, one after the other on the code of this draft: the E4.4 code digest 72673fc799a7da4e... printed by both logs; the plan SHA-256 printed by the logs, 4e2c5b53c0121ec7..., is that of this plan before this entry and the runtime field were filled in): E4.4 RTL self-test ALL PASSED (26 checks passed, 0 failed; 17 mutants of swr_unit_t.v caught on U1, U3 (34 of 34 runs); logs/e44_selftest_rtl_selftest.log, 594 s); toy flow PASS (11 of 11 checks True, parts (1)-(11); logs/run_synth_e44_toy.log, 943 s); the toy numbers are not results (the logs of draft 3, replaced by those of draft 4)",
+   "draft 3: R1 (run_synth_e44.regress_pre, E4.1 B5) IDENTICAL, netlist as pinned, 162 s, Python 3.11.18; R2 (run_synth_e44.regress_post, E4.3 B5 with the full ladder) IDENTICAL: attempts [[50, 0.6, 'GRT-0116'], [40, 0.5, 'accepted']], not compared ['role', 'e42_first_level', 'compare'], 987 s (layout 804 s, equivalence 175 s)",
+   "draft 4 (2026-11-27, one after the other on the code of this draft: the E4.4 code digest ebb12b7de0153faf... printed by both logs; the plan SHA-256 printed by the logs, 95b4a8a4c0e7b173..., is that of this plan before this entry and runtime.selftests were filled in): E4.4 RTL self-test ALL PASSED (26 checks passed, 0 failed; 21 mutants of swr_unit_t.v caught on U1, U3 (42 of 42 runs); U1 270,777 cycles, 56,843 log lines, required directed events 14 of 14; logs/e44_selftest_rtl_selftest.log, 629 s); toy flow PASS (11 of 11 checks True, parts (1)-(11); (9): 23 derived items against hand formulas, 37 moved-level cases; logs/run_synth_e44_toy.log, 1080 s); the toy numbers are not results (the logs of draft 4, replaced by those of draft 5)",
+   "draft 4: R1 and R2 not rerun: the code they run is that of draft 3: the functions regress_pre, regress_post, strip, as_written, differences and lut_args and the constants TIME_KEYS and R2_NOT_COMPARED of synth/run_synth_e44.py are identical in source to draft 3, and run_synth_e41.py, run_pnr_e43.py and the E4 files are frozen and unchanged; the draft-3 runs stand (R1 IDENTICAL, 162 s; R2 IDENTICAL, 987 s)",
+   "draft 4, the builder's own small checks (not part of the plan's runs): broken copies of synth/run_synth_e44.py against toy parts (9) and (10) (d4_runs/mut_driver4.py): 28 of 28 caught, 14 of 14 of the mutants of review round 2 (the mutants (a), (b), (c) among them; its mutant for configurations not started in its corrected form; its mutant for duplicates no longer applies: a second record makes its file not used) and 14 of 14 of the draft-4 changes; the model scenarios of check 4 (d4_runs/cover4.py): every required directed event fired on U1-U5 and the four mutants of review round 2 caught on U1 and U3 (8 of 8); the time limit of the RTL self-test (d4_runs/smoke_selftest_limit4.py): a limit of 2 s stopped a tool after 2.0 s with the script leading its own process group; subprocess.run left 3 processes started by that tool in the group, stop_group stopped 3, none left",
+   "draft 5 (2026-11-28, one after the other on the code of this draft: the E4.4 code digest cfa429363f72add3... printed by both logs; the plan SHA-256 printed by the logs, ddfe1cce16b8bb9e..., is that of this plan before this entry and runtime.selftests were filled in): E4.4 RTL self-test ALL PASSED (26 checks passed, 0 failed; 24 mutants of swr_unit_t.v caught on U1, U3 (48 of 48 runs); U1 272,734 cycles, 57,335 log lines, required directed events 15 of 15; logs/e44_selftest_rtl_selftest.log, 615 s); toy flow PASS (11 of 11 checks True, parts (1)-(11); (9): 23 derived items against hand formulas, 37 moved-level cases; logs/run_synth_e44_toy.log, 1049 s); the toy numbers are not results",
+   "draft 5: R1 and R2 not rerun: the code they run is that of draft 3: the functions regress_pre, regress_post, strip, as_written, differences, lut_args, pre_one, post_one, substituted and restored and the constants TIME_KEYS, R2_NOT_COMPARED and ORIG of synth/run_synth_e44.py are unchanged since draft 4 (ast compare, d5_runs/astdiff5.out), which had them identical in source to draft 3, and run_synth_e41.py, run_pnr_e43.py and the E4 files are frozen and unchanged; the draft-3 runs stand (R1 IDENTICAL, 162 s; R2 IDENTICAL, 987 s)",
+   "draft 5, the builder's own small checks (not part of the plan's runs): broken copies of synth/run_synth_e44.py against toy parts (9) and (10) (d5_runs/mut_driver5.py): 48 of 52 caught: the draft-4 set 28 of 28, the mutants of review round 3 8 of 12 (the T1/T2 swap and the missing renaming of the usable branch caught; not caught, outside the decided items: stub of another reason used as the stub; final logs checked for no job; write_stub not written at the regression limit; restored missing counts as restored), the draft-5 changes 12 of 12; the model scenarios of check 4 (d5_runs/cover5.py): every required directed event fired on U1-U5 and the three mutants of review round 3 caught on U1 and U3 (6 of 6); the reviewer's 17 broken copies of round 3 (d5_runs/mut_rtl3_d5.out, check 4): 34 of 34 caught on U1 and U3; toy part (10) with injected delays (d5_runs/race_d5.py): a delay of 10 ms where the enclosing limit is set again and a delay of 1.5 s before run_pnr_e43.run_log each made the draft-4 part (10) fail (2 of 2) and neither the draft-5 one (2 of 2 passed); toy parts (9) and (10) repeated with two CPU-bound processes (d5_runs/stress10.py): 30 of 30 runs passed, load 2.52-4.31",
+   "no real configuration of this plan (T1-T5, N1-N3) was synthesized, laid out or simulated with Yosys or OpenROAD; only toy configurations and the published B5"
+  ],
+  "pre_freeze_review_3": {
+   "outcome": "FREEZE (blind pre-freeze review round 3 of draft 4, plan SHA-256 e1fe6a06...), no MUST item, four SHOULD items advisable before the freeze; the author applied the four and the optional item 4a and decided the cosmetic items; draft 5 implements the decisions (the results of its runs: builder_runs_before_freezing)",
+   "items": {
+    "1 (SHOULD) the re-arm of trig in S_DIV and S_ABORT": "resolved: in sim/e44_selftest_rtl.py scenario_full the joint reads of the steps \"trig in S_ABORT\" and \"trig in S_DIV\" start with rd_req (no re-arm) instead of a trigger, so that the trigger in S_ABORT or S_DIV is the one that re-arms the restart clock; a new step: group 0 aborted from S_CAL in mid-stream, then rd_req in S_ABORT while the aborted stream is flushed (the only request pending in its joint read; a new required directed tag of check 4); three broken copies added to MUTANTS_T (24): trig in S_DIV and trig in S_ABORT request a read but do not re-arm the restart clock, rd_req lost in S_ABORT while the stream is flushed; each must be caught on U1 and U3; every earlier required directed event still fires; the RTL is unchanged",
+    "2 (SHOULD) timing_post in [A] case iii": "resolved: run_synth_e44.sentences: in case iii the sentence reads \"... the body keeps [A] case iii (the unit with the temperature rule was not synthesized validly: <why>) and reports the E4.4 post-layout attempts with their failure class\" and claims no pre-layout statement of T1 and T2 (the abstract keeps the E4.1 B1/B2 statement); a post-layout record made without a usable pre-layout record reads \"not laid out (no usable pre-layout record: ...)\" (run_synth_e44.not_laid_out, why_not_usable, also in the status), never \"not implementation-valid\"; reporting_rule.abstract.post_layout_not_usable; toy part (9): case iii with T1 not laid out, and the status of that record",
+    "3 (SHOULD) timing outcomes of the S2-against-CNd items": "resolved: run_synth_e44.derived and fmt_derived give the timing outcome of every record (timing_outcome: before layout the timing clause of that configuration, after layout its tt setup and hold outcome with f_max, slack and violation counts) beside the row reads of every derived item that compares the unit with a CNd normalizer (N1_minus_B1_pre, N3_minus_B1_pre, N1_minus_T1_pre, N3_minus_T1_pre, N1_minus_T1_post); the 1024-column sentence of labels_and_decision_rules.cnd gives the timing clause of N3 (sentences.timing_pre_cnd_1024); toy part (9) checks the lines, the items without a clause and a missing record",
+    "4 (SHOULD) toy part (10) under load": "resolved: two timing conditions of part (10) could fail under load without a fault of the driver: (a) the nested limit: when the nested call returns, the enclosing limit (already passed) is set again at 1 ms and could stop the step before the nested result was stored (with a delay of 10 ms injected at that point, the draft-4 part (10) failed); the nested record is now kept by on_record inside the nested call; (b) the post job: a limit of 1 s could come before the step had started its session in run_pnr_e43.run_log (with a delay of 1.5 s injected before run_log, the draft-4 part (10) failed: no process stopped); the limit is now 3 s, the step still waits in run_log when it comes; what is checked is unchanged; on failure part (10) prints every failing sub-check with its values; part (10) repeated under load (builder_runs_before_freezing). design.jobs_note: the rule for a final self-test or toy that fails or is not completed",
+    "4a (OPTIONAL, adopted) the usable branch of timing_post": "done: toy part (9) applies sentences to the E4.3 records of B1 and B2 relabelled T1 and T2: the sentence equals run_pnr_e43.reporting on B1 and B2 with B1 -> T1 and B2 -> T2, holds the violation counts of B1 for T1 and of B2 for T2 and names no B1 or B2, so that a T1/T2 swap or a missing renaming is caught",
+    "5 (OPTIONAL) main() wiring of final_log_stops and write_stub": "not changed (checked directly by the reviewer)",
+    "6 (OPTIONAL) cosmetics": "done: \"ORIG = dict(\" spacing and the long docstring line of derived(); not changed: the doubled \"tool failure:\" prefix comes from run_pnr_e43.failure_class (frozen E4.3 code) and stays; read_planned on a record without an id: not changed (constructed only; the jobs always write ids)",
+    "delta check of draft 5": "FREEZE by the round-3 reviewer: the four items fixed, nothing new broken (17 of 17 RTL and 7 new driver broken copies caught), the four uncaught driver mutants of round 3 cannot make a pre-specified sentence false or let a job start; its recommendation adopted in design.jobs_note: the failures that allow one rerun of a final self-test or toy are named before the freeze (toy part (10) \"nested limit\" or \"post job at its limit\", or a stop at its own time limit); any other failed check means that E4.4 is not run"
+   }
+  },
+  "tool_and_pdk_checks": "yowasp-yosys 0.69.0.0.post1233 and openroad 0.0.1 from PyPI: Yosys version string and the openroadpy binary SHA-256 equal the E4.1 record; the four PDK files and rcx_patterns.rules from the sources of e4_config.json and e43_config.json have the recorded SHA-256 (the tt liberty is the OpenROAD-flow-scripts copy recorded by E4, not the SkyWater file)"
+ },
+ "review_1": {
+  "outcome": "DO NOT FREEZE (blind pre-freeze review of draft 1, plan SHA-256 cb5ed964...); the author verified the three MUST items and decided each item; draft 2 implements the decisions",
+  "items": {
+   "1 (MUST) S2 against CNd read cost": "resolved: read_counts (the row reads of the implemented interfaces: n_valid x d per joint read; ceil(C / P) x d per normalization; numbers for the data sets of E4 Part C and N1-N3); every T and N configuration carries its row reads (configs[].row_reads) and every derived item computes them (run_synth_e44.row_reads); the C-lane normalizer as a derived, not synthesized item (N_c_parallel_pre); the whole-array buffer in not_included; three entries in not_allowed (draft 3: the delivery and the beats, Q1; the C-lane estimate for C <= 100 only and a post-layout one, Q2 and Q7: open_questions_of_draft_2)",
+   "2 (MUST) [A] in every case": "resolved: [A] is always T1 and (T2 - T1) / 7; cases i-iii pre-specified in reporting_rule.abstract and applied by run_synth_e44.abstract_A; T3-T5 never in the abstract (draft 3: case i needs T1 and T2 to meet timing, Q3)",
+   "3 (MUST) evaluation request": "resolved: input rd_req (rtl/swr_unit_t.v, swr_t_golden.UnitT, tb/tb_swr_unit_t.v): a joint read without re-arming the restart clock; directed self-test (check 6): rd_req 9.9 s (10138 ticks) after a trigger leaves the restart reads at 10, ... 19.5 s and adds one read; trig in its place re-arms (reads from 19.9 s on); author_decisions.evaluation_request",
+   "4 (SHOULD) logs not tied to the code": "resolved: design.jobs reruns the RTL self-test and the toy flow in the neutral directories before R1 (their logs are results); both self-tests print the E4.4 code digest and, after the freeze, check the E4.4 pins; draft-2 logs made (not the final ones)",
+   "5 (SHOULD) test strength": "resolved: directed events (a trigger while idle, then a change of now_s; programmings when the scan finds a due entry; a programming while a read is pending; rd_req in every state), the mutants M1 and M3 of the review and three rd_req mutants added; every mutant runs on U1 and U3; wording in selftest.rtl and claims_allowed",
+   "6 (SHOULD) wording on E6.1": "resolved: rule.hardware.clock_phase; author_decisions.restart_setting with the E6.1 labels; sim/gen_swr_rlut.py docstring; \"found adequate\" in not_allowed; known_before_freezing.temperature_rule now gives the labels of both settings and where the not-adequate cells of Hermes lie",
+   "7 (SHOULD) post-layout levels": "resolved: every post-layout derived item gives the ladder levels; levels_must_equal on T1_minus_B1_post, T2_minus_B2_post, T_per_lane_post and T_per_lane_minus_B_per_lane_post (\"levels differ\", not quoted; draft 3: on every post-layout difference of two configurations, Q6)",
+   "8 (SHOULD) R2": "resolved: R2 reruns the full ladder of B5 (both attempts compared); not compared: role, e42_first_level, compare (R2_NOT_COMPARED)",
+   "9 (SHOULD) record selection": "resolved: run_synth_e44.read_planned (planned file names only, global_valid required, a second record of a configuration stops the part); --ids must be a planned job",
+   "10 (SHOULD) CNd widths": "resolved: not_included",
+   "11 (SHOULD) runtime": "resolved: pre_b has the time limit 7,200 s with the pre-specified outcome; post_a split into post_a1 (T1) and post_a2 (N1, N2), each with its own R2; runtime.basis corrected and recomputed from the draft-2 regressions (draft 3: a time limit on every job and post_a2 split into post_a2 (N1) and post_a3 (N2), Q5)",
+   "12 (OPTIONAL) mixed gains": "done: rule.hardware.differences",
+   "13 (OPTIONAL) one second": "done: rule.hardware.events_of_one_second and the header of rtl/swr_unit_t.v",
+   "14 (OPTIONAL) derived items": "done: T_per_lane_minus_B_per_lane_pre and _post, N3_minus_B1_pre",
+   "15 (OPTIONAL) e61 pin": "done: run_synth_e44.plan_stops checks depends_on.e61_config_sha256",
+   "16 (OPTIONAL) neutral runs": "done: author_decisions.paths (copy, pins digest in the tree and in the copy, copy-back); run_synth_e44.py --pins_digest; every job prints the digest",
+   "17 (OPTIONAL) idle_scan of the normalizer": "done: not_allowed"
+  }
+ },
+ "open_questions_of_draft_2": {
+  "outcome": "the builder of draft 2 left seven open questions (plan SHA-256 7be38b72..., field open_questions); the author decided each; draft 3 implements the decisions",
+  "items": {
+   "Q1 read counts and beats": "kept: n_valid x d row reads per joint read (and per evaluation with rd_req), ceil(C / P) x d per normalization; the row-by-row delivery is part of the costed interface (read_counts.basis, rtl_unit.interface and the header of rtl/swr_unit_t.v), as E4 Part C counts a calibration; the beats per stream, d x ceil(n_j / P), beside the row reads (read_counts, configs[].row_reads, row_reads_published, run_synth_e44.row_reads and fmt_reads); a controller re-reading a row for every beat in not_included",
+   "Q2 the C-lane estimate for C > 100": "N_c_parallel_pre only for the data sets with C <= 100 (CIFAR-100, miniImageNet); CUB-200 and ImageNet: \"not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100)\" (run_synth_e44.derived); no estimate of further factor flip-flops",
+   "Q3 case i of [A]": "as E4.1 rule_A: case i needs T1 and T2 implementation-valid and both meeting timing at 100 MHz pre-layout tt; case ii (both valid, at least one not meeting timing): \"f_max <x> MHz (pre-layout, typical corner)\", x the lower tt f_max of T1 and T2, no \"timing met\"; case iii unchanged (reporting_rule.abstract; run_synth_e44.abstract_A; toy part 9 checks both meet, only T1, only T2, neither and case iii on constructed records)",
+   "Q4 row reads in the abstract": "the [A] sentence gives no row reads (as E4.1); the body and the combine report give the row reads next to every area (reporting_rule.abstract.row_reads; run_synth_e44.fmt_abstract and fmt_derived); not_allowed: an abstract sentence that compares the unit with a CNd normalizer",
+   "Q5 runtime": "every final job has time_limit_s 7200 with the outcome of pre_b generalized (labels_and_decision_rules.time_limit), applied by synth/run_synth_e44.py (pre, post, combine, toy) and sim/e44_selftest_rtl.py (RTL self-test); at a limit the driver stops the running tool processes (run_synth_e44.stop_tools: an E4.3 layout session runs in a session of its own and would go on), and a post job stopped before any of its configurations completed still passes its global checks (run_synth_e44.global_problems), so that its configuration is reported \"not completed within 2 h\"; the job above 1.5 h with the draft-1 factors, post_a2 (N1, N2), split into post_a2 (N1) and post_a3 (N2), each with its own R2; the final jobs run one after the other on an otherwise idle machine (design.jobs_note, runtime.order); runtime recomputed",
+   "Q6 levels of the other post-layout differences": "levels_must_equal also on N1_minus_T1_post, N_per_lane_post and B_per_lane_post_published: every post-layout difference of two configurations is marked",
+   "Q7 a post-layout C-lane estimate": "N_c_parallel_post: derived from post-layout N1 and N2, not laid out, C <= 100 only, levels_must_equal (N1 and N2 at the same ladder level, else \"levels differ\" and no value)"
+  }
+ },
+ "pre_freeze_review_2": {
+  "outcome": "DO NOT FREEZE (blind pre-freeze review round 2 of draft 3, plan SHA-256 14a1d526...); the author checked items 1 and 2 against the files and decided every item; draft 4 implements the decisions (the results of its runs: known_before_freezing.builder_runs_before_freezing)",
+  "items": {
+   "1 (MUST) timing_post when the layout is not usable": "resolved: run_synth_e44.sentences gives, when T1 or T2 has no usable post-layout record (missing, not implementation-valid, not completed within 2 h, or its file not used because the global checks failed), the sentence of reporting_rule.post_layout_not_usable (the pre-layout statement of T1 and T2 with its [A] case, and the E4.4 post-layout attempts with their failure class), never the E4.3 text of that case; labels_and_decision_rules.timing_post; toy part (9): T1 not valid, T2 not valid, T2 not completed, global checks failed, and no sentence contains \"E4.1 pre-layout statement\" or \"E4.2\"",
+   "2 (SHOULD) violation counts": "resolved: as E4.1 rule_A.all_configurations, [A] case ii (run_synth_e44.abstract_A) and timing_pre (timing_clause) give every configuration that does not meet timing with its tt worst slack and its max-slew, max-capacitance and max-fanout violation counts beside its f_max; the table rows (run_synth_e44.table_pre) give them for N1-N3 and every configuration not meeting timing; reporting_rule.abstract.case_ii, reporting_rule.body and labels_and_decision_rules.timing_pre; toy part (9): case ii with slack >= 0 and one max-slew violation gives the counts and never \"timing met\"",
+   "3 (SHOULD) rd_req and trig in every state": "resolved: in sim/e44_selftest_rtl.py scenario_full the rd_req in S_DIV (at a restart entry of trigger A) and the trig in S_DIV (at a step of its own after phase 3) come each in a joint read with no other request pending (before, the request of the S_SEL event of the same read was pending); rd_req and trig in S_ABORT (each after an abort of group 0 at the start of its division, at a step of its own) are new required directed tags of check 4; the four mutants of the review (rd_req lost in S_DIV, in S_ABORT; trig lost in S_DIV, in S_ABORT) are in MUTANTS_T and must be caught on U1 and U3; the RTL is unchanged",
+   "4 (SHOULD) driver checks on constructed records": "resolved: toy part (9) checks [A] case iii with T2 not valid and T2 missing (also T1 missing, not restored, not completed), every value and relative difference of derived() before and after layout against a hand formula (the sign of the B term of T_per_lane_minus_B_per_lane_pre and _post included), and levels_must_equal with a configuration moved in utilization only, in density only and in both; the mutants (a), (b), (c) of the review are caught (builder_runs_before_freezing)",
+   "5 (SHOULD) record selection": "resolved: run_synth_e44.read_planned uses a file only if the ids of its records equal the ids of its job in design.jobs, each once (no unplanned id, no id of another job, none missing: a configuration stopped at the time limit has the record of its own job); a file that breaks this is not used and the reason is in files_read and the status of the combine report; toy part (10): an unplanned id X9 in the pre_b file, a T1 record in the pre_b file, N3 twice, the pre_a file without T5",
+   "6 (OPTIONAL, adopted) restored": "done: run_synth_e44.usable (implementation-valid and, for an E4.4 record, the substitutions restored) wherever implementation validity is checked: derived, abstract_A, sentences, status, the pre-layout records of the post part; read_planned notes records not restored",
+   "7 (OPTIONAL, adopted) time limit in a regression": "done: run_synth_e44.write_stub: the job writes a result file without runs with the reason \"time limit reached in the regression of the job\"; the combine report gives that reason (\"no record (time limit reached in the regression of the job)\"), distinct from a regression that is not identical (no file; or a file not used: regression not identical)",
+   "8 (OPTIONAL, adopted) CNd timing clause and row-read basis": "done: labels_and_decision_rules.cnd has the timing clause of the unit sentence (run_synth_e44.sentences timing_pre_cnd for N1 and N2); an S2-against-CNd area comparison states both timing outcomes, and a row-read comparison uses one basis (per evaluation, the unit with rd_req before every evaluation) or states rates (labels_and_decision_rules.cnd, not_allowed)",
+   "9 (OPTIONAL, adopted) the final logs before pre_a; the process group": "done: run_synth_e44.final_log_stops: pre_a (the first final job) does not start unless logs/e44_selftest_rtl_final.log and logs/run_synth_e44_toy_final.log report PASS, exit status 0, the SHA-256 of this plan and the code digest of the tree; sim/e44_selftest_rtl.py runs in a process group of its own and at its time limit stops every process of the group (stop_group: also the iverilog, vvp and Yosys runs of the E4 regression)"
+  }
+ },
+ "rule": {
+  "simulated": "e6_temp/e61_config.json, field rule (unchanged in e62_config.json): 1 joint calibration: every log-clock event of any session (60 s and 60 s * 1.2^(m + p) after its write) reads all sessions; every session uses the latest read; 2 trigger: at a change of the temperature, if it differs by more than theta from the temperature at the latest read of all sessions, all sessions are read; 3 restart: after a trigger one log clock runs from the trigger (reads d0 and d0 * r^(m + p) after it), re-armed by the next trigger",
+  "hardware": {
+   "clock_phase": "0 for both clocks (E4: the clock table is phase 0). E6.1 evaluated four clock phases (0, 0.25, 0.5, 0.75, e6_config.json) and the excess of a mode in a cell is the largest over the four (e61_config.json statements.criterion), so phase 0 is covered: its excess is at most the reported one",
+   "session_clock": "the E4 table rtl/swr_lut.v unchanged: round(60 s * 1.2^m) in whole seconds, m = 0..85 (10.2 years); a session clock event is due when now_s - t_p >= T_m",
+   "joint_read": "rd_start pulses; sessions 0..N_G-1 in order; a valid session whose 60-s event has been consumed is read (one E4 calibration stream); its first read is its reference (gain 1), every later read sets gain = round(ref * 2^F / now) with the E4 divider; a session younger than its 60-s event is skipped (E6.1: a read is used by a session only if it lies at least 60 s after its write)",
+   "events_of_one_second": "every entry of the session clocks due at the current second, and every restart entry due by then, is consumed before a pending joint read starts (N_G clean scan cycles), so one joint read serves them; a restart entry that becomes due later in the same second (at a later now_f) gets its own joint read; entries that become due and triggers or evaluation requests that come during a joint read are served by the next",
+   "trigger": "input trig (one-cycle pulse) from a temperature comparator outside the unit, in any state: the restart clock is re-armed at once with origin {now_s, now_f} and a joint read is requested; the comparator latches the temperature of the latest read of all sessions on rd_start",
+   "evaluation_request": "input rd_req (one-cycle pulse), in any state: a joint read is requested as by trig; the restart clock is not changed (author_decisions.evaluation_request); not part of the simulated rule",
+   "restart_clock": "entry k due when ({now_s, now_f} - origin) >= R_k ticks of 2^-W_F s, R_k = round(d0 * r^k * 2^W_F) (sim/gen_swr_rlut.py; exact rationals, half up), k = 0..M_R-1 with d0 * r^k <= 7 days; after the last entry no restart read until the next trigger",
+   "tick_s": "2^-10 s (W_F = 10): resolves a first delay of 0.5 s with ratio 1.05 (the finest setting of E6.2; first spacing 26 ticks)",
+   "horizon_s": 604800,
+   "horizon_reason": "the evaluation window of E6.1 (instants up to 7 days after the base; e61_config.json cells.grid); the restart clock beyond 7 days after a trigger was never evaluated",
+   "differences_from_the_simulated_rule": [
+    "clock phase 0 only",
+    "session clock in whole seconds (as E4)",
+    "restart clock in ticks of 2^-10 s",
+    "a joint read takes clock cycles (the reads of the sessions follow each other); the rule reads instantaneously",
+    "an inference during a joint read uses the new gains of the sessions already read and the old gains of the others (a mix); a system that needs one consistent set waits for sched_idle",
+    "the session entries due at one second (and the restart entries due by then) are served by one joint read; a restart entry due later in the same second gets its own read; entries, triggers and requests during a joint read are served by the next one",
+    "no restart read later than 7 days after the latest trigger",
+    "the comparator (theta, the reference temperature, its hysteresis and latency) is outside the unit",
+    "the evaluation request rd_req is an addition (reads that the rule does not contain)"
+   ]
+  }
+ },
+ "rtl_unit": {
+  "top": "swr_unit_t",
+  "file": "rtl/swr_unit_t.v",
+  "reused_unchanged": [
+   "rtl/swr_lut.v",
+   "rtl/swr_div.v",
+   "rtl/swr_lane.v (SHA-256 pinned by e4_config.json)"
+  ],
+  "new": [
+   "rtl/swr_unit_t.v",
+   "rtl/swr_rlut.v (generated by sim/gen_swr_rlut.py; per configuration in synth/work_e44/<id>_rtl/)"
+  ],
+  "base_params": {
+   "N_G": 16,
+   "C_MAX": 1024,
+   "P": 1,
+   "W_S": 8,
+   "I_G": 3,
+   "F_G": 8,
+   "W_A": 32,
+   "W_T": 29,
+   "M_LUT": 86,
+   "W_F": 10
+  },
+  "F_G_source": "F* of E4 Part A (results/E4_partA_decision.json: 8)",
+  "restart_horizon_s": 604800,
+  "restart_tick_s": "2^-10",
+  "interface": [
+   "the E4 interface (rtl/swr_unit.v) for programming, calibration streams (cal_req, cal_group, cal_is_ref; cal_valid, cal_samples, cal_last) and inference; cal_m of E4 is removed (a joint read has no clock index)",
+   "the costed delivery of a calibration stream (read_counts.basis; stated in the header of rtl/swr_unit_t.v): row by row, all ceil(n_j / P) beats of one row of the n_j columns of the session from one held row read-out before the next row: d row reads and d x ceil(n_j / P) beats per stream",
+   "now_f (W_F bits): the sub-second part of the system time; {now_s, now_f} never decreases",
+   "trig: one-cycle pulse from the temperature comparator; rd_req: one-cycle pulse, an evaluation request (a joint read, the restart clock unchanged); rd_start: one-cycle pulse when a read of all sessions starts",
+   "sched_idle: as E4, and false while a joint read is pending or a restart entry is due or trig or rd_req comes"
+  ],
+  "state_added_per_session": "rf (reference taken), 1 bit",
+  "state_added_shared": "ev_pend 1, rs_on 1, rs_k W_K, rs_org W_T + W_F bits; state register 3 bits (E4: 2)",
+  "abort": "programming the session being read aborts its read as in E4 (no write-back, the stream and a running division are drained); the joint read then continues with the next session",
+  "note": "direct, unoptimized RTL like E4: its area is the cost of this RTL, not the minimum cost of the rule"
+ },
+ "restart_tables": {
+  "10 s, 11/10": {
+   "d0_s": "10",
+   "r": "11/10",
+   "M_R": 116,
+   "W_K": 7,
+   "W_R": 30,
+   "first_ticks": [
+    10240,
+    11264,
+    12390
+   ],
+   "last_ticks": 589465986,
+   "last_days": 6.6626
+  },
+  "1/2 s, 11/10": {
+   "d0_s": "1/2",
+   "r": "11/10",
+   "M_R": 147,
+   "W_K": 8,
+   "W_R": 30,
+   "first_ticks": [
+    512,
+    563,
+    620
+   ],
+   "last_ticks": 565720601,
+   "last_days": 6.3942
+  },
+  "10 s, 21/20": {
+   "d0_s": "10",
+   "r": "21/20",
+   "M_R": 226,
+   "W_K": 8,
+   "W_R": 30,
+   "first_ticks": [
+    10240,
+    10752,
+    11290
+   ],
+   "last_ticks": 599642281,
+   "last_days": 6.7776
+  },
+  "1/2 s, 21/20": {
+   "d0_s": "1/2",
+   "r": "21/20",
+   "M_R": 288,
+   "W_K": 9,
+   "W_R": 30,
+   "first_ticks": [
+    512,
+    538,
+    564
+   ],
+   "last_ticks": 617445734,
+   "last_days": 6.9789
+  }
+ },
+ "rtl_cnd": {
+  "top": "swr_cnd",
+  "files": [
+   "rtl/swr_cnd.v",
+   "rtl/swr_cnd_lane.v",
+   "rtl/swr_isqrt.v"
+  ],
+  "reused_unchanged": [
+   "rtl/swr_div.v (the reciprocal)",
+   "rtl/swr_lane.v (the multiply, inside swr_cnd_lane.v)"
+  ],
+  "arithmetic": [
+   "acc_c = sum of sample^2 over the d per-weight reads of column c (W_A bits)",
+   "n_c = floor(sqrt(acc_c * 2^(2 X_N))) (rtl/swr_isqrt.v, one bit per cycle)",
+   "f_c = round(K * 2^F / n_c), saturated, all ones for n_c = 0 (rtl/swr_div.v)",
+   "out_c = floor((score_c * f_c + 2^(F-1)) / 2^F) (rtl/swr_lane.v)"
+  ],
+  "meaning": "f_c = (K / 2^X_N) / ||w_c|| in the gain format (3 integer, F fraction bits); K (input nrm_k) is the column norm, in read-out units of 2^-X_N, that maps to a factor of 1, the same for all columns, so the ranking of the outputs is that of score_c / ||w_c|| up to rounding",
+  "interface": [
+   "nrm_start, nrm_ncols, nrm_k; nrm_busy; nrm_req, nrm_col0 and one stream per group of P columns (lane l = column nrm_col0 + l, d beats); inference as rtl/swr_unit.v; columns >= C_F have the factor 0; factors 1 after reset"
+  ],
+  "widths": "F_G = 8 (the gain width F* of E4 Part A), W_A = 32 (as the read-out sums of the unit), X_N = 8",
+  "note": "factors in flip-flops (C_F x 11 bits), as the unit keeps its state in flip-flops; an SRAM would be smaller"
+ },
+ "read_counts": {
+  "basis": "the delivery is part of the costed interface (decision on open question 1 of draft 2): the array controller holds at most one row read-out at a time and delivers a calibration stream row by row, all ceil(n_j / P) beats of one row from one held row read-out before the next row (n_j: the columns of session j; P lanes per beat, lanes outside the session carrying 0), so a stream takes d row reads and d x ceil(n_j / P) beats. The interface comments of E4 rtl/swr_unit.v (unchanged in rtl/swr_unit_t.v, whose header states this delivery) fix the content of a stream, every weight of the group once (the read-out is the sum of |samples| delivered while cal_req is high), but not the order. This is how E4 Part C counts a calibration (results/E4_partC_cost.json: array_reads_per_weight = reads_total x d, e.g. 33,920 = 530 x 64 for CIFAR-100). rtl/swr_cnd.v: one stream per group of P columns, lane l = column nrm_col0 + l, one sample per lane and beat, d beats of one row each: d row reads and d beats per stream. The sessions of the data sets of E4 Part C (e4_config.json part_c): n_base columns, then N_S - 1 sessions of way columns (CIFAR-100 60 + 8 x 5, miniImageNet 60 + 8 x 5, CUB-200 100 + 10 x 10, ImageNet 600 + 8 x 50)",
+  "unit_t": "T1-T5 (rtl/swr_unit_t.v): a joint read is one calibration stream per valid session: n_valid x d row reads per joint read, and per evaluation when the reads are requested before every evaluation (rd_req), with d x ceil(n_j / P) beats per stream; with every session of the data sets of E4 Part C valid (n_valid = N_S): T1, T3, T4, T5 (1 lane): CIFAR-100 9 x 64 = 576 row reads (6,400 beats: 3,840 for session 0, 320 for each later session), miniImageNet 9 x 512 = 4,608 row reads (51,200 beats: 30,720 for session 0, 2,560 for each later session), CUB-200 11 x 512 = 5,632 row reads (102,400 beats: 51,200 for session 0, 5,120 for each later session), ImageNet 9 x 512 = 4,608 row reads (512,000 beats: 307,200 for session 0, 25,600 for each later session); T2 (8 lanes): CIFAR-100 9 x 64 = 576 row reads (1,024 beats: 512 for session 0, 64 for each later session), miniImageNet 9 x 512 = 4,608 row reads (8,192 beats: 4,096 for session 0, 512 for each later session), CUB-200 11 x 512 = 5,632 row reads (16,896 beats: 6,656 for session 0, 1,024 for each later session), ImageNet 9 x 512 = 4,608 row reads (67,072 beats: 38,400 for session 0, 3,584 for each later session)",
+  "cnd": {
+   "N1": "N1 (100 columns, 1 lane): ceil(C / 1) x d row reads, and as many beats, per normalization: CIFAR-100 ceil(100 / 1) x 64 = 6,400, miniImageNet ceil(100 / 1) x 512 = 51,200; CUB-200 (C = 200) and ImageNet (C = 1,000): more columns than its 100",
+   "N2": "N2 (100 columns, 8 lanes): ceil(C / 8) x d row reads and beats: CIFAR-100 ceil(100 / 8) x 64 = 832, miniImageNet ceil(100 / 8) x 512 = 6,656; CUB-200 (C = 200) and ImageNet (C = 1,000): more columns than its 100",
+   "N3": "N3 (1,024 columns, 1 lane): ceil(C / 1) x d row reads and beats: CIFAR-100 ceil(100 / 1) x 64 = 6,400, miniImageNet ceil(100 / 1) x 512 = 51,200, CUB-200 ceil(200 / 1) x 512 = 102,400, ImageNet ceil(1000 / 1) x 512 = 512,000"
+  },
+  "cnd_c_lanes": "a normalizer that reads every column in one stream (C lanes; derived items N_c_parallel_pre and N_c_parallel_post: N1 + (C - 1) x (N2 - N1) / 7, derived from N1 and N2, neither synthesized nor laid out): one stream of d row reads (d beats) per normalization, for the data sets with C <= 100 only: CIFAR-100 64, miniImageNet 512; CUB-200 and ImageNet: not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100); no estimate of further factor flip-flops (decision on open question 2 of draft 2)",
+  "published_unit": "B1-B6 (E4 rtl/swr_unit.v): one stream of d row reads, with d x ceil(n_j / P) beats, per read of one session at its own clock events; it has no read before an evaluation: CIFAR-100 64 (B1: 3,840 for session 0, 320 for each later session; B2: 512 for session 0, 64 for each later session), miniImageNet 512 (B1: 30,720 for session 0, 2,560 for each later session; B2: 4,096 for session 0, 512 for each later session), CUB-200 512 (B1: 51,200 for session 0, 5,120 for each later session; B2: 6,656 for session 0, 1,024 for each later session), ImageNet 512 (B1: 307,200 for session 0, 25,600 for each later session; B2: 38,400 for session 0, 3,584 for each later session)",
+  "whole_array_buffer": "a buffer of the whole array read-out (C x d samples), which would let one pass of d row reads serve every stream, is not part of the costed hardware (not_included)",
+  "e4_part_c": "E4 Part C counts C2 and C4 as d array reads before every evaluation (all sessions, or all columns, from the same reads): one pass of d row reads for every stream, i.e. the whole-array buffer; they are not the counts of the implemented interfaces and are never quoted together with E4.4 areas (not_allowed)",
+  "computed_by": "synth/run_synth_e44.py row_reads and row_reads_published (part combine: every derived item gives the row reads and beats of every configuration it uses); configs[].row_reads and row_reads_published hold the same numbers"
+ },
+ "row_reads_published": {
+  "B1": {
+   "cifar100": {
+    "per": "read of one session at its clock event",
+    "P": 1,
+    "d": 64,
+    "row_reads": 64,
+    "beats_per_stream": [
+     3840,
+     320,
+     320,
+     320,
+     320,
+     320,
+     320,
+     320,
+     320
+    ]
+   },
+   "mini_imagenet": {
+    "per": "read of one session at its clock event",
+    "P": 1,
+    "d": 512,
+    "row_reads": 512,
+    "beats_per_stream": [
+     30720,
+     2560,
+     2560,
+     2560,
+     2560,
+     2560,
+     2560,
+     2560,
+     2560
+    ]
+   },
+   "cub200": {
+    "per": "read of one session at its clock event",
+    "P": 1,
+    "d": 512,
+    "row_reads": 512,
+    "beats_per_stream": [
+     51200,
+     5120,
+     5120,
+     5120,
+     5120,
+     5120,
+     5120,
+     5120,
+     5120,
+     5120,
+     5120
+    ]
+   },
+   "imagenet": {
+    "per": "read of one session at its clock event",
+    "P": 1,
+    "d": 512,
+    "row_reads": 512,
+    "beats_per_stream": [
+     307200,
+     25600,
+     25600,
+     25600,
+     25600,
+     25600,
+     25600,
+     25600,
+     25600
+    ]
+   }
+  },
+  "B2": {
+   "cifar100": {
+    "per": "read of one session at its clock event",
+    "P": 8,
+    "d": 64,
+    "row_reads": 64,
+    "beats_per_stream": [
+     512,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64
+    ]
+   },
+   "mini_imagenet": {
+    "per": "read of one session at its clock event",
+    "P": 8,
+    "d": 512,
+    "row_reads": 512,
+    "beats_per_stream": [
+     4096,
+     512,
+     512,
+     512,
+     512,
+     512,
+     512,
+     512,
+     512
+    ]
+   },
+   "cub200": {
+    "per": "read of one session at its clock event",
+    "P": 8,
+    "d": 512,
+    "row_reads": 512,
+    "beats_per_stream": [
+     6656,
+     1024,
+     1024,
+     1024,
+     1024,
+     1024,
+     1024,
+     1024,
+     1024,
+     1024,
+     1024
+    ]
+   },
+   "imagenet": {
+    "per": "read of one session at its clock event",
+    "P": 8,
+    "d": 512,
+    "row_reads": 512,
+    "beats_per_stream": [
+     38400,
+     3584,
+     3584,
+     3584,
+     3584,
+     3584,
+     3584,
+     3584,
+     3584
+    ]
+   }
+  }
+ },
+ "configs": [
+  {
+   "id": "T1",
+   "kind": "unit_t",
+   "role": "primary: the unit with the temperature rule, B1 parameters (16 slots, 1024 columns, 1 lane, 8-bit scores, F = 8); restart d0 = 10 s, r = 1.1 (the restart clock of the E6.1 candidate)",
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 116,
+    "W_R": 30
+   },
+   "restart": {
+    "d0_s": "10",
+    "r": "11/10",
+    "horizon_s": 604800
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 64,
+     "row_reads": 576,
+     "beats_per_stream": [
+      3840,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+     ],
+     "beats": 6400
+    },
+    "mini_imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      30720,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560
+     ],
+     "beats": 51200
+    },
+    "cub200": {
+     "per": "joint read",
+     "n_valid": 11,
+     "P": 1,
+     "d": 512,
+     "row_reads": 5632,
+     "beats_per_stream": [
+      51200,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120
+     ],
+     "beats": 102400
+    },
+    "imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      307200,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600
+     ],
+     "beats": 512000
+    }
+   }
+  },
+  {
+   "id": "T2",
+   "kind": "unit_t",
+   "role": "T1 with 8 lanes (cost per lane)",
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 8,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 116,
+    "W_R": 30
+   },
+   "restart": {
+    "d0_s": "10",
+    "r": "11/10",
+    "horizon_s": 604800
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 8,
+     "d": 64,
+     "row_reads": 576,
+     "beats_per_stream": [
+      512,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+     ],
+     "beats": 1024
+    },
+    "mini_imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 8,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      4096,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+     ],
+     "beats": 8192
+    },
+    "cub200": {
+     "per": "joint read",
+     "n_valid": 11,
+     "P": 8,
+     "d": 512,
+     "row_reads": 5632,
+     "beats_per_stream": [
+      6656,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+     ],
+     "beats": 16896
+    },
+    "imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 8,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      38400,
+      3584,
+      3584,
+      3584,
+      3584,
+      3584,
+      3584,
+      3584,
+      3584
+     ],
+     "beats": 67072
+    }
+   }
+  },
+  {
+   "id": "T3",
+   "kind": "unit_t",
+   "role": "other restart setting: T1 with the restart clock d0 = 0.5 s, r = 1.1 (E6.2 setting)",
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 147,
+    "W_R": 30
+   },
+   "restart": {
+    "d0_s": "1/2",
+    "r": "11/10",
+    "horizon_s": 604800
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 64,
+     "row_reads": 576,
+     "beats_per_stream": [
+      3840,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+     ],
+     "beats": 6400
+    },
+    "mini_imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      30720,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560
+     ],
+     "beats": 51200
+    },
+    "cub200": {
+     "per": "joint read",
+     "n_valid": 11,
+     "P": 1,
+     "d": 512,
+     "row_reads": 5632,
+     "beats_per_stream": [
+      51200,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120
+     ],
+     "beats": 102400
+    },
+    "imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      307200,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600
+     ],
+     "beats": 512000
+    }
+   }
+  },
+  {
+   "id": "T4",
+   "kind": "unit_t",
+   "role": "other restart setting: T1 with the restart clock d0 = 10 s, r = 1.05 (E6.2 setting)",
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 226,
+    "W_R": 30
+   },
+   "restart": {
+    "d0_s": "10",
+    "r": "21/20",
+    "horizon_s": 604800
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 64,
+     "row_reads": 576,
+     "beats_per_stream": [
+      3840,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+     ],
+     "beats": 6400
+    },
+    "mini_imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      30720,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560
+     ],
+     "beats": 51200
+    },
+    "cub200": {
+     "per": "joint read",
+     "n_valid": 11,
+     "P": 1,
+     "d": 512,
+     "row_reads": 5632,
+     "beats_per_stream": [
+      51200,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120
+     ],
+     "beats": 102400
+    },
+    "imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      307200,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600
+     ],
+     "beats": 512000
+    }
+   }
+  },
+  {
+   "id": "T5",
+   "kind": "unit_t",
+   "role": "other restart setting: T1 with the restart clock d0 = 0.5 s, r = 1.05 (E6.2 setting; the largest table)",
+   "params": {
+    "N_G": 16,
+    "C_MAX": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "W_T": 29,
+    "M_LUT": 86,
+    "W_F": 10,
+    "M_R": 288,
+    "W_R": 30
+   },
+   "restart": {
+    "d0_s": "1/2",
+    "r": "21/20",
+    "horizon_s": 604800
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 64,
+     "row_reads": 576,
+     "beats_per_stream": [
+      3840,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+     ],
+     "beats": 6400
+    },
+    "mini_imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      30720,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560
+     ],
+     "beats": 51200
+    },
+    "cub200": {
+     "per": "joint read",
+     "n_valid": 11,
+     "P": 1,
+     "d": 512,
+     "row_reads": 5632,
+     "beats_per_stream": [
+      51200,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120,
+      5120
+     ],
+     "beats": 102400
+    },
+    "imagenet": {
+     "per": "joint read",
+     "n_valid": 9,
+     "P": 1,
+     "d": 512,
+     "row_reads": 4608,
+     "beats_per_stream": [
+      307200,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600,
+      25600
+     ],
+     "beats": 512000
+    }
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "cnd",
+   "role": "CNd normalizer, 100 columns (C of CIFAR-100 and miniImageNet), 1 lane",
+   "params": {
+    "C_F": 100,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "X_N": 8
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "normalization",
+     "C": 100,
+     "P": 1,
+     "d": 64,
+     "row_reads": 6400,
+     "streams": 100,
+     "beats_per_stream": 64,
+     "beats": 6400
+    },
+    "mini_imagenet": {
+     "per": "normalization",
+     "C": 100,
+     "P": 1,
+     "d": 512,
+     "row_reads": 51200,
+     "streams": 100,
+     "beats_per_stream": 512,
+     "beats": 51200
+    },
+    "cub200": {
+     "per": "normalization",
+     "C": 200,
+     "P": 1,
+     "d": 512,
+     "row_reads": null,
+     "streams": null,
+     "beats_per_stream": null,
+     "beats": null
+    },
+    "imagenet": {
+     "per": "normalization",
+     "C": 1000,
+     "P": 1,
+     "d": 512,
+     "row_reads": null,
+     "streams": null,
+     "beats_per_stream": null,
+     "beats": null
+    }
+   }
+  },
+  {
+   "id": "N2",
+   "kind": "cnd",
+   "role": "CNd normalizer, 100 columns, 8 lanes (cost per lane)",
+   "params": {
+    "C_F": 100,
+    "P": 8,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "X_N": 8
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "normalization",
+     "C": 100,
+     "P": 8,
+     "d": 64,
+     "row_reads": 832,
+     "streams": 13,
+     "beats_per_stream": 64,
+     "beats": 832
+    },
+    "mini_imagenet": {
+     "per": "normalization",
+     "C": 100,
+     "P": 8,
+     "d": 512,
+     "row_reads": 6656,
+     "streams": 13,
+     "beats_per_stream": 512,
+     "beats": 6656
+    },
+    "cub200": {
+     "per": "normalization",
+     "C": 200,
+     "P": 8,
+     "d": 512,
+     "row_reads": null,
+     "streams": null,
+     "beats_per_stream": null,
+     "beats": null
+    },
+    "imagenet": {
+     "per": "normalization",
+     "C": 1000,
+     "P": 8,
+     "d": 512,
+     "row_reads": null,
+     "streams": null,
+     "beats_per_stream": null,
+     "beats": null
+    }
+   }
+  },
+  {
+   "id": "N3",
+   "kind": "cnd",
+   "role": "CNd normalizer, 1024 columns (the column capacity of B1 and T1), 1 lane",
+   "params": {
+    "C_F": 1024,
+    "P": 1,
+    "W_S": 8,
+    "I_G": 3,
+    "F_G": 8,
+    "W_A": 32,
+    "X_N": 8
+   },
+   "row_reads": {
+    "cifar100": {
+     "per": "normalization",
+     "C": 100,
+     "P": 1,
+     "d": 64,
+     "row_reads": 6400,
+     "streams": 100,
+     "beats_per_stream": 64,
+     "beats": 6400
+    },
+    "mini_imagenet": {
+     "per": "normalization",
+     "C": 100,
+     "P": 1,
+     "d": 512,
+     "row_reads": 51200,
+     "streams": 100,
+     "beats_per_stream": 512,
+     "beats": 51200
+    },
+    "cub200": {
+     "per": "normalization",
+     "C": 200,
+     "P": 1,
+     "d": 512,
+     "row_reads": 102400,
+     "streams": 200,
+     "beats_per_stream": 512,
+     "beats": 102400
+    },
+    "imagenet": {
+     "per": "normalization",
+     "C": 1000,
+     "P": 1,
+     "d": 512,
+     "row_reads": 512000,
+     "streams": 1000,
+     "beats_per_stream": 512,
+     "beats": 512000
+    }
+   }
+  }
+ ],
+ "post_layout_ids": [
+  "T1",
+  "T2",
+  "N1",
+  "N2"
+ ],
+ "post_layout_not_run": "T3-T5 (they differ from T1 only in the restart table; the pre-layout difference is reported) and N3 (11,264 factor flip-flops; larger than B6, whose layout needed the 20 % level)",
+ "design": {
+  "pre_layout": "every configuration of configs through the E4.1 flow (flow.pre_layout), in the jobs pre_a and pre_b; each job runs its own regression R1 first",
+  "post_layout": "post_layout_ids through the E4.3 flow (flow.post_layout) on the pre-layout netlists, in the jobs post_a1, post_a2, post_a3 and post_b; each job runs its own regression R2 first",
+  "combine": "the derived numbers (field derived) and the reporting sentences from the result files of the planned jobs",
+  "jobs": [
+   {
+    "name": "selftest_rtl",
+    "log": "logs/e44_selftest_rtl_final.log",
+    "run": "python3.11 run_step.py --tag final sim/e44_selftest_rtl.py --yosys <yowasp-yosys> --liberty <dir>/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "time_limit_s": 7200,
+    "note": "must end with \"E4.4 RTL self-test: ALL PASSED\" and report the E4.4 pins as frozen; otherwise (also when it reaches its time limit) no later job runs"
+   },
+   {
+    "name": "toy",
+    "log": "logs/run_synth_e44_toy_final.log",
+    "run": "python3.11 run_step.py --tag toy_final synth/run_synth_e44.py --toy --work <a folder outside the tree> --yosys ... --openroad_python ... --pdk <dir> --rules <dir>/rcx_patterns.rules",
+    "time_limit_s": 7200,
+    "note": "must end with \"TOY E4.4 flow (not a result): PASS\"; otherwise (also when it reaches its time limit) no later job runs"
+   },
+   {
+    "name": "pre_a",
+    "part": "pre",
+    "ids": [
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "N1",
+     "N2"
+    ],
+    "log": "logs/run_synth_e44_e44_pre_a.log",
+    "results": [
+     "results/E44_pre_T1+T2+T3+T4+T5+N1+N2.json",
+     "results/E44_pre_T1+T2+T3+T4+T5+N1+N2.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_pre_a synth/run_synth_e44.py --part pre --ids T1,T2,T3,T4,T5,N1,N2 --yosys <yowasp-yosys> --openroad_python <python with openroadpy> --pdk <dir> --rules <dir>/rcx_patterns.rules --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   },
+   {
+    "name": "pre_b",
+    "part": "pre",
+    "ids": [
+     "N3"
+    ],
+    "log": "logs/run_synth_e44_e44_pre_b.log",
+    "results": [
+     "results/E44_pre_N3.json",
+     "results/E44_pre_N3.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_pre_b synth/run_synth_e44.py --part pre --ids N3 --yosys <yowasp-yosys> --openroad_python <python with openroadpy> --pdk <dir> --rules <dir>/rcx_patterns.rules --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   },
+   {
+    "name": "post_a1",
+    "part": "post",
+    "ids": [
+     "T1"
+    ],
+    "log": "logs/run_synth_e44_e44_post_a1.log",
+    "results": [
+     "results/E44_post_T1.json",
+     "results/E44_post_T1.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_post_a1 synth/run_synth_e44.py --part post --ids T1 --yosys <yowasp-yosys> --openroad_python <python with openroadpy> --pdk <dir> --rules <dir>/rcx_patterns.rules --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   },
+   {
+    "name": "post_a2",
+    "part": "post",
+    "ids": [
+     "N1"
+    ],
+    "log": "logs/run_synth_e44_e44_post_a2.log",
+    "results": [
+     "results/E44_post_N1.json",
+     "results/E44_post_N1.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_post_a2 synth/run_synth_e44.py --part post --ids N1 --yosys <yowasp-yosys> --openroad_python <python with openroadpy> --pdk <dir> --rules <dir>/rcx_patterns.rules --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   },
+   {
+    "name": "post_a3",
+    "part": "post",
+    "ids": [
+     "N2"
+    ],
+    "log": "logs/run_synth_e44_e44_post_a3.log",
+    "results": [
+     "results/E44_post_N2.json",
+     "results/E44_post_N2.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_post_a3 synth/run_synth_e44.py --part post --ids N2 --yosys <yowasp-yosys> --openroad_python <python with openroadpy> --pdk <dir> --rules <dir>/rcx_patterns.rules --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   },
+   {
+    "name": "post_b",
+    "part": "post",
+    "ids": [
+     "T2"
+    ],
+    "log": "logs/run_synth_e44_e44_post_b.log",
+    "results": [
+     "results/E44_post_T2.json",
+     "results/E44_post_T2.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_post_b synth/run_synth_e44.py --part post --ids T2 --yosys <yowasp-yosys> --openroad_python <python with openroadpy> --pdk <dir> --rules <dir>/rcx_patterns.rules --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   },
+   {
+    "name": "combine",
+    "part": "combine",
+    "ids": [],
+    "log": "logs/run_synth_e44_e44_combine.log",
+    "results": [
+     "results/E44_combine.json",
+     "results/E44_combine.txt"
+    ],
+    "run": "python3.11 run_step.py --tag e44_combine synth/run_synth_e44.py --part combine --config_sha <sha> --author_confirmed \"<time>\"",
+    "time_limit_s": 7200
+   }
+  ],
+  "jobs_note": "the final jobs run one after the other, in this order, on an otherwise idle machine (no other job of this project at the same time), in the neutral directories (author_decisions.paths); every job has the time limit time_limit_s (7,200 s, labels_and_decision_rules.time_limit), applied by synth/run_synth_e44.py (run_configs: the parts and the toy flow) and by sim/e44_selftest_rtl.py; the RTL self-test and the toy flow run again before R1 and their logs are results; pre_a, the first job of a part, does not start unless both logs report PASS (exit status 0) with the SHA-256 of this plan and the code digest of the tree (run_synth_e44.final_log_stops); --ids other than those of a planned job are refused. A final self-test or toy that fails or is not completed stops pre_a; it may be rerun once only if its log shows only one of these failures of the test harness itself: toy part (10) \"nested limit\" or \"post job at its limit\" (the time-limit races of the harness), or the self-test or toy stopped at its own time limit (NOT COMPLETED); any other failed check (of the unit or the driver) means that E4.4 is not run; with both logs kept (the first one renamed with the suffix _attempt1 before the rerun); otherwise E4.4 is not run (pre_freeze_review_3 item 4)"
+ },
+ "flow": {
+  "pre_layout": "synth/run_synth_e41.py run_config (e41_config.json flow), unchanged, called by synth/run_synth_e44.py with three substitutions while it runs: run_synth.RTL and RTL_FILES (the folder synth/work_e44/<id>_rtl/ with the generated restart table and copies of the RTL), run_synth_e41.yosys_script (the E4.1 script with the read_verilog, chparam and synth lines naming the E4.4 top and one added line \"rename <top> swr_unit\" before write_verilog, so that every later E4.1 and E4.3 script, which links swr_unit, runs unchanged; checked: no other line differs), and for the CNd normalizer run_synth_e41.scan_pins (idle_scan with every flip-flop output constant; the normalizer has no scan pointer). params[\"N_G\"] of the normalizer is 1 (read by run_config for its scan list only)",
+  "post_layout": "synth/run_pnr_e43.py run_config (e43_config.json flow: the ladder 50 %/0.60, 40 %/0.50, 30 %/0.40, 20 %/0.30 and every check), unchanged, on the pre-layout netlist, with the pre-layout record for its consistency checks and the same scan_pins substitution for the normalizer; the E4.3 reporting rule (run_pnr_e43.reporting) is applied to T1 and T2 in place of B1 and B2",
+  "tools": "the E4 versions (e4_config.json part_b.tools): yowasp-yosys 0.69.0.0.post1233 (Yosys 0.69 9f75ca1f9), openroad 0.0.1 (openroadpy; binary SHA-256 equal to the E4.1 record); Python 3.11 (E4: 3.11.15); for the cycle-accurate tests Icarus Verilog 12.0 (the Ubuntu 24.04 package iverilog_12.0-2build2_amd64.deb, SHA-256 f19394cee05ad526e0eb3873bc6c17a5828f56df17fbe2db40cb66513a2d4667, checked against the Ubuntu package index and unpacked into a folder of the working area, not installed on the system)",
+  "pdk": "the four files of e4_config.json part_b.pdk_sha256 and the OpenRCX rules of e43_config.json flow.extraction, checked by SHA-256; never distributed",
+  "clock_period_ns": 10.0
+ },
+ "device_seeds": "none: no device model is simulated. The fake stimulus of the code self-tests uses the code-test seeds 900-909",
+ "statistics": "none: synthesis and layout are deterministic (checked by the regressions); the self-tests compare exactly",
+ "regressions": {
+  "R0": "RTL: sim/e44_selftest_rtl.py first reruns the E4 RTL self-test (unchanged) and requires its report to equal logs/e4_selftest_rtl_selftest.log line for line; otherwise it stops and runs nothing else",
+  "R1": "pre-layout: every pre job first reruns E4.1 B5 through run_synth_e41.run_config without substitutions; every field of the record except times equals results/E41_results.json (exactly, floats included) and netlist.v equals the pinned synth/work_e41/B5/netlist.v; otherwise it stops and writes nothing",
+  "R2": "post-layout: every post job first reruns E4.3 B5 with the full ladder of e43_config.json through run_pnr_e43.run_config: both attempts (50 %/0.60 rejected for congestion, 40 %/0.50 accepted) and every other field except times and memory equal results/E43_results.json; not compared: role, e42_first_level and compare, which E4.3 set outside run_config (run_synth_e44.R2_NOT_COMPARED); otherwise it stops and writes nothing",
+  "R3": "every run checks the E4 pins (sim/e4_pins.py), the plans of E4-E4.3 and E6.1 (depends_on) and, after the freeze, the E4.4 pins; the self-tests print the E4.4 code digest and every job the pins digest"
+ },
+ "pinned_at_freeze": {
+  "code": [
+   "e4_hw/rtl/swr_unit_t.v",
+   "e4_hw/rtl/swr_rlut.v",
+   "e4_hw/rtl/swr_isqrt.v",
+   "e4_hw/rtl/swr_cnd_lane.v",
+   "e4_hw/rtl/swr_cnd.v",
+   "e4_hw/tb/tb_swr_unit_t.v",
+   "e4_hw/tb/tb_swr_cnd.v",
+   "e4_hw/tb/tb_swr_isqrt.v",
+   "e4_hw/sim/gen_swr_rlut.py",
+   "e4_hw/sim/swr_t_golden.py",
+   "e4_hw/sim/e44_selftest_rtl.py",
+   "e4_hw/synth/run_synth_e44.py"
+  ],
+  "inputs": [
+   "e4_hw/results/E41_results.json",
+   "e4_hw/results/E43_results.json",
+   "e4_hw/results/E4_partA_decision.json",
+   "e4_hw/results/E4_partC_cost.json",
+   "e4_hw/logs/e4_selftest_rtl_selftest.log",
+   "e4_hw/synth/run_synth_e41.py",
+   "e4_hw/synth/run_pnr_e43.py",
+   "e4_hw/synth/work_e41/B1/netlist.v",
+   "e4_hw/synth/work_e41/B2/netlist.v",
+   "e4_hw/synth/work_e41/B3/netlist.v",
+   "e4_hw/synth/work_e41/B4/netlist.v",
+   "e4_hw/synth/work_e41/B5/netlist.v",
+   "e4_hw/synth/work_e41/B6/netlist.v",
+   "e4_hw/synth/work/B5/synth.ys",
+   "e4_hw/synth/work/B5/netlist.v",
+   "e6_temp/results/E61_S0_cifar100.json",
+   "e6_temp/results/E61_S0_mini_imagenet.json",
+   "e6_temp/results/E61_S1_cifar100.json",
+   "e6_temp/results/E61_S1_mini_imagenet.json"
+  ]
+ },
+ "selftest": {
+  "rtl": "sim/e44_selftest_rtl.py (fake data only): checks 0 (R0), 1 restart tables against an independent decimal computation, 2 rtl/swr_isqrt.v against math.isqrt with two broken copies, 3 the CNd arithmetic of the model against the exact specification, 4 rtl/swr_unit_t.v against a cycle-level model of the RTL (swr_t_golden.UnitT, the same next-state equations: a consistency check) cycle for cycle (U1-U5, with triggers and evaluation requests in every state of the scheduler, those in S_DIV and S_ABORT each in a joint read with no other request pending (pre_freeze_review_2 item 3), the triggers in S_DIV and S_ABORT in a joint read started by rd_req, so that their re-arm of the restart clock is seen, and rd_req in S_ABORT also while the stream aborted from S_CAL is flushed (pre_freeze_review_3 item 1), and the directed events of review_1 item 5), 5 rule check: joint reads checked against an independent enumeration of the rule at phase 0 in idle-time scenarios, 6 evaluation request: rd_req and, in its place, trig 9.9 s after a trigger against explicit lists of read times from the restart table, 7 twenty-four broken copies of rtl/swr_unit_t.v (among them M1 and M3 of review_1, three of rd_req, the four of review round 2: rd_req or trig lost in S_DIV or S_ABORT, and the three of review round 3: trig in S_DIV or S_ABORT requests a read but does not re-arm the restart clock, rd_req lost in S_ABORT while the stream is flushed) fail check 4 on U1 and on U3, 8 rtl/swr_cnd.v against the model cycle for cycle (C1-C4), 9 eight broken copies fail check 8, 10 toy synthesis of both tops; the report gives the E4.4 code digest and, after the freeze, checks the E4.4 pins; the run stops at the time limit of its job (design.jobs) and then stops every process of its process group (also the tools of the E4 regression)",
+  "flow": "synth/run_synth_e44.py --toy (toy configurations only, into a work folder outside the tree; under the time limit of the job toy): (1) the Yosys scripts of T1-T5 and N1-N3 against the E4.1 script, (2)-(5) a toy unit and a toy normalizer through the E4.1 and the E4.3 flow, (6) substitutions restored after an exception, (7) the stop conditions, (8) the regression comparison and the derived numbers on constructed records, (9) on constructed records: row reads and beats, every value of derived() before and after layout against a hand formula, a record not restored not used, both C-lane estimates (C <= C_F only), the ladder levels of every marked post-layout difference (each with one E4.4 configuration moved in utilization and density, in density only, in utilization only), [A] (case i only if T1 and T2 both meet timing: both meet, only T1, only T2, neither, slack >= 0 with one max-slew violation, with the slack and violation counts of each configuration not meeting timing; case iii with T1 or T2 not valid, missing, not restored or not completed; row reads beside the sentence), timing_pre and the table rows, timing_post when the layout is not usable (T1 not valid, T2 not valid, T2 not completed, global checks failed, T1 not laid out; never the E4.3 text of that case; in case iii no pre-layout statement of T1 and T2; a configuration not laid out never \"not implementation-valid\"), timing_post when both are usable (the E4.3 records of B1 and B2 relabelled T1 and T2: a swap or a missing renaming is caught), and the timing outcome of both beside every derived item that compares the unit with a CNd normalizer and the timing clause of N3 (pre_freeze_review_3 items 2, 3, 4a), (10) the planned jobs, the record selection (planned names, global checks, the ids of the job: an unplanned id, an id of another job, an id twice, an id missing; a record not restored; the file of a time limit in a regression against a regression not identical), the final logs before pre_a (both passed; a failed self-test, a toy log of another plan, a self-test log of other code, a toy not completed, a toy log missing) and the time limits (every job has one; a job at its limit; a limit around a nested call, its record kept inside the nested call; a post job of one configuration stopped at a limit of 3 s while it waits in run_pnr_e43.run_log: the session stopped, the global checks passed, the configuration reported \"not completed within\"; on failure every failing sub-check is printed with its values), (11) no library copy left",
+  "stimulus_seeds": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "unit_cases": [
+   {
+    "id": "U1",
+    "scenario": "full",
+    "d0_s": "10",
+    "r": "11/10",
+    "params": {
+     "N_G": 16,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "F_G": 8,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86,
+     "W_F": 10
+    }
+   },
+   {
+    "id": "U2",
+    "scenario": "full",
+    "d0_s": "1/2",
+    "r": "21/20",
+    "params": {
+     "N_G": 16,
+     "C_MAX": 1024,
+     "P": 8,
+     "W_S": 8,
+     "I_G": 3,
+     "F_G": 8,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86,
+     "W_F": 10
+    }
+   },
+   {
+    "id": "U3",
+    "scenario": "full",
+    "d0_s": "1/2",
+    "r": "11/10",
+    "params": {
+     "N_G": 4,
+     "C_MAX": 1024,
+     "P": 4,
+     "W_S": 6,
+     "I_G": 3,
+     "F_G": 12,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86,
+     "W_F": 10
+    }
+   },
+   {
+    "id": "U4",
+    "scenario": "full",
+    "d0_s": "10",
+    "r": "21/20",
+    "params": {
+     "N_G": 1,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 10,
+     "I_G": 3,
+     "F_G": 14,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86,
+     "W_F": 10
+    }
+   },
+   {
+    "id": "U5",
+    "scenario": "short",
+    "d0_s": "10",
+    "r": "11/10",
+    "params": {
+     "N_G": 32,
+     "C_MAX": 1024,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "F_G": 8,
+     "W_A": 32,
+     "W_T": 29,
+     "M_LUT": 86,
+     "W_F": 10
+    }
+   }
+  ],
+  "toy_unit": {
+   "params": {
+    "N_G": 2,
+    "C_MAX": 16,
+    "P": 2,
+    "W_S": 4,
+    "I_G": 3,
+    "F_G": 4,
+    "W_A": 12,
+    "W_T": 12,
+    "M_LUT": 8,
+    "W_F": 4
+   },
+   "d0_s": "1",
+   "r": "3/2",
+   "horizon_s": 60
+  },
+  "mutant_cases": [
+   "U1",
+   "U3"
+  ],
+  "rule_case": {
+   "id": "U1",
+   "steps": 400
+  },
+  "request_case": {
+   "id": "U1",
+   "t0_s": 172800,
+   "t0_ticks": 5,
+   "delay_ticks": 10138,
+   "window_s": 3500
+  },
+  "cnd_cases": [
+   {
+    "id": "C1",
+    "params": {
+     "C_F": 100,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "F_G": 8,
+     "W_A": 32,
+     "X_N": 8
+    }
+   },
+   {
+    "id": "C2",
+    "params": {
+     "C_F": 100,
+     "P": 8,
+     "W_S": 8,
+     "I_G": 3,
+     "F_G": 8,
+     "W_A": 32,
+     "X_N": 8
+    }
+   },
+   {
+    "id": "C3",
+    "params": {
+     "C_F": 13,
+     "P": 4,
+     "W_S": 6,
+     "I_G": 3,
+     "F_G": 12,
+     "W_A": 24,
+     "X_N": 4
+    }
+   },
+   {
+    "id": "C4",
+    "params": {
+     "C_F": 1024,
+     "P": 1,
+     "W_S": 8,
+     "I_G": 3,
+     "F_G": 8,
+     "W_A": 32,
+     "X_N": 8
+    },
+    "scenario": "short"
+   }
+  ],
+  "cnd_mutant_case": "C3",
+  "toy_cnd": {
+   "params": {
+    "C_F": 13,
+    "P": 2,
+    "W_S": 4,
+    "I_G": 3,
+    "F_G": 4,
+    "W_A": 12,
+    "X_N": 2
+   }
+  },
+  "isqrt_widths": [
+   3,
+   4,
+   6,
+   12,
+   16,
+   24
+  ]
+ },
+ "toy_flow": {
+  "configs": [
+   {
+    "id": "toy_unit",
+    "kind": "unit_t",
+    "role": "toy (not a result)",
+    "params": {
+     "N_G": 2,
+     "C_MAX": 16,
+     "P": 2,
+     "W_S": 4,
+     "I_G": 3,
+     "F_G": 4,
+     "W_A": 12,
+     "W_T": 12,
+     "M_LUT": 86,
+     "W_F": 4,
+     "M_R": 11,
+     "W_R": 10
+    },
+    "restart": {
+     "d0_s": "1",
+     "r": "3/2",
+     "horizon_s": 60
+    }
+   },
+   {
+    "id": "toy_cnd",
+    "kind": "cnd",
+    "role": "toy (not a result)",
+    "params": {
+     "C_F": 13,
+     "P": 2,
+     "W_S": 4,
+     "I_G": 3,
+     "F_G": 4,
+     "W_A": 12,
+     "X_N": 2
+    }
+   }
+  ],
+  "ladder": [
+   [
+    50,
+    0.6
+   ]
+  ],
+  "note": "the toy unit uses the E4 clock table (86 entries, as run_config writes it) with W_T = 29 replaced by 12 bits: run_config writes swr_lut.v for W_T = 29, which the toy parameter W_T = 12 truncates; the toy is not a result"
+ },
+ "reported": {
+  "pre_layout": "per configuration the record of run_synth_e41.run_config (area_um2 = sum of standard-cell areas, sequential area, flip-flops, cells, after-ABC area and buffers, resizer slacks, equivalence counts, tt and ss worst slack, critical path, f_max, max-slew/capacitance/fanout violations, \"timing met\" (E4.1 definition), vectorless power of the three E4.1 scenarios, report only) and the script check",
+  "post_layout": "per configuration the record of run_pnr_e43.run_config (cell area, final utilization, ladder level, new cells by group, tt and ss timing per path class, hold, violations, extraction checks, equivalence, power, report only)",
+  "row_reads": "next to every area (T, N, and B1, B2 of the published unit), in the body, the table and the combine report: its array row reads and beats (read_counts; configs[].row_reads; row_reads_published); never in the abstract (reporting_rule.abstract.row_reads)"
+ },
+ "derived": [
+  {
+   "name": "T1_minus_B1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T1"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ]
+  },
+  {
+   "name": "T2_minus_B2_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E41",
+    "B2"
+   ]
+  },
+  {
+   "name": "T_per_lane_pre",
+   "stage": "pre",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ]
+  },
+  {
+   "name": "B_per_lane_pre_published",
+   "stage": "pre",
+   "op": "per_lane",
+   "a": [
+    "E41",
+    "B2"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ]
+  },
+  {
+   "name": "T_per_lane_minus_B_per_lane_pre",
+   "stage": "pre",
+   "op": "per_lane_diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "c": [
+    "E41",
+    "B2"
+   ],
+   "d": [
+    "E41",
+    "B1"
+   ]
+  },
+  {
+   "name": "T3_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T3"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ]
+  },
+  {
+   "name": "T4_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T4"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ]
+  },
+  {
+   "name": "T5_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T5"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ]
+  },
+  {
+   "name": "N1_pre",
+   "stage": "pre",
+   "op": "value",
+   "a": [
+    "E44",
+    "N1"
+   ]
+  },
+  {
+   "name": "N_per_lane_pre",
+   "stage": "pre",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "N2"
+   ],
+   "b": [
+    "E44",
+    "N1"
+   ]
+  },
+  {
+   "name": "N3_pre",
+   "stage": "pre",
+   "op": "value",
+   "a": [
+    "E44",
+    "N3"
+   ]
+  },
+  {
+   "name": "N1_minus_B1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ]
+  },
+  {
+   "name": "N3_minus_B1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N3"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ]
+  },
+  {
+   "name": "N1_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ]
+  },
+  {
+   "name": "N3_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N3"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ]
+  },
+  {
+   "name": "N_c_parallel_pre",
+   "stage": "pre",
+   "op": "c_parallel",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "N2"
+   ],
+   "label": "derived from N1 and N2, not synthesized: a normalizer that reads every column in one stream of d row reads (C lanes), N1 + (C - 1) x (N2 - N1) / 7 for C of each data set of E4 Part C with C <= 100 (CIFAR-100, miniImageNet); CUB-200 and ImageNet: not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100)"
+  },
+  {
+   "name": "T1_minus_B1_post",
+   "stage": "post",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T1"
+   ],
+   "b": [
+    "E43",
+    "B1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T1"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "T2_minus_B2_post",
+   "stage": "post",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E43",
+    "B2"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T2"
+     ],
+     [
+      "E43",
+      "B2"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "T_per_lane_post",
+   "stage": "post",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T1"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ],
+    [
+     [
+      "E44",
+      "T2"
+     ],
+     [
+      "E43",
+      "B2"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "B_per_lane_post_published",
+   "stage": "post",
+   "op": "per_lane",
+   "a": [
+    "E43",
+    "B2"
+   ],
+   "b": [
+    "E43",
+    "B1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E43",
+      "B2"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "T_per_lane_minus_B_per_lane_post",
+   "stage": "post",
+   "op": "per_lane_diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "c": [
+    "E43",
+    "B2"
+   ],
+   "d": [
+    "E43",
+    "B1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T1"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ],
+    [
+     [
+      "E44",
+      "T2"
+     ],
+     [
+      "E43",
+      "B2"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "N1_post",
+   "stage": "post",
+   "op": "value",
+   "a": [
+    "E44",
+    "N1"
+   ]
+  },
+  {
+   "name": "N_per_lane_post",
+   "stage": "post",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "N2"
+   ],
+   "b": [
+    "E44",
+    "N1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "N2"
+     ],
+     [
+      "E44",
+      "N1"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "N1_minus_T1_post",
+   "stage": "post",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "N1"
+     ],
+     [
+      "E44",
+      "T1"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "N_c_parallel_post",
+   "stage": "post",
+   "op": "c_parallel",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "N2"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "N2"
+     ],
+     [
+      "E44",
+      "N1"
+     ]
+    ]
+   ],
+   "label": "derived from post-layout N1 and N2, not laid out: N1 + (C - 1) x (N2 - N1) / 7 with the post-layout cell areas, for the data sets with C <= 100 (CIFAR-100, miniImageNet); CUB-200 and ImageNet: not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100); \"levels differ\" and no value unless N1 and N2 used the same ladder level"
+  }
+ ],
+ "labels_and_decision_rules": {
+  "validity": "a configuration is used only if its record is implementation-valid by the rules of the flow it ran (E4.1: impl_valid; E4.3: impl_valid), its script check passed and the substitutions were restored (r[\"restored\"]; run_synth_e44.usable, wherever implementation validity is checked: derived, abstract_A, sentences, status, the pre-layout records of the post part); power numbers only if power-valid; a part is used only if its regression was identical and its global checks passed, and a result file only if its records are those of the ids of its job in design.jobs, each once (the records of the planned result files only: run_synth_e44.read_planned; a file not used and why are in files_read and the status of the combine report); nothing is rerun with other settings",
+  "timing_pre": "\"timing met at 100 MHz at the typical corner, pre-layout\" for the unit with the temperature rule in the body only if T1 and T2 are implementation-valid and meet timing at tt (worst slack at 10 ns >= 0 and no max-slew, max-capacitance or max-fanout violation, the E4.1 definition); otherwise the tt f_max of T1 and T2, and, as E4.1 rule_A.all_configurations, beside the f_max of each that does not meet timing its tt worst slack and its max-slew, max-capacitance and max-fanout violation counts (run_synth_e44.timing_clause). The ss f_max is always given (report only). [A]: reporting_rule.abstract",
+  "timing_post": "the E4.3 reporting rule (run_pnr_e43.reporting, branches a-d) applied to T1 and T2 in place of B1 and B2 if both have a usable post-layout record (implementation-valid, completed within 2 h, from a file whose global checks passed); otherwise the sentence of reporting_rule.post_layout_not_usable, never the E4.3 text of that case (which keeps the E4.1 statement of B1 and B2 and names E4.2 attempts)",
+  "area_statement": "\"X um2 for one lane plus Y um2 per additional lane\" with X = T1 and Y = (T2 - T1) / 7, before layout and, if both are post-layout-valid at the levels of B1 and B2, after layout, in the body with the array row reads and beats of the unit per joint read, and per evaluation with rd_req (T1: CIFAR-100 9 x 64 = 576 row reads (6,400 beats: 3,840 for session 0, 320 for each later session), miniImageNet 9 x 512 = 4,608 row reads (51,200 beats: 30,720 for session 0, 2,560 for each later session), CUB-200 11 x 512 = 5,632 row reads (102,400 beats: 51,200 for session 0, 5,120 for each later session), ImageNet 9 x 512 = 4,608 row reads (512,000 beats: 307,200 for session 0, 25,600 for each later session); T2: CIFAR-100 9 x 64 = 576 row reads (1,024 beats: 512 for session 0, 64 for each later session), miniImageNet 9 x 512 = 4,608 row reads (8,192 beats: 4,096 for session 0, 512 for each later session), CUB-200 11 x 512 = 5,632 row reads (16,896 beats: 6,656 for session 0, 1,024 for each later session), ImageNet 9 x 512 = 4,608 row reads (67,072 beats: 38,400 for session 0, 3,584 for each later session)); the difference to the published unit T1 - B1 and (T2 - T1) / 7 - (B2 - B1) / 7 is given with it, with the row reads of B1 and B2 (row_reads_published)",
+  "levels": "after layout the ladder level (utilization %, target density) of every configuration is given (B1 30 %/0.40, B2 30 %/0.40, results/E43_results.json); every post-layout difference of two configurations has levels_must_equal (T1_minus_B1_post, T2_minus_B2_post, T_per_lane_post, B_per_lane_post_published, T_per_lane_minus_B_per_lane_post, N_per_lane_post, N1_minus_T1_post, N_c_parallel_post): it is marked \"levels differ\" and not quoted if the configurations of a pair did not use the same level (T1 that of B1, T2 that of B2, N1 that of T1, N2 that of N1; decision on open question 6 of draft 2)",
+  "restart_table": "the cost of the restart setting: T3 - T1, T4 - T1, T5 - T1 (pre-layout), in the hardware table as other restart settings, never in the abstract; a setting chosen by E6.2 that is not among T1, T3-T5 needs a new version of this plan (author_decisions.restart_setting)",
+  "cnd": "\"the CNd normalizer costs X um2 for one lane plus Y um2 per additional lane (100 columns)\" with X = N1 and Y = (N2 - N1) / 7, with the row reads (and as many beats) per normalization (read_counts.cnd) of N1 (CIFAR-100 6,400, miniImageNet 51,200) and N2 (CIFAR-100 832, miniImageNet 6,656; CUB-200 and ImageNet have more columns than the 100 of N1 and N2); N3 for 1024 columns (CIFAR-100 6,400, miniImageNet 51,200, CUB-200 102,400, ImageNet 512,000), with the timing clause of N3 (run_synth_e44.sentences timing_pre_cnd_1024: \"timing met at 100 MHz (pre-layout, typical corner)\" only if N3 meets timing at tt, otherwise its tt f_max with its slack and violation counts); the C-lane estimates N_c_parallel_pre (derived from N1 and N2, not synthesized) and N_c_parallel_post (derived from post-layout N1 and N2, not laid out), for the data sets with C <= 100 only (CIFAR-100, miniImageNet; d row reads per normalization: CIFAR-100 64, miniImageNet 512); CUB-200 and ImageNet: \"not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100)\". The timing clause of the unit sentence applies to N1 and N2 (timing_pre; run_synth_e44.sentences timing_pre_cnd): \"timing met at 100 MHz (pre-layout, typical corner)\" only if both meet timing at tt, otherwise their tt f_max with the slack and violation counts of each not meeting timing. S2 against CNd: B1 or T1 against N1, N3 or a C-lane estimate, each area with its row reads and their basis (read_counts: per joint read, per normalization; B1: per read of one session at its clock events) and with the timing outcome of both (pre_freeze_review_2 item 8; the combine report gives both beside every derived item that compares the unit with a CNd normalizer: run_synth_e44.fmt_derived, timing_outcome, pre_freeze_review_3 item 3); a comparison of row reads uses one basis, per evaluation (the unit with rd_req before every evaluation: its row reads per joint read; the normalizer: one normalization per evaluation), or states both as rates (row reads per unit of time, with the event rates they assume)",
+  "time_limit": "every job of design.jobs has the time limit 7,200 s, counted from its start (pre-specified; decision on open question 5 of draft 2: the outcome of pre_b generalized). A pre or post job that reaches it stops: the configuration in progress is reported \"not completed within 2 h\" (its record says so; the running tool processes are stopped), the configurations completed before it are reported as they are, a configuration of the job not started yet gets the same record as the one in progress, and no job is rerun; derived items that use a configuration not completed are not valid (for pre_b: N3_pre, N3_minus_B1_pre and N3_minus_T1_pre). If the limit comes during the regression of a job, the job writes a result file without runs with the reason \"time limit reached in the regression of the job\" (run_synth_e44.write_stub; pre_freeze_review_2 item 7) and its configurations have no record (\"no record (time limit reached in the regression of the job)\" in the combine report, distinct from a regression that is not identical, after which nothing is written). Decided by the author after draft 3 (its open question): kept so; neither a configuration not started nor one in progress has a result, and the sentences say \"not completed within 2 h\" or \"no record (time limit reached in the regression of the job)\". The RTL self-test and the toy flow have not passed if they reach the limit (no later job runs); the combine part then writes no result"
+ },
+ "reporting_rule": {
+  "abstract": {
+   "A": "[A] = T1 for one lane plus (T2 - T1) / 7 per additional lane, pre-layout, in every case below; T3-T5 never",
+   "case_i": "as E4.1 rule_A for B1 and B2: T1 and T2 implementation-valid and both meeting timing at 100 MHz pre-layout at tt (worst slack >= 0, no max-slew, max-capacitance or max-fanout violation): [A] with \"timing met at 100 MHz (pre-layout, typical corner)\"",
+   "case_ii": "T1 and T2 implementation-valid and at least one of them not meeting timing: [A] with \"f_max <x> MHz (pre-layout, typical corner; not meeting timing at 100 MHz: <id> f_max <f> MHz, tt worst slack <s> ns, <a> max-slew, <b> max-capacitance and <c> max-fanout violations)\", x the lower tt f_max of T1 and T2, every configuration not meeting timing given with its slack and violation counts beside its f_max (as E4.1 rule_A.all_configurations), and no \"timing met\"; the published \"timing met at 100 MHz\" of B1 is then never applied to the updated unit",
+   "case_iii": "T1 or T2 without a record or not usable (not implementation-valid, not completed within 2 h, or its substitutions not restored: run_synth_e44.usable): the abstract keeps the [A] sentence of E4.1 (B1, B2: 83095.9 um2 for one lane plus 6962.2 um2 per additional lane, timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout); the body says that the unit with the temperature rule was not synthesized validly and why; no E4.4 area is quoted",
+   "post_layout": "post-layout numbers only where the E4.3 reporting rule applies (unchanged)",
+   "post_layout_not_usable": "when T1 or T2 has no usable post-layout record (missing, not laid out, not implementation-valid, not completed within 2 h, or its file not used because the global checks failed), the post-layout sentence reads: \"the layout of T1 and T2 is not usable (<per configuration: implementation-valid / not laid out (no usable pre-layout record: <why>) / not implementation-valid with its failure class (run_pnr_e43.failure_class) / not completed within 2 h / no record (with the reason of the record selection)>): the body keeps <in [A] case i or ii: the pre-layout statement of T1 and T2 ([A] case i/ii); in [A] case iii: [A] case iii (the unit with the temperature rule was not synthesized validly: <why>)> and reports the E4.4 post-layout attempts with their failure class\"; in case iii no pre-layout statement of T1 and T2 is claimed (the abstract keeps the E4.1 B1/B2 statement, case_iii), and a configuration that was never laid out is not called \"not implementation-valid\" (it reads by its own status); never the E4.3 text of that case (run_synth_e44.sentences, timing_post; pre_freeze_review_3 item 2)",
+   "row_reads": "the [A] sentence gives no row reads (as E4.1); the body and the combine report give the row reads (and beats) next to every area (sentences.abstract_A of the combine part holds those of T1 and T2, or of B1 and B2 in case iii); no abstract sentence compares the unit with a CNd normalizer (not_allowed)",
+   "applied_by": "synth/run_synth_e44.py abstract_A (part combine, sentences.abstract_A)",
+   "word_limit": "the abstract is recounted (250-word limit)"
+  },
+  "body": "a paragraph and the hardware table: T1-T5 and N1-N3 pre-layout (area, tt f_max, ss f_max, timing met; for N1-N3 and every configuration that does not meet timing also its tt worst slack and max-slew, max-capacitance and max-fanout violation counts beside its f_max: run_synth_e44.table_pre, sentences.table_pre; T3-T5 as other restart settings), T1, T2, N1, N2 post-layout (cell area, utilization and ladder level, tt all-path and reg2reg f_max, ss f_max, violations, worst hold), the derived numbers, every area (T, N and the published B1, B2) with its array row reads and beats (read_counts, row_reads_published), with the qualifiers of E4.1 (pre-layout) and E4.3 (post-layout)",
+  "not_included_list": "the manuscript lists not_included (field) where it describes the unit"
+ },
+ "predictions": {
+  "validity": "all eight implementation-valid and power-valid before layout; T1, T2, N1, N2 valid after layout",
+  "area_T1": "T1 3 % to 12 % above B1 (E4.1); T2 - B2 within 5 % of T1 - B1; the per-lane cost within 5 % of B (6962.2 um2)",
+  "restart_tables": "T5 - T1 below 8 % of B1 (a ROM of 288 against 116 entries of 30 bits)",
+  "timing_pre": "T1 and T2 within 0.5 ns of the tt slack of B1 and B2; whether they meet 10 ns at tt is not predicted",
+  "cnd": "N1 between 30,000 and 60,000 um2 (factor flip-flops about 27,500 um2, E4 Part C); per lane between 3,000 and 8,000 um2; N3 between 250,000 and 400,000 um2",
+  "post_layout": "T1 reaches the same ladder level as B1 (30 %/0.40); cell area 8 % to 18 % above its pre-layout area",
+  "note": "made in draft 1 before any number; the row reads of every predicted area are those of read_counts"
+ },
+ "claims_allowed": [
+  "the rule of E6.1 (joint calibration, a trigger input, one restart clock) implemented in RTL as a new top that reuses the E4 modules, checked cycle for cycle against a cycle-level model of the RTL (including triggers and evaluation requests in every state and programming during a read) and its joint reads against an independent enumeration of the rule at phase 0 in idle-time scenarios, on synthetic inputs, with the differences listed in rule.hardware",
+  "the area and timing statements of labels_and_decision_rules with the qualifiers of E4.1 (pre-layout) and E4.3 (post-layout), the array row reads and beats next to every area (in the body; not in the abstract), and the difference to the published unit",
+  "the CNd normalizer cost per lane and per 100 and 1024 columns, synthesized, with the same qualifiers and its row reads",
+  "the evaluation request input rd_req requests a read of all sessions before an evaluation without changing the restart clock; every joint read latches the comparator's reference temperature (rd_start)"
+ ],
+ "not_allowed": [
+  "\"temperature-robust unit\" or any statement that the hardware handles temperature: the sensor and comparator are outside the unit and the rule was evaluated in a first-order model only (E6, E6.1)",
+  "that the unit implements the simulated rule exactly (it differs as listed in rule.hardware)",
+  "\"checked against the E6.1 simulation\" or \"verified against E6.1\": the joint reads were checked against an independent enumeration of the rule at phase 0 in idle-time scenarios",
+  "\"found adequate\", \"adequate\" or \"validated\" for the restart setting of T1 (or any other): only the E6.1 labels of author_decisions.restart_setting",
+  "post-layout numbers of T3-T5 or N3; energy or power numbers beyond the report-only qualifiers of E4.1/E4.3",
+  "comparing the idle_scan power of the normalizer with that of the unit: the normalizer's idle_scan holds every flip-flop constant (const_scan), so it equals clock_only by construction",
+  "a CNd per-lane number unless N1 and N2 are valid; a C-lane estimate as a synthesized or laid-out number; a C-lane estimate for a data set with more than 100 columns (not derived)",
+  "an abstract sentence that compares the unit with a CNd normalizer",
+  "quoting the read counts of E4 Part C (d per evaluation for C2 and C4) together with E4.4 areas",
+  "comparing an S2 area (B1 or T1) with a CNd area (N1, N3 or a C-lane estimate) without the row reads of both",
+  "comparing an S2 area with a CNd area without the timing outcome of both (labels_and_decision_rules.cnd)",
+  "comparing the row reads of S2 and CNd on different bases (per joint read against per normalization, or per read of one session) unless both are per evaluation or both are stated as rates (labels_and_decision_rules.cnd)",
+  "any statement that one costs less (or more) than the other without both areas, both row reads and both timing outcomes",
+  "a post-layout difference marked \"levels differ\"",
+  "T3-T5 in the abstract; the published \"timing met at 100 MHz\" of B1 for the unit with the temperature rule except in case i of reporting_rule.abstract",
+  "changing parameters, configurations, flows or rules after any E4.4 number exists on T1-T5 or N1-N3",
+  "any term for the frozen plans other than \"pre-specified\"; any number not produced by this plan's runs or read from the cited files"
+ ],
+ "not_included": [
+  "the real-time clock (now_s and now_f are inputs)",
+  "non-volatile state: every register is lost at a power loss",
+  "the temperature sensor and comparator (theta, the reference temperature, hysteresis and latency)",
+  "read timing: the duration of the array reads, of a joint read and of the CNd stream, and their effect on the instants of the rule",
+  "the array controller, the write controller, the analog read circuits, ADC and DAC",
+  "a buffer of the whole array read-out (C x d samples), which would let one pass of d row reads serve every calibration or normalization stream (read_counts)",
+  "an array controller that re-reads a row for every beat: it would need d x ceil(n_j / P) row reads per calibration stream (not costed; the costed delivery is row by row, read_counts.basis)",
+  "clock or power gating control (sched_idle is an output only)",
+  "when the system requests an evaluation read (rd_req is an input)",
+  "restart reads later than 7 days after the latest trigger",
+  "clock phases other than 0",
+  "sign-off, power grid, fillers (as E4.3); layout of T3-T5 and N3",
+  "the CNd factors in SRAM",
+  "the accuracy of the CNd widths: F_G = 8 and I_G = 3 are those of S2 (F* of E4 Part A) and are not validated for CNd; the self-test reports factor errors up to 2.65e-2 (C1) and 2.69e-2 (C2) against (K / 2^X_N) / ||w||, 7.0e-3 for factors of at least 64 LSB; with one K for all columns the factors saturate at 8"
+ ],
+ "runtime": {
+  "basis": "published seconds per step (results/E41_results.json and E43_results.json) times the factors of this machine (2 CPUs, shared with other jobs). Draft 1 (work/e44/regress/regress_B5.out, the Python 3.13 run of R1 (its seconds; its comparison differed in the last digit of three sums), and regress_post_B5_v2.out): R1 164.6 s against 134.7 s published, R2 at the accepted level layout 768.6 s against 510.1 s and equivalence 134.0 s against 249.3 s (910 s in all; the 990 s that draft 1 quoted was its first, NOT IDENTICAL comparison): factors E4.1 1.22, E4.3 layout 1.51, equivalence 0.54. Draft 2 (2026-11-27, while other jobs loaded the machine, load average 3.09-3.87 (uptime 1-, 5- and 15-min load averages at 17:42 and 17:53 JST, during R1 and R2)): R1 307 s, R2 with the full ladder 1654 s (layout attempts 1329 s against 568.2 s, equivalence 313 s): factors E4.1 2.28, E4.3 layout 2.34, equivalence 1.26. Draft 3 (2026-11-27, load average 1.04-2.86 (uptime 1-, 5- and 15-min load averages at the start and end of each of the four runs)): R1 162 s, R2 with the full ladder 987 s (layout attempts 804 s, equivalence 175 s): factors E4.1 1.20, E4.3 layout 1.41, equivalence 0.70. Every estimate below is given as draft-1 factors / draft-2 factors / draft-3 factors; unmeasured configurations are estimated as the published configuration named",
+  "selftests": "RTL self-test 615 s, toy flow 1049 s (draft 5, load average 2.06-3.67 (uptime 1-, 5- and 15-min load averages at the start and end of each of the two runs))",
+  "pre_a": "R1; T1, T3, T4, T5 and N1 as B1 (245.1 s published), T2 and N2 as B2 (1015.2 s; N2 has 8 squarer and multiplier lanes): about 1.15 h / 2.15 h / 1.13 h",
+  "pre_b": "R1 (about 0.05 h / 0.09 h / 0.04 h); N3 has no measured basis (11,264 factor flip-flops; the E4.1 equivalence took 115, 210, 551, 950 s for B5, B1, B6, B2 with 5,096, 7,702, 13,498, 14,554 equivalence cells); one configuration, so it cannot be split; at the time limit N3 is reported \"not completed within 2 h\" (labels_and_decision_rules.time_limit)",
+  "post_a1": "R2; T1 as B1 (layout 978.1 s, equivalence 470.6 s published): about 0.76 h / 1.26 h / 0.75 h",
+  "post_a2": "R2; N1 as B1: about 0.76 h / 1.26 h / 0.75 h",
+  "post_a3": "R2; N2 as B2 (layout 2136.2 s, equivalence 1339.8 s published): about 1.38 h / 2.32 h / 1.38 h",
+  "post_b": "R2; T2 as B2: about 1.38 h / 2.32 h / 1.38 h",
+  "combine": "seconds (no tool runs)",
+  "order": "the jobs of design.jobs one after the other on an otherwise idle machine (no other job of this project at the same time): selftest_rtl, toy, pre_a, pre_b, post_a1, post_a2, post_a3, post_b, combine",
+  "limit": "every job of design.jobs has the time limit 7,200 s (labels_and_decision_rules.time_limit). Split (decision on open question 5 of draft 2): every job above 1.5 h with the draft-1 factors was split by configuration, each part with its own regression: the draft-2 job post_a2 (N1 and N2, about 1.86 h) into post_a2 (N1) and post_a3 (N2); with the draft-1 factors every job is now at most 1.5 h (pre_a 1.15 h, post_a1 0.76 h, post_a2 0.76 h, post_a3 1.38 h, post_b 1.38 h; pre_b: N3 has no basis). With the draft-2 factors (load average 3.09-3.87) above 2 h: pre_a, post_a3, post_b. With the draft-3 factors (load average 1.04-2.86) above 2 h: none"
+ },
+ "open_questions": [],
+ "decided_before_freezing": "the four open questions of the first draft were decided by the author (author_decisions: A, restart_setting, evaluation_request, n3), and the run paths (paths); the items of the review of draft 1 were decided by the author (review_1); the seven open questions of draft 2 were decided by the author (open_questions_of_draft_2); the open question of draft 3 was decided by the author (labels_and_decision_rules.time_limit); the items of review round 2 were decided by the author (pre_freeze_review_2); the items of review round 3 were decided by the author (known_before_freezing.pre_freeze_review_3)",
+ "files": {
+  "new": [
+   "e44_config.json",
+   "rtl/swr_unit_t.v",
+   "rtl/swr_rlut.v",
+   "rtl/swr_isqrt.v",
+   "rtl/swr_cnd_lane.v",
+   "rtl/swr_cnd.v",
+   "tb/tb_swr_unit_t.v",
+   "tb/tb_swr_cnd.v",
+   "tb/tb_swr_isqrt.v",
+   "sim/gen_swr_rlut.py",
+   "sim/swr_t_golden.py",
+   "sim/e44_selftest_rtl.py",
+   "synth/run_synth_e44.py",
+   "logs/e44_selftest_rtl_selftest.log (draft 5)",
+   "logs/run_synth_e44_toy.log (draft 5)"
+  ],
+  "after_the_run": [
+   "logs/e44_selftest_rtl_final.log",
+   "logs/run_synth_e44_toy_final.log",
+   "logs/run_synth_e44_e44_pre_a.log",
+   "results/E44_pre_T1+T2+T3+T4+T5+N1+N2.json",
+   "results/E44_pre_T1+T2+T3+T4+T5+N1+N2.txt",
+   "logs/run_synth_e44_e44_pre_b.log",
+   "results/E44_pre_N3.json",
+   "results/E44_pre_N3.txt",
+   "logs/run_synth_e44_e44_post_a1.log",
+   "results/E44_post_T1.json",
+   "results/E44_post_T1.txt",
+   "logs/run_synth_e44_e44_post_a2.log",
+   "results/E44_post_N1.json",
+   "results/E44_post_N1.txt",
+   "logs/run_synth_e44_e44_post_a3.log",
+   "results/E44_post_N2.json",
+   "results/E44_post_N2.txt",
+   "logs/run_synth_e44_e44_post_b.log",
+   "results/E44_post_T2.json",
+   "results/E44_post_T2.txt",
+   "logs/run_synth_e44_e44_combine.log",
+   "results/E44_combine.json",
+   "results/E44_combine.txt",
+   "synth/work_e44/<id>/, <id>_rtl/, <id>_pnr/ (no library copy)"
+  ],
+  "never_distributed": "the liberty and LEF files and rcx_patterns.rules"
+ },
+ "depends_on": {
+  "e4_config_sha256": "af60e530cc19192d0231716e97593d963a6473392a544c7f7570d20558c1ea22",
+  "e41_config_sha256": "dbf8be161b8a279536cc6e3f1da44f89c2c59c4c2b64fe6d933048dfce9911fd",
+  "e42_config_sha256": "8a8fc4c5d60f3b68e7c4e1e8e755da51df55b9f45f33dba68d3b0e1eee73389d",
+  "e43_config_sha256": "fc39b80a4ee84c1d2afad21b7420e1d89dd38a7859bbd2902fff59133af912aa",
+  "e61_config_sha256": "3483b3cc3efa473a54a552ac18d51bb00e354511eb7c5c9b7529c9c5a7776f1d",
+  "code_sha256_lf": {
+   "e4_hw/rtl/swr_unit_t.v": "8160b7664aec417757a34d8dcdbe0d09f010a4d0f1ba8b684df4c88154ec2a86",
+   "e4_hw/rtl/swr_rlut.v": "e0f08c2a24809d8bf54175b9ec3fb7ad764fce6bbeaf17d47b0b90fd365e0130",
+   "e4_hw/rtl/swr_isqrt.v": "4088edd3b3e3f9f9c3d86697c1f9dba432e66ef262ecabce0ce41e22c43d395f",
+   "e4_hw/rtl/swr_cnd_lane.v": "b04f84ec3b20de5ed29701edc2497f751b64ee592513d7047378e7fc36c6c135",
+   "e4_hw/rtl/swr_cnd.v": "78506fc4e38bcfb7563d2d50b0f97ea74163ac816614354bd525daeb25e13498",
+   "e4_hw/tb/tb_swr_unit_t.v": "14d882df9a646bcde23c5d8a2796a2b5191ace2c951b03bcace0aa253e076970",
+   "e4_hw/tb/tb_swr_cnd.v": "cfb51d6a2a1b7e28d7fc17a1dbdd9f01a76da93d8a36cf3640bfc24f5a6278bd",
+   "e4_hw/tb/tb_swr_isqrt.v": "eb74f7ae343559b11371c9643dcb68e3a5a3ce2744de5cb379daafe652e7de8a",
+   "e4_hw/sim/gen_swr_rlut.py": "2e6b8461fa9563623221cfe631e269b0b07716d3305a45850c60b6b5aaa6534a",
+   "e4_hw/sim/swr_t_golden.py": "ec53b6fea4326335507fca00dc036e50c9077a9c900c1bc90e2d5cc0ae755008",
+   "e4_hw/sim/e44_selftest_rtl.py": "0e381e311a93ba992ded0577674614e60e386c6579dd5c9763f5dbb093f26b23",
+   "e4_hw/synth/run_synth_e44.py": "3cf308d3617a463a94cbaa16eac18117d042f7c1dcb970af352c8755447e272d"
+  },
+  "inputs_sha256_lf": {
+   "e4_hw/results/E41_results.json": "11184027d8e5c17ab49ed0fa6cdb0b9295cf6419115e224f2673074678f3d97b",
+   "e4_hw/results/E43_results.json": "bc249f638319d606d3fcb5e8e04440b40c3475795c84389400c9e567cd29040c",
+   "e4_hw/results/E4_partA_decision.json": "b5d4c48793416ef7f69ce7a3242bcf2a5b2c0582a83226e13695a25e869339e3",
+   "e4_hw/results/E4_partC_cost.json": "227836bcae985dfd31aa160f47f99390a8c0698cad145b6d6c6d7eabe52b0839",
+   "e4_hw/logs/e4_selftest_rtl_selftest.log": "56ce705db2fea8f45fdf0ff50959108d2c59cae01066336d75e303654d865547",
+   "e4_hw/synth/run_synth_e41.py": "edd0f70310c47d2d7ccf0fbf892c32a6dae55916c182cc9e36d063e623ba656c",
+   "e4_hw/synth/run_pnr_e43.py": "dd6bffd3350b5794bc3ea0bc0bbb6439cc2420148ed9e763aadbf7d4c45ec276",
+   "e4_hw/synth/work_e41/B1/netlist.v": "6ae2db6897eb3db6bfb7b564960fa216a6b7013dbb951b00bb4a40e954377bfa",
+   "e4_hw/synth/work_e41/B2/netlist.v": "034b3243c56ce41e759c883967a9e41b5511414d00f7edf17c4ce60644a2346c",
+   "e4_hw/synth/work_e41/B3/netlist.v": "1be565d22d430d640423d50825c27cba34d027dd81bd3775a8120ccbfeb5ac82",
+   "e4_hw/synth/work_e41/B4/netlist.v": "d09b42fd53238c34d2c4d78e75015f38779ec0ea51580250ee4343140f5cb167",
+   "e4_hw/synth/work_e41/B5/netlist.v": "04fac3aebcb90be65d6342367a733e58cad2037fb11cbd0af637c404a709b914",
+   "e4_hw/synth/work_e41/B6/netlist.v": "e406c38126505f16cc380e9f3ccb2a0253c3ad4b4a0b8ad6ea855807c672ef51",
+   "e4_hw/synth/work/B5/synth.ys": "ae1b4984d4ffc2f3665c4730a0b04b63a0afddfcb5b4139db7e6aeab1ba28399",
+   "e4_hw/synth/work/B5/netlist.v": "e2a0d56ba7d74a502d4415fc734fa13c643d98179b1e24dd3d37ffaacc0f8d07",
+   "e6_temp/results/E61_S0_cifar100.json": "3c759b8b3e4d92af472822485a47c06ce42e9286aa4fec2f9433f50be679fb18",
+   "e6_temp/results/E61_S0_mini_imagenet.json": "71903fe3150a6b75684a997c1206930f08f20cc35398eb306a12c11251238f3d",
+   "e6_temp/results/E61_S1_cifar100.json": "e87114e07544895577120f44bebd8aff3fe6231d33cddc741d46ab3f22307030",
+   "e6_temp/results/E61_S1_mini_imagenet.json": "a611bd83290b9c16d8dfdf233172960c44cf4d5b80c1c0c2be1e4f51f0b2e47a"
+  }
+ }
+}

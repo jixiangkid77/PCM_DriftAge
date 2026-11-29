@@ -1,0 +1,7 @@
+E3.6R SW imagenet | config d73af6363aa678b1598ff89eb2a1eadcfc103fd7ffc725577a310c50352fbeeb | arrays e71d14c892d076a79599efaa0b649ead45e1d2c7bec807f652aae2cf914937c0
+software accuracy base / novel / all 64.91 / 46.67 / 57.61 %
+  older novel queries (8750): correct 47.2 %, to base 39.1 %, to older novel 58.9 %, to newest 2.0 %; margin quantiles -0.130, -0.038, +0.028, +0.111, +0.243; flip gain quantiles 0.639, 0.816, 0.949, 1.076, 1.296
+  newest-session queries (1250): correct 43.3 %, to base 40.5 %, to older novel 13.2 %, to newest 46.3 %; margin quantiles -0.167, -0.048, +0.024, +0.106, +0.237; flip gain quantiles 0.649, 0.817, 0.954, 1.105, 1.398
+  all novel queries (10000): correct 46.7 %, to base 39.3 %, to older novel 53.2 %, to newest 7.5 %; margin quantiles -0.134, -0.039, +0.027, +0.110, +0.242; flip gain quantiles 0.640, 0.816, 0.950, 1.079, 1.308
+  older novel queries against the newest session: into the newest 2.0 %; newest gain quantiles 1.107, 1.455, 1.856, 2.480, 3.801; at or below {'1': 0.02, '1.1': 0.04788571428571429, '1.25': 0.116, '1.5': 0.28377142857142856, '2': 0.5765714285714286}
+  base queries (15000): to novel classes 8.4 %, to the newest 1.1 %

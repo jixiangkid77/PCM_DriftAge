@@ -1,0 +1,27 @@
+aihwkit 1.2.0
+(1) Thevenin, rows 64, segments 8, r_s 0.15: largest relative difference 1.3e-13 -> EQUAL
+(1) Thevenin, rows 512, segments 8, r_s 0.6: largest relative difference 1.8e-13 -> EQUAL
+(1) Thevenin, rows 100, segments 4, r_s 0.15: largest relative difference 1.0e-13 -> EQUAL
+(2) whole read, rows 64, r_s 0.15, time steps 64: largest difference / largest score 8.6e-17 -> EQUAL
+(2) whole read, rows 512, r_s 0.15, time steps 64: largest difference / largest score 0.0e+00 -> EQUAL
+(2) whole read, rows 64, r_s 0.6, time steps 32: largest difference / largest score 1.9e-16 -> EQUAL
+(2b) both devices nonzero, even and odd columns, rows 64, r_s 0.15, loop: largest difference / largest score 0.0e+00 -> EQUAL
+(2b) both devices nonzero, even and odd columns, rows 64, r_s 0.15, closed form: largest difference / largest score 0.0e+00 -> EQUAL
+(2b) both devices nonzero, even and odd columns, rows 512, r_s 0.6, loop: largest difference / largest score 0.0e+00 -> EQUAL
+(2b) both devices nonzero, even and odd columns, rows 512, r_s 0.6, closed form: largest difference / largest score 0.0e+00 -> EQUAL
+(2b) both devices nonzero, even and odd columns, rows 100, r_s 0.15, loop: largest difference / largest score 0.0e+00 -> EQUAL
+(2b) both devices nonzero, even and odd columns, rows 100, r_s 0.15, closed form: largest difference / largest score 0.0e+00 -> EQUAL
+(3) rows 64, r_s 0.15, 64 time steps: IR effect (with - without wire) rms 2.421 % of the rms score; without wire against x @ w: rms 5.116 %; grid against 64 steps (with wire): rms 0.000 %
+(3) rows 64, r_s 0.15, 32 time steps: IR effect (with - without wire) rms 1.730 % of the rms score; without wire against x @ w: rms 50.486 %; grid against 64 steps (with wire): rms 48.884 %
+(3) rows 64, r_s 0.15, 16 time steps: IR effect (with - without wire) rms 1.271 % of the rms score; without wire against x @ w: rms 75.825 %; grid against 64 steps (with wire): rms 74.024 %
+(3) rows 64, r_s 0.6, 64 time steps: IR effect (with - without wire) rms 5.155 % of the rms score; without wire against x @ w: rms 5.116 %; grid against 64 steps (with wire): rms 0.000 %
+(3) rows 64, r_s 0.6, 32 time steps: IR effect (with - without wire) rms 3.446 % of the rms score; without wire against x @ w: rms 50.486 %; grid against 64 steps (with wire): rms 47.321 %
+(3) rows 64, r_s 0.6, 16 time steps: IR effect (with - without wire) rms 2.494 % of the rms score; without wire against x @ w: rms 75.825 %; grid against 64 steps (with wire): rms 71.667 %
+(3) rows 512, r_s 0.15, 64 time steps: IR effect (with - without wire) rms 6.608 % of the rms score; without wire against x @ w: rms 11.635 %; grid against 64 steps (with wire): rms 0.000 %
+(3) rows 512, r_s 0.15, 32 time steps: IR effect (with - without wire) rms 3.494 % of the rms score; without wire against x @ w: rms 49.070 %; grid against 64 steps (with wire): rms 46.733 %
+(3) rows 512, r_s 0.15, 16 time steps: IR effect (with - without wire) rms 1.968 % of the rms score; without wire against x @ w: rms 74.177 %; grid against 64 steps (with wire): rms 70.796 %
+(3) rows 512, r_s 0.6, 64 time steps: IR effect (with - without wire) rms 21.548 % of the rms score; without wire against x @ w: rms 11.635 %; grid against 64 steps (with wire): rms 0.000 %
+(3) rows 512, r_s 0.6, 32 time steps: IR effect (with - without wire) rms 11.109 % of the rms score; without wire against x @ w: rms 49.070 %; grid against 64 steps (with wire): rms 40.237 %
+(3) rows 512, r_s 0.6, 16 time steps: IR effect (with - without wire) rms 5.780 % of the rms score; without wire against x @ w: rms 74.177 %; grid against 64 steps (with wire): rms 60.958 %
+
+port equal to aihwkit

@@ -1,0 +1,18 @@
+# runstamp: 2026-11-27 18:37:42 JST (started 2026-11-27 18:37:22)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e63_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  1 rule_calibration_times equals e61_sim.rule_times and, without a trigger, e6_sim joint (times and sources)  12000 cases
+PASS  2 constant temperature: rule = joint bit for bit; gains-only = full path (also under a ramp)  the ramp moves the gains (largest change 3.73e-01)
+PASS  3 a history equal to T0 gives the constant-temperature arrays bit for bit (paired by the index of the instant)
+PASS  4 noise-free excess of E6.3 = E6.1 (simulate_cells) under a step, a ramp and a daily sine, 3 rule variants, 4 phases  6336 values, largest excess 5.09 %, largest difference 6.5e-10 %
+PASS  5 worst_instants: largest excess per mode and phase, and outside 60 s after a listed change
+PASS  6 a_cell / a_direct / a_pair / a_summary: a shared direct effect cancels in the primary contrast only; loss -> NOT ADEQUATE; wide -> NOT SHOWN; largest |mean| with its sign; paired rule - clock with both signs (lowest and highest per metric, the four means at that instant, above / below counted apart); the summary over scenarios and phases and N  ADEQUATE / NOT ADEQUATE / NOT ADEQUATE / NOT SHOWN
+PASS  7 the temperature histories of the plan are those of E6.1 (pieces, base, listed changes)  22 scenarios
+PASS  8 stat: 10 devices = e8_simulation.stat; 30 devices = t interval with 29 df of the plan; NaN stops
+PASS  9 part J: Hs equal under both clocks, J1 = difference of the within-clock age effects, counts consistent, labels mode:phase; J2 / J3 over the phases  J1 EQUIVALENCE NOT SHOWN, J2 EQUIVALENCE NOT SHOWN, J3 EQUIVALENCE NOT SHOWN; J2 newest worst -2.0 (phase 0)
+
+E6.3 self-test: ALL PASSED
+
+# exit status: 0 | wall time: 20 s

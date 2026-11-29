@@ -1,0 +1,16 @@
+# started: 2026-11-29 00:43:52 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e38_simulation.py --dataset mini_imagenet --plan_sha256 efa2a748b8a95ea661e23872fb4b964d6403a759a32183b0105c5659730cb09e --regressions_only
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e38_config.json: PCM_DriftAge E3.8 plan (mapping headroom 1.25x and drift_scale 1.5) draft 4 | SHA-256 (canonical) efa2a748b8a95ea661e23872fb4b964d6403a759a32183b0105c5659730cb09e | frozen: DRAFT 4: not frozen. Drivers refuse a run on the real features while this field starts with DRAFT; only the regression checks R1-R3 and the quoted cells (published device seeds 0 and 9, published cells) may run on them.
+features: features_mini_imagenet_cec.npz | SHA-256 of arrays 4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c | the published features
+R1 E3 part S ref (cifar100): device seeds 0, 9, 5355 values against the published file: IDENTICAL (2 s)
+R2 E2 CL2N PCMLike (mini_imagenet): device seeds 0, 9, 3906 values against the published file: IDENTICAL (3 s)
+R3 E3 part S d1.25 (cifar100): device seeds 0, 9, 5355 values against the published file: IDENTICAL (2 s)
+R3 E3 part S d2 (cifar100): device seeds 0, 9, 5355 values against the published file: IDENTICAL (2 s)
+quoted cell e2 (E2, CL2N + PCMLike (e2_mini_imagenet_CL2N_PCMLike.npz); device seeds 0-9): H - S1 base 1 h +2.85 [+2.70, +3.00], r_max S2 - Hs 0.432, removal 97.3 %, newest S2 - Hs 1 h -1.26 [-1.63, -0.89]
+regressions only: nothing written (9 s).
+
+# finished: 2026-11-29 00:44:01 JST
+# exit status: 0 | wall time: 9 s

@@ -1,0 +1,16 @@
+# started: 2026-11-27 12:11:24 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_cndr.py --dataset cifar100 --regression-only
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e36r_config.json: PCM_DriftAge E3.6R frozen plan v1 | SHA-256 (canonical) a31a94492ccccc2b5ae24d15c14c540084038e9a4ecb22b67cf1556f14f7cb1e | frozen: DRAFT (not frozen)
+features: features_cifar100_cec.npz | SHA-256 of arrays e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35 | the published features
+engine identity checks on a synthetic task: 5 of 5 passed
+regression CL2N + PCMLike: the 19 E3.6 policies, seeds 10-19, against the E3.6 file, and my Hs, HCNd: IDENTICAL (21 s)
+regression L2 + PCMLike: the 19 E3.6 policies, seeds 10-19, against the E3.6 file, and my Hs, HCNd: IDENTICAL (17 s)
+regression CL2N + Hermes: the 19 E3.6 policies, seeds 10-19, against the E3.6 file, and my Hs, HCNd: IDENTICAL (16 s)
+regression L2 + Hermes: the 19 E3.6 policies, seeds 10-19, against the E3.6 file, and my Hs, HCNd: IDENTICAL (19 s)
+regression only: no new policy computed, nothing written (74 s).
+
+# finished: 2026-11-27 12:12:39 JST
+# exit status: 0 | wall time: 74 s

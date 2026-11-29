@@ -1,0 +1,106 @@
+# runstamp: 2026-11-24 22:26:26 JST (started 2026-11-24 22:26:14)
+# env: python 3.13.16 | Linux x86_64 | numpy 2.4.6 | matplotlib 3.10.0 | torch 2.14.1+cu130 | torchvision 0.29.1+cu130 | BLAS scipy-openblas 0.3.31.188.0
+# script: e35_1_extract_features.py --upstream /content/cfscil/code --ckpt /content/drive/MyDrive/PCM_DriftAge/e35_backbone/train_log/meta/checkpoint.pth.tar --data_root /content/cfscil/code/data
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=2
+
+encoder loaded: 98 tensors, train_iter 69501, device cuda (NVIDIA L4)
+{
+  "dataset": "cifar100",
+  "backbone": "C-FSCIL ResNet-12 + FC 512 (pretrained and meta-trained on the 60 base classes)",
+  "ckpt": "checkpoint.pth.tar",
+  "ckpt_sha256": "c6de67293a7e20455cf13b3e67f0c808de53734e7bd67d4e53a58c0e47dcb5e7",
+  "ckpt_train_iter": 69501,
+  "network_file_sha256": "d08ceab4bdd8611054342383200999fcf89aaa26d5739622008c3336be470362",
+  "index_list_sha256": {
+    "session_1.txt": "d9d06f3db55486c009d5be9f003292446e7604dbfda4feb2274a8c406b2229d9",
+    "session_2.txt": "d823a3a143f291867554636b49cff912f63b34cc1994aa4de8124b9bd72176c9",
+    "session_3.txt": "1b36013a1b11413e571deeeec59611503652e0e0ca61916ad1ac4321a1ad65bd",
+    "session_4.txt": "fe5508340ece06fd456f1e9255f6e4e0f45af3d6ad8a304be90fc71b65e18a05",
+    "session_5.txt": "92b9b710e3f7b8e3979300458aec2074e5d62ccfc0c19c149ada3940857c9bdd",
+    "session_6.txt": "30474d8f79990d3cc57345024f9c59e46e7da69bccff93acf634cf3d55dc022d",
+    "session_7.txt": "23919c3c7de9a26a43ada6ee67b6526ca1464e3b5184cc36a58de02a6333769b",
+    "session_8.txt": "db8f0aff7609e2e6a5ffd2dfacda67deafedb5238a91c83e40e7854cc44ec82d",
+    "session_9.txt": "9ad2eaaeb7b298cb0ee3a5023d2045fa668d034d1b6d2319c6914e95f8b8b5df"
+  },
+  "data_md5": {
+    "train": "16019d7e3df5f24257cddd939b257f8d",
+    "test": "f0ef6b0ae62326f3e7ffdfab6717acfc",
+    "meta": "7973b15100ade9c7d40fb424638fde48"
+  },
+  "data_md5_matches_official": true,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "device": "NVIDIA L4"
+  },
+  "tolerances": {
+    "BACKBONE_TOL_PP": 2.0
+  },
+  "checks": {
+    "base_set_equals_session_1_list": true,
+    "session_classes_as_expected": true,
+    "n_train_base": 30000,
+    "n_test": 10000,
+    "all_finite": true,
+    "acc_mode1_similarity_per_session": [
+      77.33,
+      71.89,
+      67.1,
+      62.91,
+      59.13,
+      56.14,
+      53.42,
+      50.96,
+      48.65
+    ],
+    "acc_plain_cosine_per_session": [
+      77.33,
+      71.89,
+      67.1,
+      62.91,
+      59.13,
+      56.14,
+      53.42,
+      50.96,
+      48.65
+    ],
+    "paper_mode1_per_session": [
+      77.47,
+      72.2,
+      67.53,
+      63.23,
+      59.58,
+      56.67,
+      53.94,
+      51.55,
+      49.36
+    ],
+    "mode1_minus_paper_pp": [
+      -0.14,
+      -0.31,
+      -0.43,
+      -0.32,
+      -0.45,
+      -0.53,
+      -0.52,
+      -0.59,
+      -0.71
+    ],
+    "backbone_within_tolerance": true
+  },
+  "features_file": "features_cifar100_cfscil.npz",
+  "features_sha256_of_arrays": "5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb",
+  "wall_time_s": 7.2
+}
+
+E3.5 step 1 checks: OK
+saved /content/PCM_DriftAge/experiments/e35_backbone/features/features_cifar100_cfscil.npz
+
+# stderr:
+/content/cfscil/code/lib/embeddings/ResNet12.py:96: FutureWarning: `nn.init.xavier_uniform` is now deprecated in favor of `nn.init.xavier_uniform_`.
+  nn.init.xavier_uniform(m.weight)
+
+# exit status: 0 | wall time: 11 s

@@ -1,0 +1,28 @@
+# runstamp: 2026-11-26 00:14:56 JST (started 2026-11-25 23:05:13)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e6_episodes_blocks.py --dataset mini_imagenet --block 1/4
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e6_config.json: PCM_DriftAge E6 frozen plan v1 | SHA-256 (canonical) 0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad
+e6_episodes_blocks.py (not part of the frozen plan): SHA-256 (LF) b57c79854c7114b77d56ef1059a748e51280316ac56c70361705c9bce2daeebd
+regression ('S ideal' of E8.1, CL2N + PCMLike, device seeds [50, 51]): IDENTICAL; clock phase 0 against S2r1.2_p0 of E3.6 (device seeds [10, 11]): IDENTICAL
+block 1 of 4: episodes 1-13; device seeds 260-269; 89 cells
+  episode 1: done
+  episode 2: done
+  episode 3: done
+  episode 4: done
+  episode 5: done
+  episode 6: done
+  episode 7: done
+  episode 8: done
+  episode 9: done
+  episode 10: done
+  episode 11: done
+  episode 12: done
+  episode 13: done
+identity checks of the temperature model: all passed (13 tasks)
+block 1 of 4 written
+
+total wall time 4183 s
+
+# exit status: 0 | wall time: 4183 s

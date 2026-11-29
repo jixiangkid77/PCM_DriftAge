@@ -1,0 +1,667 @@
+{
+ "name": "PCM_DriftAge E6.4 plan",
+ "version": "v2",
+ "frozen": "2026-11-29 15:20 JST, after the self-test (17 checks), the end-to-end code test on synthetic features, the mutation check of the driver (62 of 62 planted errors caught) and the recomputation of the known-before values by a second independent computation; the self-test was then changed in its checks 11 and 12 so that it also runs on the frozen plan, and the planted error that removes the DRAFT refusal was caught again; no separate blind pre-freeze review was made; before any run on the real features with the device seeds of the plan (460-489); on the real features only the regressions with the published E6.3 device seeds 360 and 380 were run",
+ "purpose": "Reviewer 2, comment 2 of the decision letter asks for a temperature-sensitivity experiment or an explicit statement that temperature-triggered recalibration is required. E6, E6.1 and E6.2 gave the session-gain errors of the triggered rule; E6.3 part A gave its accuracy with read noise, with a contrast (A1) that compares each mode with its own behavior at constant temperature. The question a designer asks is another one, which no plan pre-specified: under a temperature history, does the triggered rule give the accuracy of recalibration before every evaluation (the most any schedule of one gain per session can give)? E6.4 asks exactly this, on new devices, with one contrast, one statement label rule (on the scenario average), one sentence per device model and one table.",
+ "design": "E6.3 part A unchanged (e63_config.json parts.A: the 11 histories x 2 E_a0 variants = 22 scenarios, relaxation lg2018, the evaluated instants built by e63_simulation.part_a_groups from the E6.1 arrays, read noise, standard split, read model IND, ideal periphery, CL2N with PCMLike and Hermes, CIFAR-100 and miniImageNet), with other cells in its scenario group: recalibration before every evaluation (trig) and the modes of field modes at the four clock phases, all in one evaluation group per scenario (the same devices, the same read noise of the score read and of every calibration read, instant by instant). The baseline group of E6.3 at constant temperature is not part of the contrast. Engine: e63_sim.simulate (frozen), by import",
+ "depends_on": {
+  "configs": {
+   "e3": {
+    "path": "e3_sens/e3_config.json",
+    "canonical_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141"
+   },
+   "e36": {
+    "path": "e3_sens/e36_config.json",
+    "canonical_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56"
+   },
+   "e6": {
+    "path": "e6_temp/e6_config.json",
+    "canonical_sha256": "0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad"
+   },
+   "e61": {
+    "path": "e6_temp/e61_config.json",
+    "canonical_sha256": "3483b3cc3efa473a54a552ac18d51bb00e354511eb7c5c9b7529c9c5a7776f1d"
+   },
+   "e62": {
+    "path": "e6_temp/e62_config.json",
+    "canonical_sha256": "36e7708d4cabde146e48e812dd2025683344e121eacc6223038a8509573448f4"
+   },
+   "e63": {
+    "path": "e6_temp/e63_config.json",
+    "canonical_sha256": "7538a9ebe6165dd5a23ea674c5172b3b5592befad2d71e96724086d1d8e2569f"
+   }
+  },
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e6_temp/e6_sim.py": "e62754caa2abb49f4741c5f197e2fa9d56bbd788979f9cecf67414bdfd3bf9c6",
+   "e6_temp/e6_simulation.py": "fa40c68dc11ed1c49cbd605723b4e4be8961a36a5d9bd8a84318e06ee552fa2e",
+   "e6_temp/e61_sim.py": "f9d04d8ede2876ddd3e74aeaaf048e03abf61e6edad5a6df3a6d5b77d1d43b6a",
+   "e6_temp/e61_simulation.py": "b9abd179a3cdfcfa048ae85ae7ef8faf4a2345477cc70219e5f24f5f23689ab2",
+   "e6_temp/e63_sim.py": "4960c312de52e9943c1a4176fe6daeb5f9aa5a3d32a3f84fe32bb18c0e470213",
+   "e6_temp/e63_simulation.py": "eac69823421a86b63e4462eb3277f97471f68b2dde2b3a7757a3c3a64336b3de",
+   "e6_temp/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd",
+   "e6_temp/e64_simulation.py": "a29106a427c44fbbb3205607ac05d134a3baffef7d47a15755062297c3b4fccb",
+   "e6_temp/e64_selftest.py": "17dcd1712a71dd213141c7654277e02e79e0a00218ffdce7620df9ac379d2911"
+  },
+  "e61_runs_sha256": {
+   "S0_cifar100": "10c69de9270c2ffdba0a48edc5ab06988bfae49fae9f66239f03de0f9ad774a7",
+   "S0_mini_imagenet": "cc8facffaf50d80445b67b4a00b24108a8753d64b83c0ac615871fb4da92df98",
+   "S1_cifar100": "35b8ce2af018066ec8d89efe48856c8b868f3f7463534f31beda0d1a7c86b313",
+   "S1_mini_imagenet": "a3e033c9f0e28315f96ea27b3e874139651c235360142bc426a6930a43469276"
+  },
+  "e63_runs_sha256": {
+   "S0_cifar100": "0836472e6f238bc0b51f30064f4d5984540b6d02622dd4ea533249dcdd05dd2d",
+   "S0_mini_imagenet": "1fba3ebe037595bbf1066918b62d1b4f3c7c738c01f736dbcb37b44a91de75d3",
+   "S1_cifar100": "8ffdc2719519bc656ea9e2fcd33f362d03d0ec552f2b0ecd8d39fed0be20c64f",
+   "S1_mini_imagenet": "f8a32c8c15f611412a1aaaaffe31102e1b5ff37402ffc3383814b7e6095ae6f7"
+  },
+  "note": "the E6.1 arrays give the evaluated instants (through e63_simulation.part_a_groups, which checks every history against E6.1); the E6.3 arrays are the reference of the regression"
+ },
+ "settings": [
+  [
+   "CL2N",
+   "PCMLike"
+  ],
+  [
+   "CL2N",
+   "Hermes"
+  ]
+ ],
+ "runs": [
+  [
+   "cifar100",
+   0
+  ],
+  [
+   "mini_imagenet",
+   0
+  ],
+  [
+   "cifar100",
+   1
+  ],
+  [
+   "mini_imagenet",
+   1
+  ]
+ ],
+ "runs_note": "four runs (data set x device model), each in blocks of scenarios (--block i/n: the scenarios i, i + n, ... of the plan order), then --merge n; then one statement per device model from both data sets (--combine). Every block makes the regression against E6.3 for its own scenarios before its numbers; the merge checks that the blocks belong to this plan, run, features and devices and cover every scenario once; the combination checks that both run records belong to this plan and devices and passed the regression",
+ "blocks": {
+  "cifar100": 2,
+  "mini_imagenet": 4,
+  "note": "the blocks of E6.3 part A; the numbers do not depend on the blocks (all devices of a scenario are computed in one call)",
+  "runtime": {
+   "basis": "CPU time on this machine, one thread: (a) the E6.4 group against both E6.3 groups for three scenarios (a +40 K step, the 10-min ramp, the 10-K sine) on random class vectors of the real shapes (d = 64 / 512) with the code-test seeds 900-901 (work-area timing, no number of the paper): ratio E6.4 / E6.3 per run; (b) the regression of this draft on the real features with the published seeds 360 and 380 (all 22 scenarios, both E6.3 groups), wall time; (c) the published E6.3 block logs (e63_simulation_S*_A_block*.log, wall time). Prediction per block = ratio x the largest E6.3 block of the run + the regression share of the block",
+   "per_run": {
+    "S0_cifar100": {
+     "ratio_e64_to_e63": 1.103,
+     "e63_block_wall_s": [
+      1056,
+      1257
+     ],
+     "regression_wall_s_all_scenarios": 187,
+     "blocks": 2,
+     "predicted_largest_block_s": 1480,
+     "at_1_6x_s": 2368
+    },
+    "S1_cifar100": {
+     "ratio_e64_to_e63": 1.103,
+     "e63_block_wall_s": [
+      1025,
+      1192
+     ],
+     "regression_wall_s_all_scenarios": 203,
+     "blocks": 2,
+     "predicted_largest_block_s": 1416,
+     "at_1_6x_s": 2266
+    },
+    "S0_mini_imagenet": {
+     "ratio_e64_to_e63": 0.941,
+     "e63_block_wall_s": [
+      2004,
+      1549,
+      1895,
+      2293
+     ],
+     "regression_wall_s_all_scenarios": 433,
+     "blocks": 4,
+     "predicted_largest_block_s": 2266,
+     "at_1_6x_s": 3626
+    },
+    "S1_mini_imagenet": {
+     "ratio_e64_to_e63": 0.947,
+     "e63_block_wall_s": [
+      2879,
+      2949,
+      2390,
+      2204
+     ],
+     "regression_wall_s_all_scenarios": 494,
+     "blocks": 4,
+     "predicted_largest_block_s": 2916,
+     "at_1_6x_s": 4666
+    }
+   },
+   "conclusion": "every block below 2 h at 1.6 times the prediction (largest: miniImageNet Hermes, about 4666 s)"
+  }
+ },
+ "technical_rerun": "a block, merge or combination that stops for a technical reason (time limit, crash) before it wrote its outputs may be run again with the same plan, code, features and device seeds; a call that wrote its outputs is not run again (the driver refuses)",
+ "common": {
+  "seeds": [
+   460,
+   461,
+   462,
+   463,
+   464,
+   465,
+   466,
+   467,
+   468,
+   469,
+   470,
+   471,
+   472,
+   473,
+   474,
+   475,
+   476,
+   477,
+   478,
+   479,
+   480,
+   481,
+   482,
+   483,
+   484,
+   485,
+   486,
+   487,
+   488,
+   489
+  ],
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_regression": [
+   360,
+   380
+  ],
+  "seeds_regression_code_test": [
+   900,
+   901
+  ],
+  "seeds_used_before": [
+   [
+    0,
+    289
+   ],
+   [
+    290,
+    299
+   ],
+   [
+    300,
+    309
+   ],
+   [
+    320,
+    419
+   ],
+   [
+    430,
+    439
+   ],
+   [
+    440,
+    449
+   ],
+   [
+    450,
+    459
+   ],
+   [
+    900,
+    909
+   ],
+   [
+    1000,
+    1029
+   ]
+  ],
+  "equivalence_margin_pp": 1.0,
+  "t_quantiles": {
+   "29": {
+    "0.95": 1.6991270265334972,
+    "0.975": 2.045229642132703
+   }
+  },
+  "seeds_note": "30 new devices 460-489: no *_config.json of the tree lists them (scan of every plan before this draft); used before: the ranges of seeds_used_before and the E6.3 seeds 360-369, 380-399 (checked by the driver)",
+  "seeds_regression_note": "two published device seeds of E6.3 part A (360, 380: the first of each of its two ranges); in a code test 900 and 901 against a synthetic reference",
+  "evaluation": "as E6.3 part A: standard split, read model IND, ideal periphery, read noise of the device models",
+  "statistics": "paired differences over the 30 devices, t intervals with 29 degrees of freedom (the quantiles of t_quantiles, those of E6.3), computed by e63_simulation.stat (means and limits rounded to 1e-4 pp before the comparison with the margin, as E6.3); 90 % intervals against +-1 pp, which is the two one-sided tests at 5 %; 95 % intervals reported with every quoted mean; every difference must be finite (else the call stops); the margin is that of e3_config.json (checked equal)"
+ },
+ "scenarios": [
+  "S lg2018 flat0.21 +40 onset 10 min",
+  "S lg2018 ramp0.3-0.04 +40 onset 10 min",
+  "S lg2018 flat0.21 +40",
+  "S lg2018 ramp0.3-0.04 +40",
+  "S lg2018 flat0.21 +20",
+  "S lg2018 ramp0.3-0.04 +20",
+  "S lg2018 flat0.21 -20",
+  "S lg2018 ramp0.3-0.04 -20",
+  "R lg2018 flat0.21 +40 in 10 min",
+  "R lg2018 ramp0.3-0.04 +40 in 10 min",
+  "R lg2018 flat0.21 +20 in 120 min",
+  "R lg2018 ramp0.3-0.04 +20 in 120 min",
+  "E lg2018 flat0.21 +40 1 h",
+  "E lg2018 ramp0.3-0.04 +40 1 h",
+  "E lg2018 flat0.21 -20 1 day",
+  "E lg2018 ramp0.3-0.04 -20 1 day",
+  "G lg2018 flat0.21 10 phase 225",
+  "G lg2018 ramp0.3-0.04 10 phase 225",
+  "G lg2018 flat0.21 10 phase 0",
+  "G lg2018 ramp0.3-0.04 10 phase 0",
+  "G lg2018 flat0.21 5 phase 90",
+  "G lg2018 ramp0.3-0.04 5 phase 90"
+ ],
+ "modes": {
+  "reference": "trig",
+  "rule_variants": {
+   "th0.25_d10_r1.1": [
+    0.25,
+    1.1,
+    true,
+    10
+   ],
+   "th0.5_d10_r1.1": [
+    0.5,
+    1.1,
+    true,
+    10
+   ],
+   "th0.25_d0.5_r1.05": [
+    0.25,
+    1.05,
+    true,
+    0.5
+   ]
+  },
+  "first_delay_variant": "th0.25_d0.5_r1.05",
+  "controls": [
+   "joint",
+   "clock"
+  ],
+  "definition": "[theta in K, ratio of the restart clock, restart, first delay in s] as E6.1 / E6.2 / E6.3: joint calibration, a trigger when the temperature differs by more than theta (+ 1e-9 K) from the temperature at the latest read of all sessions, one restart log clock from the latest trigger. th0.25_d10_r1.1 and th0.5_d10_r1.1 are the two rule variants of E6.3 part A (checked equal to e63_config.json); th0.25_d0.5_r1.05 is the variant of E6.2 with a first delay of 0.5 s that E6.2 found GAIN ADEQUATE in all 130 cells at all evaluated instants for both device models (checked equal to e62_config.json cells.variants; known_before_freezing.E6_2_first_delay_variant). Controls that the test can fail: joint = the joint clock without a trigger, clock = the per-session clock of the manuscript (ratio 1.2). Reference: trig = recalibration before every evaluation",
+  "cell_labels": "mode:phase, phases 0-3 (clock phases 0, 0.25, 0.5, 0.75 of e6_sim.CLOCK_PHASES); trig has no phase"
+ },
+ "contrast": {
+  "definition": "D = S2 accuracy of the mode at clock phase q minus S2 accuracy of recalibration before every evaluation, both under the same temperature history, same devices, same read noise of the score read (one evaluation group), in pp, per device, at every evaluated instant of the scenario, on the metrics acc_base, acc_novel, acc_all, newest (base, novel, all-class and newest-session accuracy). This is the quantity E6.3 reported as within_history; there it was not a statement",
+  "metrics": [
+   "acc_base",
+   "acc_novel",
+   "acc_all",
+   "newest"
+  ],
+  "one_contrast": "the only contrast of the plan; there is no contrast between modes and none against constant temperature",
+  "statement_quantity": "A (the scenario average): for scenario, mode, scope and metric, per device, A = the mean of D over the evaluated instants of the scope and the four clock phases (e64_simulation.avg_entry: the D of every phase and instant stacked per device, then their mean); then the mean of A over the 30 devices with its t interval (29 df). Every evaluated instant has the same weight: A is an average over the instant grid of E6.3 part A (the 7 offsets of E3.6, 60 s to 7 days after the base, and the E6.1 instants of the largest gain error of the two 10-s rule variants per clock phase, 11-15 per scenario, many of them in the first hours after a change), not a time average. It can hide a short transient (one instant among 11-15), which is why the per-instant label, the single-instant extremes and the step transient are quoted with it in every sentence that quotes it"
+ },
+ "scopes": {
+  "after_s": 60.0,
+  "statement": "after_60s",
+  "reported": "all",
+  "definition": "after_60s: the evaluated instants outside (c, c + 60 s] of every listed change c of the scenario (S: the step; E: the onset and the return; R and G have no listed change, so there it holds all instants); the scope 'from 60 s after a change' of E6.1, E6.3 and the manuscript. all: every evaluated instant. The statement is made in after_60s; the label over all instants is reported beside it, never instead of it"
+ },
+ "labels": {
+  "statement_label": "per scenario, mode, scope and data set, over the four metric intervals of A (90 %): EQUIVALENT ON AVERAGE if all four lie inside (-1, +1) pp, NOT EQUIVALENT ON AVERAGE if some lies entirely outside (above +1 or below -1), EQUIVALENCE ON AVERAGE NOT SHOWN otherwise; stored with the inside and outside counts (of 4)",
+  "per_instant_label_reported": "reported, NOT the statement: over all intervals of D of the scope (4 clock phases x 4 metrics x the instants of the scope): EQUIVALENT if every 90 % interval lies inside (-1, +1) pp, NOT EQUIVALENT if some interval lies entirely outside, EQUIVALENCE NOT SHOWN otherwise; stored with the inside and outside counts and their number. Why it is not the statement: with 30 devices a single newest-session interval of D has a 90 % half-width of 0.61 pp in the median (largest 1.00 pp) on CIFAR-100 with PCMLike and 0.35 pp with Hermes on the E6.3 devices (known_before_freezing.halfwidth_90_of_D_after_60s_E6_3_devices), and a scenario needs every one of about 200 intervals inside +-1 pp, so EQUIVALENCE NOT SHOWN is the expected label from the interval width alone, whatever the rule does (on the E6.3 devices 0/2/20 combined with PCMLike for both 10-s variants)",
+  "per_run": "the counts of the 22 scenarios per label, mode and scope (a description of one run, not a statement)",
+  "controls": "the joint clock and the per-session clock are labelled and counted by the same rules (both); on the E6.3 devices the per-session clock is NOT EQUIVALENT ON AVERAGE in 22 of 22 scenarios and the joint clock without a trigger EQUIVALENT ON AVERAGE in 6 of 22 combined with both device models (known_before_freezing.A_on_the_E6_3_devices_combined)"
+ },
+ "statements": {
+  "combination": "per device model the two data sets are used together, per scenario, mode and scope, for each label rule: EQUIVALENT (ON AVERAGE) if both data sets are, NOT EQUIVALENT (ON AVERAGE) if either is, not shown otherwise (the rule of E6.3, statements.combination); the counts are those of the combined labels over the 22 scenarios. Estimates are quoted per data set, never the extreme of the two without the other. The combination is mechanical (e64_simulation.combine_records)",
+  "estimates_with_the_statement": "per run, rule variant and scope: the lowest and the highest scenario average A of the newest session and of the all-class accuracy over the 22 scenarios (the first in plan order at a tie), each with its 95 % interval and scenario (N = 22 scenarios)",
+  "estimates_reported": "(a) per run, rule variant and scope: the lowest and the highest single-instant newest-session mean of D over the scenarios, clock phases and instants of the scope (the first in plan order, then phase, then instant at a tie), with its 95 % interval, scenario, phase and instant, and N = the number of newest-session estimates over which it is selected (its interval does not account for the selection); (b) the step transient: for every scenario of family S (8 of 22) and mode, the newest-session D at the first evaluated instant after the step (9.9 s after the +40 K steps, 60 s after the +20 and -20 K steps: the instant grid of E6.3), per device the mean over the four clock phases, with its 95 % interval; per run and mode its lowest and highest over the 8 step scenarios",
+  "per_device_model": "PCMLike (CL2N + PCMLike) and Hermes (CL2N + Hermes) are both statements, quoted side by side, never pooled"
+ },
+ "statement": {
+  "template": "{opening} {model}, devices {seeds}, CIFAR-100 and miniImageNet combined (statements.combination), the {of} scenarios of E6.3 part A (11 temperature histories, each with the E_a0 variants flat 0.21 eV and ramp 0.30-0.04 eV; relaxation form lg2018). D is the S2 accuracy of the mode minus the S2 accuracy of recalibration before every evaluation under the same history (the same devices and the same read noise of the score read). A is, per device, the mean of D over the evaluated instants of the scope and the four clock phases, every evaluated instant with the same weight (an average over the instant grid of E6.3 part A, not a time average; it can hide a short transient, which is reported below); 90 % intervals of the mean of A over the devices against +-1 pp, on base, novel, all-class and newest-session accuracy. Scenarios EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / EQUIVALENCE ON AVERAGE NOT SHOWN at the evaluated instants later than 60 s after every listed change (the statement scope; R and G have no listed change, so there it holds all instants): {avg_counts_after_60s}; at all evaluated instants (reported beside it): {avg_counts_all}. {avg_extremes} Reported with it (not the statement): the per-instant label (every single interval of D, four clock phases x four metrics x the instants of the scope, inside +-1 pp; on the E6.3 devices the median 90 % half-width of a single newest-session interval was 0.61 / 0.35 pp on CIFAR-100 and 0.23 / 0.13 pp on miniImageNet with PCMLike / Hermes, so with 30 devices EQUIVALENCE NOT SHOWN is expected from the interval width alone), scenarios EQUIVALENT / NOT EQUIVALENT / EQUIVALENCE NOT SHOWN from 60 s: {inst_counts_after_60s}; at all evaluated instants: {inst_counts_all}. {inst_extremes} {transients} {conclusion}",
+  "opening_text": "In this model (the first-order temperature model of E6, built from published relations, not fitted to these devices), with an ideal temperature sensor and instantaneous reads, with the read noise of the device models and ideal peripherals, and at the evaluated instants of E6.3 part A (the 7 offsets of E3.6 and the E6.1 instants of the largest session-gain error of the two rule variants with a first delay of 10 s, 11-15 per scenario), for",
+  "slots": {
+   "opening": "statement.opening_text, written out",
+   "model": "'CL2N + PCMLike' (setting 0) or 'CL2N + Hermes' (setting 1)",
+   "seeds": "the device seeds as runs of consecutive seeds with their number (e63_simulation.seed_ranges): '460-489 (30 devices)'",
+   "of": "the number of scenarios (22)",
+   "avg_counts_after_60s": "for every rule variant in the order of field modes: '<mode phrase> k/m/s', joined by '; ', with k, m, s the combined counts EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN in the scope after_60s",
+   "avg_counts_all": "the same in the scope all",
+   "avg_extremes": "for every rule variant: 'Scenario averages A of <mode phrase> (lowest and highest of 22 scenarios), statement scope: CIFAR-100 newest session from <a> to <a>, all classes from <a> to <a>; miniImageNet newest session from <a> to <a>, all classes from <a> to <a>; all evaluated instants: (the same).' with <a> = '<mean> pp (95 % interval <lo95> to <hi95>; <scenario phrase>)' from the run summaries (summary.<mode>.average)",
+   "inst_counts_after_60s": "as avg_counts_after_60s with the per-instant labels EQUIVALENT / NOT EQUIVALENT / EQUIVALENCE NOT SHOWN",
+   "inst_counts_all": "the same in the scope all",
+   "inst_extremes": "for every rule variant: 'Single-instant newest-session D of <mode phrase>, statement scope: CIFAR-100 lowest <e> and highest <e>; miniImageNet lowest <e> and highest <e>; all evaluated instants: (the same).' with <e> = '<mean> pp (95 % interval <lo95> to <hi95>; <scenario phrase>, clock phase <q>, <t> s after the base<age>; of <N> estimates, the interval does not account for the selection)'",
+   "transients": "'Newest-session D at the first evaluated instant after the step (the 8 step scenarios; per device the mean over the four clock phases): <mode phrase>: CIFAR-100 from <s> to <s>, miniImageNet from <s> to <s>; ... .' for the three rule variants with <s> = '<mean> pp (95 % interval <lo95> to <hi95>; <scenario phrase>, <seconds after the step> s after the step)'",
+   "conclusion": "for every rule variant whose combined counts of the averaged rule in the scope after_60s are 22/0/0, in the order of field modes, the sentence conclusion_each; if there is none, conclusion_none",
+   "<mode phrase>": "rule variant [theta, ratio, restart, d0]: 'the rule with theta = <theta> K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio <ratio> and first delay <d0> s'; joint: 'the joint clock without a trigger'; clock: 'the per-session clock of the manuscript' (numbers in the shortest form, %g)",
+   "<scenario phrase>": "from e63_config.json parts.A.scenarios and the E_a0 variant of the scenario label: S: 'a step of <dT> K <onset_s> after the last write'; R: 'a ramp of <dT> K in <duration_s> from <onset_s> after the last write'; E: 'an excursion of <dT> K for <tau_s> from <onset_s> after the last write'; G: 'a daily sine of <amp> K at phase <phase> degrees'; then ' (E_a0 flat 0.21 eV)' or ' (E_a0 ramp 0.30-0.04 eV)'; dT with its sign; a duration in s below 60 s, in min below 1 h, in h below 1 day, else in days (whole numbers as integers; '1 day' for exactly one day)",
+   "<t>": "the instant in s after the base (S, R, E: the onset of the change; G: the last write): an integer when it is within 1e-6 s of one, else 1 decimal, half away from zero",
+   "<age>": "', newest session <onset_s + t> s old' (same format as <t>) if t lies in (c, c + 60 s] of a listed change c, else nothing",
+   "<mean>, <lo95>, <hi95>": "2 decimals, half away from zero, with a sign; a value that is 0 after rounding keeps the sign of the unrounded value ('+0.00' / '-0.00'); an exact 0 prints '0.00'"
+  },
+  "conclusion_each": "With {mode_phrase}, the 90 % interval of the scenario average A lay inside +-1 pp on all four metrics in all {of} scenarios at the evaluated instants later than 60 s after every listed change ({model}, both data sets); A weights every evaluated instant equally and does not exclude a short transient (the per-instant label, the single-instant extremes and the step transient above).",
+  "conclusion_none": "No rule variant was EQUIVALENT ON AVERAGE in every scenario at the evaluated instants later than 60 s after every listed change.",
+  "label_real": "Pre-specified statement (filled from the records of both data sets)",
+  "label_code_test": "Sentence a real run would print (SYNTHETIC code test: not a statement)"
+ },
+ "table": "one table per device model (the text output of the combination, e64_simulation.table_lines), one row per mode (the three rule variants, the joint clock, the per-session clock), columns: mode | average from 60 s E/NE/NS | average all E/NE/NS | per-instant from 60 s E/NE/NS | per-instant all E/NE/NS | newest A lowest .. highest (from 60 s), CIFAR-100 and miniImageNet | newest single-instant lowest .. highest (from 60 s), both | newest step transient lowest .. highest, both; the counts are combined counts, the values those of the run summaries (format <mean>). In the paper the table quotes every row and column; no row or column is left out",
+ "allowed": [
+  "the filled statement.template of each device model, written out, with its opening (the only form of a statement of E6.4)",
+  "the table of each device model, every row and column",
+  "a per-scenario label of a run, quoted with its rule (average or per instant), scope, data set, device model, inside / outside counts and the phrase \"a description of one data set, not a statement\"",
+  "the sentence conclusion_each only where the slot rule puts it (combined after_60s counts of the averaged rule 22/0/0 for that rule variant)"
+ ],
+ "forbidden": [
+  "any direction or evaluative word for D, A or for a comparison of modes: better, worse, cost, gain, loss, penalty, benefit, advantage, outperform, improve, superior, inferior, negligible, small, large, higher accuracy, lower accuracy, and their synonyms; D and A are stated as signed numbers",
+  "\"the rule gives / matches / equals / achieves the accuracy of recalibration\" or \"recalibration is not needed\" in any form other than conclusion_each where the slot rule puts it",
+  "EQUIVALENT ON AVERAGE written without \"on average\", or as equivalence at every instant; a statement on A without the per-instant label, the single-instant extremes and the step transient beside it",
+  "EQUIVALENCE (ON AVERAGE) NOT SHOWN described as equivalence, as a difference or as \"almost equivalent\"",
+  "a label over all instants without the statement-scope label beside it, or the statement-scope label without the scope named",
+  "a label or estimate of one data set as a statement of a device model; the extreme of the two data sets without the other",
+  "any comparison of the E6.4 counts or estimates with those of the E6.3 devices (known_before_freezing) as a test; \"confirmed\" or \"replicated\"",
+  "pooling PCMLike and Hermes",
+  "a single-instant extreme without its N and \"the interval does not account for the selection\"",
+  "a statement about the first-delay variant at its own instants of the largest gain error (not evaluated: not_included.instants)"
+ ],
+ "known_before_freezing": {
+  "order": "E6.4 was specified after E6.3 part A was run and seen (plan e63_config.json 7538a9eb..., device seeds 360-369 and 380-399, all four runs and the post-run review), and after E6.2 (plan e62_config.json 36e7708d..., device seeds 290-299). The contrast D is the quantity E6.3 reported as within_history, so its values on the E6.3 devices are known (below). E6.4 is a confirmation on new devices (460-489) of a question asked after the E6.3 numbers were seen; everything below that concerns E6.4 is an expectation",
+  "source": "computed by the author from the published E6.3 arrays (results/e63_A<setting>_<dataset>_runs.npz, the scenario group: both arms of D on the same devices) through the functions of e64_simulation and, independently, with plain NumPy (the same counts, labels and extremes; and the per-cell inside / outside counts equal those E6.3 stored as within_history). The first-delay variant th0.25_d0.5_r1.05 was not run in E6.3, so nothing of D is known for it",
+  "averaged_statement_chosen_after_seeing": "The statement on the scenario average A (and its label rule) was chosen after the values below were seen, because the per-instant rule has no power at 30 devices (its expected label is EQUIVALENCE NOT SHOWN from the interval width alone). On the E6.3 devices both 10-s rule variants are EQUIVALENT ON AVERAGE in 22 of 22 scenarios in both scopes and with both device models. E6.4 confirms it on new devices 460-489; for E6.4 this is an expectation, and the first-delay variant has not been computed on any device",
+  "A_on_the_E6_3_devices_combined": {
+   "PCMLike th0.25_d10_r1.1": "from 60 s 22/0/0, all instants 22/0/0 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "PCMLike th0.5_d10_r1.1": "from 60 s 22/0/0, all instants 22/0/0 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "PCMLike joint": "from 60 s 6/14/2, all instants 6/12/4 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "PCMLike clock": "from 60 s 0/22/0, all instants 0/22/0 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "Hermes th0.25_d10_r1.1": "from 60 s 22/0/0, all instants 22/0/0 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "Hermes th0.5_d10_r1.1": "from 60 s 22/0/0, all instants 22/0/0 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "Hermes joint": "from 60 s 6/14/2, all instants 6/12/4 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)",
+   "Hermes clock": "from 60 s 0/22/0, all instants 0/22/0 (EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / NOT SHOWN of 22)"
+  },
+  "A_on_the_E6_3_devices_per_run": {
+   "CIFAR-100 PCMLike th0.25_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.29 [-0.48, -0.09] (S lg2018 ramp0.3-0.04 +20) to -0.08 [-0.25, +0.09] (E lg2018 flat0.21 -20 1 day); all-class A from -0.01 [-0.02, -0.00] (S lg2018 flat0.21 +20) to +0.01 [-0.00, +0.02] (R lg2018 ramp0.3-0.04 +20 in 120 min)",
+    "all": "22/0/0 of 22; newest A from -0.73 [-0.93, -0.52] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.07 [-0.22, +0.08] (E lg2018 flat0.21 -20 1 day); all-class A from -0.01 [-0.02, -0.00] (S lg2018 flat0.21 +40 onset 10 min) to +0.01 [-0.00, +0.02] (R lg2018 ramp0.3-0.04 +20 in 120 min)"
+   },
+   "CIFAR-100 PCMLike th0.5_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.42 [-0.58, -0.27] (G lg2018 ramp0.3-0.04 10 phase 0) to -0.08 [-0.25, +0.09] (E lg2018 flat0.21 -20 1 day); all-class A from -0.01 [-0.02, -0.00] (G lg2018 ramp0.3-0.04 10 phase 0) to +0.00 [-0.00, +0.01] (R lg2018 ramp0.3-0.04 +20 in 120 min)",
+    "all": "22/0/0 of 22; newest A from -0.73 [-0.93, -0.52] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.07 [-0.22, +0.08] (E lg2018 flat0.21 -20 1 day); all-class A from -0.01 [-0.02, -0.00] (S lg2018 flat0.21 +40 onset 10 min) to +0.00 [-0.00, +0.01] (R lg2018 ramp0.3-0.04 +20 in 120 min)"
+   },
+   "CIFAR-100 PCMLike joint": {
+    "after_60s": "6/14/2 of 22; newest A from -3.24 [-3.60, -2.88] (S lg2018 ramp0.3-0.04 +40) to -0.09 [-0.24, +0.06] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.08 [-0.09, -0.06] (S lg2018 flat0.21 +40) to +0.00 [-0.01, +0.01] (S lg2018 ramp0.3-0.04 -20)",
+    "all": "6/12/4 of 22; newest A from -4.15 [-4.54, -3.77] (S lg2018 ramp0.3-0.04 +40) to +0.06 [-0.09, +0.20] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.10 [-0.11, -0.08] (S lg2018 flat0.21 +40) to +0.00 [-0.01, +0.01] (S lg2018 ramp0.3-0.04 -20)"
+   },
+   "CIFAR-100 PCMLike clock": {
+    "after_60s": "0/22/0 of 22; newest A from -15.26 [-16.68, -13.83] (S lg2018 ramp0.3-0.04 +40) to +28.08 [+27.52, +28.65] (S lg2018 flat0.21 -20); all-class A from -8.94 [-9.04, -8.84] (E lg2018 flat0.21 -20 1 day) to -0.15 [-0.18, -0.12] (E lg2018 ramp0.3-0.04 +40 1 h)",
+    "all": "0/22/0 of 22; newest A from -14.82 [-16.16, -13.49] (R lg2018 ramp0.3-0.04 +40 in 10 min) to +27.13 [+26.61, +27.64] (S lg2018 flat0.21 -20); all-class A from -8.29 [-8.38, -8.19] (E lg2018 flat0.21 -20 1 day) to -0.13 [-0.16, -0.10] (E lg2018 ramp0.3-0.04 +40 1 h)"
+   },
+   "miniImageNet PCMLike th0.25_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.17 [-0.24, -0.10] (S lg2018 flat0.21 +40 onset 10 min) to -0.10 [-0.14, -0.05] (R lg2018 ramp0.3-0.04 +20 in 120 min); all-class A from -0.01 [-0.02, -0.00] (S lg2018 ramp0.3-0.04 +20) to +0.00 [-0.01, +0.01] (S lg2018 ramp0.3-0.04 +40 onset 10 min)",
+    "all": "22/0/0 of 22; newest A from -0.64 [-0.73, -0.55] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.09 [-0.16, -0.02] (E lg2018 flat0.21 -20 1 day); all-class A from -0.02 [-0.02, -0.01] (S lg2018 flat0.21 +40 onset 10 min) to +0.00 [-0.00, +0.01] (S lg2018 ramp0.3-0.04 +40)"
+   },
+   "miniImageNet PCMLike th0.5_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.26 [-0.32, -0.20] (G lg2018 ramp0.3-0.04 10 phase 0) to -0.08 [-0.13, -0.03] (G lg2018 ramp0.3-0.04 5 phase 90); all-class A from -0.01 [-0.02, -0.01] (G lg2018 flat0.21 10 phase 0) to +0.00 [-0.01, +0.01] (S lg2018 ramp0.3-0.04 +40 onset 10 min)",
+    "all": "22/0/0 of 22; newest A from -0.64 [-0.73, -0.55] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.08 [-0.13, -0.03] (G lg2018 ramp0.3-0.04 5 phase 90); all-class A from -0.02 [-0.02, -0.01] (S lg2018 flat0.21 +40 onset 10 min) to +0.00 [-0.00, +0.01] (S lg2018 ramp0.3-0.04 +40)"
+   },
+   "miniImageNet PCMLike joint": {
+    "after_60s": "9/11/2 of 22; newest A from -3.34 [-3.45, -3.23] (R lg2018 ramp0.3-0.04 +40 in 10 min) to -0.19 [-0.25, -0.12] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.09 [-0.10, -0.08] (S lg2018 flat0.21 +40) to -0.01 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20)",
+    "all": "10/10/2 of 22; newest A from -4.32 [-4.47, -4.17] (S lg2018 ramp0.3-0.04 +40) to -0.08 [-0.15, -0.00] (S lg2018 flat0.21 -20); all-class A from -0.12 [-0.13, -0.11] (S lg2018 ramp0.3-0.04 +40) to -0.00 [-0.01, +0.00] (S lg2018 flat0.21 -20)"
+   },
+   "miniImageNet PCMLike clock": {
+    "after_60s": "0/22/0 of 22; newest A from -25.74 [-26.24, -25.25] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to +13.98 [+13.81, +14.14] (S lg2018 flat0.21 -20); all-class A from -3.13 [-3.18, -3.09] (E lg2018 flat0.21 -20 1 day) to -0.42 [-0.44, -0.41] (E lg2018 flat0.21 +40 1 h)",
+    "all": "0/22/0 of 22; newest A from -24.62 [-25.08, -24.16] (R lg2018 ramp0.3-0.04 +40 in 10 min) to +13.60 [+13.44, +13.75] (S lg2018 flat0.21 -20); all-class A from -2.89 [-2.93, -2.84] (E lg2018 flat0.21 -20 1 day) to -0.40 [-0.41, -0.38] (E lg2018 flat0.21 +40 1 h)"
+   },
+   "CIFAR-100 Hermes th0.25_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.29 [-0.39, -0.19] (S lg2018 ramp0.3-0.04 +40) to -0.09 [-0.19, +0.02] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.01 [-0.01, -0.00] (G lg2018 ramp0.3-0.04 10 phase 0) to +0.00 [-0.01, +0.01] (E lg2018 ramp0.3-0.04 +40 1 h)",
+    "all": "22/0/0 of 22; newest A from -0.62 [-0.74, -0.50] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.07 [-0.16, +0.02] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.01 [-0.02, -0.01] (S lg2018 flat0.21 +40 onset 10 min) to -0.00 [-0.01, +0.00] (G lg2018 ramp0.3-0.04 5 phase 90)"
+   },
+   "CIFAR-100 Hermes th0.5_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.32 [-0.41, -0.23] (G lg2018 ramp0.3-0.04 10 phase 0) to -0.09 [-0.19, +0.02] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.01 [-0.02, -0.00] (G lg2018 ramp0.3-0.04 10 phase 0) to +0.00 [-0.01, +0.01] (E lg2018 ramp0.3-0.04 +40 1 h)",
+    "all": "22/0/0 of 22; newest A from -0.62 [-0.74, -0.50] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.07 [-0.16, +0.02] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.01 [-0.02, -0.01] (S lg2018 flat0.21 +40 onset 10 min) to -0.00 [-0.01, +0.00] (S lg2018 flat0.21 -20)"
+   },
+   "CIFAR-100 Hermes joint": {
+    "after_60s": "6/14/2 of 22; newest A from -3.26 [-3.57, -2.94] (S lg2018 ramp0.3-0.04 +40) to -0.05 [-0.13, +0.04] (S lg2018 flat0.21 -20); all-class A from -0.08 [-0.09, -0.07] (S lg2018 flat0.21 +40) to +0.00 [-0.01, +0.01] (S lg2018 flat0.21 -20)",
+    "all": "6/12/4 of 22; newest A from -3.78 [-4.12, -3.44] (S lg2018 ramp0.3-0.04 +40) to +0.14 [+0.05, +0.22] (S lg2018 flat0.21 -20); all-class A from -0.10 [-0.12, -0.09] (S lg2018 flat0.21 +40) to +0.01 [-0.00, +0.01] (S lg2018 flat0.21 -20)"
+   },
+   "CIFAR-100 Hermes clock": {
+    "after_60s": "0/22/0 of 22; newest A from -13.17 [-14.49, -11.84] (S lg2018 flat0.21 +40) to +37.77 [+36.97, +38.56] (S lg2018 ramp0.3-0.04 -20); all-class A from -6.67 [-6.77, -6.57] (E lg2018 flat0.21 -20 1 day) to -0.27 [-0.29, -0.25] (E lg2018 ramp0.3-0.04 +40 1 h)",
+    "all": "0/22/0 of 22; newest A from -12.49 [-13.64, -11.33] (R lg2018 ramp0.3-0.04 +40 in 10 min) to +35.70 [+35.22, +36.17] (S lg2018 flat0.21 -20); all-class A from -6.18 [-6.28, -6.09] (E lg2018 flat0.21 -20 1 day) to -0.27 [-0.28, -0.25] (E lg2018 ramp0.3-0.04 +40 1 h)"
+   },
+   "miniImageNet Hermes th0.25_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.25 [-0.30, -0.20] (S lg2018 ramp0.3-0.04 +20) to -0.06 [-0.08, -0.03] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.01 [-0.01, -0.00] (S lg2018 ramp0.3-0.04 +20) to -0.00 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20)",
+    "all": "22/0/0 of 22; newest A from -0.77 [-0.82, -0.71] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.05 [-0.07, -0.02] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.02 [-0.02, -0.01] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.00 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20)"
+   },
+   "miniImageNet Hermes th0.5_d10_r1.1": {
+    "after_60s": "22/0/0 of 22; newest A from -0.30 [-0.34, -0.26] (G lg2018 ramp0.3-0.04 10 phase 0) to -0.06 [-0.08, -0.03] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.01 [-0.01, -0.01] (G lg2018 ramp0.3-0.04 10 phase 225) to -0.00 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20)",
+    "all": "22/0/0 of 22; newest A from -0.77 [-0.82, -0.71] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.05 [-0.07, -0.02] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.02 [-0.02, -0.01] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to -0.00 [-0.01, +0.00] (S lg2018 ramp0.3-0.04 -20)"
+   },
+   "miniImageNet Hermes joint": {
+    "after_60s": "8/13/1 of 22; newest A from -4.14 [-4.26, -4.03] (S lg2018 ramp0.3-0.04 +40) to -0.11 [-0.13, -0.08] (S lg2018 ramp0.3-0.04 -20); all-class A from -0.12 [-0.13, -0.11] (S lg2018 ramp0.3-0.04 +40) to -0.01 [-0.01, -0.00] (S lg2018 flat0.21 -20)",
+    "all": "8/11/3 of 22; newest A from -5.17 [-5.32, -5.02] (S lg2018 ramp0.3-0.04 +40) to -0.05 [-0.09, -0.00] (S lg2018 flat0.21 -20); all-class A from -0.16 [-0.17, -0.15] (S lg2018 ramp0.3-0.04 +40) to +0.00 [-0.00, +0.01] (S lg2018 flat0.21 -20)"
+   },
+   "miniImageNet Hermes clock": {
+    "after_60s": "0/22/0 of 22; newest A from -22.19 [-22.71, -21.67] (S lg2018 ramp0.3-0.04 +40 onset 10 min) to +15.23 [+15.04, +15.43] (S lg2018 flat0.21 -20); all-class A from -2.13 [-2.18, -2.09] (E lg2018 flat0.21 -20 1 day) to -0.18 [-0.20, -0.15] (S lg2018 ramp0.3-0.04 -20)",
+    "all": "0/22/0 of 22; newest A from -21.68 [-22.18, -21.18] (R lg2018 ramp0.3-0.04 +40 in 10 min) to +14.86 [+14.68, +15.04] (S lg2018 flat0.21 -20); all-class A from -1.96 [-2.00, -1.91] (E lg2018 flat0.21 -20 1 day) to -0.17 [-0.20, -0.15] (S lg2018 ramp0.3-0.04 -20)"
+   }
+  },
+  "joint_clock_equivalent_on_average_E6_3_devices": {
+   "PCMLike": [
+    "S lg2018 flat0.21 -20",
+    "S lg2018 ramp0.3-0.04 -20",
+    "G lg2018 flat0.21 10 phase 0",
+    "G lg2018 ramp0.3-0.04 10 phase 0",
+    "G lg2018 flat0.21 5 phase 90",
+    "G lg2018 ramp0.3-0.04 5 phase 90"
+   ],
+   "Hermes": [
+    "S lg2018 flat0.21 -20",
+    "S lg2018 ramp0.3-0.04 -20",
+    "G lg2018 flat0.21 10 phase 0",
+    "G lg2018 ramp0.3-0.04 10 phase 0",
+    "G lg2018 flat0.21 5 phase 90",
+    "G lg2018 ramp0.3-0.04 5 phase 90"
+   ]
+  },
+  "step_transient_E6_3_devices": {
+   "CIFAR-100 PCMLike th0.25_d10_r1.1": "8 step scenarios: from -6.21 [-7.36, -5.06] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.14 [-0.53, +0.81] (S lg2018 ramp0.3-0.04 +20, 60 s after the step)",
+   "CIFAR-100 PCMLike th0.5_d10_r1.1": "8 step scenarios: from -6.21 [-7.36, -5.06] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.14 [-0.53, +0.81] (S lg2018 ramp0.3-0.04 +20, 60 s after the step)",
+   "CIFAR-100 PCMLike joint": "8 step scenarios: from -11.21 [-12.75, -9.67] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +1.93 [+1.27, +2.60] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "CIFAR-100 PCMLike clock": "8 step scenarios: from -10.98 [-12.49, -9.48] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +17.58 [+16.95, +18.20] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "miniImageNet PCMLike th0.25_d10_r1.1": "8 step scenarios: from -6.05 [-6.57, -5.52] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.06 [-0.17, +0.28] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "miniImageNet PCMLike th0.5_d10_r1.1": "8 step scenarios: from -6.05 [-6.57, -5.52] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.06 [-0.17, +0.28] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "miniImageNet PCMLike joint": "8 step scenarios: from -13.06 [-13.64, -12.47] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +1.20 [+0.95, +1.45] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "miniImageNet PCMLike clock": "8 step scenarios: from -12.61 [-13.17, -12.04] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +9.81 [+9.55, +10.06] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "CIFAR-100 Hermes th0.25_d10_r1.1": "8 step scenarios: from -4.57 [-5.22, -3.92] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.10 [-0.15, +0.34] (S lg2018 ramp0.3-0.04 +20, 60 s after the step)",
+   "CIFAR-100 Hermes th0.5_d10_r1.1": "8 step scenarios: from -4.57 [-5.22, -3.92] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.10 [-0.15, +0.34] (S lg2018 ramp0.3-0.04 +20, 60 s after the step)",
+   "CIFAR-100 Hermes joint": "8 step scenarios: from -7.59 [-8.53, -6.65] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +1.95 [+1.47, +2.43] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "CIFAR-100 Hermes clock": "8 step scenarios: from -7.33 [-8.25, -6.42] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +18.39 [+17.93, +18.85] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "miniImageNet Hermes th0.25_d10_r1.1": "8 step scenarios: from -6.56 [-6.93, -6.19] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.04 [-0.03, +0.11] (S lg2018 ramp0.3-0.04 -20, 60 s after the step)",
+   "miniImageNet Hermes th0.5_d10_r1.1": "8 step scenarios: from -6.56 [-6.93, -6.19] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +0.04 [-0.03, +0.11] (S lg2018 ramp0.3-0.04 -20, 60 s after the step)",
+   "miniImageNet Hermes joint": "8 step scenarios: from -12.82 [-13.36, -12.28] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +1.85 [+1.68, +2.02] (S lg2018 flat0.21 -20, 60 s after the step)",
+   "miniImageNet Hermes clock": "8 step scenarios: from -12.32 [-12.85, -11.80] (S lg2018 ramp0.3-0.04 +40 onset 10 min, 9.9 s after the step) to +11.16 [+10.92, +11.39] (S lg2018 flat0.21 -20, 60 s after the step)"
+  },
+  "D_on_the_E6_3_devices_combined": {
+   "PCMLike th0.25_d10_r1.1": "from 60 s 0/2/20, all instants 0/8/14 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "PCMLike th0.5_d10_r1.1": "from 60 s 0/2/20, all instants 0/8/14 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "PCMLike joint": "from 60 s 0/20/2, all instants 0/22/0 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "PCMLike clock": "from 60 s 0/22/0, all instants 0/22/0 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "Hermes th0.25_d10_r1.1": "from 60 s 3/0/19, all instants 3/6/13 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "Hermes th0.5_d10_r1.1": "from 60 s 1/2/19, all instants 1/8/13 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "Hermes joint": "from 60 s 0/21/1, all instants 0/21/1 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)",
+   "Hermes clock": "from 60 s 0/22/0, all instants 0/22/0 (EQUIVALENT / NOT EQUIVALENT / NOT SHOWN of 22)"
+  },
+  "D_on_the_E6_3_devices_per_run": {
+   "CIFAR-100 PCMLike th0.25_d10_r1.1": {
+    "after_60s": "0/2/20 of 22; newest lowest -1.71 [-2.45, -0.96] (G lg2018 ramp0.3-0.04 10 phase 0, phase 2, 1749.8 s), highest +1.12 [+0.33, +1.91] (S lg2018 ramp0.3-0.04 +20, phase 3, 259200.0 s); N 1056",
+    "all": "0/8/14 of 22; newest lowest -6.21 [-7.36, -5.06] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +1.12 [+0.33, +1.91] (S lg2018 ramp0.3-0.04 +20, phase 3, 259200.0 s); N 1128"
+   },
+   "CIFAR-100 PCMLike th0.5_d10_r1.1": {
+    "after_60s": "0/0/22 of 22; newest lowest -1.50 [-2.25, -0.75] (G lg2018 ramp0.3-0.04 5 phase 90, phase 2, 3600.0 s), highest +1.12 [+0.33, +1.91] (S lg2018 ramp0.3-0.04 +20, phase 3, 259200.0 s); N 1056",
+    "all": "0/6/16 of 22; newest lowest -6.21 [-7.36, -5.06] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +1.12 [+0.33, +1.91] (S lg2018 ramp0.3-0.04 +20, phase 3, 259200.0 s); N 1128"
+   },
+   "CIFAR-100 PCMLike joint": {
+    "after_60s": "0/20/2 of 22; newest lowest -14.30 [-15.60, -13.00] (S lg2018 ramp0.3-0.04 +40, phase 1, 411.3 s), highest +3.01 [+2.01, +4.01] (E lg2018 ramp0.3-0.04 +40 1 h, phase 1, 3600.0 s); N 1056",
+    "all": "0/22/0 of 22; newest lowest -14.30 [-15.60, -13.00] (S lg2018 ramp0.3-0.04 +40, phase 1, 411.3 s), highest +3.01 [+2.01, +4.01] (E lg2018 ramp0.3-0.04 +40 1 h, phase 1, 3600.0 s); N 1128"
+   },
+   "CIFAR-100 PCMLike clock": {
+    "after_60s": "0/22/0 of 22; newest lowest -18.55 [-20.40, -16.70] (R lg2018 ramp0.3-0.04 +40 in 10 min, phase 0, 21600.0 s), highest +61.85 [+60.33, +63.38] (S lg2018 flat0.21 -20, phase 0, 3600.0 s); N 1056",
+    "all": "0/22/0 of 22; newest lowest -18.55 [-20.40, -16.70] (R lg2018 ramp0.3-0.04 +40 in 10 min, phase 0, 21600.0 s), highest +61.85 [+60.33, +63.38] (S lg2018 flat0.21 -20, phase 0, 3600.0 s); N 1128"
+   },
+   "miniImageNet PCMLike th0.25_d10_r1.1": {
+    "after_60s": "16/0/6 of 22; newest lowest -1.07 [-1.39, -0.76] (G lg2018 flat0.21 10 phase 0, phase 2, 1749.8 s), highest +0.41 [+0.10, +0.72] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 3, 3600.0 s); N 1056",
+    "all": "12/6/4 of 22; newest lowest -6.05 [-6.57, -5.52] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +0.41 [+0.10, +0.72] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 3, 3600.0 s); N 1128"
+   },
+   "miniImageNet PCMLike th0.5_d10_r1.1": {
+    "after_60s": "15/2/5 of 22; newest lowest -1.32 [-1.60, -1.04] (G lg2018 ramp0.3-0.04 10 phase 0, phase 3, 4535.9 s), highest +0.41 [+0.10, +0.72] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 3, 3600.0 s); N 1056",
+    "all": "11/8/3 of 22; newest lowest -6.05 [-6.57, -5.52] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +0.41 [+0.10, +0.72] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 3, 3600.0 s); N 1128"
+   },
+   "miniImageNet PCMLike joint": {
+    "after_60s": "2/20/0 of 22; newest lowest -19.48 [-20.12, -18.84] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 2, 83.3 s), highest +2.84 [+2.49, +3.19] (E lg2018 ramp0.3-0.04 +40 1 h, phase 1, 3600.0 s); N 1056",
+    "all": "0/21/1 of 22; newest lowest -19.48 [-20.12, -18.84] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 2, 83.3 s), highest +2.84 [+2.49, +3.19] (E lg2018 ramp0.3-0.04 +40 1 h, phase 1, 3600.0 s); N 1128"
+   },
+   "miniImageNet PCMLike clock": {
+    "after_60s": "0/22/0 of 22; newest lowest -28.77 [-29.54, -28.01] (R lg2018 ramp0.3-0.04 +40 in 10 min, phase 2, 86400.0 s), highest +32.80 [+32.16, +33.44] (S lg2018 flat0.21 -20, phase 0, 21600.0 s); N 1056",
+    "all": "0/22/0 of 22; newest lowest -28.77 [-29.54, -28.01] (R lg2018 ramp0.3-0.04 +40 in 10 min, phase 2, 86400.0 s), highest +32.80 [+32.16, +33.44] (S lg2018 flat0.21 -20, phase 0, 21600.0 s); N 1128"
+   },
+   "CIFAR-100 Hermes th0.25_d10_r1.1": {
+    "after_60s": "3/0/19 of 22; newest lowest -1.12 [-1.46, -0.78] (S lg2018 ramp0.3-0.04 +40, phase 0, 411.3 s), highest +0.55 [+0.01, +1.09] (G lg2018 flat0.21 5 phase 90, phase 0, 604799.0 s); N 1056",
+    "all": "3/6/13 of 22; newest lowest -4.57 [-5.22, -3.92] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +0.55 [+0.01, +1.09] (G lg2018 flat0.21 5 phase 90, phase 0, 604799.0 s); N 1132"
+   },
+   "CIFAR-100 Hermes th0.5_d10_r1.1": {
+    "after_60s": "1/0/21 of 22; newest lowest -1.24 [-1.63, -0.85] (G lg2018 ramp0.3-0.04 10 phase 0, phase 3, 4535.9 s), highest +0.55 [+0.07, +1.02] (S lg2018 flat0.21 +40 onset 10 min, phase 0, 86400.0 s); N 1056",
+    "all": "1/6/15 of 22; newest lowest -4.57 [-5.22, -3.92] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +0.55 [+0.07, +1.02] (S lg2018 flat0.21 +40 onset 10 min, phase 0, 86400.0 s); N 1132"
+   },
+   "CIFAR-100 Hermes joint": {
+    "after_60s": "0/21/1 of 22; newest lowest -12.51 [-13.70, -11.31] (S lg2018 ramp0.3-0.04 +40, phase 1, 411.3 s), highest +2.39 [+1.79, +2.98] (S lg2018 flat0.21 -20, phase 1, 206.1 s); N 1056",
+    "all": "0/21/1 of 22; newest lowest -12.51 [-13.70, -11.31] (S lg2018 ramp0.3-0.04 +40, phase 1, 411.3 s), highest +2.71 [+2.16, +3.25] (S lg2018 flat0.21 -20, phase 1, 60.0 s); N 1132"
+   },
+   "CIFAR-100 Hermes clock": {
+    "after_60s": "0/22/0 of 22; newest lowest -19.29 [-21.38, -17.20] (S lg2018 flat0.21 +40 onset 10 min, phase 3, 604799.0 s), highest +65.01 [+64.06, +65.96] (E lg2018 flat0.21 -20 1 day, phase 0, 600.0 s); N 1056",
+    "all": "0/22/0 of 22; newest lowest -19.29 [-21.38, -17.20] (S lg2018 flat0.21 +40 onset 10 min, phase 3, 604799.0 s), highest +65.01 [+64.06, +65.96] (E lg2018 flat0.21 -20 1 day, phase 0, 600.0 s); N 1132"
+   },
+   "miniImageNet Hermes th0.25_d10_r1.1": {
+    "after_60s": "19/0/3 of 22; newest lowest -1.01 [-1.19, -0.83] (G lg2018 flat0.21 10 phase 0, phase 1, 2303.9 s), highest +0.18 [+0.01, +0.35] (S lg2018 flat0.21 +40 onset 10 min, phase 3, 3600.0 s); N 1056",
+    "all": "13/6/3 of 22; newest lowest -6.56 [-6.93, -6.19] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +0.18 [+0.01, +0.35] (S lg2018 flat0.21 +40 onset 10 min, phase 3, 3600.0 s); N 1128"
+   },
+   "miniImageNet Hermes th0.5_d10_r1.1": {
+    "after_60s": "17/2/3 of 22; newest lowest -1.35 [-1.58, -1.11] (G lg2018 ramp0.3-0.04 10 phase 0, phase 3, 4535.9 s), highest +0.18 [+0.01, +0.35] (S lg2018 flat0.21 +40 onset 10 min, phase 3, 3600.0 s); N 1056",
+    "all": "11/8/3 of 22; newest lowest -6.56 [-6.93, -6.19] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 9.9 s), highest +0.18 [+0.01, +0.35] (S lg2018 flat0.21 +40 onset 10 min, phase 3, 3600.0 s); N 1128"
+   },
+   "miniImageNet Hermes joint": {
+    "after_60s": "1/20/1 of 22; newest lowest -19.67 [-20.30, -19.03] (S lg2018 ramp0.3-0.04 +40, phase 1, 411.3 s), highest +1.97 [+1.69, +2.24] (E lg2018 ramp0.3-0.04 +40 1 h, phase 1, 3600.0 s); N 1056",
+    "all": "1/21/0 of 22; newest lowest -19.67 [-20.30, -19.03] (S lg2018 ramp0.3-0.04 +40, phase 1, 411.3 s), highest +2.75 [+2.50, +3.00] (S lg2018 flat0.21 -20, phase 1, 60.0 s); N 1128"
+   },
+   "miniImageNet Hermes clock": {
+    "after_60s": "0/22/0 of 22; newest lowest -25.58 [-26.22, -24.94] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 21600.0 s), highest +35.32 [+34.72, +35.92] (S lg2018 flat0.21 -20, phase 0, 21600.0 s); N 1056",
+    "all": "0/22/0 of 22; newest lowest -25.58 [-26.22, -24.94] (S lg2018 ramp0.3-0.04 +40 onset 10 min, phase 0, 21600.0 s), highest +35.32 [+34.72, +35.92] (S lg2018 flat0.21 -20, phase 0, 21600.0 s); N 1128"
+   }
+  },
+  "halfwidth_90_of_D_after_60s_E6_3_devices": {
+   "CIFAR-100 PCMLike": {
+    "th0.25_d10_r1.1 newest": "median 0.61, 90th percentile 0.74, largest 1.00 pp",
+    "th0.25_d10_r1.1 acc_all": "median 0.04, 90th percentile 0.05, largest 0.07 pp",
+    "th0.5_d10_r1.1 newest": "median 0.61, 90th percentile 0.74, largest 0.95 pp",
+    "th0.5_d10_r1.1 acc_all": "median 0.04, 90th percentile 0.05, largest 0.07 pp"
+   },
+   "miniImageNet PCMLike": {
+    "th0.25_d10_r1.1 newest": "median 0.23, 90th percentile 0.28, largest 0.37 pp",
+    "th0.25_d10_r1.1 acc_all": "median 0.02, 90th percentile 0.02, largest 0.03 pp",
+    "th0.5_d10_r1.1 newest": "median 0.23, 90th percentile 0.28, largest 0.37 pp",
+    "th0.5_d10_r1.1 acc_all": "median 0.02, 90th percentile 0.02, largest 0.03 pp"
+   },
+   "CIFAR-100 Hermes": {
+    "th0.25_d10_r1.1 newest": "median 0.35, 90th percentile 0.43, largest 0.56 pp",
+    "th0.25_d10_r1.1 acc_all": "median 0.03, 90th percentile 0.03, largest 0.04 pp",
+    "th0.5_d10_r1.1 newest": "median 0.35, 90th percentile 0.44, largest 0.57 pp",
+    "th0.5_d10_r1.1 acc_all": "median 0.03, 90th percentile 0.03, largest 0.04 pp"
+   },
+   "miniImageNet Hermes": {
+    "th0.25_d10_r1.1 newest": "median 0.13, 90th percentile 0.16, largest 0.22 pp",
+    "th0.25_d10_r1.1 acc_all": "median 0.01, 90th percentile 0.02, largest 0.02 pp",
+    "th0.5_d10_r1.1 newest": "median 0.12, 90th percentile 0.16, largest 0.22 pp",
+    "th0.5_d10_r1.1 acc_all": "median 0.01, 90th percentile 0.02, largest 0.02 pp"
+   }
+  },
+  "E6_2_first_delay_variant": {
+   "CIFAR-100 PCMLike": "GAIN ADEQUATE IN EVERY CELL (82/0/0 of 82, largest excess 0.330 %); F: GAIN ADEQUATE IN EVERY CELL (48/0/0 of 48, largest 0.203 %)",
+   "miniImageNet PCMLike": "GAIN ADEQUATE IN EVERY CELL (82/0/0 of 82, largest excess 0.372 %); F: GAIN ADEQUATE IN EVERY CELL (48/0/0 of 48, largest 0.226 %)",
+   "CIFAR-100 Hermes": "GAIN ADEQUATE IN EVERY CELL (82/0/0 of 82, largest excess 0.328 %); F: GAIN ADEQUATE IN EVERY CELL (48/0/0 of 48, largest 0.273 %)",
+   "miniImageNet Hermes": "GAIN ADEQUATE IN EVERY CELL (82/0/0 of 82, largest excess 0.377 %); F: GAIN ADEQUATE IN EVERY CELL (48/0/0 of 48, largest 0.309 %)"
+  },
+  "E6_2_largest_excess_from_60s_pct": {
+   "CIFAR-100 PCMLike": "th0.25_d0.5_r1.05 0.210, th0.25_d10_r1.1 0.396 (82 cells of S, R, E, G)",
+   "miniImageNet PCMLike": "th0.25_d0.5_r1.05 0.238, th0.25_d10_r1.1 0.440 (82 cells of S, R, E, G)",
+   "CIFAR-100 Hermes": "th0.25_d0.5_r1.05 0.275, th0.25_d10_r1.1 0.546 (82 cells of S, R, E, G)",
+   "miniImageNet Hermes": "th0.25_d0.5_r1.05 0.312, th0.25_d10_r1.1 0.621 (82 cells of S, R, E, G)"
+  },
+  "reading_per_instant": "On the E6.3 devices, from 60 s after a change, no rule variant with a first delay of 10 s is EQUIVALENT in every scenario: with PCMLike 0/2/20 for both, with Hermes 3/0/19 (theta 0.25 K) and 1/2/19 (theta 0.5 K). The labels are limited by CIFAR-100: there the 90 % half-width of the newest-session D is about 0.61 pp in the median with PCMLike (largest 1.00 pp) and 0.35 pp with Hermes, so EQUIVALENT needs |D| below about 0.4 pp (PCMLike) at every newest-session instant of a scenario, while on miniImageNet (0.23 / 0.13 pp) 15-19 of 22 scenarios are EQUIVALENT. The controls are NOT EQUIVALENT in 20-22 of 22 scenarios (joint) and 22 of 22 (clock) in both scopes and models. At all instants the rule variants with a first delay of 10 s have newest-session D down to -4.57 to -6.56 pp at 9.9 s after the +40 K step 10 min after the last write (before the first read of the restart clock)",
+  "expectations": [
+   "(1) Averaged rule (the statement): both 10-s rule variants are expected EQUIVALENT ON AVERAGE in most or all of the 22 scenarios in both scopes with both device models (on the E6.3 devices 22 of 22; newest-session A from -0.43 to -0.05 pp from 60 s and from -0.77 to -0.05 pp over all instants; all-class A within 0.02 pp of 0; 90 % half-widths of the newest-session A up to 0.20 pp on CIFAR-100 with PCMLike and up to 0.10 pp otherwise)",
+   "(2) The first-delay variant th0.25_d0.5_r1.05: E6.2 found its noise-free gain excess at most 0.33-0.38 % at all evaluated instants (both models); it is expected EQUIVALENT ON AVERAGE like the 10-s variants, and its step transient (newest-session D at 9.9 s after the +40 K steps) is expected to lie closer to 0 than that of the 10-s variants (on the E6.3 devices -4.57 to -6.56 pp there). It is evaluated at the instants of E6.3 (not at its own instants of the largest gain error; the E6.2 excess from 60 s 0.21-0.31 % against 0.40-0.62 % for th0.25_d10_r1.1, E6_2_largest_excess_from_60s_pct)",
+   "(3) Controls through the averaged rule: the per-session clock is expected NOT EQUIVALENT ON AVERAGE in 22 of 22 scenarios; the joint clock without a trigger is expected EQUIVALENT ON AVERAGE in about 6 of 22 combined (on the E6.3 devices: the two -20 K steps, the 10-K sine at phase 0 and the 5-K sine, each with both E_a0 variants; joint_clock_equivalent_on_average_E6_3_devices) and NOT EQUIVALENT ON AVERAGE in about 14. So the averaged rule does not separate a trigger from no trigger in those histories; this is a property of the histories (little change of the gains after a cooling step or under a slow sine), reported as such",
+   "(4) Per-instant rule (reported): EQUIVALENCE NOT SHOWN in most scenarios for every rule variant, NOT EQUIVALENT in a few, from the interval width alone (on the E6.3 devices 0/2/20 with PCMLike and 3/0/19, 1/2/19 with Hermes, from 60 s)",
+   "(5) These are expectations; the plan has no rule that depends on whether they hold, and an expectation that does not hold is reported as a result"
+  ]
+ },
+ "regression": {
+  "what": "every call that simulates (every block, and --regressions_only) first reproduces E6.3 part A for the scenarios of the call: the scenario group and the baseline group of E6.3 (its cells, policies and instants, built by e63_simulation.part_a_groups), recomputed through the frozen engine with the device seeds seeds_regression, against the published arrays results/e63_A<setting>_<dataset>_runs.npz (file SHA-256 in depends_on.e63_runs_sha256, written under the frozen E6.3 plan): every metric array (all policies; NaN where E6.3 computes none) and the noise-free session gains, bit for bit, and the evaluated instants equal to those stored with the arrays; the identity checks of the engine pass. Any difference stops the call before a new number and nothing is written",
+  "regressions_only": "allowed while the plan is a DRAFT (published seeds only); writes nothing"
+ },
+ "refusals": [
+  "a plan whose canonical SHA-256 is not the one given (--plan_sha256)",
+  "a dependency config or a pinned code file that differs from depends_on",
+  "a plan that differs from E6.3 / E6.2 in scenarios, rule variants, first-delay variant, controls, margin, t quantiles, scope or settings",
+  "a run on the real features with the device seeds of the plan while frozen starts with DRAFT (refused before any feature or array is loaded)",
+  "a code test on the real features (the feature hash equals a published one)",
+  "a real run on features other than the published ones",
+  "plan seeds used before, overlapping the code-test or E6.3 seeds, or repeated; regression seeds that are not two published E6.3 seeds; code-test seeds outside 900-909",
+  "a call whose outputs already exist (refused before any load)",
+  "E6.1 or E6.3 arrays other than the files named in depends_on (real runs)",
+  "blocks or run records that do not belong to this plan, run, features, devices or kind of call, are not valid or failed the regression"
+ ],
+ "outputs": {
+  "run": "results/E64_S<setting>_<dataset>.json (record: statements per scenario and mode with the intervals of D at every instant and the entries of both scopes; summary per mode and scope; regression_e63; merged_reads; counts_as_statement false: a run record is a description of one data set; per scenario and mode: average (A per scope and metric, label, counts), transient (family S), intervals and per-instant entries), .txt, e64_S<setting>_<dataset>_runs.npz (the arrays of the scenario groups: [seed, cell, policy, instant], cells in the order of cells in the meta); blocks: E64_S<s>_<d>_block<i>of<n>.json, e64_S<s>_<d>_block<i>of<n>.npz",
+  "statement": "results/E64_S<setting>_statement.json (combined.average and combined.per_instant: combined labels per scenario, mode and scope, counts; the filled sentence, the label of the wording block, counts_as_statement = true only for a real run) and .txt (header, the table, the label and the sentence)",
+  "labels_of_text": "statement.label_real on a real run; statement.label_code_test in a code test, whose headers also carry '(SYNTHETIC FEATURES: code test, no statement)'"
+ },
+ "not_included": {
+  "as_E6_3": "everything E6.3 part A does not include (e63_config.json not_included)",
+  "instants": "instants other than those of E6.3 part A; in particular the first-delay variant th0.25_d0.5_r1.05 is not evaluated at its own instants of the largest gain error (E6.2 used instants 0.002 s before every read), so its largest D can lie at another instant",
+  "constant_temperature": "no contrast against constant temperature (that is A1 of E6.3) and no baseline group",
+  "between_modes": "no contrast between two modes (that is A3 of E6.3)",
+  "age_effect": "the age effect S2 - Hs and the Q1 metrics (stored in the arrays, not analysed)",
+  "other": "other variants of E6.2, its sensor (part Q), the relaxation form kim, the episodes of E9, more than 30 devices, the energy and time of the reads, the periphery of E8"
+ },
+ "not_allowed": [
+  "changing scenarios, instants, modes, seeds, the margin, the label rule, the combination or the template after the first run on the real features with the device seeds of the plan",
+  "replacing a published number"
+ ]
+}

@@ -1,0 +1,1809 @@
+{
+ "name": "PCM_DriftAge E6.2 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-27 22:27 JST, after the blind pre-freeze reviews 1-3 (round 3: FREEZE; the draft-5 changes checked by the same reviewer: FREEZE, its one optional applied in wording [2]) and before any run on the real features with the device seeds of the plan (290-299); on the real features only the regressions A and B with the published E6 and E6.1 device seeds were run",
+ "purpose": "E6.1 simulated the temperature rule (joint calibration, a trigger above theta, one restart clock) on dense instants with an ideal temperature sensor. Its post-run review left gaps that E6.2 closes. (1) Under lg2018 no variant kept the added session-gain error within the budget at all instants. With PCMLike every failing cell of the best clock (ratio 1.1, first delay 10 s) failed in the first 10 s after an instantaneous step of +20 or +40 K, before the first read of the restart clock, and with PCMLike the fastest ramp of E6.1 (4 K per minute) was adequate at all instants; between such a step and that ramp nothing was tested, and no first delay below 10 s. E6.2 adds linear rises of +20 and +40 K over 10 s to 10 min (family F) and a first delay of 0.5 s. (2) With Hermes no variant of E6.1 was adequate in every cell even from 60 s after a change (theta 0.25 K, ratio 1.1, first delay 10 s: up to 0.54 % on CIFAR-100 and 0.62 % on miniImageNet; on miniImageNet the 10-min ramp of +40 K was BORDERLINE, 0.46 %, at theta 0.5 K), and no finer ratio was tested together with a small theta. E6.2 adds the ratio 1.05. (3) E6.1 had nothing between theta 0.25 and 0.5 K and only an ideal sensor, so \"theta = 0.25 K\" was not tied to a sensor that can be built. E6.2 adds theta 0.375 K (first delay 10 s, both ratios) and part Q: the rule with a sensor that is polled every second, reports with a latency of 1 s and has codes of 0.125 or 0.25 K, for the two variants with theta 0.25 K and a first delay of 10 s; T6.10 compares them with the ideal-sensor variants with theta + q. Part V (ideal sensor) has ten variants: the full factorial of theta (0.25, 0.5 K), ratio (1.1, 1.05) and first delay (10 s, 0.5 s), and theta 0.375 K with the first delay 10 s and both ratios; the families S, R, E of E6.1 and G with the amplitude 10 K are run again with them (new devices), so that a variant can be counted over 82 cells of E6.1 (S 32, R 12, E 6, G 32), and family F adds 48 cells. Relaxation form lg2018 only (model). Model, gain error, budget, labels and scopes are those of E6.1, unchanged; the engine of E6.1 is used unchanged. Only gains without read noise are computed: there is no score read and no accuracy in E6.2.",
+ "rule": {
+  "as_E6.1": "part V: the rule of E6.1 (e61_config.json, field rule), unchanged: joint calibration; a trigger when the temperature differs by more than theta (+ 1e-9 K) from the temperature at the latest read of all sessions (ideal sensor, checked at every change of the piecewise-constant history); one restart log clock from the trigger, re-armed by the next trigger",
+  "fast_changes": "during a rise the trigger of part V fires at every change of the history at which the difference exceeds theta, so every 13 (theta 0.25 K), 19 (0.375 K) or 26 (0.5 K) steps of 0.02 K: for +40 K in 10 s every 0.065, 0.095 or 0.13 s. With a first delay of 0.5 s the first two reads of the restart clock are 0.5 s * (ratio^p - 1) apart for the clock phase p: 6 ms (ratio 1.05) or 12 ms (ratio 1.1) at p = 0.25. A read is instantaneous in the model; the duration of a read is not modelled",
+  "trigger_overshoot": "the trigger of part V fires at a difference of up to theta plus one step of the history: 0.02 K in the ramps and rises, 0.052 K in the sine of 10 K. The trigger of part Q fires at a measured difference of at least theta + q (exactly theta + q when the measured temperature changes by one code at a time; at a step or a fast rise the measured jump can be much larger; the measured differences are multiples of q and theta is a multiple of q); for slow changes the true difference at the trigger lies in (theta, theta + q] (rule.sensor_bracket), plus the change of the true temperature during the latency and the poll (1 s after a change at an integer second, 1 to 2 s after a change at another time)",
+  "sensor": "part Q: the rule above with the trigger evaluated on a measured temperature and the drift on the true temperature. The sensor is polled every 1 s at t_k = k s (absolute time of the simulation; the writes, the steps of S and E and the pieces of G lie at integer seconds, the steps of R and F mostly not); poll k reports the true temperature at t_k - L, L = 1 s, quantised to the nearest code o + n q (n integer; midway between two codes the upper one; a sensor that truncates to the code below is the same rule with the offset o - q / 2, so the two offsets cover both conventions); the measured temperature is that report, held until the next poll. The trigger is checked at every change of the measured temperature (at a poll without a change the difference cannot exceed theta unless it did at the last change): if the measured temperature differs by more than theta (+ 1e-9 K) from the measured temperature at the latest read of all sessions, all sessions are read at that poll. A read that falls on a poll instant (a clock event or a restart read at an integer second) counts as the latest read for the trigger check of that poll, as in e61_sim.triggers, which takes the latest read at or before a change; with the first delay of 10 s the first read of a restart clock started at a poll falls on a poll. The joint clock and the restart clock are those of part V. Configurations: q = 0.125 and 0.25 K, o = 0 and q / 2 (T0 = 298.15 K lies 0.025 K above a code for q = 0.125 K, o = 0; 0.0375 K below the next code for o = 0.0625 K; 0.1 K below a code for q = 0.25 K, o = 0; 0.025 K above a code for o = 0.125 K). Implementation: the measured history (an e61_sim.History of the measured pieces) is given to e61_sim.schedule, which uses its history only for the triggers and the reads that follow from them, while e61_sim.simulate_cells computes the drift on the true history (e62_simulation.simulate_cells_sensor; no engine file is changed)",
+  "sensor_bracket": "with codes of size q and no noise, the measured difference from the reference differs from the true difference (between the instants the two reports refer to) by less than q, so a trigger fires only when the true difference exceeds theta - q, and it has fired once the true difference exceeds theta + q; with theta a multiple of q, as here, the measured difference must reach theta + q and the true difference at a trigger lies in (theta, theta + q]. For slow changes the rule therefore fires at worst like an ideal threshold of theta + q and never earlier than the ideal theta. Two things are known to break the bracket of the excess: (i) the excess is not monotone in theta in this model (E6.1, lg2018: th0.25_d10_r1.1 above th0.5_d10_r1.1 by up to +0.010 to +0.013 % in R +20 K in 10 min, in all four runs), so a rule that fires between theta and theta + q can lie above both; (ii) the latency and the poll add 1 s after a change at an integer second (the steps of S and E), 1 to 2 s after a change at another time, and the rule reads at most once per poll: for that second the calibration from before a step is held through the step (a gain set held through a step of the read temperature: about 0.19 % per K in E6, T6.2, for every E_a0 variant), which is expected to put the step cells of S and E above the bracket at all instants (from 60 s only a restart clock that runs 1 s behind the ideal one remains), and the rises of F that are faster than q per second are read at most once per poll (the secondary scope of F, at the evaluated instants outside the 60 s after the end of the rise, the rise included, keeps the rise). R and G change slowly. Hysteresis of the trigger without sensor noise is an increase of theta: below q it changes no trigger here (the measured differences are multiples of q and theta is a multiple of q), so it lies inside the same bracket. Sensor noise is not included"
+ },
+ "model": "the temperature model of E6 (e6_config.json, field model), as in E6.1, with the relaxation form lg2018 only. kim, the weak-acceleration bound of E6.1, is not run: it is never quoted alone, and in E6.1 every variant with a 10-s first delay and theta <= 1 K (th0.25_d10_r1.1, th0.5_d10_r1.1, th1_d10_r1.1, th0.5_d10, th1_d10) was GAIN ADEQUATE in all 114 kim cells of all four runs in both scopes, with a largest excess of 0.083 to 0.243 % (the two variants repeated here: 0.083 to 0.115 %), so for such variants kim added no restriction to what lg2018 gives (numbers: known_before_freezing). E_a0 variants flat 0.21 eV and ramp 0.30-0.04 eV in part V; flat 0.21 eV only in part Q (cells.Q.note).",
+ "histories": {
+  "S, R, E": "those of E6.1 (e61_config.json, field histories), unchanged: 16 steps, 6 ramps, 3 excursions",
+  "G": "the daily sine of E6.1 with the amplitude 10 K at 16 phases. The 5-K sine is not run: in E6.1 (lg2018, both E_a0 variants) the largest excess over its 32 cells was below the largest over the 32 cells of 10 K in every run for both repeated variants (th0.25_d10_r1.1: 0.18-0.28 against 0.20-0.30 %; th0.5_d10_r1.1: 0.32-0.48 against 0.41-0.61 %; so dropping it changes no label of T6.5 or theta of T6.6 of E6.1 for them, only the counts), though not phase by phase (5 K below 10 K in 24-30 of the 32 pairs of the same phase and E_a0). Numbers: known_before_freezing",
+  "F": "a linear rise of dT over the duration, in equal steps of at most 0.02 K (the ramp of E6.1), from the onset 10 min or 1 h after the last write, then constant: 2 to 240 K per minute; 24 rises, 48 cells in part V. The listed change of a rise is its last step (the rise of n steps ends duration / n before onset + duration). The two rises over 600 s with the onset at 1 h are the two 10-min ramps of R (the same histories; they are counted in R, without a listed change, and in F, with one)",
+  "Q": "part Q uses the true histories of part V; the measured histories follow from them and the sensor, the same for every device and E_a0 variant",
+  "none_depends_on_the_device": "the histories are the same for every device",
+  "baseline": "the joint clock at constant temperature at the same instants (the rule never triggers there)"
+ },
+ "depends_on": {
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e6_config_sha256": "0540eace1cd92b83f932f65c83239a86d3581d5d585ae235168c88f03f9745ad",
+  "e61_config_sha256": "3483b3cc3efa473a54a552ac18d51bb00e354511eb7c5c9b7529c9c5a7776f1d",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e6_temp/e6_sim.py": "e62754caa2abb49f4741c5f197e2fa9d56bbd788979f9cecf67414bdfd3bf9c6",
+   "e6_temp/e6_simulation.py": "fa40c68dc11ed1c49cbd605723b4e4be8961a36a5d9bd8a84318e06ee552fa2e",
+   "e6_temp/e61_sim.py": "f9d04d8ede2876ddd3e74aeaaf048e03abf61e6edad5a6df3a6d5b77d1d43b6a",
+   "e6_temp/e61_simulation.py": "b9abd179a3cdfcfa048ae85ae7ef8faf4a2345477cc70219e5f24f5f23689ab2",
+   "e6_temp/e62_simulation.py": "630d7c62404da623a2e0c479f5a24d226dec79bc2cf61218dac3fd391c5a719b",
+   "e6_temp/e62_selftest.py": "b0ad98fe78afb45216d57ada785beda083a95c7fcb2d5d1609b5e0501a91bea0",
+   "e6_temp/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "regression": "A (every call: every block and the merge): the regression of E6.1 against E6 (noise-free gains of 37 cells of E6, device seeds 260, 261; bit for bit). B (block 1 and the merge of every run): cells of E6.1 computed with the scenarios, instants (0.1 s before a read) and device seeds (280-289) of E6.1 through the functions used for the new numbers (e61_simulation.make_scenarios, e62_simulation.simulate_cells_sensor with an ideal sensor, i.e. the measured history is the true history, e61_simulation.cell_stats), for the modes named in regression_e61, against the arrays of E6.1 (results/e61_S<setting>_<dataset>_runs.npz: instants, largest excess over the sessions, its session, largest mean |e|, reads, triggers; per mode and clock phase); bit for bit on the stored float32 curves (a relative change of 1e-9 of the relaxation rate changed 2 of 12 such curves in the first pre-freeze review, so B is a check of the path and of the environment at the resolution of the stored curves). The merge refuses blocks whose block 1 has no passed B. e62_selftest.py (pinned) is run once on the frozen code before the first block",
+  "regression_e61": {
+   "cells": [
+    "S lg2018 flat0.21 +40 onset 10 min",
+    "R lg2018 ramp0.3-0.04 +40 in 10 min",
+    "E lg2018 flat0.21 -20 1 day",
+    "G lg2018 ramp0.3-0.04 10 phase 225"
+   ],
+   "modes": [
+    "joint",
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1"
+   ]
+  },
+  "identities": "those of E6.1 (e61_config.json, depends_on.identities), in every scenario"
+ },
+ "settings": [
+  [
+   "CL2N",
+   "PCMLike"
+  ],
+  [
+   "CL2N",
+   "Hermes"
+  ]
+ ],
+ "runs": [
+  [
+   "cifar100",
+   0
+  ],
+  [
+   "mini_imagenet",
+   0
+  ],
+  [
+   "cifar100",
+   1
+  ],
+  [
+   "mini_imagenet",
+   1
+  ]
+ ],
+ "runs_note": "four runs: PCMLike (setting 0) and Hermes (setting 1) on both data sets; all four give statements (see statements.combination). The temperature histories of one run can be computed in blocks (all scenarios of a history, both parts, in one block with all devices; the numbers do not depend on the blocks); the planned blocks are in blocks",
+ "blocks": {
+  "cifar100": 4,
+  "mini_imagenet": 25,
+  "predicted_cpu_s": {
+   "cifar100": {
+    "run_with_regressions": 6354,
+    "largest_block": 1695,
+    "smallest_block": 1444
+   },
+   "mini_imagenet": {
+    "run_with_regressions": 34216,
+    "largest_block": 1758,
+    "smallest_block": 736
+   }
+  },
+  "basis": "CPU time measured on this machine, one thread per job: every scenario of the synthetic run of this draft (d = 16, all 390 scenarios, plan cbc5dfe7) and samples on synthetic class vectors of the real shapes with the code-test seeds (d = 64: 30 scenarios of 5 histories, 439 s; d = 512: 12 scenarios of 2 histories, 1098 s). Model: CPU at d = CPU at d = 16 + beta_d x readouts per device (beta 24 us at d = 64, 413 us at d = 512); it reproduces the samples to within 2 s (d = 64) and 24 s (d = 512) per scenario. Regression A 1-4 s per call and B 34 s (CIFAR-100) and 137 s (miniImageNet) in block 1 and the merge, measured on the real features with the published device seeds; 5 s per call for loading and scenarios. The speed of this virtual machine varies: four hours later the same sample histories took 1.56 (d = 64) and 1.19 (d = 512) times their CPU time, and the blocks of the synthetic Hermes run 1.41 to 1.53 times those of the PCMLike run; the blocks are chosen so that the largest stays below 1 h at 1.6 times the predicted time",
+  "total": "four runs about 81139 s CPU (22.5 h) at the speed of the samples, up to 35 h when the machine is slower; about 11.3 to 18 h on 2 CPUs with two jobs at a time. Largest block 28 min on CIFAR-100 and 29 min on miniImageNet (45 and 47 min at 1.6 times); 16 blocks on miniImageNet would give 49 min and 20 blocks 43 min. Per miniImageNet run part Q costs about 12857 s of 33708 s",
+  "note": "the blocks do not change the numbers (all scenarios of a history are computed in one block with all devices); another split is a technical choice"
+ },
+ "technical_rerun": "a run or block that stops for a technical reason (time limit, crash) before it wrote its outputs may be run again with the same plan, code, features and device seeds (the same hashes); a block that wrote its outputs is not run again",
+ "common": {
+  "seeds": [
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299
+  ],
+  "seeds_note": "device seeds 290-299 were never used before (0-259 E1-E8.3, 260-269 E6, 270-279 a synthetic code test, 280-289 E6.1; 900-909 code tests and pre-freeze reviews; 1000-1029 the post-run review of E6.1)",
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "seeds_regression_e6": [
+   260,
+   261
+  ],
+  "onset_after_last_write_s": 3600,
+  "gain_budget_pct": 0.5,
+  "borderline_band_pct": [
+   0.45,
+   0.55
+  ],
+  "pre_read_s": 0.002,
+  "near_read_s": 1e-06,
+  "after_change_s": 1,
+  "first_scope_s": 60,
+  "sine_piece_s": 72,
+  "ramp_step_K": 0.02,
+  "pre_read_note": "E6.1 evaluated 0.1 s before a read. Here reads of a mode can be a few ms apart (the first reads of the restart clock from 0.5 s: 6 ms and more; the triggers of +40 K in 10 s: 65 ms and more), so the instant is 0.002 s before a read; the engine constant PRE_READ_S is set by the driver after the regressions and is read by e61_sim.mode_instants at call time only. 0.002 s and not less: e2_sim.clock_index has a tolerance of 1e-9 in the event index, about 0.001 s for the oldest session at the end of the window (absolute times up to 5.5e6 s); the numbers use the list of reads, and the assertion of e61_sim.schedule that this list equals rule_times at every instant must hold (it depends only on the plan and is checked by the synthetic runs). In the post-run review of E6.1, probes 0.001 s before every read raised the largest excess by at most 0.037 over all instants and 0.005 from 60 s against the instants 0.1 s before a read, so the repeated cells are not expected to equal E6.1 to better than that (and the devices are new)",
+  "reads_within_1_ms": "E6.2 has no read noise and keys no read by its time: e61_sim evaluates every read at its own instant (e6_sim keys the read noise of E6 by the millisecond, a path that E6.2 does not use), so two reads of a mode less than 1 ms apart are two reads and are not merged. Such pairs arise where a trigger falls next to an event of a clock (part V: at a change of the history; part Q: at a poll, i.e. at an integer second, next to an event of the joint or the restart clock); the restart clock itself has its first two reads 6 ms apart at the least (first delay 0.5 s, ratio 1.05, phase 0.25). As E6.3 does for the reads it merges, every run counts them: per scenario, mode and clock phase the pairs of consecutive reads of the mode less than 1 ms apart with the largest such gap, and the pairs less than 0.002 s apart (for those the instant 0.002 s before the later read lies before the earlier read); reported per part and mode with the largest gap and its cell (statements.reads_within_1_ms). The synthetic numbers are in known_before_freezing",
+  "evaluation": "standard split, 10 devices, four clock phases; the staggered scenario only (S2 gains)",
+  "episodes": "not run (as E6.1)"
+ },
+ "cells": {
+  "variants": {
+   "th0.25_d10_r1.1": [
+    0.25,
+    1.1,
+    true,
+    10
+   ],
+   "th0.5_d10_r1.1": [
+    0.5,
+    1.1,
+    true,
+    10
+   ],
+   "th0.25_d10_r1.05": [
+    0.25,
+    1.05,
+    true,
+    10
+   ],
+   "th0.5_d10_r1.05": [
+    0.5,
+    1.05,
+    true,
+    10
+   ],
+   "th0.25_d0.5_r1.1": [
+    0.25,
+    1.1,
+    true,
+    0.5
+   ],
+   "th0.5_d0.5_r1.1": [
+    0.5,
+    1.1,
+    true,
+    0.5
+   ],
+   "th0.25_d0.5_r1.05": [
+    0.25,
+    1.05,
+    true,
+    0.5
+   ],
+   "th0.5_d0.5_r1.05": [
+    0.5,
+    1.05,
+    true,
+    0.5
+   ],
+   "th0.375_d10_r1.1": [
+    0.375,
+    1.1,
+    true,
+    10
+   ],
+   "th0.375_d10_r1.05": [
+    0.375,
+    1.05,
+    true,
+    10
+   ]
+  },
+  "variant_definition": "[theta in K, ratio of the restart clock, restart, first delay d0 of the restart clock in s], as in E6.1: a read of all sessions when the temperature differs by more than theta from the temperature at the latest read of all sessions; one log clock from the trigger (reads d0 and d0 * ratio^(m + p) after it), re-armed by the next trigger. Part V (ideal sensor): the full factorial theta 0.25 and 0.5 K, ratio 1.1 and 1.05, first delay 10 s and 0.5 s, and theta 0.375 K with the first delay 10 s and both ratios (ten variants). th0.25_d10_r1.1 and th0.5_d10_r1.1 are variants of E6.1 (there with other devices and with the instants 0.1 s before a read). The modes of part Q are th0.25_d10_r1.1 and th0.25_d10_r1.05 under a sensor, named <variant>_q<q>_o<o>",
+  "relax": [
+   "lg2018"
+  ],
+  "ea0": [
+   [
+    "flat",
+    0.21
+   ],
+   [
+    "ramp",
+    0.3,
+    0.04
+   ]
+  ],
+  "grid": {
+   "first_s": 30,
+   "ratio": 1.15,
+   "last_s": 604800,
+   "note": "as E6.1 (e61_config.json, cells.grid), with one change: every mode and clock phase is evaluated at the common instants and 0.002 s (E6.1: 0.1 s) before every one of its own reads R with base < R <= base + 7 days (in G, for the modes with a restart clock: only the reads up to 48 h after the last write that come at least 120 s after the previous read of the mode; for the joint clock every read). Common instants: anchor + 30 s * 1.15^n from every anchor (S: the step; R: the onset and the nominal end of the ramp; F: the onset and the last step of the rise; E: the onset and the return; G: the last write), the base + 7 days, 1 s after every listed change (S: the step; E: the onset and the return; F: the last step of the rise) and, in G, every 15 min for 7 days after the last write for the joint clock and, for the modes with a restart clock (all ten variants and the modes of part Q), every 15 min for 48 h, then every 60 min; only instants later than 60 s after the last write. A scenario of part Q has the common instants of the history in part V; its own reads (triggers at polls, restart clocks from them) give its instants before a read. An instant closer than 1e-6 s to a read of the mode is left out and counted. The baseline is evaluated at the same instants. The evaluation instants are a finite set. Where two reads of a mode are closer than 0.002 s (a trigger next to an event of a clock), the instant before the later read lies before the earlier one: it is then an instant of the previous gap, and the short gap itself has no instant"
+  },
+  "S": {
+   "dT_K": [
+    -20,
+    -5,
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    40
+   ],
+   "extra_onsets": [
+    [
+     20,
+     600
+    ],
+    [
+     40,
+     600
+    ],
+    [
+     20,
+     21600
+    ],
+    [
+     40,
+     21600
+    ]
+   ],
+   "modes": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th0.25_d10_r1.05",
+    "th0.5_d10_r1.05",
+    "th0.25_d0.5_r1.1",
+    "th0.5_d0.5_r1.1",
+    "th0.25_d0.5_r1.05",
+    "th0.5_d0.5_r1.05",
+    "th0.375_d10_r1.1",
+    "th0.375_d10_r1.05"
+   ]
+  },
+  "R": {
+   "ramps": [
+    [
+     20,
+     600
+    ],
+    [
+     40,
+     600
+    ],
+    [
+     20,
+     7200
+    ],
+    [
+     40,
+     7200
+    ],
+    [
+     -20,
+     7200
+    ],
+    [
+     10,
+     21600
+    ]
+   ],
+   "modes": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th0.25_d10_r1.05",
+    "th0.5_d10_r1.05",
+    "th0.25_d0.5_r1.1",
+    "th0.5_d0.5_r1.1",
+    "th0.25_d0.5_r1.05",
+    "th0.5_d0.5_r1.05",
+    "th0.375_d10_r1.1",
+    "th0.375_d10_r1.05"
+   ]
+  },
+  "E": {
+   "dT_tau": [
+    [
+     -20,
+     "1 day"
+    ],
+    [
+     20,
+     "1 day"
+    ],
+    [
+     40,
+     "1 h"
+    ]
+   ],
+   "modes": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th0.25_d10_r1.05",
+    "th0.5_d10_r1.05",
+    "th0.25_d0.5_r1.1",
+    "th0.5_d0.5_r1.1",
+    "th0.25_d0.5_r1.05",
+    "th0.5_d0.5_r1.05",
+    "th0.375_d10_r1.1",
+    "th0.375_d10_r1.05"
+   ]
+  },
+  "G": {
+   "amp_K": [
+    10
+   ],
+   "phases_deg": [
+    0.0,
+    22.5,
+    45.0,
+    67.5,
+    90.0,
+    112.5,
+    135.0,
+    157.5,
+    180.0,
+    202.5,
+    225.0,
+    247.5,
+    270.0,
+    292.5,
+    315.0,
+    337.5
+   ],
+   "modes": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th0.25_d10_r1.05",
+    "th0.5_d10_r1.05",
+    "th0.25_d0.5_r1.1",
+    "th0.5_d0.5_r1.1",
+    "th0.25_d0.5_r1.05",
+    "th0.5_d0.5_r1.05",
+    "th0.375_d10_r1.1",
+    "th0.375_d10_r1.05"
+   ],
+   "uniform_grid_s": 900,
+   "pre_read_within_s": 172800,
+   "pre_read_min_gap_s": 120,
+   "restart_modes_uniform_grid_later_s": 3600,
+   "note": "the daily sine of E6.1 with the amplitude 10 K only (16 phases); the 5-K sine of E6.1 is not run (histories.G)"
+  },
+  "F": {
+   "dT_K": [
+    20,
+    40
+   ],
+   "durations_s": [
+    10,
+    30,
+    60,
+    120,
+    300,
+    600
+   ],
+   "onsets_s": [
+    600,
+    3600
+   ],
+   "modes": [
+    "th0.25_d10_r1.1",
+    "th0.5_d10_r1.1",
+    "th0.25_d10_r1.05",
+    "th0.5_d10_r1.05",
+    "th0.25_d0.5_r1.1",
+    "th0.5_d0.5_r1.1",
+    "th0.25_d0.5_r1.05",
+    "th0.5_d0.5_r1.05",
+    "th0.375_d10_r1.1",
+    "th0.375_d10_r1.05"
+   ],
+   "note": "a linear rise of dT over the duration, in equal steps of at most 0.02 K (the ramp of E6.1), from the onset 10 min or 1 h after the last write, then constant: 2 to 240 K per minute; 24 rises, 48 cells in part V. The listed change of a rise is its last step (the rise of n steps ends duration / n before onset + duration). The two rises over 600 s with the onset at 1 h are the two 10-min ramps of R (the same histories; they are counted in R, without a listed change, and in F, with one)"
+  },
+  "Q": {
+   "poll_s": 1.0,
+   "latency_s": 1.0,
+   "configurations": [
+    [
+     0.125,
+     0.0
+    ],
+    [
+     0.125,
+     0.0625
+    ],
+    [
+     0.25,
+     0.0
+    ],
+    [
+     0.25,
+     0.125
+    ]
+   ],
+   "variants": [
+    "th0.25_d10_r1.1",
+    "th0.25_d10_r1.05"
+   ],
+   "families": [
+    "S",
+    "R",
+    "E",
+    "G",
+    "F"
+   ],
+   "relax": "lg2018",
+   "ea0": [
+    "flat",
+    0.21
+   ],
+   "bracket_tolerance_pct": 0.01,
+   "bracket": {
+    "0.125": "th0.375_d10_r<ratio>",
+    "0.25": "th0.5_d10_r<ratio>"
+   },
+   "note": "part Q: [q in K, offset o in K] of the codes o + n q; every history of the families S, R, E, G (10 K) and F, E_a0 flat 0.21 eV, the joint clock and the two variants under each of the four sensors: 65 scenarios per configuration (41 of the families of E6.1, 24 of F), 260 in all. Why flat 0.21 eV only: the sensor changes only the instants at which the rule reads (the measured history and the triggers do not depend on E_a0 or on the device), the comparison of T6.10 is made within one E_a0 variant, and with an ideal sensor the two E_a0 variants gave nearly the same cells for the variants of E6.2 (E6.1, lg2018, th0.25_d10_r1.1 and th0.5_d10_r1.1: ramp minus flat -0.036 to +0.079 % per cell over S, R, E and G 10 K); it also halves the cost of part Q. What it leaves out: where a calibration is held through a large change the E_a0 variant matters (E6.1, the joint clock, which holds its calibration through the steps: ramp minus flat -3.38 to +2.47 % per cell); under the sensor a calibration is held through a step for 1 s (1 to 2 s for a change at another time) and lags the fast rises of F, so in those seconds the ramp variant can differ from the flat one by more than with an ideal sensor. On the synthetic features it did not exceed the flat one by more than 0.031 % in 64 mode-cells of 8 histories (known_before_freezing, side check outside the plan); on the real features T6.10 says nothing about it (not_included)"
+  },
+  "theta_scans": {
+   "ratio 1.1, first delay 10 s": [
+    "th0.25_d10_r1.1",
+    "th0.375_d10_r1.1",
+    "th0.5_d10_r1.1"
+   ],
+   "ratio 1.05, first delay 10 s": [
+    "th0.25_d10_r1.05",
+    "th0.375_d10_r1.05",
+    "th0.5_d10_r1.05"
+   ],
+   "ratio 1.1, first delay 0.5 s": [
+    "th0.25_d0.5_r1.1",
+    "th0.5_d0.5_r1.1"
+   ],
+   "ratio 1.05, first delay 0.5 s": [
+    "th0.25_d0.5_r1.05",
+    "th0.5_d0.5_r1.05"
+   ]
+  },
+  "comparisons": [
+   [
+    "th0.25_d10_r1.1",
+    "th0.25_d10_r1.05"
+   ],
+   [
+    "th0.375_d10_r1.1",
+    "th0.375_d10_r1.05"
+   ],
+   [
+    "th0.5_d10_r1.1",
+    "th0.5_d10_r1.05"
+   ],
+   [
+    "th0.25_d0.5_r1.1",
+    "th0.25_d0.5_r1.05"
+   ],
+   [
+    "th0.5_d0.5_r1.1",
+    "th0.5_d0.5_r1.05"
+   ],
+   [
+    "th0.25_d10_r1.1",
+    "th0.25_d0.5_r1.1"
+   ],
+   [
+    "th0.5_d10_r1.1",
+    "th0.5_d0.5_r1.1"
+   ],
+   [
+    "th0.25_d10_r1.05",
+    "th0.25_d0.5_r1.05"
+   ],
+   [
+    "th0.5_d10_r1.05",
+    "th0.5_d0.5_r1.05"
+   ],
+   [
+    "joint",
+    "th0.25_d10_r1.1"
+   ],
+   [
+    "joint",
+    "th0.5_d10_r1.1"
+   ],
+   [
+    "joint",
+    "th0.25_d10_r1.05"
+   ],
+   [
+    "joint",
+    "th0.5_d10_r1.05"
+   ],
+   [
+    "joint",
+    "th0.25_d0.5_r1.1"
+   ],
+   [
+    "joint",
+    "th0.5_d0.5_r1.1"
+   ],
+   [
+    "joint",
+    "th0.25_d0.5_r1.05"
+   ],
+   [
+    "joint",
+    "th0.5_d0.5_r1.05"
+   ],
+   [
+    "joint",
+    "th0.375_d10_r1.1"
+   ],
+   [
+    "joint",
+    "th0.375_d10_r1.05"
+   ]
+  ]
+ },
+ "statements": {
+  "criterion": "that of E6.1 (e61_config.json, statements.criterion), unchanged: excess = the largest over the instants of the mode and clock phase and over the sessions of A(mode) - A(joint clock at constant temperature at the same instants), A = mean over the 10 devices of |e| without read noise; the excess of a cell is the largest over the four clock phases",
+  "labels": "as E6.1: GAIN ADEQUATE (excess <= 0.45 %), BORDERLINE (0.45 % < excess <= 0.55 %), GAIN NOT ADEQUATE (excess > 0.55 %); the primary output is the excess itself",
+  "scopes": "as E6.1: all evaluated instants (primary) and the evaluated instants outside the 60 s after a listed change (S: the step; E: the onset and the return; F: the last step of the rise; secondary). The secondary scope is called \"from 60 s\" (after a step or return) in S and E and \"at the evaluated instants outside the 60 s after the end of the rise, the rise included\" in F, because in F it keeps the rise itself and everything later than 60 s after its end; the 60 s after the end are the first-minute window of F. R and G have no listed change, so the two scopes are the same there. Part Q has the listed changes of the true history. A statement over S, R, E, G and F together names both (\"from 60 s after a step or return and, in F, outside the 60 s after the end of the rise, the rise included\")",
+  "first_minute": "as E6.1, for every S, E and F cell and mode (both parts): the largest excess within the 60 s after a listed change, with the age of the newest session at the change (F: at the onset of the rise). The text output of the pinned code heads this block \"First 60 s after a listed change (S and E; ...)\" also where it lists F: a label of the text only; the numbers are those of every family listed",
+  "T6.5-T6.7_on_the_cells_of_E6.1": "part V: T6.5 (counts per family and over the families, in both scopes, with the labels GAIN ADEQUATE IN EVERY CELL / NO CELL NOT ADEQUATE, SOME BORDERLINE / NOT IN EVERY CELL), T6.6 (theta 0.25 against 0.375 against 0.5 K for the two clocks with a first delay of 10 s, 0.25 against 0.5 K for the two with 0.5 s) and T6.7 (pairs: ratio 1.05 against 1.1 at every theta and first delay; first delay 0.5 s against 10 s at theta 0.25 and 0.5 K; every variant against the joint clock), computed by the functions of E6.1 over the 82 cells (lg2018) of the families S, R, E and G",
+  "T6.8_fast_rises": "part V: the same counts, scans and pairs over the 48 cells of F (24 rises, two E_a0 variants), in both scopes (at all evaluated instants; at the evaluated instants outside the 60 s after the end of the rise, the rise included), with the first-minute numbers of F",
+  "T6.9_duration": "part V: per mode, per rise (dT and onset; both E_a0 variants together) and over all four rises, per tested duration (600, 300, 120, 60, 30, 10 s): the largest excess at all evaluated instants, at the evaluated instants outside the 60 s after the end of the rise (the rise included) and at those within the 60 s, and the time of the largest excess relative to the end of the rise; in each scope (at all evaluated instants; at the evaluated instants outside the 60 s after the end of the rise, the rise included) the shortest tested duration D such that every tested duration from D s to 600 s is GAIN ADEQUATE in every cell, with the first tested duration below D that is not, and the same with \"not GAIN NOT ADEQUATE\" (<= 0.55 %). A duration is quoted with its rate (dT / duration), with the age of the newest session at the onset and with its scope. The scan says nothing about durations between, below or above the tested ones. A scan can be None: if the 600-s rise itself is above the limit, the result is not a limit on the duration and is not worded as one (with ratio 1.1 and Hermes the residual just before the reads of the restart clock, against the limit of 0.45 %: on the synthetic features of this draft (all rises, at the evaluated instants outside the 60 s after the end of the rise, the rise included, over the six tested durations) th0.25_d10_r1.1 0.344 to 0.462 (600 s: 0.344); th0.375_d10_r1.1 0.350 to 0.462 (600 s: 0.350); th0.5_d10_r1.1 0.356 to 0.463 (600 s: 0.356); th0.25_d0.5_r1.1 0.355 to 0.453 (600 s: 0.355); th0.5_d0.5_r1.1 0.388 to 0.461 (600 s: 0.388); E6.1 has the 10-min ramp of +40 K at 0.447 (theta 0.25 K) and 0.462 (theta 0.5 K) on miniImageNet with Hermes)",
+  "T6.10_sensor": "part Q, over its cells (S, R, E, G 10 K and F; lg2018, E_a0 flat 0.21 eV; 65 cells per configuration and variant: 41 of the families of E6.1, 24 of F), per configuration (q, o) and variant (th0.25_d10_r1.1, th0.25_d10_r1.05 under the sensor): the counts of E6.1 (counts per family, T6.5 labels, first-minute numbers) in both scopes (at all evaluated instants; from 60 s after a step or return and, in F, at the evaluated instants outside the 60 s after the end of the rise, the rise included), for the families of E6.1 and for F separately; and per scope the bracket: BRACKETED if in every cell the excess under the sensor is at most the excess of the ideal-sensor variant with theta + q (same ratio and first delay: th0.375_d10_r<ratio> for q = 0.125 K, th0.5_d10_r<ratio> for q = 0.25 K) in the same history and E_a0 variant of part V plus 0.01 %; otherwise NOT BRACKETED. Reported with it: the largest exceedance and its cell; per part (families of E6.1, F) the same label, the number of cells above the bracket and the largest exceedance; per family the cells above the bracket; and the excess under the sensor minus that of the same variant with the ideal sensor over all 65 cells (smallest, median, largest; computed by the code, field against_the_ideal_sensor). The same difference per part is not computed by the code; it is derived from the stored cell outputs by this rule and quoted only as so derived: for a configuration (q, o), a variant v, a scope (key excess for all evaluated instants, excess_after_60s for the secondary scope) and a part (the 41 scenarios of part Q of that configuration in S, R, E and G, or its 24 in F), for every such scenario d = (the largest over the four clock phases of record.cells[<label>][<v>_q<q>_o<o>][key]) minus (the largest over the four clock phases of record.cells[<ideal>][<v>][key]), with record the run output E62_S<setting>_<dataset>.json and <ideal> the part-V scenario of the same history with E_a0 flat 0.21 eV (its label is the label of the part-Q scenario without \" [sensor q<q> o<o>]\"; the field ideal of the arrays meta); the triple is the smallest d, the median of the d (numpy.median) and the largest d. The label over all cells is the statement; the per-part labels are reported next to it, so that a NOT BRACKETED that comes from F alone is seen as such. The reasoning behind the bracket is rule.sensor_bracket",
+  "combination": "statements are made for lg2018 (the only relaxation form run). Per device model the two data sets are used together: the counts are quoted for each data set, \"in every cell\" and BRACKETED need both data sets, and a theta of T6.6 or a duration of T6.9 is the more restrictive of the two (the smaller theta, the longer duration; None if it is None on either). PCMLike and Hermes are both statements of E6.2 and are quoted side by side; \"for both device models\" needs all four runs. In T6.10 a code size q is quoted only with both offsets (the weaker of the two labels)",
+  "relation_to_E6.1": "th0.25_d10_r1.1 and th0.5_d10_r1.1 are run here on 82 cells of E6.1 (S, R, E, G 10 K) with other devices and with instants closer to the reads. The comparison is made per device model on the label of T6.5 over the two data sets together (the combination rule), per scope, against the labels and counts of E6.1 over the same 82 cells (known_before_freezing; they have the labels of E6.1 over its 114 cells). The counts of both experiments are always reported side by side, and the counts of E6.1 over its 114 cells stay the published ones. If the two labels differ, the paper words the variant with the weaker of the two labels, whichever experiment it comes from; no number of E6.1 is replaced or dropped",
+  "candidates": "named before the freeze. (a) For the secondary scope on the cells of E6.1: th0.25_d10_r1.05 as the variant expected to be GAIN ADEQUATE IN EVERY CELL for both device models (the residual of E6.1 with Hermes lies just before the reads of the ratio-1.1 clock and should scale with the logarithm of the ratio). (b) For all instants on the cells of E6.1 and of F together: th0.25_d0.5_r1.05. There is no candidate for T6.9 or T6.10",
+  "which_variant_is_quoted": "the counts of all ten variants are reported. Where one variant is named as \"a rule that was adequate\" for a scope and a set of cells, it is, among the variants that are GAIN ADEQUATE IN EVERY CELL there for the device model(s) named, the one with the smallest largest number of reads per day in G; if a candidate is not that variant, the candidate is reported next to it",
+  "outcomes_fixed_by_what_is_known": "from known_before_freezing (E6.1 on the real features; the synthetic runs of the drafts with the code-test device seeds) the following are expected and are not findings of E6.2 if they occur. (1) Part V, cells of E6.1 (82), all instants: no variant with a first delay of 10 s is GAIN ADEQUATE IN EVERY CELL. In E6.1 (statements.counts.all, th0.25_d10_r1.1 and th0.5_d10_r1.1, lg2018, the 82 cells) the cells that are GAIN NOT ADEQUATE in all four runs are E +40 K for 1 h (both E_a0), S +20 K 10 min after the last write (both E_a0), S +40 K 1 h after the last write (both E_a0), S +40 K 10 min after the last write (both E_a0) (8 cells); S +20 K 1 h after the last write is adequate in all four runs; miniImageNet Hermes, th0.25_d10_r1.1: also S +40 K 6 h after the last write (both E_a0) (10 cells); miniImageNet Hermes, th0.5_d10_r1.1: also G 10 K phase 202.5 (both E_a0), G 10 K phase 225 (both E_a0), S +40 K 6 h after the last write (both E_a0) (14 cells); no other run has another failing cell. With PCMLike the failing S and E cells fail in the first 10 s after the step, before the first read of the restart clock (E6.1 post-run review). Largest excess 5.09 to 6.33 % over the four runs and both variants of E6.1. On the synthetic features of this draft exactly these 8 cells, and no other, are GAIN NOT ADEQUATE for every variant with a first delay of 10 s (all 6, both device models). With a first delay of 0.5 s the synthetic cells were GAIN ADEQUATE IN EVERY CELL with PCMLike (largest 0.30 to 0.38) and GAIN ADEQUATE IN EVERY CELL / NO CELL NOT ADEQUATE, SOME BORDERLINE with Hermes (largest 0.28 to 0.47), with an ideal sensor; with the sensor of part Q the trigger comes 1 to 2 s after a change and the calibration from before it is held until then, whatever the first delay (rule.sensor_bracket (ii)); in E6.1 the excess on the real class vectors was 1.07 (CIFAR-100) and 1.20 (miniImageNet) times the synthetic one (median), so these cells can be BORDERLINE or worse on the real features. (2) Part V, cells of E6.1, from 60 s: the variants with ratio 1.05 were GAIN ADEQUATE IN EVERY CELL on the synthetic features with PCMLike (largest 0.19 to 0.29) and GAIN ADEQUATE IN EVERY CELL with Hermes (largest 0.24 to 0.35); the variants with ratio 1.1 had 82/0/0 (PCMLike, largest 0.37 to 0.38) and 74/8/0, 76/6/0 (Hermes, largest 0.47) adequate/borderline/not adequate cells, as th0.25_d10_r1.1 and th0.5_d10_r1.1 in E6.1 over the same 82 cells (PCMLike: adequate or one borderline cell; Hermes: borderline or not adequate cells; known_before_freezing). theta 0.375 K is not expected to lie between 0.25 and 0.5 K in every cell (the excess is not monotone in theta: rule.sensor_bracket). (3) Family F (48 cells), all instants: with a first delay of 10 s the short rises fail (20 cells not adequate on the synthetic features with PCMLike, 20 with Hermes), within the 60 s after the end of the rise; with 0.5 s the synthetic F cells were GAIN ADEQUATE IN EVERY CELL (PCMLike, largest 0.19 to 0.37) and GAIN ADEQUATE IN EVERY CELL / NO CELL NOT ADEQUATE, SOME BORDERLINE (Hermes, largest 0.24 to 0.46), with an ideal sensor; with the sensor of part Q the trigger comes 1 to 2 s after a change and the calibration from before it is held until then, whatever the first delay (rule.sensor_bracket (ii)). At the evaluated instants outside the 60 s after the end of the rise, the rise included, every variant: largest 0.19 to 0.37 (PCMLike) and 0.23 to 0.46 (Hermes) on the synthetic features. T6.9 at all evaluated instants with a first delay of 10 s is set by the 60 s after the end of the rise. (4) Part Q, T6.10: the expected label per variant, code size q and device model, from the synthetic runs of this draft (CIFAR-100 split; for a code size q the larger exceedance of its two offsets, as the combination rule quotes q with the weaker label) with the fixed margin 0.02 %: a synthetic exceedance above 0.02 %: NOT BRACKETED expected on the real features; at or below 0.02 %: open. All evaluated instants: NOT BRACKETED expected for every variant, q and device model (synthetic exceedance +2.81 to +3.27): in the second after a step the calibration from before the step is held (rule.sensor_bracket (ii)). From 60 s after a listed change (for F: at the evaluated instants outside the 60 s after the end of the rise, the rise included), the overall label (the statement): th0.25_d10_r1.1, q 0.125 K: PCMLike NOT BRACKETED expected (+0.763), Hermes NOT BRACKETED expected (+0.828); th0.25_d10_r1.1, q 0.25 K: PCMLike NOT BRACKETED expected (+0.762), Hermes NOT BRACKETED expected (+0.827); th0.25_d10_r1.05, q 0.125 K: PCMLike NOT BRACKETED expected (+0.958), Hermes NOT BRACKETED expected (+1.062); th0.25_d10_r1.05, q 0.25 K: PCMLike NOT BRACKETED expected (+0.957), Hermes NOT BRACKETED expected (+1.061). Per part, reported next to it: families of E6.1: th0.25_d10_r1.1, q 0.125 K: PCMLike open (+0.008), Hermes open (+0.012); th0.25_d10_r1.1, q 0.25 K: PCMLike NOT BRACKETED expected (+0.045), Hermes NOT BRACKETED expected (+0.053); th0.25_d10_r1.05, q 0.125 K: PCMLike open (+0.016), Hermes open (+0.011); th0.25_d10_r1.05, q 0.25 K: PCMLike open (+0.016), Hermes NOT BRACKETED expected (+0.022); F: th0.25_d10_r1.1, q 0.125 K: PCMLike NOT BRACKETED expected (+0.763), Hermes NOT BRACKETED expected (+0.828); th0.25_d10_r1.1, q 0.25 K: PCMLike NOT BRACKETED expected (+0.762), Hermes NOT BRACKETED expected (+0.827); th0.25_d10_r1.05, q 0.125 K: PCMLike NOT BRACKETED expected (+0.958), Hermes NOT BRACKETED expected (+1.062); th0.25_d10_r1.05, q 0.25 K: PCMLike NOT BRACKETED expected (+0.957), Hermes NOT BRACKETED expected (+1.061). (5) The reads, the triggers, the evaluation instants and the reads less than 1 ms apart depend only on the plan and are known from the synthetic runs (7 pairs of reads less than 1 ms apart over all modes, cells and clock phases, largest gap 0.902 ms; 21 less than 2 ms apart; the same in both settings). What E6.2 can find: whether (1) to (4) hold on the real class vectors of both data sets and with both device models, in particular whether the candidate th0.25_d10_r1.05 is adequate in every cell from 60 s with Hermes and whether the first delay of 0.5 s keeps every cell inside the band at all instants (with an ideal sensor); the durations of T6.9; the labels marked open in (4); the counts of the two repeated variants with other devices and with instants closer to the reads",
+  "reported": "per cell and mode everything E6.1 reports (the excess per clock phase in both scopes and within the first 60 s, the excess over the own schedule at constant temperature, E and baseline_E, the worst element with its time after the base, session and time since the read in use, the largest excess of a single device, reads, added reads and triggers per day, the numbers of instants), in both parts",
+  "reads_within_1_ms": "reported, not a decision: per part (V, Q), group of families (S, R, E, G; F) and mode, the pairs of consecutive reads less than 1 ms apart over all cells and clock phases, the cells with such a pair, the largest gap and its cell, and the pairs less than 0.002 s apart (common.reads_within_1_ms); per cell and mode in the cells",
+  "wording": [
+   "every sentence says: in this model (a first-order temperature model built from published relations, not fitted to a measured temperature dependence of these devices), with the relaxation form lg2018, with an ideal temperature sensor (part V) or the sensor of part Q with its parameters, and instantaneous reads, for the systematic session-gain error without read noise on 10 devices, relative to the joint clock at constant temperature, at the evaluated instants; a label does not mean accuracy equivalence; a mode is quoted with its family counts, its scope and its reads per day",
+   "the wording branches of E6.1 (e61_config.json, statements.wording) apply per scope and per device model: adequate in every cell -> \"within 0.5 % ... in all N cells ..., at x reads per day\"; no GAIN NOT ADEQUATE cell but some BORDERLINE -> \"within 0.55 % in all N cells; within 0.45 % in M of them\", with the cells named; otherwise the smallest largest-excess with its mode, family and scope",
+   "T6.9, in the form of its scope; at all evaluated instants: \"a rise of +40 K (+20 K) lasting from D s to 600 s (tested durations), starting when the newest session was 10 min (1 h) old, stayed within 0.45 % (GAIN ADEQUATE) at all evaluated instants with <mode>; at D2 s the largest excess was x % (<label>)\" (<label>: the label of x, BORDERLINE or GAIN NOT ADEQUATE, so that a rounded x is never read as within the limit; D: the duration of T6.9 by statements.combination; D2 the first tested duration below D that is not adequate, and x its largest excess, both from the data set that sets D, named; if both data sets set D, the larger x; if D = 10 s there is no D2 and the clause \"at D2 s ...\" is left out; if D = 600 s, \"lasting 600 s (the longest tested)\" in place of \"lasting from D s to 600 s (tested durations)\"); in the secondary scope the same with \"at the evaluated instants outside the 60 s after the end of the rise, the rise included\" in place of \"at all evaluated instants\", quoted only together with and after the form at all evaluated instants for the same rise and mode; the same with the limit 0.55 % where the two durations differ, with the time of the largest excess relative to the end of the rise; an excess in (0.45, 0.55] is called BORDERLINE, not a failure; not allowed: \"over D s or longer\" or any duration above 600 s or between the tested ones; a rate limit as a property of the rule without the tested dT, onsets and durations; \"any realistic change\"; wording a None scan as a limit on the duration; the secondary scope of F called \"from 60 s after the rise\"",
+   "candidate (a): if it is adequate in every cell for both device models in the secondary scope, say so with its reads per day next to those of th0.25_d10_r1.1, and with the primary scope first; if not, give its counts and its largest excess per device model. \"No tested variant is adequate with Hermes\" may be written only if none of the ten is. Candidate (b) likewise for all instants",
+   "a first delay of 0.5 s: quote the first-minute numbers with the session age next to those of 10 s, and next to every statement at all evaluated instants about a variant with a first delay of 0.5 s (part V, ideal sensor) the caveat that with the sensor of part Q the trigger comes 1 to 2 s after a change and the calibration from before it is held until then, whatever the first delay; not allowed: \"an earlier first read removes the failure\" unless the variant is adequate in every S, E and F cell at all instants on both data sets of the device model named, and then only with that caveat",
+   "theta 0.375 K: quoted as one tested value between 0.25 and 0.5 K with its counts; not allowed: an interpolated theta, or \"theta up to 0.375 K\" from T6.6 unless every tested theta up to it is adequate in every cell",
+   "T6.10: the statement is the overall label (over all 65 cells of a configuration and variant, per scope); a per-part label (families of E6.1; F) is quoted only next to the overall label and says that it is per part; the per-part triple of T6.10 is quoted per data set and configuration, or as the range over all of them, never from one run picked after the run. BRACKETED: \"with a sensor polled every second with a latency of 1 s and codes of q K (both offsets tested), no noise, <mode> (the variant name, e.g. th0.25_d10_r1.05) stayed within the excess of the ideal-sensor variant <bracket variant> (+0.01 %) in all N cells, <scope>, with E_a0 0.21 eV\", always with the counts of the mode under the sensor, its reads per day and the note that sensor noise, other polling rates and latencies and the conductance-dependent E_a0 were not tested; NOT BRACKETED: the largest exceedance with its cell and family and the per-part labels; the per-part difference from the ideal sensor only as derived by the rule of statements.T6.10_sensor; the counts of part Q are worded like those of part V, with \"with the sensor of part Q (...)\" in place of \"with an ideal sensor\"; not allowed: \"the rule with theta = 0.25 K\" in place of the mode name",
+   "not allowed in any case: everything not allowed in E6.1 (\"temperature-robust\"; a \"validated\" or \"sufficient\" theta, ratio, first delay or rate; adequacy without the baseline, the scope, the relaxation form, the families and the reads per day; \"worst case\"; a first-minute number without the age of the newest session; reads per day as an energy; \"diurnal variation is handled\"; the counts of the secondary scope without the primary ones; a nominal theta without the note on the overshoot of the trigger); \"practical\"; choosing variants, families or durations afterwards; calling th0.25_d10_r1.1 or th0.5_d10_r1.1 \"confirmed\" or \"replicated\" beyond the counts of both experiments; \"realisable\", \"implementable\" or \"a real sensor\" without the sensor parameters and the T6.10 label; \"a sensor of q K suffices\"; sensor noise, other polling rates or latencies, or the ramp E_a0 under the sensor as tested; a statement about kim or the 5-K sine from E6.2"
+  ]
+ },
+ "known_before_freezing": {
+  "source": "E6.1: results/E61_S<setting>_<dataset>.json and results/e61_S<setting>_<dataset>_runs.npz (real features, device seeds 280-289, instants 0.1 s before a read), plan 3483b3cc3efa; the post-run review of E6.1 (own engine, 30 further devices with seeds 1000-1029). Synthetic runs of the drafts of E6.2: code-test seeds 900-909, synthetic class vectors (100 x 16), CIFAR-100 split; see the entries synthetic_*",
+  "E6.1_kim_variants_with_a_10_s_first_delay_and_theta_up_to_1_K (adequate/borderline/not adequate of 114 kim cells)": {
+   "th0.25_d10_r1.1 | all": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.094",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.106",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.083",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.095"
+   },
+   "th0.25_d10_r1.1 | after_60s": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.094",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.106",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.083",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.095"
+   },
+   "th0.5_d10_r1.1 | all": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.094",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.115",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.088",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.109"
+   },
+   "th0.5_d10_r1.1 | after_60s": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.094",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.115",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.088",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.109"
+   },
+   "th1_d10_r1.1 | all": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.177",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.211",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.166",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.208"
+   },
+   "th1_d10_r1.1 | after_60s": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.177",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.211",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.166",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.208"
+   },
+   "th0.5_d10 | all": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.166",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.187",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.148",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.172"
+   },
+   "th0.5_d10 | after_60s": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.166",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.187",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.148",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.172"
+   },
+   "th1_d10 | all": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.181",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.243",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.168",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.23"
+   },
+   "th1_d10 | after_60s": {
+    "CIFAR-100 PCMLike": "114/0/0 of 114, largest 0.181",
+    "miniImageNet PCMLike": "114/0/0 of 114, largest 0.243",
+    "CIFAR-100 Hermes": "114/0/0 of 114, largest 0.168",
+    "miniImageNet Hermes": "114/0/0 of 114, largest 0.23"
+   }
+  },
+  "E6.1_kim_summary": "all 5 variants (th0.25_d10_r1.1, th0.5_d10_r1.1, th1_d10_r1.1, th0.5_d10, th1_d10) GAIN ADEQUATE IN EVERY CELL in all four runs and both scopes; largest excess 0.083 to 0.243 % (the two variants repeated in E6.2: 0.083 to 0.115 %). The range 0.08-0.26 % of the E6.1 results note includes th0.5, th1 and th0.5_r1.1 (first delay 60 s)",
+  "E6.1_G_5_K_against_10_K (lg2018, both E_a0; largest excess over the 32 cells of each amplitude, from the stored curves, equal to the JSON to 1e-5)": {
+   "th0.25_d10_r1.1": {
+    "CIFAR-100 PCMLike": "5 K 0.1834, 10 K 0.2038; 5 K below 10 K in 26 of 32 pairs (same phase and E_a0)",
+    "miniImageNet PCMLike": "5 K 0.2036, 10 K 0.2284; 5 K below 10 K in 25 of 32 pairs (same phase and E_a0)",
+    "CIFAR-100 Hermes": "5 K 0.2385, 10 K 0.2611; 5 K below 10 K in 24 of 32 pairs (same phase and E_a0)",
+    "miniImageNet Hermes": "5 K 0.2752, 10 K 0.3009; 5 K below 10 K in 25 of 32 pairs (same phase and E_a0)"
+   },
+   "th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "5 K 0.3210, 10 K 0.4069; 5 K below 10 K in 30 of 32 pairs (same phase and E_a0)",
+    "miniImageNet PCMLike": "5 K 0.3568, 10 K 0.4539; 5 K below 10 K in 30 of 32 pairs (same phase and E_a0)",
+    "CIFAR-100 Hermes": "5 K 0.4093, 10 K 0.5295; 5 K below 10 K in 30 of 32 pairs (same phase and E_a0)",
+    "miniImageNet Hermes": "5 K 0.4765, 10 K 0.6077; 5 K below 10 K in 30 of 32 pairs (same phase and E_a0)"
+   }
+  },
+  "E6.1_counts_lg2018_over_the_82_cells_of_E6.2_and_the_114_of_E6.1 (adequate/borderline/not adequate)": {
+   "th0.25_d10_r1.1 | all": {
+    "CIFAR-100 PCMLike": "82 cells: 74/0/8, NOT IN EVERY CELL, largest 5.091 in S lg2018 flat0.21 +40 onset 10 min; per family S 26/0/6, R 12/0/0, E 4/0/2, G 32/0/0 | 114 cells (published): 106/0/8, NOT IN EVERY CELL",
+    "miniImageNet PCMLike": "82 cells: 74/0/8, NOT IN EVERY CELL, largest 5.766 in S lg2018 flat0.21 +40 onset 10 min; per family S 26/0/6, R 12/0/0, E 4/0/2, G 32/0/0 | 114 cells (published): 106/0/8, NOT IN EVERY CELL",
+    "CIFAR-100 Hermes": "82 cells: 72/2/8, NOT IN EVERY CELL, largest 5.493 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 24/2/6, R 12/0/0, E 4/0/2, G 32/0/0 | 114 cells (published): 104/2/8, NOT IN EVERY CELL",
+    "miniImageNet Hermes": "82 cells: 72/0/10, NOT IN EVERY CELL, largest 6.328 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 24/0/8, R 12/0/0, E 4/0/2, G 32/0/0 | 114 cells (published): 104/0/10, NOT IN EVERY CELL"
+   },
+   "th0.25_d10_r1.1 | after_60s": {
+    "CIFAR-100 PCMLike": "82 cells: 82/0/0, GAIN ADEQUATE IN EVERY CELL, largest 0.395 in S lg2018 ramp0.3-0.04 +40; per family S 32/0/0, R 12/0/0, E 6/0/0, G 32/0/0 | 114 cells (published): 114/0/0, GAIN ADEQUATE IN EVERY CELL",
+    "miniImageNet PCMLike": "82 cells: 82/0/0, GAIN ADEQUATE IN EVERY CELL, largest 0.442 in S lg2018 flat0.21 +40; per family S 32/0/0, R 12/0/0, E 6/0/0, G 32/0/0 | 114 cells (published): 114/0/0, GAIN ADEQUATE IN EVERY CELL",
+    "CIFAR-100 Hermes": "82 cells: 74/8/0, NO CELL NOT ADEQUATE, SOME BORDERLINE, largest 0.541 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 26/6/0, R 12/0/0, E 4/2/0, G 32/0/0 | 114 cells (published): 106/8/0, NO CELL NOT ADEQUATE, SOME BORDERLINE",
+    "miniImageNet Hermes": "82 cells: 74/0/8, NOT IN EVERY CELL, largest 0.620 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 26/0/6, R 12/0/0, E 4/0/2, G 32/0/0 | 114 cells (published): 106/0/8, NOT IN EVERY CELL"
+   },
+   "th0.5_d10_r1.1 | all": {
+    "CIFAR-100 PCMLike": "82 cells: 74/0/8, NOT IN EVERY CELL, largest 5.091 in S lg2018 flat0.21 +40 onset 10 min; per family S 26/0/6, R 12/0/0, E 4/0/2, G 32/0/0 | 114 cells (published): 106/0/8, NOT IN EVERY CELL",
+    "miniImageNet PCMLike": "82 cells: 73/1/8, NOT IN EVERY CELL, largest 5.766 in S lg2018 flat0.21 +40 onset 10 min; per family S 26/0/6, R 12/0/0, E 4/0/2, G 31/1/0 | 114 cells (published): 105/1/8, NOT IN EVERY CELL",
+    "CIFAR-100 Hermes": "82 cells: 68/6/8, NOT IN EVERY CELL, largest 5.493 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 24/2/6, R 12/0/0, E 4/0/2, G 28/4/0 | 114 cells (published): 100/6/8, NOT IN EVERY CELL",
+    "miniImageNet Hermes": "82 cells: 55/13/14, NOT IN EVERY CELL, largest 6.328 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 24/0/8, R 10/2/0, E 4/0/2, G 17/11/4 | 114 cells (published): 84/16/14, NOT IN EVERY CELL"
+   },
+   "th0.5_d10_r1.1 | after_60s": {
+    "CIFAR-100 PCMLike": "82 cells: 82/0/0, GAIN ADEQUATE IN EVERY CELL, largest 0.407 in G lg2018 ramp0.3-0.04 10 phase 225; per family S 32/0/0, R 12/0/0, E 6/0/0, G 32/0/0 | 114 cells (published): 114/0/0, GAIN ADEQUATE IN EVERY CELL",
+    "miniImageNet PCMLike": "82 cells: 81/1/0, NO CELL NOT ADEQUATE, SOME BORDERLINE, largest 0.454 in G lg2018 ramp0.3-0.04 10 phase 225; per family S 32/0/0, R 12/0/0, E 6/0/0, G 31/1/0 | 114 cells (published): 113/1/0, NO CELL NOT ADEQUATE, SOME BORDERLINE",
+    "CIFAR-100 Hermes": "82 cells: 70/12/0, NO CELL NOT ADEQUATE, SOME BORDERLINE, largest 0.541 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 26/6/0, R 12/0/0, E 4/2/0, G 28/4/0 | 114 cells (published): 102/12/0, NO CELL NOT ADEQUATE, SOME BORDERLINE",
+    "miniImageNet Hermes": "82 cells: 57/13/12, NOT IN EVERY CELL, largest 0.620 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 26/0/6, R 10/2/0, E 4/0/2, G 17/11/4 | 114 cells (published): 86/16/12, NOT IN EVERY CELL"
+   },
+   "joint | all": {
+    "CIFAR-100 PCMLike": "82 cells: 12/2/68, NOT IN EVERY CELL, largest 19.421 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 10/2/20, R 2/0/10, E 0/0/6, G 0/0/32 | 114 cells (published): 12/2/100, NOT IN EVERY CELL",
+    "miniImageNet PCMLike": "82 cells: 11/2/69, NOT IN EVERY CELL, largest 22.411 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 10/2/20, R 1/0/11, E 0/0/6, G 0/0/32 | 114 cells (published): 11/2/101, NOT IN EVERY CELL",
+    "CIFAR-100 Hermes": "82 cells: 11/1/70, NOT IN EVERY CELL, largest 22.145 in S lg2018 ramp0.3-0.04 +40 onset 360 min; per family S 10/1/21, R 1/0/11, E 0/0/6, G 0/0/32 | 114 cells (published): 11/1/102, NOT IN EVERY CELL",
+    "miniImageNet Hermes": "82 cells: 11/1/70, NOT IN EVERY CELL, largest 25.858 in S lg2018 ramp0.3-0.04 +40; per family S 10/1/21, R 1/0/11, E 0/0/6, G 0/0/32 | 114 cells (published): 11/1/102, NOT IN EVERY CELL"
+   },
+   "joint | after_60s": {
+    "CIFAR-100 PCMLike": "82 cells: 12/2/68, NOT IN EVERY CELL, largest 19.421 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 10/2/20, R 2/0/10, E 0/0/6, G 0/0/32 | 114 cells (published): 12/2/100, NOT IN EVERY CELL",
+    "miniImageNet PCMLike": "82 cells: 11/2/69, NOT IN EVERY CELL, largest 22.411 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family S 10/2/20, R 1/0/11, E 0/0/6, G 0/0/32 | 114 cells (published): 11/2/101, NOT IN EVERY CELL",
+    "CIFAR-100 Hermes": "82 cells: 11/1/70, NOT IN EVERY CELL, largest 22.145 in S lg2018 ramp0.3-0.04 +40 onset 360 min; per family S 10/1/21, R 1/0/11, E 0/0/6, G 0/0/32 | 114 cells (published): 11/1/102, NOT IN EVERY CELL",
+    "miniImageNet Hermes": "82 cells: 11/1/70, NOT IN EVERY CELL, largest 25.858 in S lg2018 ramp0.3-0.04 +40; per family S 10/1/21, R 1/0/11, E 0/0/6, G 0/0/32 | 114 cells (published): 11/1/102, NOT IN EVERY CELL"
+   }
+  },
+  "E6.1_ramp_minus_flat_E_a0 (lg2018, S, R, E, G 10 K)": {
+   "th0.25_d10_r1.1": "ramp minus flat per cell (41 histories x 2 scopes x 4 runs): -0.024 to +0.079 %, median +0.0002",
+   "th0.5_d10_r1.1": "ramp minus flat per cell (41 histories x 2 scopes x 4 runs): -0.036 to +0.079 %, median +0.0004",
+   "joint": "ramp minus flat per cell (41 histories x 2 scopes x 4 runs): -3.383 to +2.474 %, median -0.0036"
+  },
+  "E6.1_first_minute_lg2018 (largest excess %, cells above the budget of cells)": {
+   "S | joint": {
+    "CIFAR-100 PCMLike": "17.143 (18 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "miniImageNet PCMLike": "19.972 (18 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "CIFAR-100 Hermes": "18.451 (18 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "miniImageNet Hermes": "21.919 (19 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min"
+   },
+   "S | th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "5.091 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "miniImageNet PCMLike": "5.766 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "CIFAR-100 Hermes": "5.493 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "miniImageNet Hermes": "6.328 (8 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min"
+   },
+   "E | joint": {
+    "CIFAR-100 PCMLike": "10.848 (6 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "miniImageNet PCMLike": "13.049 (6 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "CIFAR-100 Hermes": "11.786 (6 of 6) in E lg2018 flat0.21 +40 1 h",
+    "miniImageNet Hermes": "14.481 (6 of 6) in E lg2018 ramp0.3-0.04 +40 1 h"
+   },
+   "E | th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "1.453 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "miniImageNet PCMLike": "1.642 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "CIFAR-100 Hermes": "1.837 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "miniImageNet Hermes": "2.113 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h"
+   }
+  },
+  "E6.1_after_an_instantaneous_step (th0.5_d10_r1.1; largest over the clock phases of the excess 1 s after the step | 0.1 s before the first restart read at 10 s | between 10 and 60 s)": {
+   "S lg2018 flat0.21 +40 onset 10 min": {
+    "CIFAR-100 PCMLike": "0.747 | 5.091 | 0.382",
+    "miniImageNet PCMLike": "0.85 | 5.766 | 0.431",
+    "CIFAR-100 Hermes": "0.73 | 5.414 | 0.493",
+    "miniImageNet Hermes": "0.849 | 6.27 | 0.57"
+   },
+   "S lg2018 ramp0.3-0.04 +40 onset 10 min": {
+    "CIFAR-100 PCMLike": "0.746 | 5.088 | 0.382",
+    "miniImageNet PCMLike": "0.846 | 5.742 | 0.429",
+    "CIFAR-100 Hermes": "0.742 | 5.493 | 0.501",
+    "miniImageNet Hermes": "0.859 | 6.328 | 0.575"
+   },
+   "S lg2018 flat0.21 +40": {
+    "CIFAR-100 PCMLike": "0.001 | 1.453 | 0.289",
+    "miniImageNet PCMLike": "0.001 | 1.642 | 0.325",
+    "CIFAR-100 Hermes": "0.001 | 1.807 | 0.375",
+    "miniImageNet Hermes": "0.001 | 2.092 | 0.433"
+   },
+   "S lg2018 flat0.21 +40 onset 360 min": {
+    "CIFAR-100 PCMLike": "0.008 | 0.352 | 0.098",
+    "miniImageNet PCMLike": "0.009 | 0.396 | 0.11",
+    "CIFAR-100 Hermes": "0.01 | 0.458 | 0.128",
+    "miniImageNet Hermes": "0.012 | 0.529 | 0.148"
+   },
+   "S lg2018 flat0.21 +20 onset 10 min": {
+    "CIFAR-100 PCMLike": "0.0 | 0.744 | 0.188",
+    "miniImageNet PCMLike": "0.0 | 0.846 | 0.213",
+    "CIFAR-100 Hermes": "0.0 | 0.716 | 0.206",
+    "miniImageNet Hermes": "0.0 | 0.834 | 0.24"
+   },
+   "S lg2018 flat0.21 +20": {
+    "CIFAR-100 PCMLike": "-0.0 | 0.0 | 0.045",
+    "miniImageNet PCMLike": "-0.0 | 0.0 | 0.051",
+    "CIFAR-100 Hermes": "-0.0 | 0.0 | 0.056",
+    "miniImageNet Hermes": "-0.0 | 0.0 | 0.065"
+   }
+  },
+  "E6.1_after_an_instantaneous_step_note": "1 s after the step the mode has read once, at the step, so this excess is what a restart clock with a first delay of 1 s has just before its first read. With PCMLike it gives the first-delay-1-s variants of the first draft GAIN NOT ADEQUATE at all instants in the +40 K step 10 min after the last write; with Hermes and ratio 1.1 other cells fail from 60 s as well (the ratio residual, see E6.1_counts). Under the sensor of part Q a step at an integer second is seen 1 s later: in that second the mode has not read since before the step",
+  "E6.1_per_family_lg2018_all_instants (G: both amplitudes)": {
+   "R | th0.25_d10_r1.1": {
+    "CIFAR-100 PCMLike": "12/0/0 of 12, largest 0.292 in R lg2018 ramp0.3-0.04 +40 in 10 min, reads per day 34-106",
+    "miniImageNet PCMLike": "12/0/0 of 12, largest 0.326 in R lg2018 flat0.21 +40 in 10 min, reads per day 34-106",
+    "CIFAR-100 Hermes": "12/0/0 of 12, largest 0.394 in R lg2018 ramp0.3-0.04 +40 in 10 min, reads per day 34-106",
+    "miniImageNet Hermes": "12/0/0 of 12, largest 0.447 in R lg2018 ramp0.3-0.04 +40 in 10 min, reads per day 34-106"
+   },
+   "R | th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "12/0/0 of 12, largest 0.302 in R lg2018 ramp0.3-0.04 +40 in 10 min, reads per day 33-66",
+    "miniImageNet PCMLike": "12/0/0 of 12, largest 0.338 in R lg2018 flat0.21 +40 in 10 min, reads per day 33-66",
+    "CIFAR-100 Hermes": "12/0/0 of 12, largest 0.407 in R lg2018 ramp0.3-0.04 +40 in 10 min, reads per day 33-66",
+    "miniImageNet Hermes": "10/2/0 of 12, largest 0.462 in R lg2018 ramp0.3-0.04 +40 in 10 min, reads per day 33-66"
+   },
+   "G | th0.25_d10_r1.1": {
+    "CIFAR-100 PCMLike": "64/0/0 of 64, largest 0.204 in G lg2018 ramp0.3-0.04 10 phase 315, reads per day 476-955",
+    "miniImageNet PCMLike": "64/0/0 of 64, largest 0.228 in G lg2018 ramp0.3-0.04 10 phase 315, reads per day 476-955",
+    "CIFAR-100 Hermes": "64/0/0 of 64, largest 0.261 in G lg2018 ramp0.3-0.04 10 phase 315, reads per day 476-955",
+    "miniImageNet Hermes": "64/0/0 of 64, largest 0.301 in G lg2018 ramp0.3-0.04 10 phase 315, reads per day 476-955"
+   },
+   "G | th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "64/0/0 of 64, largest 0.407 in G lg2018 ramp0.3-0.04 10 phase 225, reads per day 314-488",
+    "miniImageNet PCMLike": "63/1/0 of 64, largest 0.454 in G lg2018 ramp0.3-0.04 10 phase 225, reads per day 314-488",
+    "CIFAR-100 Hermes": "60/4/0 of 64, largest 0.529 in G lg2018 ramp0.3-0.04 10 phase 225, reads per day 314-488",
+    "miniImageNet Hermes": "46/14/4 of 64, largest 0.608 in G lg2018 ramp0.3-0.04 10 phase 225, reads per day 314-488"
+   }
+  },
+  "E6.1_per_family_lg2018_from_60_s": {
+   "S | th0.25_d10_r1.1": {
+    "CIFAR-100 PCMLike": "32/0/0 of 32, largest 0.395 in S lg2018 ramp0.3-0.04 +40, reads per day 21-24",
+    "miniImageNet PCMLike": "32/0/0 of 32, largest 0.442 in S lg2018 flat0.21 +40, reads per day 21-24",
+    "CIFAR-100 Hermes": "26/6/0 of 32, largest 0.541 in S lg2018 ramp0.3-0.04 +40 onset 10 min, reads per day 21-24",
+    "miniImageNet Hermes": "26/0/6 of 32, largest 0.62 in S lg2018 ramp0.3-0.04 +40 onset 10 min, reads per day 21-24"
+   },
+   "S | th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "32/0/0 of 32, largest 0.395 in S lg2018 ramp0.3-0.04 +40, reads per day 21-24",
+    "miniImageNet PCMLike": "32/0/0 of 32, largest 0.442 in S lg2018 flat0.21 +40, reads per day 21-24",
+    "CIFAR-100 Hermes": "26/6/0 of 32, largest 0.541 in S lg2018 ramp0.3-0.04 +40 onset 10 min, reads per day 21-24",
+    "miniImageNet Hermes": "26/0/6 of 32, largest 0.62 in S lg2018 ramp0.3-0.04 +40 onset 10 min, reads per day 21-24"
+   },
+   "E | th0.25_d10_r1.1": {
+    "CIFAR-100 PCMLike": "6/0/0 of 6, largest 0.395 in E lg2018 ramp0.3-0.04 +40 1 h, reads per day 32-36",
+    "miniImageNet PCMLike": "6/0/0 of 6, largest 0.442 in E lg2018 flat0.21 +40 1 h, reads per day 32-36",
+    "CIFAR-100 Hermes": "4/2/0 of 6, largest 0.528 in E lg2018 ramp0.3-0.04 +40 1 h, reads per day 32-36",
+    "miniImageNet Hermes": "4/0/2 of 6, largest 0.603 in E lg2018 ramp0.3-0.04 +40 1 h, reads per day 32-36"
+   },
+   "E | th0.5_d10_r1.1": {
+    "CIFAR-100 PCMLike": "6/0/0 of 6, largest 0.395 in E lg2018 ramp0.3-0.04 +40 1 h, reads per day 32-36",
+    "miniImageNet PCMLike": "6/0/0 of 6, largest 0.442 in E lg2018 flat0.21 +40 1 h, reads per day 32-36",
+    "CIFAR-100 Hermes": "4/2/0 of 6, largest 0.528 in E lg2018 ramp0.3-0.04 +40 1 h, reads per day 32-36",
+    "miniImageNet Hermes": "4/0/2 of 6, largest 0.603 in E lg2018 ramp0.3-0.04 +40 1 h, reads per day 32-36"
+   }
+  },
+  "E6.1_post_run_review": "own recomputation: 0 mismatches. All 8 primary failures of the clock with ratio 1.1 and first delay 10 s lie in the first 10 s after an instantaneous step; between 10 and 60 s the largest excess is 0.38 (CIFAR-100) and 0.43 (miniImageNet) with PCMLike and 0.50 and 0.58 with Hermes. Probes 0.001 s before every read against the instants 0.1 s before a read: at most +0.037 over all instants, +0.005 from 60 s, 0.0001 under the sine. Three other groups of 10 devices (seeds 1000-1029) on the decisive cells: th0.25_d10_r1.1, miniImageNet, S +40 K flat: 0.4376, 0.4374, 0.4367 (plan 0.4422, probed 0.4443); th0.5_d10_r1.1, miniImageNet, G 10 K phase 225 ramp: 0.4502, 0.4492, 0.4495 (plan 0.4539); Hermes CIFAR-100, S +40 K ramp, onset 10 min: 0.5401, 0.5451, 0.5434 (plan 0.5412). Hermes / PCMLike excess: median about 1.3; real / synthetic excess: median 1.07 (CIFAR-100), 1.20 (miniImageNet). Ranked gaps 5 (sensor quantisation, latency, hysteresis at 0.25 K) and 6 (theta between 0.25 and 0.5 K) are closed by part Q and theta 0.375 K of this draft",
+  "synthetic_draft_1_first_delay_1_s": {
+   "what": "first draft: first delays 10 s and 1 s, instants 0.001 s before a read, F without a listed change (all instants only); kim and G 5 K included; plan draft 8aca3719",
+   "PCMLike | T6.5 | cells of E6.1 (S, R, E, G) | lg2018 | all": {
+    "th0.25_d1_r1.1": "112/0/2 of 114, largest 0.685 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '30/0/2', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.1": "112/0/2 of 114, largest 0.685 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '30/0/2', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.25_d1_r1.05": "112/0/2 of 114, largest 0.685 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '30/0/2', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.05": "112/0/2 of 114, largest 0.685 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '30/0/2', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}"
+   },
+   "PCMLike | T6.5 | cells of E6.1 (S, R, E, G) | lg2018 | after_60s": {
+    "th0.25_d1_r1.1": "114/0/0 of 114, largest 0.374 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.1": "114/0/0 of 114, largest 0.379 in G lg2018 flat0.21 10 phase 225; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.25_d1_r1.05": "114/0/0 of 114, largest 0.19 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.05": "114/0/0 of 114, largest 0.252 in G lg2018 flat0.21 10 phase 0; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}"
+   },
+   "PCMLike | T6.5 | fast rises (F) | lg2018 | all": {
+    "th0.25_d1_r1.1": "48/0/0 of 48, largest 0.42 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.5_d1_r1.1": "46/2/0 of 48, largest 0.452 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '46/2/0'}",
+    "th0.25_d1_r1.05": "48/0/0 of 48, largest 0.42 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.5_d1_r1.05": "46/2/0 of 48, largest 0.452 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '46/2/0'}"
+   },
+   "PCMLike | T6.9 | lg2018 | all rises": {
+    "th0.25_d10_r1.1": "600 s: 0.27; 300 s: 0.53; 120 s: 1.18; 60 s: 1.89; 30 s: 2.71; 10 s: 3.75 | adequate down to 600.0; none failing down to 300.0",
+    "th0.5_d10_r1.1": "600 s: 0.28; 300 s: 0.53; 120 s: 1.24; 60 s: 1.89; 30 s: 2.78; 10 s: 3.79 | adequate down to 600.0; none failing down to 300.0",
+    "th0.25_d10_r1.05": "600 s: 0.25; 300 s: 0.53; 120 s: 1.18; 60 s: 1.89; 30 s: 2.71; 10 s: 3.75 | adequate down to 600.0; none failing down to 300.0",
+    "th0.5_d10_r1.05": "600 s: 0.28; 300 s: 0.53; 120 s: 1.24; 60 s: 1.89; 30 s: 2.78; 10 s: 3.79 | adequate down to 600.0; none failing down to 300.0",
+    "th0.25_d1_r1.1": "600 s: 0.30; 300 s: 0.33; 120 s: 0.33; 60 s: 0.36; 30 s: 0.36; 10 s: 0.42 | adequate down to 10.0; none failing down to 10.0",
+    "th0.5_d1_r1.1": "600 s: 0.34; 300 s: 0.33; 120 s: 0.36; 60 s: 0.36; 30 s: 0.36; 10 s: 0.45 | adequate down to 30.0; none failing down to 10.0",
+    "th0.25_d1_r1.05": "600 s: 0.15; 300 s: 0.17; 120 s: 0.17; 60 s: 0.19; 30 s: 0.26; 10 s: 0.42 | adequate down to 10.0; none failing down to 10.0",
+    "th0.5_d1_r1.05": "600 s: 0.28; 300 s: 0.27; 120 s: 0.19; 60 s: 0.19; 30 s: 0.29; 10 s: 0.45 | adequate down to 30.0; none failing down to 10.0"
+   },
+   "Hermes | T6.5 | cells of E6.1 (S, R, E, G) | lg2018 | all": {
+    "th0.25_d1_r1.1": "108/4/2 of 114, largest 0.636 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/2/2', 'R': '12/0/0', 'E': '4/2/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.1": "106/6/2 of 114, largest 0.636 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/2/2', 'R': '12/0/0', 'E': '4/2/0', 'G': '62/2/0'}",
+    "th0.25_d1_r1.05": "112/0/2 of 114, largest 0.636 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '30/0/2', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.05": "112/0/2 of 114, largest 0.636 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '30/0/2', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}"
+   },
+   "Hermes | T6.5 | cells of E6.1 (S, R, E, G) | lg2018 | after_60s": {
+    "th0.25_d1_r1.1": "108/6/0 of 114, largest 0.465 in S lg2018 ramp0.3-0.04 +40; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.1": "106/8/0 of 114, largest 0.465 in S lg2018 ramp0.3-0.04 +40; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '62/2/0'}",
+    "th0.25_d1_r1.05": "114/0/0 of 114, largest 0.236 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d1_r1.05": "114/0/0 of 114, largest 0.308 in G lg2018 flat0.21 10 phase 0; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}"
+   },
+   "Hermes | T6.5 | fast rises (F) | lg2018 | all": {
+    "th0.25_d1_r1.1": "43/5/0 of 48, largest 0.465 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 60 min; per family {'F': '43/5/0'}",
+    "th0.5_d1_r1.1": "44/4/0 of 48, largest 0.475 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '44/4/0'}",
+    "th0.25_d1_r1.05": "48/0/0 of 48, largest 0.443 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.5_d1_r1.05": "46/2/0 of 48, largest 0.475 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '46/2/0'}"
+   },
+   "Hermes | T6.9 | lg2018 | all rises": {
+    "th0.25_d10_r1.1": "600 s: 0.34; 300 s: 0.68; 120 s: 1.44; 60 s: 2.20; 30 s: 3.03; 10 s: 3.98 | adequate down to 600.0; none failing down to 600.0",
+    "th0.5_d10_r1.1": "600 s: 0.36; 300 s: 0.68; 120 s: 1.50; 60 s: 2.20; 30 s: 3.09; 10 s: 4.02 | adequate down to 600.0; none failing down to 600.0",
+    "th0.25_d10_r1.05": "600 s: 0.32; 300 s: 0.68; 120 s: 1.44; 60 s: 2.20; 30 s: 3.03; 10 s: 3.98 | adequate down to 600.0; none failing down to 600.0",
+    "th0.5_d10_r1.05": "600 s: 0.34; 300 s: 0.68; 120 s: 1.50; 60 s: 2.20; 30 s: 3.09; 10 s: 4.02 | adequate down to 600.0; none failing down to 600.0",
+    "th0.25_d1_r1.1": "600 s: 0.38; 300 s: 0.42; 120 s: 0.42; 60 s: 0.45; 30 s: 0.45; 10 s: 0.46 | adequate down to 60.0; none failing down to 10.0",
+    "th0.5_d1_r1.1": "600 s: 0.42; 300 s: 0.41; 120 s: 0.45; 60 s: 0.45; 30 s: 0.44; 10 s: 0.48 | adequate down to 30.0; none failing down to 10.0",
+    "th0.25_d1_r1.05": "600 s: 0.18; 300 s: 0.21; 120 s: 0.22; 60 s: 0.23; 30 s: 0.31; 10 s: 0.44 | adequate down to 10.0; none failing down to 10.0",
+    "th0.5_d1_r1.05": "600 s: 0.34; 300 s: 0.32; 120 s: 0.24; 60 s: 0.23; 30 s: 0.34; 10 s: 0.48 | adequate down to 30.0; none failing down to 10.0"
+   },
+   "pre-freeze review of the first draft": "verdict: do not freeze (plan text; F judged at all instants only; the primary outcome with a first delay of 1 s already fixed). In the synthetic curves every failure of the first-delay-10-s variants in F lay within 60 s after the end of the rise (during the rise at most 0.29 with PCMLike and 0.34 with Hermes). The reviewer computed, with an engine of his own on the synthetic features (seeds 900-909), the excess after the +40 K step 10 min after the last write as a function of the time since the step, PCMLike (Hermes): 0.1 s 0.00; 0.3 s 0.14 (0.13); 0.5 s 0.30 (0.28); 0.7 s 0.46 (0.42); 0.999 s 0.685 (0.630). The second level of the first delay was then changed from 1 s to 0.5 s, the end of the rise became the listed change of F, and the instant before a read was moved from 0.001 to 0.002 s. Regression B on the real features with the E6.1 seeds: IDENTICAL in all four runs (48 curves each). Timing (reviewer, random class vectors of the real sizes): about 9600 s per CIFAR-100 run (d = 64) and 47000-56000 s per miniImageNet run (d = 512) for draft 1"
+  },
+  "synthetic_draft_2": {
+   "what": "second draft (plan b856f9db, 8 variants, kim and G 5 K included, 324 scenarios): PCMLike run complete (8 blocks, 6649 s wall in all); the Hermes run stopped after 4 of its 8 blocks (blocks 5 and 6 were interrupted, 7 and 8 not started) and has no merged result",
+   "PCMLike | T6.5 | cells of E6.1 (S, R, E, G) (114 and 48 cells) | lg2018 | all": {
+    "joint": "14/0/100 of 114, largest 17.055 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '12/0/20', 'R': '2/0/10', 'E': '0/0/6', 'G': '0/0/64'}",
+    "th0.25_d10_r1.1": "106/0/8 of 114, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '64/0/0'}",
+    "th0.5_d10_r1.1": "106/0/8 of 114, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '64/0/0'}",
+    "th0.25_d10_r1.05": "106/0/8 of 114, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '64/0/0'}",
+    "th0.5_d10_r1.05": "106/0/8 of 114, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '64/0/0'}",
+    "th0.25_d0.5_r1.1": "114/0/0 of 114, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d0.5_r1.1": "114/0/0 of 114, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.25_d0.5_r1.05": "114/0/0 of 114, largest 0.303 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d0.5_r1.05": "114/0/0 of 114, largest 0.303 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}"
+   },
+   "PCMLike | T6.5 | cells of E6.1 (S, R, E, G) (114 and 48 cells) | lg2018 | after_60s": {
+    "joint": "14/0/100 of 114, largest 17.055 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '12/0/20', 'R': '2/0/10', 'E': '0/0/6', 'G': '0/0/64'}",
+    "th0.25_d10_r1.1": "114/0/0 of 114, largest 0.37 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d10_r1.1": "114/0/0 of 114, largest 0.377 in G lg2018 flat0.21 10 phase 225; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.25_d10_r1.05": "114/0/0 of 114, largest 0.255 in R lg2018 flat0.21 +40 in 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d10_r1.05": "114/0/0 of 114, largest 0.28 in G lg2018 flat0.21 10 phase 270; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.25_d0.5_r1.1": "114/0/0 of 114, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d0.5_r1.1": "114/0/0 of 114, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.25_d0.5_r1.05": "114/0/0 of 114, largest 0.193 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}",
+    "th0.5_d0.5_r1.05": "114/0/0 of 114, largest 0.268 in R lg2018 flat0.21 +40 in 120 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '64/0/0'}"
+   },
+   "PCMLike | T6.5 | fast rises (F) (114 and 48 cells) | lg2018 | all": {
+    "joint": "0/0/48 of 48, largest 16.758 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '0/0/48'}",
+    "th0.25_d10_r1.1": "26/2/20 of 48, largest 3.746 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '26/2/20'}",
+    "th0.5_d10_r1.1": "24/4/20 of 48, largest 3.794 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.25_d10_r1.05": "26/2/20 of 48, largest 3.746 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '26/2/20'}",
+    "th0.5_d10_r1.05": "24/4/20 of 48, largest 3.794 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.25_d0.5_r1.1": "48/0/0 of 48, largest 0.364 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.1": "48/0/0 of 48, largest 0.369 in F lg2018 flat0.21 +40 in 60 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.05": "48/0/0 of 48, largest 0.191 in F lg2018 flat0.21 +40 in 30 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.05": "48/0/0 of 48, largest 0.265 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}"
+   },
+   "PCMLike | T6.5 | fast rises (F) (114 and 48 cells) | lg2018 | after_60s": {
+    "joint": "0/0/48 of 48, largest 16.758 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '0/0/48'}",
+    "th0.25_d10_r1.1": "48/0/0 of 48, largest 0.368 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d10_r1.1": "48/0/0 of 48, largest 0.367 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.25_d10_r1.05": "48/0/0 of 48, largest 0.187 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d10_r1.05": "48/0/0 of 48, largest 0.286 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.1": "48/0/0 of 48, largest 0.364 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.1": "48/0/0 of 48, largest 0.369 in F lg2018 flat0.21 +40 in 60 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.05": "48/0/0 of 48, largest 0.191 in F lg2018 flat0.21 +40 in 30 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.05": "48/0/0 of 48, largest 0.265 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}"
+   },
+   "PCMLike | T6.9 | lg2018 | all rises (per duration: all / outside / within the 60 s after the end; adequate down to, all instants | outside)": {
+    "joint": "600 s: 14.12 / 14.12 / 12.09; 300 s: 15.77 / 15.77 / 11.08; 120 s: 16.13 / 16.13 / 13.48; 60 s: 16.29 / 16.29 / 14.77; 30 s: 16.46 / 16.46 / 15.09; 10 s: 16.76 / 16.76 / 15.34 | None | None",
+    "th0.25_d10_r1.1": "600 s: 0.27 / 0.27 / 0.25; 300 s: 0.53 / 0.31 / 0.53; 120 s: 1.18 / 0.35 / 1.18; 60 s: 1.89 / 0.35 / 1.89; 30 s: 2.71 / 0.36 / 2.71; 10 s: 3.75 / 0.37 / 3.75 | 600.0 | 10.0",
+    "th0.5_d10_r1.1": "600 s: 0.28 / 0.28 / 0.11; 300 s: 0.53 / 0.31 / 0.53; 120 s: 1.24 / 0.34 / 1.24; 60 s: 1.89 / 0.35 / 1.89; 30 s: 2.78 / 0.36 / 2.78; 10 s: 3.79 / 0.37 / 3.79 | 600.0 | 10.0",
+    "th0.25_d10_r1.05": "600 s: 0.25 / 0.15 / 0.25; 300 s: 0.53 / 0.16 / 0.53; 120 s: 1.18 / 0.17 / 1.18; 60 s: 1.89 / 0.18 / 1.89; 30 s: 2.71 / 0.18 / 2.71; 10 s: 3.75 / 0.19 / 3.75 | 600.0 | 10.0",
+    "th0.5_d10_r1.05": "600 s: 0.28 / 0.28 / 0.14; 300 s: 0.53 / 0.29 / 0.53; 120 s: 1.24 / 0.25 / 1.24; 60 s: 1.89 / 0.18 / 1.89; 30 s: 2.78 / 0.18 / 2.78; 10 s: 3.79 / 0.19 / 3.79 | 600.0 | 10.0",
+    "th0.25_d0.5_r1.1": "600 s: 0.28 / 0.28 / 0.08; 300 s: 0.31 / 0.31 / 0.15; 120 s: 0.35 / 0.35 / 0.28; 60 s: 0.35 / 0.35 / 0.29; 30 s: 0.36 / 0.36 / 0.32; 10 s: 0.36 / 0.36 / 0.35 | 10.0 | 10.0",
+    "th0.5_d0.5_r1.1": "600 s: 0.31 / 0.31 / 0.18; 300 s: 0.32 / 0.32 / 0.25; 120 s: 0.35 / 0.35 / 0.24; 60 s: 0.37 / 0.37 / 0.31; 30 s: 0.36 / 0.36 / 0.32; 10 s: 0.36 / 0.36 / 0.35 | 10.0 | 10.0",
+    "th0.25_d0.5_r1.05": "600 s: 0.15 / 0.15 / 0.07; 300 s: 0.17 / 0.17 / 0.09; 120 s: 0.18 / 0.18 / 0.14; 60 s: 0.17 / 0.17 / 0.14; 30 s: 0.19 / 0.19 / 0.17; 10 s: 0.19 / 0.19 / 0.17 | 10.0 | 10.0",
+    "th0.5_d0.5_r1.05": "600 s: 0.26 / 0.26 / 0.15; 300 s: 0.26 / 0.26 / 0.15; 120 s: 0.18 / 0.18 / 0.17; 60 s: 0.19 / 0.19 / 0.17; 30 s: 0.19 / 0.19 / 0.17; 10 s: 0.19 / 0.19 / 0.17 | 10.0 | 10.0"
+   }
+  },
+  "synthetic_draft_3_PCMLike": {
+   "plan_hash_of_the_run": "cbc5dfe7bdd5",
+   "blocks": 8,
+   "cpu_time_s": 4559,
+   "part V | T6.5 | cells of E6.1 (S, R, E, G) | all": {
+    "joint": "14/0/68 of 82, largest 17.055 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '12/0/20', 'R': '2/0/10', 'E': '0/0/6', 'G': '0/0/32'}",
+    "th0.25_d10_r1.1": "74/0/8 of 82, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.5_d10_r1.1": "74/0/8 of 82, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.25_d10_r1.05": "74/0/8 of 82, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.5_d10_r1.05": "74/0/8 of 82, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.25_d0.5_r1.1": "82/0/0 of 82, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.1": "82/0/0 of 82, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.25_d0.5_r1.05": "82/0/0 of 82, largest 0.303 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.05": "82/0/0 of 82, largest 0.303 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.375_d10_r1.1": "74/0/8 of 82, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.375_d10_r1.05": "74/0/8 of 82, largest 4.722 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}"
+   },
+   "part V | T6.5 | cells of E6.1 (S, R, E, G) | after_60s": {
+    "joint": "14/0/68 of 82, largest 17.055 in S lg2018 flat0.21 +40 onset 10 min; per family {'S': '12/0/20', 'R': '2/0/10', 'E': '0/0/6', 'G': '0/0/32'}",
+    "th0.25_d10_r1.1": "82/0/0 of 82, largest 0.37 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d10_r1.1": "82/0/0 of 82, largest 0.377 in G lg2018 flat0.21 10 phase 225; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.25_d10_r1.05": "82/0/0 of 82, largest 0.255 in R lg2018 flat0.21 +40 in 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d10_r1.05": "82/0/0 of 82, largest 0.28 in G lg2018 flat0.21 10 phase 270; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.25_d0.5_r1.1": "82/0/0 of 82, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.1": "82/0/0 of 82, largest 0.38 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.25_d0.5_r1.05": "82/0/0 of 82, largest 0.193 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.05": "82/0/0 of 82, largest 0.268 in R lg2018 flat0.21 +40 in 120 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.375_d10_r1.1": "82/0/0 of 82, largest 0.37 in S lg2018 flat0.21 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.375_d10_r1.05": "82/0/0 of 82, largest 0.288 in R lg2018 flat0.21 +40 in 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}"
+   },
+   "part V | first minute | cells of E6.1 (S, R, E, G)": {
+    "S lg2018 | joint": "14.86 (18 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.25_d10_r1.1": "4.722 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.5_d10_r1.1": "4.722 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.25_d10_r1.05": "4.722 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.5_d10_r1.05": "4.722 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.25_d0.5_r1.1": "0.366 (0 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.5_d0.5_r1.1": "0.366 (0 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.25_d0.5_r1.05": "0.303 (0 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.5_d0.5_r1.05": "0.303 (0 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.375_d10_r1.1": "4.722 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.375_d10_r1.05": "4.722 (6 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "E lg2018 | joint": "8.9 (6 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.25_d10_r1.1": "1.357 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.5_d10_r1.1": "1.357 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.25_d10_r1.05": "1.357 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.5_d10_r1.05": "1.357 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.25_d0.5_r1.1": "0.273 (0 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.5_d0.5_r1.1": "0.273 (0 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.25_d0.5_r1.05": "0.126 (0 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.5_d0.5_r1.05": "0.126 (0 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.375_d10_r1.1": "1.357 (2 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.375_d10_r1.05": "1.357 (2 of 6) in E lg2018 flat0.21 +40 1 h"
+   },
+   "part V | T6.5 | fast rises (F) | all": {
+    "joint": "0/0/48 of 48, largest 16.758 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '0/0/48'}",
+    "th0.25_d10_r1.1": "26/2/20 of 48, largest 3.746 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '26/2/20'}",
+    "th0.5_d10_r1.1": "24/4/20 of 48, largest 3.794 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.25_d10_r1.05": "26/2/20 of 48, largest 3.746 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '26/2/20'}",
+    "th0.5_d10_r1.05": "24/4/20 of 48, largest 3.794 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.25_d0.5_r1.1": "48/0/0 of 48, largest 0.364 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.1": "48/0/0 of 48, largest 0.369 in F lg2018 flat0.21 +40 in 60 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.05": "48/0/0 of 48, largest 0.191 in F lg2018 flat0.21 +40 in 30 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.05": "48/0/0 of 48, largest 0.265 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.375_d10_r1.1": "24/4/20 of 48, largest 3.723 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.375_d10_r1.05": "24/4/20 of 48, largest 3.723 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}"
+   },
+   "part V | T6.5 | fast rises (F) | after_60s": {
+    "joint": "0/0/48 of 48, largest 16.758 in F lg2018 flat0.21 +40 in 10 s onset 10 min; per family {'F': '0/0/48'}",
+    "th0.25_d10_r1.1": "48/0/0 of 48, largest 0.368 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d10_r1.1": "48/0/0 of 48, largest 0.367 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.25_d10_r1.05": "48/0/0 of 48, largest 0.187 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d10_r1.05": "48/0/0 of 48, largest 0.286 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.1": "48/0/0 of 48, largest 0.364 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.1": "48/0/0 of 48, largest 0.369 in F lg2018 flat0.21 +40 in 60 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.05": "48/0/0 of 48, largest 0.191 in F lg2018 flat0.21 +40 in 30 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.05": "48/0/0 of 48, largest 0.265 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.375_d10_r1.1": "48/0/0 of 48, largest 0.369 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.375_d10_r1.05": "48/0/0 of 48, largest 0.208 in F lg2018 ramp0.3-0.04 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}"
+   },
+   "part V | first minute | fast rises (F)": {
+    "F lg2018 | joint": "15.339 (48 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d10_r1.1": "3.746 (22 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d10_r1.1": "3.794 (22 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d10_r1.05": "3.746 (22 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d10_r1.05": "3.794 (22 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d0.5_r1.1": "0.347 (0 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d0.5_r1.1": "0.349 (0 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d0.5_r1.05": "0.173 (0 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d0.5_r1.05": "0.174 (0 of 48) in F lg2018 flat0.21 +40 in 60 s onset 10 min",
+    "F lg2018 | th0.375_d10_r1.1": "3.723 (22 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.375_d10_r1.05": "3.723 (22 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min"
+   },
+   "part V | T6.6 (all families; adequate up to | first above 0.45; none failing up to | first above 0.55)": {
+    "ratio 1.1, first delay 10 s | lg2018 | all families | all": "None | 0.25; None | 0.25",
+    "ratio 1.05, first delay 10 s | lg2018 | all families | all": "None | 0.25; None | 0.25",
+    "ratio 1.1, first delay 0.5 s | lg2018 | all families | all": "0.5 | None; 0.5 | None",
+    "ratio 1.05, first delay 0.5 s | lg2018 | all families | all": "0.5 | None; 0.5 | None",
+    "ratio 1.1, first delay 10 s | lg2018 | all families | after_60s": "0.5 | None; 0.5 | None",
+    "ratio 1.05, first delay 10 s | lg2018 | all families | after_60s": "0.5 | None; 0.5 | None",
+    "ratio 1.1, first delay 0.5 s | lg2018 | all families | after_60s": "0.5 | None; 0.5 | None",
+    "ratio 1.05, first delay 0.5 s | lg2018 | all families | after_60s": "0.5 | None; 0.5 | None"
+   },
+   "part V | T6.9 | all rises (per duration: all / outside / within the 60 s after the end; then adequate down to, all instants | outside)": {
+    "joint": "600 s: 14.12 / 14.12 / 12.09; 300 s: 15.77 / 15.77 / 11.08; 120 s: 16.13 / 16.13 / 13.48; 60 s: 16.29 / 16.29 / 14.77; 30 s: 16.46 / 16.46 / 15.09; 10 s: 16.76 / 16.76 / 15.34 | None | None",
+    "th0.25_d10_r1.1": "600 s: 0.27 / 0.27 / 0.25; 300 s: 0.53 / 0.31 / 0.53; 120 s: 1.18 / 0.35 / 1.18; 60 s: 1.89 / 0.35 / 1.89; 30 s: 2.71 / 0.36 / 2.71; 10 s: 3.75 / 0.37 / 3.75 | 600.0 | 10.0",
+    "th0.5_d10_r1.1": "600 s: 0.28 / 0.28 / 0.11; 300 s: 0.53 / 0.31 / 0.53; 120 s: 1.24 / 0.34 / 1.24; 60 s: 1.89 / 0.35 / 1.89; 30 s: 2.78 / 0.36 / 2.78; 10 s: 3.79 / 0.37 / 3.79 | 600.0 | 10.0",
+    "th0.25_d10_r1.05": "600 s: 0.25 / 0.15 / 0.25; 300 s: 0.53 / 0.16 / 0.53; 120 s: 1.18 / 0.17 / 1.18; 60 s: 1.89 / 0.18 / 1.89; 30 s: 2.71 / 0.18 / 2.71; 10 s: 3.75 / 0.19 / 3.75 | 600.0 | 10.0",
+    "th0.5_d10_r1.05": "600 s: 0.28 / 0.28 / 0.14; 300 s: 0.53 / 0.29 / 0.53; 120 s: 1.24 / 0.25 / 1.24; 60 s: 1.89 / 0.18 / 1.89; 30 s: 2.78 / 0.18 / 2.78; 10 s: 3.79 / 0.19 / 3.79 | 600.0 | 10.0",
+    "th0.25_d0.5_r1.1": "600 s: 0.28 / 0.28 / 0.08; 300 s: 0.31 / 0.31 / 0.15; 120 s: 0.35 / 0.35 / 0.28; 60 s: 0.35 / 0.35 / 0.29; 30 s: 0.36 / 0.36 / 0.32; 10 s: 0.36 / 0.36 / 0.35 | 10.0 | 10.0",
+    "th0.5_d0.5_r1.1": "600 s: 0.31 / 0.31 / 0.18; 300 s: 0.32 / 0.32 / 0.25; 120 s: 0.35 / 0.35 / 0.24; 60 s: 0.37 / 0.37 / 0.31; 30 s: 0.36 / 0.36 / 0.32; 10 s: 0.36 / 0.36 / 0.35 | 10.0 | 10.0",
+    "th0.25_d0.5_r1.05": "600 s: 0.15 / 0.15 / 0.07; 300 s: 0.17 / 0.17 / 0.09; 120 s: 0.18 / 0.18 / 0.14; 60 s: 0.17 / 0.17 / 0.14; 30 s: 0.19 / 0.19 / 0.17; 10 s: 0.19 / 0.19 / 0.17 | 10.0 | 10.0",
+    "th0.5_d0.5_r1.05": "600 s: 0.26 / 0.26 / 0.15; 300 s: 0.26 / 0.26 / 0.15; 120 s: 0.18 / 0.18 / 0.17; 60 s: 0.19 / 0.19 / 0.17; 30 s: 0.19 / 0.19 / 0.17; 10 s: 0.19 / 0.19 / 0.17 | 10.0 | 10.0",
+    "th0.375_d10_r1.1": "600 s: 0.29 / 0.28 / 0.29; 300 s: 0.56 / 0.31 / 0.56; 120 s: 1.21 / 0.35 / 1.21; 60 s: 1.93 / 0.35 / 1.93; 30 s: 2.73 / 0.36 / 2.73; 10 s: 3.72 / 0.37 / 3.72 | 600.0 | 10.0",
+    "th0.375_d10_r1.05": "600 s: 0.29 / 0.20 / 0.29; 300 s: 0.56 / 0.21 / 0.56; 120 s: 1.21 / 0.18 / 1.21; 60 s: 1.93 / 0.18 / 1.93; 30 s: 2.73 / 0.18 / 2.73; 10 s: 3.72 / 0.19 / 3.72 | 600.0 | 10.0"
+   },
+   "part Q | counts | cells of E6.1 (S, R, E, G) | all": {
+    "th0.25_d10_r1.1_q0.125_o0": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "29/0/12 of 41, largest 5.721 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | counts | cells of E6.1 (S, R, E, G) | after_60s": {
+    "th0.25_d10_r1.1_q0.125_o0": "41/0/0 of 41, largest 0.376 in S lg2018 flat0.21 +40 [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "41/0/0 of 41, largest 0.263 in R lg2018 flat0.21 +40 in 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "41/0/0 of 41, largest 0.376 in S lg2018 flat0.21 +40 [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "41/0/0 of 41, largest 0.257 in R lg2018 flat0.21 +40 in 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "41/0/0 of 41, largest 0.376 in S lg2018 flat0.21 +40 [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "41/0/0 of 41, largest 0.235 in G lg2018 flat0.21 10 phase 292.5 [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "41/0/0 of 41, largest 0.376 in S lg2018 flat0.21 +40 [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "41/0/0 of 41, largest 0.19 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | counts | fast rises (F) | all": {
+    "th0.25_d10_r1.1_q0.125_o0": "12/3/9 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "12/3/9 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "12/3/9 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "12/3/9 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "12/3/9 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "12/3/9 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "12/2/10 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "12/2/10 of 24, largest 3.382 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | counts | fast rises (F) | after_60s": {
+    "th0.25_d10_r1.1_q0.125_o0": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "20/1/3 of 24, largest 1.128 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | T6.10 bracket (label; cells above; largest exceedance and its cell; per part; against the ideal sensor: smallest, median, largest)": {
+    "th0.25_d10_r1.1_q0.125_o0 | all": "NOT BRACKETED against th0.375_d10_r1.1: 20 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +2.807); fast rises (F): NOT BRACKETED (1, +0.191); against the ideal sensor -0.363, +0.004, +2.807",
+    "th0.25_d10_r1.1_q0.125_o0 | after_60s": "NOT BRACKETED against th0.375_d10_r1.1: 6 of 65 above, largest +0.763 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): BRACKETED (0, +0.006); fast rises (F): NOT BRACKETED (6, +0.763); against the ideal sensor -0.028, +0.000, +0.763",
+    "th0.25_d10_r1.05_q0.125_o0 | all": "NOT BRACKETED against th0.375_d10_r1.05: 21 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +2.807); fast rises (F): NOT BRACKETED (2, +0.327); against the ideal sensor -0.363, +0.023, +2.807",
+    "th0.25_d10_r1.05_q0.125_o0 | after_60s": "NOT BRACKETED against th0.375_d10_r1.05: 14 of 65 above, largest +0.958 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.016); fast rises (F): NOT BRACKETED (13, +0.958); against the ideal sensor -0.017, +0.009, +0.958",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | all": "NOT BRACKETED against th0.375_d10_r1.1: 20 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +2.807); fast rises (F): NOT BRACKETED (1, +0.191); against the ideal sensor -0.363, +0.006, +2.807",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | after_60s": "NOT BRACKETED against th0.375_d10_r1.1: 6 of 65 above, largest +0.763 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): BRACKETED (0, +0.008); fast rises (F): NOT BRACKETED (6, +0.763); against the ideal sensor -0.018, +0.000, +0.763",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | all": "NOT BRACKETED against th0.375_d10_r1.05: 20 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +2.807); fast rises (F): NOT BRACKETED (1, +0.327); against the ideal sensor -0.363, +0.024, +2.807",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | after_60s": "NOT BRACKETED against th0.375_d10_r1.05: 14 of 65 above, largest +0.958 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.016); fast rises (F): NOT BRACKETED (13, +0.958); against the ideal sensor -0.003, +0.015, +0.958",
+    "th0.25_d10_r1.1_q0.25_o0 | all": "NOT BRACKETED against th0.5_d10_r1.1: 22 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +2.807); fast rises (F): NOT BRACKETED (2, +0.191); against the ideal sensor -0.363, +0.032, +2.807",
+    "th0.25_d10_r1.1_q0.25_o0 | after_60s": "NOT BRACKETED against th0.5_d10_r1.1: 8 of 65 above, largest +0.762 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.041); fast rises (F): NOT BRACKETED (7, +0.762); against the ideal sensor -0.019, +0.003, +0.763",
+    "th0.25_d10_r1.05_q0.25_o0 | all": "NOT BRACKETED against th0.5_d10_r1.05: 22 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +2.807); fast rises (F): NOT BRACKETED (2, +0.327); against the ideal sensor -0.363, +0.029, +2.807",
+    "th0.25_d10_r1.05_q0.25_o0 | after_60s": "NOT BRACKETED against th0.5_d10_r1.05: 14 of 65 above, largest +0.957 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (2, +0.016); fast rises (F): NOT BRACKETED (12, +0.957); against the ideal sensor -0.058, +0.016, +0.958",
+    "th0.25_d10_r1.1_q0.25_o0.125 | all": "NOT BRACKETED against th0.5_d10_r1.1: 24 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +2.807); fast rises (F): NOT BRACKETED (4, +0.191); against the ideal sensor -0.363, +0.027, +2.807",
+    "th0.25_d10_r1.1_q0.25_o0.125 | after_60s": "NOT BRACKETED against th0.5_d10_r1.1: 8 of 65 above, largest +0.762 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.045); fast rises (F): NOT BRACKETED (7, +0.762); against the ideal sensor -0.016, +0.001, +0.763",
+    "th0.25_d10_r1.05_q0.25_o0.125 | all": "NOT BRACKETED against th0.5_d10_r1.05: 22 of 65 above, largest +2.807 in S lg2018 flat0.21 +40 [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +2.807); fast rises (F): NOT BRACKETED (3, +0.327); against the ideal sensor -0.363, +0.021, +2.807",
+    "th0.25_d10_r1.05_q0.25_o0.125 | after_60s": "NOT BRACKETED against th0.5_d10_r1.05: 12 of 65 above, largest +0.957 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.016); fast rises (F): NOT BRACKETED (11, +0.957); against the ideal sensor -0.072, +0.012, +0.958"
+   },
+   "reads less than 1 ms apart (pairs; largest gap; pairs below 2 ms)": {
+    "part V | S, R, E, G | joint": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d10_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.5_d10_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d10_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 8",
+    "part V | S, R, E, G | th0.5_d10_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d0.5_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.5_d0.5_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d0.5_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.5_d0.5_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.375_d10_r1.1": "4 in 4 of 82 cells; largest 0.902 ms in G lg2018 flat0.21 10 phase 112.5; below 2 ms 4",
+    "part V | S, R, E, G | th0.375_d10_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | joint": "0 in 0 of 164 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.125_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.125_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.125_o0.0625": "1 in 1 of 41 cells; largest 0.446 ms in G lg2018 flat0.21 10 phase 67.5 [sensor q0.125 o0.0625]; below 2 ms 1",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.125_o0.0625": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.25_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.25_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.25_o0.125": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.25_o0.125": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part V | F | joint": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.25_d10_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.5_d10_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.25_d10_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.5_d10_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.25_d0.5_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.5_d0.5_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 4",
+    "part V | F | th0.25_d0.5_r1.05": "2 in 2 of 48 cells; largest 0.444 ms in F lg2018 flat0.21 +40 in 300 s onset 10 min; below 2 ms 2",
+    "part V | F | th0.5_d0.5_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.375_d10_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.375_d10_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part Q | F | joint": "0 in 0 of 96 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.125_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.05_q0.125_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.125_o0.0625": "0 in 0 of 24 cells; largest -; below 2 ms 1",
+    "part Q | F | th0.25_d10_r1.05_q0.125_o0.0625": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.25_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.05_q0.25_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.25_o0.125": "0 in 0 of 24 cells; largest -; below 2 ms 1",
+    "part Q | F | th0.25_d10_r1.05_q0.25_o0.125": "0 in 0 of 24 cells; largest -; below 2 ms 0"
+   },
+   "reads per day (7-day mean; they depend only on the plan)": {
+    "joint": {
+     "S": "4-7",
+     "R": "6-6",
+     "E": "6-6",
+     "G": "9-9",
+     "F": "6-7"
+    },
+    "th0.25_d10_r1.1": {
+     "S": "21-24",
+     "R": "34-106",
+     "E": "32-36",
+     "G": "949-955",
+     "F": "33-46"
+    },
+    "th0.5_d10_r1.1": {
+     "S": "21-24",
+     "R": "33-66",
+     "E": "32-36",
+     "G": "476-488",
+     "F": "28-38"
+    },
+    "th0.25_d10_r1.05": {
+     "S": "37-40",
+     "R": "52-134",
+     "E": "56-65",
+     "G": "1128-1147",
+     "F": "49-61"
+    },
+    "th0.5_d10_r1.05": {
+     "S": "37-40",
+     "R": "38-85",
+     "E": "56-65",
+     "G": "635-640",
+     "F": "44-58"
+    },
+    "th0.25_d0.5_r1.1": {
+     "S": "26-28",
+     "R": "70-168",
+     "E": "41-45",
+     "G": "1382-1393",
+     "F": "38-120"
+    },
+    "th0.5_d0.5_r1.1": {
+     "S": "26-28",
+     "R": "42-97",
+     "E": "41-45",
+     "G": "662-670",
+     "F": "32-76"
+    },
+    "th0.25_d0.5_r1.05": {
+     "S": "46-48",
+     "R": "77-204",
+     "E": "73-82",
+     "G": "1616-1643",
+     "F": "58-154"
+    },
+    "th0.5_d0.5_r1.05": {
+     "S": "46-48",
+     "R": "47-120",
+     "E": "73-82",
+     "G": "885-886",
+     "F": "52-100"
+    },
+    "th0.375_d10_r1.1": {
+     "S": "21-24",
+     "R": "38-81",
+     "E": "32-36",
+     "G": "650-657",
+     "F": "30-40"
+    },
+    "th0.375_d10_r1.05": {
+     "S": "37-40",
+     "R": "54-104",
+     "E": "56-65",
+     "G": "732-743",
+     "F": "46-59"
+    },
+    "th0.25_d10_r1.1_q0.125_o0": {
+     "S": "21-24",
+     "R": "38-93",
+     "E": "32-36",
+     "G": "829-841",
+     "F": "24-44"
+    },
+    "th0.25_d10_r1.05_q0.125_o0": {
+     "S": "37-40",
+     "R": "53-122",
+     "E": "56-65",
+     "G": "909-918",
+     "F": "40-66"
+    },
+    "th0.25_d10_r1.1_q0.125_o0.0625": {
+     "S": "21-24",
+     "R": "38-93",
+     "E": "32-36",
+     "G": "830-840",
+     "F": "24-43"
+    },
+    "th0.25_d10_r1.05_q0.125_o0.0625": {
+     "S": "37-40",
+     "R": "55-122",
+     "E": "56-65",
+     "G": "904-919",
+     "F": "40-66"
+    },
+    "th0.25_d10_r1.1_q0.25_o0": {
+     "S": "21-24",
+     "R": "34-90",
+     "E": "32-36",
+     "G": "778-793",
+     "F": "24-43"
+    },
+    "th0.25_d10_r1.05_q0.25_o0": {
+     "S": "37-40",
+     "R": "52-119",
+     "E": "56-65",
+     "G": "896-899",
+     "F": "40-64"
+    },
+    "th0.25_d10_r1.1_q0.25_o0.125": {
+     "S": "21-24",
+     "R": "34-89",
+     "E": "32-36",
+     "G": "769-779",
+     "F": "24-43"
+    },
+    "th0.25_d10_r1.05_q0.25_o0.125": {
+     "S": "37-40",
+     "R": "51-116",
+     "E": "56-65",
+     "G": "894-899",
+     "F": "40-64"
+    }
+   },
+   "part Q | the excess under the sensor minus that of the same variant with the ideal sensor, per part, by the rule of statements.T6.10_sensor (smallest, median, largest)": {
+    "th0.25_d10_r1.1_q0.125_o0 | all | S, R, E, G": "-0.028, +0.045, +2.807",
+    "th0.25_d10_r1.1_q0.125_o0 | after_60s | S, R, E, G": "-0.028, +0.000, +0.057",
+    "th0.25_d10_r1.05_q0.125_o0 | all | S, R, E, G": "-0.017, +0.057, +2.807",
+    "th0.25_d10_r1.05_q0.125_o0 | after_60s | S, R, E, G": "-0.017, +0.004, +0.059",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | all | S, R, E, G": "-0.018, +0.033, +2.807",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | after_60s | S, R, E, G": "-0.018, +0.000, +0.099",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | all | S, R, E, G": "+0.001, +0.061, +2.807",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | after_60s | S, R, E, G": "-0.002, +0.004, +0.064",
+    "th0.25_d10_r1.1_q0.25_o0 | all | S, R, E, G": "-0.019, +0.057, +2.807",
+    "th0.25_d10_r1.1_q0.25_o0 | after_60s | S, R, E, G": "-0.019, +0.001, +0.109",
+    "th0.25_d10_r1.05_q0.25_o0 | all | S, R, E, G": "-0.058, +0.061, +2.807",
+    "th0.25_d10_r1.05_q0.25_o0 | after_60s | S, R, E, G": "-0.058, +0.009, +0.065",
+    "th0.25_d10_r1.1_q0.25_o0.125 | all | S, R, E, G": "-0.016, +0.059, +2.807",
+    "th0.25_d10_r1.1_q0.25_o0.125 | after_60s | S, R, E, G": "-0.016, +0.001, +0.080",
+    "th0.25_d10_r1.05_q0.25_o0.125 | all | S, R, E, G": "-0.072, +0.053, +2.807",
+    "th0.25_d10_r1.05_q0.25_o0.125 | after_60s | S, R, E, G": "-0.072, +0.004, +0.057",
+    "th0.25_d10_r1.1_q0.125_o0 | all | F": "-0.363, -0.012, +0.191",
+    "th0.25_d10_r1.1_q0.125_o0 | after_60s | F": "-0.015, -0.001, +0.763",
+    "th0.25_d10_r1.05_q0.125_o0 | all | F": "-0.363, -0.014, +0.327",
+    "th0.25_d10_r1.05_q0.125_o0 | after_60s | F": "-0.002, +0.053, +0.958",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | all | F": "-0.363, -0.019, +0.191",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | after_60s | F": "-0.012, -0.002, +0.763",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | all | F": "-0.363, -0.021, +0.327",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | after_60s | F": "-0.003, +0.052, +0.958",
+    "th0.25_d10_r1.1_q0.25_o0 | all | F": "-0.363, -0.020, +0.191",
+    "th0.25_d10_r1.1_q0.25_o0 | after_60s | F": "-0.012, +0.004, +0.763",
+    "th0.25_d10_r1.05_q0.25_o0 | all | F": "-0.363, -0.024, +0.327",
+    "th0.25_d10_r1.05_q0.25_o0 | after_60s | F": "-0.008, +0.056, +0.958",
+    "th0.25_d10_r1.1_q0.25_o0.125 | all | F": "-0.363, -0.003, +0.191",
+    "th0.25_d10_r1.1_q0.25_o0.125 | after_60s | F": "-0.012, +0.004, +0.763",
+    "th0.25_d10_r1.05_q0.25_o0.125 | all | F": "-0.363, -0.014, +0.327",
+    "th0.25_d10_r1.05_q0.25_o0.125 | after_60s | F": "-0.002, +0.056, +0.958"
+   },
+   "part Q | the same over all configurations and both variants, per scope and part (smallest, largest)": {
+    "all | S, R, E, G": "-0.072, +2.807",
+    "after_60s | S, R, E, G": "-0.072, +0.109",
+    "all | F": "-0.363, +0.327",
+    "after_60s | F": "-0.015, +0.958"
+   }
+  },
+  "synthetic_draft_3_Hermes": {
+   "plan_hash_of_the_run": "cbc5dfe7bdd5",
+   "blocks": 8,
+   "cpu_time_s": 6698,
+   "part V | T6.5 | cells of E6.1 (S, R, E, G) | all": {
+    "joint": "13/1/68 of 82, largest 19.624 in S lg2018 flat0.21 +40 onset 360 min; per family {'S': '11/1/20', 'R': '2/0/10', 'E': '0/0/6', 'G': '0/0/32'}",
+    "th0.25_d10_r1.1": "74/0/8 of 82, largest 4.774 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.5_d10_r1.1": "72/2/8 of 82, largest 4.774 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '30/2/0'}",
+    "th0.25_d10_r1.05": "74/0/8 of 82, largest 4.774 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.5_d10_r1.05": "74/0/8 of 82, largest 4.774 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.25_d0.5_r1.1": "76/6/0 of 82, largest 0.473 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.1": "74/8/0 of 82, largest 0.473 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '30/2/0'}",
+    "th0.25_d0.5_r1.05": "82/0/0 of 82, largest 0.281 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.05": "82/0/0 of 82, largest 0.327 in R lg2018 flat0.21 +40 in 120 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.375_d10_r1.1": "74/0/8 of 82, largest 4.774 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}",
+    "th0.375_d10_r1.05": "74/0/8 of 82, largest 4.774 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '26/0/6', 'R': '12/0/0', 'E': '4/0/2', 'G': '32/0/0'}"
+   },
+   "part V | T6.5 | cells of E6.1 (S, R, E, G) | after_60s": {
+    "joint": "13/1/68 of 82, largest 19.624 in S lg2018 flat0.21 +40 onset 360 min; per family {'S': '11/1/20', 'R': '2/0/10', 'E': '0/0/6', 'G': '0/0/32'}",
+    "th0.25_d10_r1.1": "76/6/0 of 82, largest 0.474 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '32/0/0'}",
+    "th0.5_d10_r1.1": "74/8/0 of 82, largest 0.474 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '30/2/0'}",
+    "th0.25_d10_r1.05": "82/0/0 of 82, largest 0.317 in R lg2018 ramp0.3-0.04 +40 in 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d10_r1.05": "82/0/0 of 82, largest 0.341 in G lg2018 flat0.21 10 phase 270; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.25_d0.5_r1.1": "76/6/0 of 82, largest 0.473 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.1": "74/8/0 of 82, largest 0.473 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '30/2/0'}",
+    "th0.25_d0.5_r1.05": "82/0/0 of 82, largest 0.239 in S lg2018 ramp0.3-0.04 +40; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.5_d0.5_r1.05": "82/0/0 of 82, largest 0.327 in R lg2018 flat0.21 +40 in 120 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}",
+    "th0.375_d10_r1.1": "76/6/0 of 82, largest 0.474 in S lg2018 ramp0.3-0.04 +40 onset 10 min; per family {'S': '28/4/0', 'R': '12/0/0', 'E': '4/2/0', 'G': '32/0/0'}",
+    "th0.375_d10_r1.05": "82/0/0 of 82, largest 0.352 in R lg2018 ramp0.3-0.04 +40 in 10 min; per family {'S': '32/0/0', 'R': '12/0/0', 'E': '6/0/0', 'G': '32/0/0'}"
+   },
+   "part V | first minute | cells of E6.1 (S, R, E, G)": {
+    "S lg2018 | joint": "16.303 (18 of 32) in S lg2018 flat0.21 +40 onset 10 min",
+    "S lg2018 | th0.25_d10_r1.1": "4.774 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.5_d10_r1.1": "4.774 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.25_d10_r1.05": "4.774 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.5_d10_r1.05": "4.774 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.25_d0.5_r1.1": "0.453 (0 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.5_d0.5_r1.1": "0.453 (0 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.25_d0.5_r1.05": "0.281 (0 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.5_d0.5_r1.05": "0.281 (0 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.375_d10_r1.1": "4.774 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "S lg2018 | th0.375_d10_r1.05": "4.774 (6 of 32) in S lg2018 ramp0.3-0.04 +40 onset 10 min",
+    "E lg2018 | joint": "10.405 (6 of 6) in E lg2018 flat0.21 +40 1 h",
+    "E lg2018 | th0.25_d10_r1.1": "1.601 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.5_d10_r1.1": "1.601 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.25_d10_r1.05": "1.601 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.5_d10_r1.05": "1.601 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.25_d0.5_r1.1": "0.335 (0 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.5_d0.5_r1.1": "0.335 (0 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.25_d0.5_r1.05": "0.154 (0 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.5_d0.5_r1.05": "0.154 (0 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.375_d10_r1.1": "1.601 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h",
+    "E lg2018 | th0.375_d10_r1.05": "1.601 (2 of 6) in E lg2018 ramp0.3-0.04 +40 1 h"
+   },
+   "part V | T6.5 | fast rises (F) | all": {
+    "joint": "0/0/48 of 48, largest 19.532 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '0/0/48'}",
+    "th0.25_d10_r1.1": "24/4/20 of 48, largest 3.975 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.5_d10_r1.1": "22/6/20 of 48, largest 4.022 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '22/6/20'}",
+    "th0.25_d10_r1.05": "24/4/20 of 48, largest 3.975 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '24/4/20'}",
+    "th0.5_d10_r1.05": "22/6/20 of 48, largest 4.022 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '22/6/20'}",
+    "th0.25_d0.5_r1.1": "47/1/0 of 48, largest 0.453 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 60 min; per family {'F': '47/1/0'}",
+    "th0.5_d0.5_r1.1": "45/3/0 of 48, largest 0.461 in F lg2018 ramp0.3-0.04 +40 in 60 s onset 60 min; per family {'F': '45/3/0'}",
+    "th0.25_d0.5_r1.05": "48/0/0 of 48, largest 0.238 in F lg2018 ramp0.3-0.04 +40 in 30 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.05": "48/0/0 of 48, largest 0.326 in F lg2018 flat0.21 +40 in 600 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.375_d10_r1.1": "22/6/20 of 48, largest 3.953 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '22/6/20'}",
+    "th0.375_d10_r1.05": "22/6/20 of 48, largest 3.953 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '22/6/20'}"
+   },
+   "part V | T6.5 | fast rises (F) | after_60s": {
+    "joint": "0/0/48 of 48, largest 19.532 in F lg2018 flat0.21 +40 in 10 s onset 60 min; per family {'F': '0/0/48'}",
+    "th0.25_d10_r1.1": "44/4/0 of 48, largest 0.462 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '44/4/0'}",
+    "th0.5_d10_r1.1": "43/5/0 of 48, largest 0.463 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '43/5/0'}",
+    "th0.25_d10_r1.05": "48/0/0 of 48, largest 0.234 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d10_r1.05": "48/0/0 of 48, largest 0.345 in F lg2018 flat0.21 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.25_d0.5_r1.1": "47/1/0 of 48, largest 0.453 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 60 min; per family {'F': '47/1/0'}",
+    "th0.5_d0.5_r1.1": "45/3/0 of 48, largest 0.461 in F lg2018 ramp0.3-0.04 +40 in 60 s onset 60 min; per family {'F': '45/3/0'}",
+    "th0.25_d0.5_r1.05": "48/0/0 of 48, largest 0.238 in F lg2018 ramp0.3-0.04 +40 in 30 s onset 60 min; per family {'F': '48/0/0'}",
+    "th0.5_d0.5_r1.05": "48/0/0 of 48, largest 0.326 in F lg2018 flat0.21 +40 in 600 s onset 10 min; per family {'F': '48/0/0'}",
+    "th0.375_d10_r1.1": "44/4/0 of 48, largest 0.462 in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min; per family {'F': '44/4/0'}",
+    "th0.375_d10_r1.05": "48/0/0 of 48, largest 0.251 in F lg2018 flat0.21 +40 in 300 s onset 10 min; per family {'F': '48/0/0'}"
+   },
+   "part V | first minute | fast rises (F)": {
+    "F lg2018 | joint": "16.9 (48 of 48) in F lg2018 flat0.21 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d10_r1.1": "3.975 (22 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d10_r1.1": "4.022 (22 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d10_r1.05": "3.975 (22 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d10_r1.05": "4.022 (22 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d0.5_r1.1": "0.422 (0 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d0.5_r1.1": "0.423 (0 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.25_d0.5_r1.05": "0.211 (0 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.5_d0.5_r1.05": "0.22 (0 of 48) in F lg2018 ramp0.3-0.04 +40 in 60 s onset 10 min",
+    "F lg2018 | th0.375_d10_r1.1": "3.953 (24 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min",
+    "F lg2018 | th0.375_d10_r1.05": "3.953 (24 of 48) in F lg2018 ramp0.3-0.04 +40 in 10 s onset 10 min"
+   },
+   "part V | T6.6 (all families; adequate up to | first above 0.45; none failing up to | first above 0.55)": {
+    "ratio 1.1, first delay 10 s | lg2018 | all families | all": "None | 0.25; None | 0.25",
+    "ratio 1.05, first delay 10 s | lg2018 | all families | all": "None | 0.25; None | 0.25",
+    "ratio 1.1, first delay 0.5 s | lg2018 | all families | all": "None | 0.25; 0.5 | None",
+    "ratio 1.05, first delay 0.5 s | lg2018 | all families | all": "0.5 | None; 0.5 | None",
+    "ratio 1.1, first delay 10 s | lg2018 | all families | after_60s": "None | 0.25; 0.5 | None",
+    "ratio 1.05, first delay 10 s | lg2018 | all families | after_60s": "0.5 | None; 0.5 | None",
+    "ratio 1.1, first delay 0.5 s | lg2018 | all families | after_60s": "None | 0.25; 0.5 | None",
+    "ratio 1.05, first delay 0.5 s | lg2018 | all families | after_60s": "0.5 | None; 0.5 | None"
+   },
+   "part V | T6.9 | all rises (per duration: all / outside / within the 60 s after the end; then adequate down to, all instants | outside)": {
+    "joint": "600 s: 16.75 / 16.75 / 14.24; 300 s: 18.62 / 18.62 / 13.00; 120 s: 19.08 / 19.08 / 15.10; 60 s: 19.21 / 19.21 / 16.30; 30 s: 19.41 / 19.41 / 16.63; 10 s: 19.53 / 19.53 / 16.90 | None | None",
+    "th0.25_d10_r1.1": "600 s: 0.34 / 0.34 / 0.32; 300 s: 0.68 / 0.38 / 0.68; 120 s: 1.44 / 0.44 / 1.44; 60 s: 2.20 / 0.44 / 2.20; 30 s: 3.03 / 0.45 / 3.03; 10 s: 3.97 / 0.46 / 3.97 | 600.0 | 30.0",
+    "th0.5_d10_r1.1": "600 s: 0.36 / 0.36 / 0.14; 300 s: 0.68 / 0.39 / 0.68; 120 s: 1.50 / 0.42 / 1.50; 60 s: 2.20 / 0.44 / 2.20; 30 s: 3.09 / 0.45 / 3.09; 10 s: 4.02 / 0.46 / 4.02 | 600.0 | 60.0",
+    "th0.25_d10_r1.05": "600 s: 0.32 / 0.19 / 0.32; 300 s: 0.68 / 0.20 / 0.68; 120 s: 1.44 / 0.21 / 1.44; 60 s: 2.20 / 0.23 / 2.20; 30 s: 3.03 / 0.23 / 3.03; 10 s: 3.97 / 0.23 / 3.97 | 600.0 | 10.0",
+    "th0.5_d10_r1.05": "600 s: 0.34 / 0.34 / 0.17; 300 s: 0.68 / 0.34 / 0.68; 120 s: 1.50 / 0.29 / 1.50; 60 s: 2.20 / 0.23 / 2.20; 30 s: 3.09 / 0.23 / 3.09; 10 s: 4.02 / 0.23 / 4.02 | 600.0 | 10.0",
+    "th0.25_d0.5_r1.1": "600 s: 0.36 / 0.36 / 0.10; 300 s: 0.39 / 0.39 / 0.19; 120 s: 0.44 / 0.44 / 0.35; 60 s: 0.44 / 0.44 / 0.36; 30 s: 0.45 / 0.45 / 0.40; 10 s: 0.45 / 0.45 / 0.42 | 30.0 | 30.0",
+    "th0.5_d0.5_r1.1": "600 s: 0.39 / 0.39 / 0.23; 300 s: 0.41 / 0.41 / 0.31; 120 s: 0.43 / 0.43 / 0.29; 60 s: 0.46 / 0.46 / 0.39; 30 s: 0.45 / 0.45 / 0.40; 10 s: 0.45 / 0.45 / 0.42 | 120.0 | 120.0",
+    "th0.25_d0.5_r1.05": "600 s: 0.19 / 0.19 / 0.08; 300 s: 0.21 / 0.21 / 0.11; 120 s: 0.23 / 0.23 / 0.18; 60 s: 0.22 / 0.22 / 0.18; 30 s: 0.24 / 0.24 / 0.21; 10 s: 0.24 / 0.24 / 0.21 | 10.0 | 10.0",
+    "th0.5_d0.5_r1.05": "600 s: 0.33 / 0.33 / 0.19; 300 s: 0.32 / 0.32 / 0.18; 120 s: 0.22 / 0.22 / 0.21; 60 s: 0.23 / 0.23 / 0.22; 30 s: 0.24 / 0.24 / 0.21; 10 s: 0.24 / 0.24 / 0.21 | 10.0 | 10.0",
+    "th0.375_d10_r1.1": "600 s: 0.35 / 0.35 / 0.35; 300 s: 0.71 / 0.39 / 0.71; 120 s: 1.47 / 0.44 / 1.47; 60 s: 2.25 / 0.44 / 2.25; 30 s: 3.04 / 0.45 / 3.04; 10 s: 3.95 / 0.46 / 3.95 | 600.0 | 30.0",
+    "th0.375_d10_r1.05": "600 s: 0.35 / 0.25 / 0.35; 300 s: 0.71 / 0.25 / 0.71; 120 s: 1.47 / 0.21 / 1.47; 60 s: 2.25 / 0.23 / 2.25; 30 s: 3.04 / 0.23 / 3.04; 10 s: 3.95 / 0.23 / 3.95 | 600.0 | 10.0"
+   },
+   "part Q | counts | cells of E6.1 (S, R, E, G) | all": {
+    "th0.25_d10_r1.1_q0.125_o0": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "29/0/12 of 41, largest 6.337 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | counts | cells of E6.1 (S, R, E, G) | after_60s": {
+    "th0.25_d10_r1.1_q0.125_o0": "38/3/0 of 41, largest 0.465 in S lg2018 flat0.21 +40 [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "41/0/0 of 41, largest 0.324 in R lg2018 flat0.21 +40 in 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "38/3/0 of 41, largest 0.465 in S lg2018 flat0.21 +40 [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "41/0/0 of 41, largest 0.316 in R lg2018 flat0.21 +40 in 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "38/3/0 of 41, largest 0.465 in S lg2018 flat0.21 +40 [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "41/0/0 of 41, largest 0.283 in G lg2018 flat0.21 10 phase 292.5 [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "38/3/0 of 41, largest 0.465 in S lg2018 flat0.21 +40 [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "41/0/0 of 41, largest 0.237 in S lg2018 flat0.21 +40 onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | counts | fast rises (F) | all": {
+    "th0.25_d10_r1.1_q0.125_o0": "12/2/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "12/2/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "11/3/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "11/3/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "12/2/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "12/2/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "11/3/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "11/3/10 of 24, largest 3.62 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | counts | fast rises (F) | after_60s": {
+    "th0.25_d10_r1.1_q0.125_o0": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.05_q0.125_o0": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]",
+    "th0.25_d10_r1.1_q0.125_o0.0625": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.05_q0.125_o0.0625": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]",
+    "th0.25_d10_r1.1_q0.25_o0": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.05_q0.25_o0": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]",
+    "th0.25_d10_r1.1_q0.25_o0.125": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]",
+    "th0.25_d10_r1.05_q0.25_o0.125": "20/1/3 of 24, largest 1.285 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]"
+   },
+   "part Q | T6.10 bracket (label; cells above; largest exceedance and its cell; per part; against the ideal sensor: smallest, median, largest)": {
+    "th0.25_d10_r1.1_q0.125_o0 | all": "NOT BRACKETED against th0.375_d10_r1.1: 21 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +3.268); fast rises (F): NOT BRACKETED (2, +0.206); against the ideal sensor -0.324, +0.007, +3.268",
+    "th0.25_d10_r1.1_q0.125_o0 | after_60s": "NOT BRACKETED against th0.375_d10_r1.1: 5 of 65 above, largest +0.828 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): BRACKETED (0, +0.009); fast rises (F): NOT BRACKETED (5, +0.828); against the ideal sensor -0.036, +0.000, +0.827",
+    "th0.25_d10_r1.05_q0.125_o0 | all": "NOT BRACKETED against th0.375_d10_r1.05: 22 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +3.268); fast rises (F): NOT BRACKETED (3, +0.375); against the ideal sensor -0.324, +0.028, +3.268",
+    "th0.25_d10_r1.05_q0.125_o0 | after_60s": "NOT BRACKETED against th0.375_d10_r1.05: 14 of 65 above, largest +1.062 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.011); fast rises (F): NOT BRACKETED (13, +1.062); against the ideal sensor -0.022, +0.011, +1.062",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | all": "NOT BRACKETED against th0.375_d10_r1.1: 22 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +3.268); fast rises (F): NOT BRACKETED (2, +0.206); against the ideal sensor -0.324, +0.008, +3.268",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | after_60s": "NOT BRACKETED against th0.375_d10_r1.1: 6 of 65 above, largest +0.828 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.012); fast rises (F): NOT BRACKETED (5, +0.828); against the ideal sensor -0.023, +0.000, +0.827",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | all": "NOT BRACKETED against th0.375_d10_r1.05: 22 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +3.268); fast rises (F): NOT BRACKETED (3, +0.375); against the ideal sensor -0.324, +0.032, +3.268",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | after_60s": "NOT BRACKETED against th0.375_d10_r1.05: 14 of 65 above, largest +1.062 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.125 o0.0625]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.011); fast rises (F): NOT BRACKETED (13, +1.062); against the ideal sensor -0.004, +0.014, +1.062",
+    "th0.25_d10_r1.1_q0.25_o0 | all": "NOT BRACKETED against th0.5_d10_r1.1: 23 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +3.268); fast rises (F): NOT BRACKETED (3, +0.206); against the ideal sensor -0.324, +0.039, +3.268",
+    "th0.25_d10_r1.1_q0.25_o0 | after_60s": "NOT BRACKETED against th0.5_d10_r1.1: 7 of 65 above, largest +0.827 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.048); fast rises (F): NOT BRACKETED (6, +0.827); against the ideal sensor -0.036, +0.000, +0.827",
+    "th0.25_d10_r1.05_q0.25_o0 | all": "NOT BRACKETED against th0.5_d10_r1.05: 23 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +3.268); fast rises (F): NOT BRACKETED (3, +0.375); against the ideal sensor -0.324, +0.034, +3.268",
+    "th0.25_d10_r1.05_q0.25_o0 | after_60s": "NOT BRACKETED against th0.5_d10_r1.05: 14 of 65 above, largest +1.061 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0]; cells of E6.1 (S, R, E, G): NOT BRACKETED (2, +0.022); fast rises (F): NOT BRACKETED (12, +1.061); against the ideal sensor -0.076, +0.018, +1.062",
+    "th0.25_d10_r1.1_q0.25_o0.125 | all": "NOT BRACKETED against th0.5_d10_r1.1: 25 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (20, +3.268); fast rises (F): NOT BRACKETED (5, +0.206); against the ideal sensor -0.324, +0.035, +3.268",
+    "th0.25_d10_r1.1_q0.25_o0.125 | after_60s": "NOT BRACKETED against th0.5_d10_r1.1: 8 of 65 above, largest +0.827 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.053); fast rises (F): NOT BRACKETED (7, +0.827); against the ideal sensor -0.018, +0.001, +0.827",
+    "th0.25_d10_r1.05_q0.25_o0.125 | all": "NOT BRACKETED against th0.5_d10_r1.05: 23 of 65 above, largest +3.268 in S lg2018 flat0.21 +40 [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (19, +3.268); fast rises (F): NOT BRACKETED (4, +0.375); against the ideal sensor -0.324, +0.024, +3.268",
+    "th0.25_d10_r1.05_q0.25_o0.125 | after_60s": "NOT BRACKETED against th0.5_d10_r1.05: 12 of 65 above, largest +1.061 in F lg2018 flat0.21 +40 in 10 s onset 10 min [sensor q0.25 o0.125]; cells of E6.1 (S, R, E, G): NOT BRACKETED (1, +0.011); fast rises (F): NOT BRACKETED (11, +1.061); against the ideal sensor -0.096, +0.011, +1.062"
+   },
+   "reads less than 1 ms apart (pairs; largest gap; pairs below 2 ms)": {
+    "part V | S, R, E, G | joint": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d10_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.5_d10_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d10_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 8",
+    "part V | S, R, E, G | th0.5_d10_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d0.5_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.5_d0.5_r1.1": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.25_d0.5_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.5_d0.5_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part V | S, R, E, G | th0.375_d10_r1.1": "4 in 4 of 82 cells; largest 0.902 ms in G lg2018 flat0.21 10 phase 112.5; below 2 ms 4",
+    "part V | S, R, E, G | th0.375_d10_r1.05": "0 in 0 of 82 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | joint": "0 in 0 of 164 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.125_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.125_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.125_o0.0625": "1 in 1 of 41 cells; largest 0.446 ms in G lg2018 flat0.21 10 phase 67.5 [sensor q0.125 o0.0625]; below 2 ms 1",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.125_o0.0625": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.25_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.25_o0": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.1_q0.25_o0.125": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part Q | S, R, E, G | th0.25_d10_r1.05_q0.25_o0.125": "0 in 0 of 41 cells; largest -; below 2 ms 0",
+    "part V | F | joint": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.25_d10_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.5_d10_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.25_d10_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.5_d10_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.25_d0.5_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.5_d0.5_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 4",
+    "part V | F | th0.25_d0.5_r1.05": "2 in 2 of 48 cells; largest 0.444 ms in F lg2018 flat0.21 +40 in 300 s onset 10 min; below 2 ms 2",
+    "part V | F | th0.5_d0.5_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.375_d10_r1.1": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part V | F | th0.375_d10_r1.05": "0 in 0 of 48 cells; largest -; below 2 ms 0",
+    "part Q | F | joint": "0 in 0 of 96 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.125_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.05_q0.125_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.125_o0.0625": "0 in 0 of 24 cells; largest -; below 2 ms 1",
+    "part Q | F | th0.25_d10_r1.05_q0.125_o0.0625": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.25_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.05_q0.25_o0": "0 in 0 of 24 cells; largest -; below 2 ms 0",
+    "part Q | F | th0.25_d10_r1.1_q0.25_o0.125": "0 in 0 of 24 cells; largest -; below 2 ms 1",
+    "part Q | F | th0.25_d10_r1.05_q0.25_o0.125": "0 in 0 of 24 cells; largest -; below 2 ms 0"
+   },
+   "reads per day (7-day mean; they depend only on the plan)": {
+    "joint": {
+     "S": "4-7",
+     "R": "6-6",
+     "E": "6-6",
+     "G": "9-9",
+     "F": "6-7"
+    },
+    "th0.25_d10_r1.1": {
+     "S": "21-24",
+     "R": "34-106",
+     "E": "32-36",
+     "G": "949-955",
+     "F": "33-46"
+    },
+    "th0.5_d10_r1.1": {
+     "S": "21-24",
+     "R": "33-66",
+     "E": "32-36",
+     "G": "476-488",
+     "F": "28-38"
+    },
+    "th0.25_d10_r1.05": {
+     "S": "37-40",
+     "R": "52-134",
+     "E": "56-65",
+     "G": "1128-1147",
+     "F": "49-61"
+    },
+    "th0.5_d10_r1.05": {
+     "S": "37-40",
+     "R": "38-85",
+     "E": "56-65",
+     "G": "635-640",
+     "F": "44-58"
+    },
+    "th0.25_d0.5_r1.1": {
+     "S": "26-28",
+     "R": "70-168",
+     "E": "41-45",
+     "G": "1382-1393",
+     "F": "38-120"
+    },
+    "th0.5_d0.5_r1.1": {
+     "S": "26-28",
+     "R": "42-97",
+     "E": "41-45",
+     "G": "662-670",
+     "F": "32-76"
+    },
+    "th0.25_d0.5_r1.05": {
+     "S": "46-48",
+     "R": "77-204",
+     "E": "73-82",
+     "G": "1616-1643",
+     "F": "58-154"
+    },
+    "th0.5_d0.5_r1.05": {
+     "S": "46-48",
+     "R": "47-120",
+     "E": "73-82",
+     "G": "885-886",
+     "F": "52-100"
+    },
+    "th0.375_d10_r1.1": {
+     "S": "21-24",
+     "R": "38-81",
+     "E": "32-36",
+     "G": "650-657",
+     "F": "30-40"
+    },
+    "th0.375_d10_r1.05": {
+     "S": "37-40",
+     "R": "54-104",
+     "E": "56-65",
+     "G": "732-743",
+     "F": "46-59"
+    },
+    "th0.25_d10_r1.1_q0.125_o0": {
+     "S": "21-24",
+     "R": "38-93",
+     "E": "32-36",
+     "G": "829-841",
+     "F": "24-44"
+    },
+    "th0.25_d10_r1.05_q0.125_o0": {
+     "S": "37-40",
+     "R": "53-122",
+     "E": "56-65",
+     "G": "909-918",
+     "F": "40-66"
+    },
+    "th0.25_d10_r1.1_q0.125_o0.0625": {
+     "S": "21-24",
+     "R": "38-93",
+     "E": "32-36",
+     "G": "830-840",
+     "F": "24-43"
+    },
+    "th0.25_d10_r1.05_q0.125_o0.0625": {
+     "S": "37-40",
+     "R": "55-122",
+     "E": "56-65",
+     "G": "904-919",
+     "F": "40-66"
+    },
+    "th0.25_d10_r1.1_q0.25_o0": {
+     "S": "21-24",
+     "R": "34-90",
+     "E": "32-36",
+     "G": "778-793",
+     "F": "24-43"
+    },
+    "th0.25_d10_r1.05_q0.25_o0": {
+     "S": "37-40",
+     "R": "52-119",
+     "E": "56-65",
+     "G": "896-899",
+     "F": "40-64"
+    },
+    "th0.25_d10_r1.1_q0.25_o0.125": {
+     "S": "21-24",
+     "R": "34-89",
+     "E": "32-36",
+     "G": "769-779",
+     "F": "24-43"
+    },
+    "th0.25_d10_r1.05_q0.25_o0.125": {
+     "S": "37-40",
+     "R": "51-116",
+     "E": "56-65",
+     "G": "894-899",
+     "F": "40-64"
+    }
+   },
+   "part Q | the excess under the sensor minus that of the same variant with the ideal sensor, per part, by the rule of statements.T6.10_sensor (smallest, median, largest)": {
+    "th0.25_d10_r1.1_q0.125_o0 | all | S, R, E, G": "-0.036, +0.054, +3.268",
+    "th0.25_d10_r1.1_q0.125_o0 | after_60s | S, R, E, G": "-0.036, +0.000, +0.073",
+    "th0.25_d10_r1.05_q0.125_o0 | all | S, R, E, G": "-0.022, +0.070, +3.268",
+    "th0.25_d10_r1.05_q0.125_o0 | after_60s | S, R, E, G": "-0.022, +0.004, +0.071",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | all | S, R, E, G": "-0.023, +0.042, +3.268",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | after_60s | S, R, E, G": "-0.023, +0.000, +0.122",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | all | S, R, E, G": "+0.001, +0.077, +3.268",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | after_60s | S, R, E, G": "-0.003, +0.003, +0.078",
+    "th0.25_d10_r1.1_q0.25_o0 | all | S, R, E, G": "-0.036, +0.071, +3.268",
+    "th0.25_d10_r1.1_q0.25_o0 | after_60s | S, R, E, G": "-0.036, +0.001, +0.134",
+    "th0.25_d10_r1.05_q0.25_o0 | all | S, R, E, G": "-0.076, +0.075, +3.268",
+    "th0.25_d10_r1.05_q0.25_o0 | after_60s | S, R, E, G": "-0.076, +0.011, +0.078",
+    "th0.25_d10_r1.1_q0.25_o0.125 | all | S, R, E, G": "-0.018, +0.071, +3.268",
+    "th0.25_d10_r1.1_q0.25_o0.125 | after_60s | S, R, E, G": "-0.018, +0.001, +0.099",
+    "th0.25_d10_r1.05_q0.25_o0.125 | all | S, R, E, G": "-0.096, +0.065, +3.268",
+    "th0.25_d10_r1.05_q0.25_o0.125 | after_60s | S, R, E, G": "-0.096, +0.004, +0.069",
+    "th0.25_d10_r1.1_q0.125_o0 | all | F": "-0.324, -0.011, +0.206",
+    "th0.25_d10_r1.1_q0.125_o0 | after_60s | F": "-0.016, -0.001, +0.827",
+    "th0.25_d10_r1.05_q0.125_o0 | all | F": "-0.324, -0.014, +0.375",
+    "th0.25_d10_r1.05_q0.125_o0 | after_60s | F": "-0.002, +0.046, +1.062",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | all | F": "-0.324, -0.016, +0.206",
+    "th0.25_d10_r1.1_q0.125_o0.0625 | after_60s | F": "-0.012, -0.003, +0.827",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | all | F": "-0.324, -0.022, +0.375",
+    "th0.25_d10_r1.05_q0.125_o0.0625 | after_60s | F": "-0.004, +0.038, +1.062",
+    "th0.25_d10_r1.1_q0.25_o0 | all | F": "-0.324, -0.020, +0.206",
+    "th0.25_d10_r1.1_q0.25_o0 | after_60s | F": "-0.012, -0.000, +0.827",
+    "th0.25_d10_r1.05_q0.25_o0 | all | F": "-0.324, -0.028, +0.375",
+    "th0.25_d10_r1.05_q0.25_o0 | after_60s | F": "-0.004, +0.045, +1.062",
+    "th0.25_d10_r1.1_q0.25_o0.125 | all | F": "-0.324, -0.003, +0.206",
+    "th0.25_d10_r1.1_q0.25_o0.125 | after_60s | F": "-0.012, +0.001, +0.827",
+    "th0.25_d10_r1.05_q0.25_o0.125 | all | F": "-0.324, -0.007, +0.375",
+    "th0.25_d10_r1.05_q0.25_o0.125 | after_60s | F": "-0.002, +0.036, +1.062"
+   },
+   "part Q | the same over all configurations and both variants, per scope and part (smallest, largest)": {
+    "all | S, R, E, G": "-0.096, +3.268",
+    "after_60s | S, R, E, G": "-0.096, +0.134",
+    "all | F": "-0.324, +0.375",
+    "after_60s | F": "-0.016, +1.062"
+   }
+  },
+  "side_check_ramp_E_a0_under_the_sensor (not part of the plan; synthetic features, code-test seeds; histories S +40 K at 10 min and 1 h, E +40 K 1 h, R +40 K in 10 min, G 10 K phase 225, F +40 K in 10 s and 60 s at 10 min, +20 K in 120 s at 1 h)": {
+   "PCMLike | all": "64 mode-cells (8 histories x 4 sensors x 2 variants): ramp minus flat -0.114 to +0.000; above the bracket: ramp up to +2.705, flat up to +2.807",
+   "PCMLike | after_60s": "64 mode-cells (8 histories x 4 sensors x 2 variants): ramp minus flat -0.080 to +0.001; above the bracket: ramp up to +0.879, flat up to +0.958",
+   "Hermes | all": "64 mode-cells (8 histories x 4 sensors x 2 variants): ramp minus flat -1.039 to +0.031; above the bracket: ramp up to +2.256, flat up to +3.268",
+   "Hermes | after_60s": "64 mode-cells (8 histories x 4 sensors x 2 variants): ramp minus flat -0.336 to +0.006; above the bracket: ramp up to +0.723, flat up to +1.062"
+  },
+  "block_check_of_draft_3": "block 1 of 16: 30 scenarios of 5 history names, 240 arrays arrays equal to block 1 of 8: True | to the merged run: True | cell statistics equal: True | identity checks equal: False CPU s of block 1 of 16: 509 | wall s: 516 identity checks: only cells_vs_e6_path_pct differs, in 3 scenarios (largest bridge difference 8.9e-14 against 7.8e-14 %): e61_sim.simulate_cells chooses the phase of the extra bridge instant from the position of the scenario in its list ((mi + n_sc) % NQ, e61_sim.py line 577), so the record of the check depends on the block split; ok in both",
+  "regressions_on_the_real_features_with_the_published_seeds (draft 3 code)": [
+   "cifar100 setting 0 (PCMLike): regression A IDENTICAL (37 cells, 1 s wall, 1 s CPU)",
+   "cifar100 setting 0 (PCMLike): regression B IDENTICAL (48 curves, 33 s wall, 33 s CPU)",
+   "mini_imagenet setting 0 (PCMLike): regression A IDENTICAL (37 cells, 3 s wall, 3 s CPU)",
+   "mini_imagenet setting 0 (PCMLike): regression B IDENTICAL (48 curves, 135 s wall, 134 s CPU)",
+   "cifar100 setting 1 (Hermes): regression A IDENTICAL (37 cells, 1 s wall, 1 s CPU)",
+   "cifar100 setting 1 (Hermes): regression B IDENTICAL (48 curves, 34 s wall, 34 s CPU)",
+   "mini_imagenet setting 1 (Hermes): regression A IDENTICAL (37 cells, 4 s wall, 4 s CPU)",
+   "mini_imagenet setting 1 (Hermes): regression B IDENTICAL (48 curves, 138 s wall, 137 s CPU)"
+  ],
+  "pre_freeze_review_2": {
+   "verdict": "DO NOT FREEZE, text items only: no defect in the code or the engine; an independent recomputation of part Q gave 0 mismatches; the plan reproduced every schedule and statement of the synthetic runs; the pinned self-test passed 14 of 14 on the draft-3 plan",
+   "MUST 1": "outcomes (1) named the failing cells wrongly (\"the +20 and +40 K steps 10 min and 1 h after the last write\"). Resolved: outcomes (1) is generated from statements.counts.all of the four runs of E6.1 and of the two synthetic runs and names the failing cells (S +20 K 1 h is adequate; Hermes miniImageNet has more failing cells, named per variant)",
+   "MUST 2": "T6.9 was worded for all instants only, as \"over D s or longer\", and the secondary scope of F was called \"from 60 s\". Resolved: T6.9 has a form per scope, \"from D s to 600 s (tested durations)\", and the secondary scope of F is named \"at the evaluated instants outside the 60 s after the end of the rise, the rise included\" in scopes, rule.sensor_bracket, T6.8, T6.9, T6.10, the wording and the outcomes",
+   "SHOULD 1": "T6.9_duration quoted the residual of draft 1. Resolved: the values of the synthetic run of draft 3 (Hermes, ratio 1.1, all rises, outside the 60 s after the end of the rise), generated from the run output",
+   "SHOULD 2": "outcomes (4) named no expected label and no fixed margin. Resolved: the expected label per variant, code size and device model (overall at all instants and from 60 s; per part from 60 s, the scope of the per-part labels of T6.10) with the fixed margin 0.02 % (a synthetic exceedance above it: NOT BRACKETED expected; at or below: open), generated from the run outputs",
+   "SHOULD 3": "wording of T6.10. Resolved: the statement is the overall label; a per-part label is quoted only next to it and says that it is per part; the mode is named by its variant name",
+   "SHOULD 4": "the first delay of 0.5 s under the sensor. Resolved: the caveat (with the sensor of part Q the trigger comes 1 to 2 s after a change and the calibration from before it is held until then, whatever the first delay) is required next to every all-instants statement about a variant with a first delay of 0.5 s, and is written in outcomes (1) and (3)",
+   "SHOULD 5": "rule.trigger_overshoot covered part V only. Resolved: the note for part Q is added",
+   "SHOULD 6": "the per-part difference from the ideal sensor is not computed by the code. Resolved without a code change: statements.T6.10_sensor defines the rule by which it is derived from the stored cell outputs, and the wording allows it only as so derived; the synthetic values by that rule are in synthetic_draft_3_PCMLike and synthetic_draft_3_Hermes",
+   "OPTIONAL": {
+    "purpose (2)": "not applied: the review says that Hermes miniImageNet R +40 K in 10 min was BORDERLINE also at theta 0.25 K (0.459); results/E61_S1_mini_imagenet.json has 0.444 (flat) and 0.447 (ramp) at theta 0.25 K (GAIN ADEQUATE) and 0.459 (flat) and 0.462 (ramp) at theta 0.5 K (BORDERLINE); the purpose (0.46 % at theta 0.5 K) stays as it is",
+    "blocks.total": "applied: 45 and 47 min at 1.6 times (draft 3 wrote 44 and 46, computed with the measured 1.56); the planned blocks are now written by a script from the timing files",
+    "cells.Q.note": "applied: \"the sensor changes only the instants at which the rule reads\"",
+    "first-minute header": "applied in statements.first_minute (the text of the pinned code heads the block \"S and E\" also where it lists F)",
+    "rule.sensor": "applied: a read at a poll instant counts as the latest read for the trigger check of that poll (the review found 12 such reads at a changing poll in 128 schedules, none of which would have triggered under the other order)"
+   },
+   "not changed": "no code, no self-test, no synthetic run: the fields that the code reads equal those of the plan of the synthetic runs (cbc5dfe7); the pinned self-test was run once on the draft-4 plan"
+  },
+  "pre_freeze_review_3": {
+   "verdict": "FREEZE (draft 4), no MUST: every item of review 2 resolved as decided; no defect in the code or the runtime; part Q recomputed again event by event (65.3 M polls, 0 mismatches); outcomes (1)-(4), the T6.9 residual and the T6.10 values recomputed from the E6.1 and synthetic files with 0 mismatches; the pinned self-test 14 of 14",
+   "SHOULD 1": "T6.9 over two data sets did not say from which data set D2 and x come, nor the forms for D = 10 s and D = 600 s. Resolved: D2 and x from the data set that sets D, named (both: the larger x); no clause \"at D2 s\" when D = 10 s; \"lasting 600 s (the longest tested)\" when D = 600 s",
+   "SHOULD 2": "the order of the two scope forms of T6.9. Resolved: the secondary-scope form only together with and after the form at all evaluated instants for the same rise and mode",
+   "SHOULD 3": "rule.trigger_overshoot for part Q said \"at a measured difference of theta + q\". Resolved: \"at least theta + q (exactly theta + q when the measured temperature changes by one code at a time; at a step or a fast rise the measured jump can be much larger)\"",
+   "OPTIONAL": {
+    "record of review 2, SHOULD 2": "corrected: outcomes (4) gives the labels overall at all instants and from 60 s, and per part from 60 s",
+    "per-part triple": "applied: quoted per data set and configuration, or as the range over all of them",
+    "T6.9 residual": "applied: \"close to the limit at every tested duration\" replaced by the values against the limit of 0.45 %",
+    "part Q with a first delay of 0.5 s": "not applied: it would need a new bracket variant and a code change; the caveat of wording [4] stays",
+    "delta check of draft 5": "FREEZE; its optional applied: x of T6.9 is quoted with its label (BORDERLINE or GAIN NOT ADEQUATE), so that a rounded 0.45 is not read as within the limit"
+   },
+   "not changed": "no code, no self-test, no synthetic run: the fields that the code reads equal those of the plan of the synthetic runs (cbc5dfe7)"
+  }
+ },
+ "not_allowed": [
+  "changing scenarios, instants, variants, sensor configurations, seeds, the budget, the band, the bracket tolerance or the rules after the first run on the real features with the device seeds of the plan",
+  "replacing a published number"
+ ],
+ "not_included": {
+  "as_E6.1": "everything not included in E6.1 except what this plan adds (e61_config.json, not_included; its entry hermes_mini_imagenet was a leftover: E6.1 ran Hermes on miniImageNet, and so does E6.2)",
+  "kim": "the relaxation form kim (model): E6.1 has it for the variants with a 10-s first delay and theta <= 1 K (adequate in every cell, both scopes, all four runs); for a first delay of 0.5 s, theta 0.375 K and part Q it is not known",
+  "sine_5K": "the daily sine of 5 K (histories.G): its largest excess per run was below that of 10 K in E6.1, but a 5-K cell can exceed its 10-K twin of the same phase (in 2 to 8 of 32 pairs per run and variant)",
+  "sensor": "sensor noise; a hysteresis of the quantiser; a poll other than every 1 s and a latency other than 1 s; codes other than 0.125 and 0.25 K and offsets other than 0 and q / 2; a poll grid shifted against the integer seconds at which the steps of S and E lie (they are seen exactly 1 s later; a change at another time is seen 1 to 2 s later); the ramp E_a0 variant under the sensor (cells.Q.note); the sensor with other variants (first delay 0.5 s, theta 0.375 or 0.5 K); a trigger checked between polls",
+  "read": "the duration of a read (with a first delay of 0.5 s the first reads of the restart clock are 6 to 12 ms apart at the clock phase 0.25; during +40 K in 10 s the triggers of part V are 0.065 to 0.13 s apart)",
+  "other_schedules": "a first delay below 0.5 s or between 0.5 and 10 s (for 1 s see known_before_freezing: the excess 1 s after a step in E6.1, and the first draft of this plan on synthetic features); ratios below 1.05; theta below 0.25 K, theta 0.375 K with a first delay of 0.5 s, other thetas between 0.25 and 0.5 K; the variants of E6.1 with ratio 1.2, a first delay of 60 or 600 s or a single read; a clock that follows the relaxation; a restart clock with a cap on its reads",
+  "histories": "falls (cooling) in F (in E6.1 the two repeated variants had at most 0.005 after the -20 K step, 0.000 in the first 10 s after the return from +40 K and 0.029 in the -20 K ramp, in all four runs); rises other than +20 and +40 K, durations other than the six tested, onsets other than 10 min and 1 h for F; everything E6.1 leaves out for S, R, E and G",
+  "cost_model": "the energy and time of a read (only the number of reads is reported)",
+  "devices_and_instants": "10 devices; the evaluation instants are a finite set"
+ }
+}

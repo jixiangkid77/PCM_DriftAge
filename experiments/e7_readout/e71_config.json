@@ -1,0 +1,495 @@
+{
+ "name": "PCM_DriftAge E7.1 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-25 JST, before any simulation on device seeds 140-239. The code was tested on synthetic features and random arrays; on the real features only the identity of abs, proj, score and col with the E7 result file was tried (CIFAR-100, CL2N + Hermes, seeds 90 and 91; the other gains and diagnostics of that call were only checked to be finite; the regression calls of the run compute them again on seeds 90-99 and discard them). A pre-freeze review reran the regression on seeds 90-99 (the four CIFAR-100 settings of part S; episodes 1-2 CL2N + PCMLike of part E); the new estimators and diagnostics of those calls were computed and discarded unseen.",
+ "purpose": "E7 (seeds 90-99, standard split) found that on the CEC CIFAR-100 features the not realizable gain score, one gain per session taken from the true-class scores themselves, still leaves the newest session below its simultaneous-write control: CL2N + Hermes -1.46 pp at 1 h with 10 of 28 tests failing, L2 + Hermes -2.70 pp (11), L2 + PCMLike -1.42 pp (0); on miniImageNet and C-FSCIL (d = 512) it fails no test. So a part of the error is not corrected by the session gain that restores the mean true-class score (other read-outs do correct it there: rms per session fails 1 test on L2 + Hermes, cnd per column none, see known_before_freezing); and on the 50 random episodes of E9 the error of S2 with Hermes is smaller (all 28 tests inside +-1 pp). E7.1 asks what that part is, on the standard split where it is established, with 100 devices. Hypothesis: the columns of one session hold class vectors with different conductance distributions, so with the exponent depending on the conductance they drift at different effective rates; a gain per session can follow their mean but not their spread, and with 64 devices per column the spread between columns is larger than with 512. Alternatives: the calibration read itself (read noise, larger per column at d = 64), a distortion inside the columns that scales the impostor scores (then a norm-type gain helps where a true-score gain does not). Predictions: one gain per column taken from noise-free true-class scores (colscore0) removes what the noise-free session gain (score0) leaves (C1), and with the mean and spread of the exponent both independent of the conductance score0 no longer leaves an error, while removing only the device-to-device spread does not help (C2). Direction: the drift spread between columns is larger in H (all columns old) than for the young newest columns in S, which by itself would favour S, whereas E7 found the newest session lower in S (-1.46 pp; S 18.30 % against H 19.76 %). So the spread can explain the error only through its effect on the older columns of S (old columns with a too large gain take newest-session queries: capture is part of the tests). Zero-mean column spread of 2-5 % moves accuracy by at most about 0.13 pp (random features, review), so the hypothesis needs systematic deviations between columns.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e7_config_sha256": "6d19fdf11370501cdf0548c62892ba2fb943efea9a6ce2de23aca896bf278073",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e7_readout/e7_sim.py": "ee74496332f9d35378c11436bd358314bb30432109ad51e1465595d767c9d987",
+   "e7_readout/e71_sim.py": "795a24443c1e15b86a39fa5352468f71fe339e2065f5ad9d023b9e30b798f6ca",
+   "e7_readout/e71_simulation.py": "5175878633bbf9d871bc98df1e20c0780b390f6277a7378cc374e09d149e4396",
+   "e7_readout/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "from_e36_config": "evaluation offsets, decision offset (1 h), device parameters, weekly write days",
+  "from_e7": "the result files e7_S_<features>_runs.npz and e7_E_cifar100_cec_runs.npz for the regression; the estimators abs, proj, score, col, rms, cnd and their definitions",
+  "from_e3": "the device-model variants of part M (mu_const = |w|-weighted mean of the mean exponent over the active targets of the task; sig0 = device-to-device spread 0); the t quantiles of 9 and 99 degrees of freedom are in common.t_quantiles",
+  "from_e9_config": "episode_base_seed and the definition of a random episode; the E9.1 features of the novel training images"
+ },
+ "features_sha256": {
+  "cifar100_cec": "e0a2c84f71455f7f7007b620fc281aeb5ece3cefe5a432244168d9066924dd35",
+  "mini_imagenet_cec": "4a483e0164b9e14d7e537909e245447c3cac6e603126be3a1ed9c2d0ef05e39c",
+  "cifar100_cfscil": "5cb82b81b6ee43456fe70a4c9599d3c7143bd7d4fb9c6ff77c5dc1d26f755cbb"
+ },
+ "common": {
+  "seeds_note": "device seeds 140-239 were never used before (0-99 by the plans E1-E7, 100-139 by an exploratory check of E8)",
+  "margin_pp": 1.0,
+  "t_quantiles": {
+   "9": {
+    "0.95": 1.8331129327,
+    "0.975": 2.2621571628
+   },
+   "99": {
+    "0.95": 1.660391156,
+    "0.975": 1.9842169516
+   }
+  },
+  "statistics": "part S: paired interval over the 100 devices (t with 99 degrees of freedom); part E: e9_sim.two_way over episodes and devices",
+  "evaluation": "as E7: after the last write, 7 offsets, read model IND, plain class vectors, largest base weight -> g_max, ideal periphery. Every estimator against its own simultaneous-write control, 28 tests as in the paper"
+ },
+ "estimators": {
+  "abs": "S2 / Hs",
+  "proj": "as E7",
+  "score": "as E7 (not realizable)",
+  "col": "S2c / Hc",
+  "colproj": "proj per column: sum over the column of w_ref**2 / sum of w_ref * w_now (needs the reference read of every weight)",
+  "colscore": "score per column: summed true-class score of the test queries of that class at the reference read / at the calibration read (not realizable; 100 test queries per class on all three feature sets and on the episodes; the gain depends on the queries only through their sum, whose split-half cosine is about 0.97 (median) on the real features, so it does not over-fit; the synthetic test set has 4 per class and does over-fit)",
+  "rms": "as E7",
+  "cnd": "as E7",
+  "colrms": "rms per column: root of sum w_ref**2 / sum w_now**2 of the column",
+  "score0": "score from reads without read noise (reference and current): the session gain the scores ask for when the calibration read adds no error (not realizable)",
+  "colscore0": "colscore from reads without read noise (not realizable)"
+ },
+ "diagnostics": "with the gains of score, colscore, score0 and colscore0 (margin, errors) and of score (impostor), at every offset, staggered and simultaneous: spread (standard deviation, ddof 1, over the columns of a session of colscore / score; spread0 the same for colscore0 / score0, which is not dominated by read noise: a review measured on random arrays at d = 64 with Hermes a read-noise spread of 2.2-2.4 % against 0.4-1.8 % from drift alone), impostor (sd of the scores of the newest columns for the queries of other classes, % of the mean newest true score at the reference read), cosine between the calibration read and the reference read of every column (mean per session), margin of the newest-session queries (true-class score minus the largest other score, mean, % of the mean newest true score at the reference read); contrasts of the newest-session difference S - H between estimators (colscore0 - score0, colrms - score0, colscore - score, score0 - score) with intervals, and where the wrong newest-session queries go (base, older novel sessions, newest). From the targets alone: the standard deviation over the columns of a session of the per-column w**2- and |w|-weighted mean exponent (e71_sim.column_exponents)",
+ "variants": {
+  "model": "device model as is",
+  "mu_const": "mean exponent independent of the conductance (the |w|-weighted mean of the task), spread as is (E3 part M variant 2)",
+  "g_indep": "mean and spread of the exponent both independent of the conductance (|w|-weighted means of the task). mu_const keeps the conductance dependence of the spread, which matters at long ages (E[exp(-nu L)] carries exp(sig**2 L**2 / 2): about 8 % at sig 0.04 against 0.4 % at 0.009 for Hermes at the age of the base session)",
+  "sig0": "mean exponent as is, device-to-device spread 0 (E3 part M variant 3)",
+  "nu_const": "one exponent for every device (variant 4): positive control, every device drifts alike, so score0 must pass; if it does not, the machinery has a problem",
+  "rn0": "no read noise (variant 5): separates the read noise of the calibration read from the drift",
+  "note": "as in E3 part M the constants replace the value of every device, the reset devices (target 0, whose model exponent is the clip maximum, 0.13 Hermes / 0.10 PCMLike, and whose residual conductance after programming is about 3 % of the mean active conductance) included"
+ },
+ "parts": {
+  "S": {
+   "seeds": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239
+   ],
+   "settings": {
+    "cifar100_cec": [
+     [
+      "CL2N",
+      "PCMLike"
+     ],
+     [
+      "L2",
+      "PCMLike"
+     ],
+     [
+      "CL2N",
+      "Hermes"
+     ],
+     [
+      "L2",
+      "Hermes"
+     ]
+    ],
+    "mini_imagenet_cec": [
+     [
+      "CL2N",
+      "PCMLike"
+     ],
+     [
+      "L2",
+      "PCMLike"
+     ],
+     [
+      "CL2N",
+      "Hermes"
+     ],
+     [
+      "L2",
+      "Hermes"
+     ]
+    ],
+    "cifar100_cfscil": [
+     [
+      "CL2N",
+      "PCMLike"
+     ],
+     [
+      "L2",
+      "PCMLike"
+     ],
+     [
+      "CL2N",
+      "Hermes"
+     ],
+     [
+      "L2",
+      "Hermes"
+     ]
+    ]
+   },
+   "variants": [
+    "model",
+    "mu_const",
+    "g_indep",
+    "sig0",
+    "nu_const",
+    "rn0"
+   ],
+   "note": "standard split, 100 devices; miniImageNet and C-FSCIL are the controls where score did not fail in E7"
+  },
+  "E": {
+   "seeds": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149
+   ],
+   "settings": {
+    "cifar100_cec": [
+     [
+      "CL2N",
+      "Hermes"
+     ]
+    ]
+   },
+   "variants": [
+    "model",
+    "mu_const",
+    "g_indep",
+    "sig0",
+    "nu_const",
+    "rn0"
+   ],
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "regression_episodes": [
+    1,
+    2
+   ],
+   "note": "the 50 random episodes of E9, 10 devices crossed, two-way intervals; reported with the rules of C1 and C2 (generalisation). E9 showed that S2 with Hermes passes all 28 tests on the episodes, so NOT EVALUATED is likely here. Regression: episodes 1 and 2, CL2N + PCMLike, seeds 90-99 against the E7 episode file"
+  }
+ },
+ "statements": {
+  "C1": {
+   "text": "One gain per column taken from the noise-free true-class scores (colscore0) removes what the noise-free session gain (score0) leaves.",
+   "labels": [
+    [
+     "colscore0",
+     "model",
+     "score0",
+     "headline"
+    ],
+    [
+     "colscore",
+     "model",
+     "score",
+     "reported"
+    ],
+    [
+     "colrms",
+     "model",
+     "score0",
+     "reported"
+    ],
+    [
+     "score0",
+     "model",
+     "score",
+     "reported"
+    ]
+   ],
+   "rule": "the 28 tests use +-1 pp as in the paper; only the newest-session interval uses +-0.5 pp. Precondition: the reference estimator under the model (same devices) has the error, i.e. fails at least 5 of the 28 tests or has the 90 % interval of the newest-session difference at 1 h entirely outside +-0.5 pp; otherwise NOT EVALUATED. SUPPORTED if the target estimator has that interval inside +-0.5 pp and fails at most 2 tests. CONTRADICTED if its interval lies entirely outside +-0.5 pp (either side) or it fails at least 5 tests. INCONCLUSIVE otherwise",
+   "settings": {
+    "S": {
+     "cifar100_cec": [
+      "CL2N Hermes",
+      "L2 Hermes",
+      "L2 PCMLike",
+      "CL2N PCMLike"
+     ],
+     "mini_imagenet_cec": [
+      "CL2N Hermes",
+      "L2 Hermes"
+     ],
+     "cifar100_cfscil": [
+      "CL2N Hermes",
+      "L2 Hermes"
+     ]
+    },
+    "E": {
+     "cifar100_cec": [
+      "CL2N Hermes"
+     ]
+    }
+   },
+   "statement_part": "S",
+   "statement_settings": [
+    "CL2N Hermes",
+    "L2 Hermes"
+   ],
+   "statement_feature_set": "cifar100_cec",
+   "margin_pp": 0.5,
+   "failing_max": 2,
+   "score_failing_min": 5
+  },
+  "C2": {
+   "text": "What the noise-free session gain leaves comes from the dependence of the exponent on the conductance, not from the device-to-device spread.",
+   "labels": [
+    [
+     "score0",
+     "g_indep",
+     "score0",
+     "headline"
+    ],
+    [
+     "score0",
+     "mu_const",
+     "score0",
+     "reported"
+    ],
+    [
+     "score",
+     "g_indep",
+     "score",
+     "reported"
+    ],
+    [
+     "score0",
+     "nu_const",
+     "score0",
+     "reported"
+    ],
+    [
+     "score0",
+     "rn0",
+     "score0",
+     "reported"
+    ]
+   ],
+   "control_variant": "sig0",
+   "rule": "precondition as C1. SUPPORTED if the target estimator under the variant has the newest interval at 1 h inside +-0.5 pp and fails at most 2 tests, and the same estimator under sig0 still has the error (as in the precondition); if it passes but sig0 does not have the error either: INCONCLUSIVE (the control does not fail either). CONTRADICTED if under the variant the interval lies entirely outside +-0.5 pp or it fails at least 5 tests. INCONCLUSIVE otherwise",
+   "settings": {
+    "S": {
+     "cifar100_cec": [
+      "CL2N Hermes",
+      "L2 Hermes",
+      "L2 PCMLike",
+      "CL2N PCMLike"
+     ],
+     "mini_imagenet_cec": [
+      "CL2N Hermes",
+      "L2 Hermes"
+     ],
+     "cifar100_cfscil": [
+      "CL2N Hermes",
+      "L2 Hermes"
+     ]
+    },
+    "E": {
+     "cifar100_cec": [
+      "CL2N Hermes"
+     ]
+    }
+   },
+   "statement_part": "S",
+   "statement_settings": [
+    "CL2N Hermes",
+    "L2 Hermes"
+   ],
+   "statement_feature_set": "cifar100_cec",
+   "margin_pp": 0.5,
+   "failing_max": 2,
+   "score_failing_min": 5
+  },
+  "labels_note": "the statements are the headline labels on CEC CIFAR-100, CL2N + Hermes and L2 + Hermes (standard split, 100 devices): two labels per statement, no correction. All other labels are reported with the same rule; where the reference does not have the error they are NOT EVALUATED by design",
+  "interpretation": {
+   "definitions": "passes = SUPPORTED under the rule of C1 / C2 (its label); fails = has the error as in the precondition (at least 5 failing tests or the newest interval at 1 h entirely outside +-0.5 pp). If score0 under the model does not fail, C1 and C2 are NOT EVALUATED by design and the first row applies",
+   "score0 under the model passes while score fails (label score0 vs score)": "the error of score in E7 was the read noise of the calibration read",
+   "colscore0 passes (C1 SUPPORTED)": "scale differences between the columns of a session; they can come from the conductance dependence or from the random exponent draws of the devices (sig / sqrt(d)); C2 with its sig0 control separates the two for score0 only",
+   "colscore0 fails and colrms passes": "a distortion inside the columns that scales the impostor scores with the column norm (rms > mean); colrms uses the noisy read, and its read-noise bias depends on the age",
+   "C2 SUPPORTED": "the error needs the dependence of the exponent on the conductance; g_indep also moves the reset devices from the clip maximum of the exponent to the mean, so SUPPORTED cannot tell the active devices from the reset-device residual",
+   "score0 under nu_const or rn0 (labels)": "nu_const must pass (positive control: a failure means a problem of the machinery); a pass under rn0 alone would say that the read noise of the scores themselves, not of the gain, matters"
+  },
+  "descriptive": "everything else: colproj, col, rms, cnd, the diagnostics, the variants on the controls, the contrasts"
+ },
+ "known_before_freezing": {
+  "E7": "all E7 results (seeds 90-99), including the numbers in purpose; on miniImageNet and C-FSCIL score fails 0 tests in every setting; on CIFAR-100 L2 + PCMLike it fails 0 with a newest difference of -1.42 pp; col (S2c) has about the same residual as abs in E3.6 and E7 (e.g. CIFAR-100 episodes -1.36 against -1.34 pp). Standard split CIFAR-100, newest S - H at 1 h / failing tests: CL2N + PCMLike abs -1.62/0, rms +1.76/0, cnd +1.62/0, abs_ol -0.28/0, score -0.18/0; L2 + PCMLike abs -3.86/8, rms +1.48/0, cnd +3.00/0, abs_ol +0.44/0, score -1.42/0; CL2N + Hermes abs -7.48/18, rms -0.56/8, cnd +0.76/0, abs_ol -2.18/10, score -1.46/10, col and cns 15 and 2 failing on L2 + Hermes; L2 + Hermes abs -10.66/25, rms +0.50/1, cnd +1.86/0, abs_ol 0.00/5, score -2.70/11. E7 levels (CL2N + Hermes, score, 1 h): newest S 18.30 against H 19.76 %, capture 2.28 against 3.48 %: H is the side where the newest session is higher",
+  "E9": "on the 50 random episodes (seeds 20-29) with CL2N + Hermes, S2 - Hs has all 28 tests inside +-1 pp (largest |mean| 0.81 pp; newest at 1 h -2.23 [-2.67, -1.79] pp); the standard split is an outlier (its bias +8.89 pp is above 96 % of the episodes)",
+  "review": "the pre-freeze review computed on random arrays and feature statistics only: per-column gain spread at d = 64 with Hermes from read noise 2.2-2.4 %, from drift alone 0.4 % (S) and 1.8 % (H) for the newest session, 3.1 % for the base session; at d = 512 0.1 / 0.4 % from drift; zero-mean per-column gain noise of 2-5 % changes newest accuracy by at most 0.13 pp. C2 is likely SUPPORTED given E3 part M (abs) and E7 bin012 with Hermes (score -0.26 pp); its new information is score against abs and mean against spread",
+  "E3_part_M": "for abs (S2 - Hs, seeds 0-9) the largest mean difference of the 28 tests on CIFAR-100: CL2N + PCMLike 0.687 -> 0.203 under mu_const and 0.673 under sig0; L2 + PCMLike 1.547 -> 0.478 / 1.494; CL2N + Hermes 2.592 -> 0.130 / 2.570; L2 + Hermes 3.877 -> 0.247 / 4.015. So for abs the mean dependence is the source and the spread is not; whether the same holds for what score leaves is not known",
+  "E7_review": "the post-run review of E7 proposed the column hypothesis and noted that at the one-level class vectors with Hermes (bin012) score leaves -0.26 pp, so exponent variation between devices is needed",
+  "not_known": "colscore, colproj, colrms, score0 and colscore0 were never computed on real features (except inside the identity call above, only checked to be finite); no diagnostic was computed; the variants g_indep, nu_const and rn0 were never run with score; the Hermes model was never run on the episodes with score"
+ },
+ "not_allowed": [
+  "changing estimators, variants, settings, seeds, rules or margins after the first run on the real features",
+  "presenting colscore or colproj as realizable or as a new rule; replacing any published number",
+  "dropping a setting whose label does not fit the hypothesis"
+ ],
+ "not_included": {
+  "other_dimensions": "a test of the number of devices per column by itself (for example the miniImageNet features cut to 64 dimensions) changes the classifier; the column-exponent spread from the targets is reported instead",
+  "periphery": "ideal",
+  "cost": "per-column gains need one gain per column (as S2c)",
+  "programming_noise": "a variant without programming noise is not run; the reset-device residual it causes is part of every variant"
+ }
+}

@@ -1,0 +1,63 @@
+E3.8 cifar100 | plan d91c7b9c6a189459bb2481d84076f81e5dc413a9a39d00827858cc97bc289684
+CL2N + PCMLike, weekly writes, 5 classes per session; cells default (headroom 1, drift_scale 1), h1.25 (headroom 1.25, drift_scale 1), d1.5 (headroom 1, drift_scale 1.5); device seeds 450-459 in every cell (paired); read model IND unless stated; +-1 pp margin, 90 % intervals over the devices.
+Regression (published cells through the E3.8 code): R1 E3 part S ref (cifar100) IDENTICAL; R2 E2 CL2N PCMLike (cifar100) IDENTICAL; R3 E3 part S d1.25 (cifar100) IDENTICAL; R3 E3 part S d2 (cifar100) IDENTICAL
+Targets (no random numbers): headroom 1: mean 0.1022 g_max, 92.2 % below 0.2045 g_max, clipped 0.00 %, weighted mean exponent 0.05728, weighted exponent spread 0.01930, relative programming noise 0.1721 (both devices 0.2752), relative read-noise coefficient 0.0355; headroom 1.25: mean 0.0818 g_max, 95.2 % below 0.2045 g_max, clipped 0.00 %, weighted mean exponent 0.05990, weighted exponent spread 0.02165, relative programming noise 0.1998 (both devices 0.3287), relative read-noise coefficient 0.0410
+
+                                  default                       h1.25                         d1.5                          quoted d1.25 (0-9)            quoted d2 (0-9)               quoted ref (0-9)              
+  H - S1 base 1 h (SAME), pp      +8.897 [+8.607, +9.186]       +8.780 [+8.506, +9.054]       +12.268 [+11.789, +12.748]    +10.033 [+9.593, +10.473]     +14.678 [+14.153, +15.204]    +8.360 [+7.927, +8.793]       
+  r_max S1 - H, pp                24.444                        24.829                        35.518                        29.431                        45.810                        23.860                        
+  r_max S2 - Hs, pp               0.888 (capture 10 min)        1.155 (capture 10 min)        1.231 (to_younger 10 min)     0.872 (to_younger 1 min)      1.317 (to_younger 1 min)      0.687 (capture 1 min)         
+  share of the bias removed, %    96.4                          95.3                          96.5                          97.0                          97.1                          97.1                          
+  S2 - Hs tests inside +-1 pp     24/28 OVER-CORRECTION         20/28 OVER-CORRECTION         19/28 OVER-CORRECTION         24/28 OVER-CORRECTION         21/28 OVER-CORRECTION         27/28 OVER-CORRECTION         
+  newest S2 - Hs 1 h, pp (signed) -3.060 [-4.676, -1.444]       -3.720 [-5.404, -2.036]       -3.420 [-5.292, -1.548]       -2.500 [-3.527, -1.473]       -2.120 [-3.422, -0.818]       -2.020 [-2.950, -1.090]       
+  all-class accuracy S2 1 h, %    45.402                        44.960                        44.510                        44.605                        42.903                        45.044                        
+  mu_nom (OL1)                    0.0573                        0.0599                        0.0573                        0.0573                        0.0573                        0.0573                        
+  The quoted cells come from other device seeds and are not tested against the cells of this run.
+
+Paired contrast h1.25 - default (same devices; part F: per-seed difference of the two cells (same device seeds and draws), e2_rules.paired, 90 % CI = mean +- t(0.95, 9) SE):
+  pre-specified at 1 h (a direction may be stated): the H - S1 base accuracy at 1 h -0.117 [-0.219, -0.014] DOWN, within the +-1 pp margin; newest-session S2 - Hs (signed) -0.660 [-1.111, -0.209] DOWN; the all-class accuracy of S2 at 1 h -0.442 [-0.494, -0.390] DOWN, within the +-1 pp margin
+  |newest-session S2 - Hs| at 1 h (values only): 3.720 against 3.060 pp, change +0.660
+  values, not a statement: newest-session S2 - Hs by offset 1 min -1.200 [-1.670, -0.730], 10 min -1.040 [-1.463, -0.617], 1 h -0.660 [-1.111, -0.209], 6 h -0.740 [-1.099, -0.381], 1 day -0.120 [-0.581, +0.341], 3 days -0.380 [-0.696, -0.064], 7 days +0.100 [-0.206, +0.406] (4 of 6 other offsets exclude 0)
+  values, not a statement: all-class accuracy of S2 by offset 1 min -0.430 [-0.486, -0.374], 10 min -0.383 [-0.434, -0.332], 1 h -0.442 [-0.494, -0.390], 6 h -0.423 [-0.487, -0.359], 1 day -0.425 [-0.492, -0.358], 3 days -0.447 [-0.517, -0.377], 7 days -0.470 [-0.541, -0.399] (6 of 6 other offsets exclude 0)
+  values, not a statement: 20 of 28 per-test contrasts of S2 - Hs exclude 0
+  point differences (no interval): r_max S2 - Hs +0.267 pp, r_max S1 - H +0.385 pp, removal -1.1 percentage points
+
+Paired contrast d1.5 - default (same devices; part F: per-seed difference of the two cells (same device seeds and draws), e2_rules.paired, 90 % CI = mean +- t(0.95, 9) SE):
+  pre-specified at 1 h (a direction may be stated): the H - S1 base accuracy at 1 h +3.372 [+2.984, +3.759] UP; newest-session S2 - Hs (signed) -0.360 [-0.892, +0.172] NOT SHOWN, within the +-1 pp margin; the all-class accuracy of S2 at 1 h -0.892 [-1.056, -0.728] DOWN
+  |newest-session S2 - Hs| at 1 h (values only): 3.420 against 3.060 pp, change +0.360
+  values, not a statement: newest-session S2 - Hs by offset 1 min -1.480 [-2.336, -0.624], 10 min -1.420 [-2.315, -0.525], 1 h -0.360 [-0.892, +0.172], 6 h -0.840 [-1.482, -0.198], 1 day -0.320 [-0.751, +0.111], 3 days -0.160 [-0.617, +0.297], 7 days +0.200 [-0.128, +0.528] (3 of 6 other offsets exclude 0)
+  values, not a statement: all-class accuracy of S2 by offset 1 min -0.856 [-0.990, -0.722], 10 min -0.810 [-0.972, -0.648], 1 h -0.892 [-1.056, -0.728], 6 h -0.911 [-1.106, -0.716], 1 day -0.901 [-1.089, -0.713], 3 days -0.984 [-1.138, -0.830], 7 days -1.113 [-1.325, -0.901] (6 of 6 other offsets exclude 0)
+  values, not a statement: 19 of 28 per-test contrasts of S2 - Hs exclude 0
+  point differences (no interval): r_max S2 - Hs +0.342 pp, r_max S1 - H +11.074 pp, removal +0.1 percentage points
+
+Labels: default: T1 PRESENT, T2 REMOVED, T3 NOT EQUIVALENT (OVER-CORRECTION) 24/28 [reported]; h1.25: T1 PRESENT, T2 REMOVED, T3 NOT EQUIVALENT (OVER-CORRECTION) 20/28 [statement]; d1.5: T1 PRESENT, T2 REMOVED, T3 NOT EQUIVALENT (OVER-CORRECTION) 19/28 [statement]
+'in all tested conditions' of part S kept with the cells default, h1.25, d1.5: yes
+
+Allowed wording:
+  With the default mapping the recency bias is present: H - S1 base accuracy 1 h after the last write +8.897 [+8.607, +9.186] pp (90 % CI).
+  With the default mapping session-wise recalibration removes 96.4 % of the bias (pre-specified threshold 90 %).
+  With the default mapping S2 lies within +-1 pp of the simultaneously written reference Hs in 24 of 28 tests (largest |mean| 0.888 pp, capture 10 min; reading OVER-CORRECTION).
+  With the default mapping S2 - Hs on the newest-session accuracy 1 h after the last write (signed; negative = S2 below Hs) is -3.060 [-4.676, -1.444] pp (90 % CI); published, on other device seeds and not tested against it: part-S cell ref (device seeds 0-9) -2.020 pp.
+  With a mapping headroom of 1.25x (largest weight at 0.8 g_max) the recency bias is present: H - S1 base accuracy 1 h after the last write +8.780 [+8.506, +9.054] pp (90 % CI).
+  With a mapping headroom of 1.25x (largest weight at 0.8 g_max) session-wise recalibration removes 95.3 % of the bias (pre-specified threshold 90 %).
+  With a mapping headroom of 1.25x (largest weight at 0.8 g_max) S2 lies within +-1 pp of the simultaneously written reference Hs in 20 of 28 tests (largest |mean| 1.155 pp, capture 10 min; reading OVER-CORRECTION).
+  With a mapping headroom of 1.25x (largest weight at 0.8 g_max) S2 - Hs on the newest-session accuracy 1 h after the last write (signed; negative = S2 below Hs) is -3.720 [-5.404, -2.036] pp (90 % CI); published, on other device seeds and not tested against it: part-S cell ref (device seeds 0-9) -2.020 pp.
+  With drift_scale 1.5 the recency bias is present: H - S1 base accuracy 1 h after the last write +12.268 [+11.789, +12.748] pp (90 % CI).
+  With drift_scale 1.5 session-wise recalibration removes 96.5 % of the bias (pre-specified threshold 90 %).
+  With drift_scale 1.5 S2 lies within +-1 pp of the simultaneously written reference Hs in 19 of 28 tests (largest |mean| 1.231 pp, to_younger 10 min; reading OVER-CORRECTION).
+  With drift_scale 1.5 S2 - Hs on the newest-session accuracy 1 h after the last write (signed; negative = S2 below Hs) is -3.420 [-5.292, -1.548] pp (90 % CI); published, on other device seeds and not tested against it: part-S cell d1.25 (device seeds 0-9) -2.500 pp; part-S cell d2 (device seeds 0-9) -2.120 pp.
+  Against the default cell on the same devices, lowering the mapping to 0.8 g_max (headroom 1.25x) lowered the H - S1 base accuracy at 1 h (the recency bias) by 0.117 pp (paired difference -0.117 [-0.219, -0.014] pp, 90 % CI; the interval lies within the +-1 pp margin).
+  Against the default cell on the same devices, lowering the mapping to 0.8 g_max (headroom 1.25x) lowered S2 - Hs on the newest-session accuracy at 1 h (signed; negative = S2 below Hs) by 0.660 pp (paired difference -0.660 [-1.111, -0.209] pp, 90 % CI).
+  Against the default cell on the same devices, lowering the mapping to 0.8 g_max (headroom 1.25x) lowered the all-class accuracy of S2 at 1 h by 0.442 pp (paired difference -0.442 [-0.494, -0.390] pp, 90 % CI; the interval lies within the +-1 pp margin).
+  The size |S2 - Hs| on the newest-session accuracy at 1 h is 3.720 pp with a mapping headroom of 1.25x (largest weight at 0.8 g_max) and 3.060 pp in the default cell on the same devices (change +0.660 pp; a value only: no claim is made on the size of the residual).
+  Values only, not a statement: of the paired intervals at the other offsets, 4 of 6 (newest-session S2 - Hs) and 6 of 6 (all-class accuracy of S2) exclude 0, and 20 of 28 per-test contrasts of S2 - Hs exclude 0; no per-offset or per-test direction is claimed.
+  r_max of S2 - Hs is 1.155 pp with a mapping headroom of 1.25x (largest weight at 0.8 g_max) and 0.888 pp in the default cell on the same devices (point difference +0.267 pp; the plan has no interval for it, so no direction may be claimed).
+  The share of the bias removed is 95.3 % with a mapping headroom of 1.25x (largest weight at 0.8 g_max) and 96.4 % in the default cell on the same devices (point difference -1.1 percentage points; the plan has no interval for it, so no direction may be claimed).
+  Against the default cell on the same devices, raising drift_scale from 1 to 1.5 raised the H - S1 base accuracy at 1 h (the recency bias) by 3.372 pp (paired difference +3.372 [+2.984, +3.759] pp, 90 % CI).
+  Against the default cell on the same devices, the paired difference of S2 - Hs on the newest-session accuracy at 1 h (signed; negative = S2 below Hs) with drift_scale 1.5 is -0.360 [-0.892, +0.172] pp (90 % CI); the interval includes 0, so no direction is shown; the interval lies within the +-1 pp margin.
+  Against the default cell on the same devices, raising drift_scale from 1 to 1.5 lowered the all-class accuracy of S2 at 1 h by 0.892 pp (paired difference -0.892 [-1.056, -0.728] pp, 90 % CI).
+  The size |S2 - Hs| on the newest-session accuracy at 1 h is 3.420 pp with drift_scale 1.5 and 3.060 pp in the default cell on the same devices (change +0.360 pp; a value only: no claim is made on the size of the residual).
+  Values only, not a statement: of the paired intervals at the other offsets, 3 of 6 (newest-session S2 - Hs) and 6 of 6 (all-class accuracy of S2) exclude 0, and 19 of 28 per-test contrasts of S2 - Hs exclude 0; no per-offset or per-test direction is claimed.
+  r_max of S2 - Hs is 1.231 pp with drift_scale 1.5 and 0.888 pp in the default cell on the same devices (point difference +0.342 pp; the plan has no interval for it, so no direction may be claimed).
+  The share of the bias removed is 96.5 % with drift_scale 1.5 and 96.4 % in the default cell on the same devices (point difference +0.1 percentage points; the plan has no interval for it, so no direction may be claimed).
+  The part-S statements (the bias is present and session-wise recalibration removes at least 90 % of it in all tested conditions) also hold with a mapping headroom of 1.25x, with drift_scale 1.5 and in the default cell on new devices.

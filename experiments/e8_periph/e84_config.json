@@ -1,0 +1,461 @@
+{
+ "name": "PCM_DriftAge E8.4 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-28 05:55 JST, after the blind pre-freeze reviews 1-2 (both DO NOT FREEZE) and the delta checks of drafts 3 and 4 by the reviewer of round 2 (draft 3: DO NOT FREEZE on the run list; draft 4: FREEZE, no item), and before any run on the real features with the device seeds 320-329 of this plan",
+ "purpose": "E8.2 found that an offset of the calibration converter that differs between the reference read at the write and the current read is critical. For a shift (one value for all columns, every current read relative to the references) at 9 bits the tolerance was left unresolved: the largest adequate level by the rule of T5 was 0 on both data sets, because the smallest level of its grid, 0.25 step (0.098 % of the full scale), already failed (newest-session accuracy, sign negative). At 10 bits it was 0.5 step on CIFAR-100 and 0 (unresolved as well) on miniImageNet. E8.4 closes this open item of the post-run review of E8.2 (finer 9-bit offset grid as a new frozen plan): the same error on a grid of 0.05 step at 9 bits and on the same grid in units of the full scale at 10 bits (0.1 step), with the cells, rule and labels of T5 of E8.2, so that the paper can state the tolerance as a number. 8 bits are not included: in E8.1 the plain 8-bit read dev_8_0.5 was not adequate on miniImageNet, so it is not a candidate read. Nothing else of E8.2 is repeated.",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e8_config_sha256": "f016a174235225fdf1f3953ca36ae43259d3d4a9f70505bcb5fc5fd7e6b60477",
+  "e81_config_sha256": "f8c7c5c341769013ce7b8575680720dead63bb9499632c02aad1e7052d24cc4f",
+  "e82_config_sha256": "e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e8_periph/e82_sim.py": "2cf30268c788191d3eac2f4e6676e2464a87222e00f8160c9bec440ccaa63d77",
+   "e8_periph/e82_simulation.py": "1aaffdbf94f880cbf783ca31283c025db79590416cc6f871de97fcc24a094068",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e8_periph/e84_simulation.py": "c46ce06e8b0f86b2a08b1b0e05f1e31c87d43fbb242589d3d8bd52ad0dc94ead",
+   "e8_periph/e84_selftest.py": "178ff22acc5b4182d40784da58ed0400fd78876b4214075d61e37f6e95c0859a",
+   "e8_periph/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "engine": "e82_sim.simulate_periph82 (unchanged, pinned): arrays, random streams, the extended calibration path and the key cal_shift of E8.2",
+  "rules": "e82_simulation.k_cells, judge and k_statements (unchanged, pinned): the rule of T5 with e3_config.json (removal threshold 0.9, margin 1 pp, t quantiles of 9 degrees of freedom); e8_simulation.describe",
+  "regression": {
+   "note": "before the new numbers: (A) the cells of this plan that are cells of E8.2 (the same label and the same specification, checked) with the device seeds 240 and 241 against results/e82_K0_<dataset>_runs.npz; (B) the ideal path and the plain 9- and 10-bit reads with the device seeds 50 and 51 against results/e81_cells_<dataset>_runs.npz (cells S ideal, C ideal dev_9_0.5 and C ideal dev_10_0.5 of E8.1). Compared bit for bit: the six metrics of every policy and offset, the S2 gain error and the single noise streams of S2. In the run itself, the read of every family through the extended path with zero errors must equal the plain read bit for bit (as the identity cell of E8.2). e84_selftest.py (pinned) is run once on the frozen code before the first run; it never runs the driver on the real features and writes nothing into the tree (it tests the guard on a DRAFT copy of the plan)",
+   "e82": {
+    "file": "e82_K0_{dataset}_runs.npz",
+    "seeds": [
+     240,
+     241
+    ],
+    "cells": [
+     "S ideal",
+     "C dev_9_0.5",
+     "C dev_10_0.5",
+     "C dev_9_0.5 extended path",
+     "C shift dev_9_0.5 -0.5",
+     "C shift dev_9_0.5 -0.25",
+     "C shift dev_9_0.5 +0.25",
+     "C shift dev_9_0.5 +0.5",
+     "C shift10 dev_10_0.5 -1",
+     "C shift10 dev_10_0.5 -0.5",
+     "C shift10 dev_10_0.5 +0.5",
+     "C shift10 dev_10_0.5 +1"
+    ]
+   },
+   "e81": {
+    "file": "e81_cells_{dataset}_runs.npz",
+    "seeds": [
+     50,
+     51
+    ],
+    "cells": [
+     [
+      "S ideal",
+      "S ideal"
+     ],
+     [
+      "C dev_9_0.5",
+      "C ideal dev_9_0.5"
+     ],
+     [
+      "C dev_10_0.5",
+      "C ideal dev_10_0.5"
+     ]
+    ]
+   }
+  }
+ },
+ "common": {
+  "setting": [
+   "CL2N",
+   "PCMLike"
+  ],
+  "seeds": [
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   329
+  ],
+  "seeds_note": "device seeds 320-329 were never used before (0-289 E1 to E6.1, 290-299 E6.2, 900-909 code tests, 1000-1029 a review)",
+  "seeds_code_test": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909
+  ],
+  "n_streams": 4,
+  "split": "standard split",
+  "score_path": "ideal (floating point), as every calibration cell of part K of E8.2",
+  "evaluation": "after the last write, the 7 offsets of E3.6 (1 min to 7 days), decision offset 1 h"
+ },
+ "parts": {
+  "K": {
+   "base_reads": [
+    "dev_9_0.5",
+    "dev_10_0.5"
+   ],
+   "identity_cell": {
+    "label": "C dev_9_0.5 extended path",
+    "cal": "dev_9_0.5",
+    "note": "dev_9_0.5 through the extended code path with every error 0 (the identity cell of E8.2): it must equal C dev_9_0.5 bit for bit, otherwise the run is invalid"
+   },
+   "extra_identity_reads": [
+    "dev_10_0.5"
+   ],
+   "extra_identity_note": "the same for the 10-bit read (cell C dev_10_0.5 extended path)",
+   "families": {
+    "shift": {
+     "key": "cal_shift",
+     "reads": [
+      "dev_9_0.5"
+     ],
+     "levels": [
+      -0.5,
+      -0.3,
+      -0.25,
+      -0.2,
+      -0.15,
+      -0.1,
+      -0.05,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.5
+     ]
+    },
+    "shift10": {
+     "key": "cal_shift",
+     "reads": [
+      "dev_10_0.5"
+     ],
+     "levels": [
+      -1.0,
+      -0.6,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      1.0
+     ]
+    }
+   },
+   "grid_percent_fs": {
+    "shift": [
+     0.0196,
+     0.0392,
+     0.0588,
+     0.0784,
+     0.098,
+     0.1176,
+     0.1961
+    ],
+    "shift10": [
+     0.0196,
+     0.0391,
+     0.0587,
+     0.0783,
+     0.0978,
+     0.1174,
+     0.1957
+    ]
+   },
+   "note": "cal_shift is an offset of every current read relative to the reference reads, in steps of the calibration read (one value for all columns; the reference read of a session at its write has none; cal_shift is also applied to F, which is only reported); a positive level means that the current read is higher. One step = 2 / (2**b - 2) of the full scale: 0.392 % (9 bits), 0.196 % (10 bits). The grid is 0.05 step at 9 bits up to 0.3 step, then 0.5 step (the largest level of E8.2, so that the top of the grid is expected to fail); at 10 bits the same levels in % of the full scale (twice the 9-bit steps; equal within 0.2 % because of the 2**b - 2). The levels +-0.25 and +-0.5 at 9 bits and +-0.5 and +-1 at 10 bits are cells of E8.2 (other devices). Cells: S ideal, the two plain reads, two identity cells, 28 shifts (33 cells)"
+  }
+ },
+ "statements": {
+  "T9": {
+   "text": "For each data set and read (9 and 10 bits): the largest adequate shift by the rule of T5 of E8.2 (e82_simulation.k_statements, reading \"rule\"): the largest level such that it and every smaller level of the grid, both signs, are adequate (label ADEQUATE, or REFERENCE NOT REMOVED, INTERVALS INSIDE with a removal within 1 pp of the removal of the reference: e82_simulation.judge; the T1 rule of E8.1, two-sided: the 28 paired 90 % intervals of S2 with the read minus S2 with exact reads on the ideal path, base, novel, all-class and newest-session accuracy at 7 offsets, inside +-1 pp; the 28 paired 90 % intervals of (S2 - Hs with the read) - (S2 - Hs with exact reads) for the Q1 tests inside +-1 pp; the removal of S2 with the read >= 0.9; REFERENCE NOT REMOVED as in T5); 0 means only the error-free read is adequate, None that the error-free read itself is not adequate; a level at the top of the grid means at least that level. The level is reported in steps and in % of the full scale with the next level of the grid, which is not adequate, and what failed there (next_level_failures: for both signs the label, every failing test with kind, metric, offset and side of its interval, and the removal flag). The 9-bit level of the read dev_9_0.5 is the statement; the 10-bit level is a statement of the same kind for dev_10_0.5. One step is one LSB of the read, 2 / (2**b - 2) of the full-scale weight (wording.definitions)",
+   "comparison": {
+    "max_index_difference": 1,
+    "text": "9 against 10 bits, per data set, by grid index: the levels of the 10-bit grid are those of the 9-bit grid times two in steps (the same levels in % of the full-scale weight within 0.2 %); the index of a stated tolerance is its position in [0] + the grid (9 bits: 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5 step; 10 bits: 0, 0.1, ..., 0.6, 1 step). The two stated tolerances of a data set are about the same if their indices differ by at most 1; None if either is None. The comparison is made twice: the E8.4 levels of the rule without the cap of E8.2 (rule) and the stated, capped values (stated). If they agree: comparison_same / comparison_differ; if they disagree (only possible through the cap): comparison_capped, which gives both and names the cap, and never says \"about the same\" or \"not about the same\" on its own; comparison_none if a read has the template none or capped_zero. A value of 0 (template zero) is quoted as \"not tolerated at N LSB\", never as 0.000 %. \"About the same\" over both data sets needs comparison_same in both comparisons on both data sets (--combine: overall_same). Computed by the driver (comparison_9_10_bits)"
+   },
+   "non_monotone": "levels above the next level of the grid (the first level that failed) at which both signs are adequate by the rule (non_monotone_levels): reported with the template non_monotone, never used for the tolerance",
+   "relaxed_newest_margin_pp": 2.0,
+   "e82_record": "E82_K0_{dataset}.json",
+   "combination_with_E8.2": "the tolerance stated in the paper for a data set and read is the E8.4 level, capped at the largest level of the E8.4 grid below the smallest level that was not adequate by the rule in E8.2 for the same data set and read (9 bits: 0.25 step on both data sets, cap 0.2 step; 10 bits: 1 step on CIFAR-100, cap 0.6 step, and 0.5 step on miniImageNet, cap 0.4 step). The devices of E8.2 and E8.4 are not pooled. If the cap acts, the text is the template capped or capped_top (wording.templates). Computed by the driver (stated_tolerance; e84_simulation.e82_failures and e82_cap). With these caps (each at least the smallest level of its grid) a stated value of 0 arises only from an E8.4 level of 0; a cap of 0 (another record) gives the template capped_zero, which needs the failure of E8.2 at its smallest tested level (otherwise the driver stops)",
+   "requirement": "per read, the smaller of the two stated tolerances (CIFAR-100, miniImageNet), in % of the full-scale weight (a value of 0, template zero, is the smaller); a data set with the template none (or capped_zero) gives no requirement, and the value of the other data set is quoted for that data set only (template requirement_one; both: requirement_none). Computed after both calls by e84_simulation.py --combine (E84_combined.json/.txt)",
+   "reported": "the relaxed reading (newest within +-2 pp, never quoted as adequate), the CNd readings (CNd uses only the current read; a shift of every current read changes its 1 / L2 of every column, so CNd is not immune), the one-sided levels (largest negative and largest positive level with every smaller level of that sign adequate), the newest-session change per level (mean and sd over the devices at 1 h), the failing tests at the next level, the non-monotone levels, every cell of part K with the text block of E8"
+  }
+ },
+ "wording": {
+  "templates": {
+   "uncapped": "On {dataset}, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is tolerated up to {L} LSB of the {bits}-bit read ({L_fs} % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = {step_percent} %) (E8.4, 10 new devices, CL2N + PCMLike, standard split, read noise 0.5 LSB rms; the largest level of the E8.4 grid (tested levels {grid_levels} LSB, each with both signs) at which it and every smaller level are adequate with both signs); the next level of the grid, {N} LSB ({N_fs} %), failed ({failed}).",
+   "uncapped_top": "On {dataset}, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is tolerated up to at least {L} LSB of the {bits}-bit read ({L_fs} % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = {step_percent} %) (E8.4, 10 new devices, CL2N + PCMLike, standard split, read noise 0.5 LSB rms; every level of the E8.4 grid up to {L} LSB, the top of the grid, is adequate with both signs).",
+   "capped": "On {dataset}, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is tolerated up to {S} LSB of the {bits}-bit read ({S_fs} % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = {step_percent} %) (CL2N + PCMLike, standard split, read noise 0.5 LSB rms): E8.4 found every level up to {L} LSB ({L_fs} %) adequate with both signs on 10 new devices, and the next level, {N} LSB, failed ({failed}); E8.2, with 10 other devices, found {F} LSB ({F_fs} %) not adequate, so the stated value is the largest level of the E8.4 grid below {F} LSB (the devices of E8.2 and E8.4 are not pooled).",
+   "capped_top": "On {dataset}, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is tolerated up to {S} LSB of the {bits}-bit read ({S_fs} % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = {step_percent} %) (CL2N + PCMLike, standard split, read noise 0.5 LSB rms): E8.4 found every level up to {L} LSB ({L_fs} %), the top of its grid, adequate with both signs on 10 new devices; E8.2, with 10 other devices, found {F} LSB ({F_fs} %) not adequate, so the stated value is the largest level of the E8.4 grid below {F} LSB (the devices of E8.2 and E8.4 are not pooled).",
+   "capped_zero": "On {dataset}, no tolerance is stated for an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) at the {bits}-bit read: E8.2 already failed at the smallest tested shift of its grid ({F} LSB, {F_fs} % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = {step_percent} %), and no level of the E8.4 grid lies below it (CL2N + PCMLike, standard split, read noise 0.5 LSB rms; E8.4 itself found every level up to {L} LSB ({L_fs} %) adequate with both signs on 10 new devices; the devices of E8.2 and E8.4 are not pooled).",
+   "zero": "On {dataset}, an offset of the calibration converter that differs between the reference read at the write and the current read (one value for all columns) is not tolerated at {N} LSB of the {bits}-bit read ({N_fs} % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = {step_percent} %), the smallest level tested (only the read without offset is adequate) (E8.4, 10 new devices, CL2N + PCMLike, standard split, read noise 0.5 LSB rms; what failed at {N} LSB: {failed}).",
+   "none": "On {dataset}, the {bits}-bit read without offset was not adequate on the 10 new devices of E8.4 (CL2N + PCMLike, standard split, read noise 0.5 LSB rms; {label}: {failed}), so E8.4 states no offset tolerance for this read.",
+   "non_monotone": "On {dataset}, at {levels} LSB of the {bits}-bit read, above the first level that failed ({N} LSB), both signs were adequate again; this is reported and not used for the tolerance.",
+   "comparison_same": "On {dataset}, the stated tolerances at 9 and 10 bits are about the same in % of the full-scale weight (9 bits: {V9}; 10 bits: {V10}; levels {i9} and {i10} of the common grid, which differ by at most one; the E8.4 levels without the cap of E8.2, levels {r9} and {r10}, as well).",
+   "comparison_differ": "On {dataset}, the stated tolerances are, at 9 bits, {V9} and, at 10 bits, {V10}; they are not about the same (levels {i9} and {i10} of the common grid; the E8.4 levels without the cap of E8.2, levels {r9} and {r10}, neither).",
+   "comparison_capped": "On {dataset}, E8.4 found at 9 bits {R9} and at 10 bits {R10} (levels {r9} and {r10} of the common grid, which {rule_rel}); the stated tolerances are, at 9 bits, {V9} and, at 10 bits, {V10} (levels {i9} and {i10}, which {stated_rel}); the two comparisons differ because the cap of E8.2 applies at {capped_reads}.",
+   "comparison_none": "On {dataset}, 9 and 10 bits are not compared: at least one of the two reads has no stated tolerance (template none or capped_zero).",
+   "requirement": "At {bits} bits the requirement on the offset follows from {ds_min}: {V} (the smaller of the stated tolerances; {values}).",
+   "requirement_one": "At {bits} bits no requirement follows from {none_ds} ({why}); for {other_ds} only: {V}.",
+   "requirement_none": "At {bits} bits no requirement on the offset follows from E8.4 ({why}).",
+   "overall_same": "On both data sets the stated offset tolerances at 9 and 10 bits are about the same in % of the full-scale weight, and so are the E8.4 levels without the cap of E8.2."
+  },
+  "metric_names": {
+   "acc_base": "base accuracy",
+   "acc_novel": "novel accuracy",
+   "acc_all": "all-class accuracy",
+   "newest": "newest-session accuracy",
+   "capture": "share of base-class test images predicted as a class of the newest session",
+   "to_younger": "share of test images of older sessions predicted as a class of a more recently written session",
+   "age": "age effect (S2 - Hs) on the {metric}",
+   "removal": "removal below {threshold}",
+   "source": {
+    "acc_base": "e3_sens/e36r_config.json definitions.base (acc_base); phrase from definitions.capture_share_of_base_loss",
+    "acc_novel": "e3_sens/e36r_config.json definitions[\"novel, all\"] (acc_novel); phrase from definitions.HM",
+    "acc_all": "e3_sens/e36r_config.json definitions[\"novel, all\"] (acc_all); phrase from regression.checks",
+    "newest": "e3_sens/e36r_config.json definitions.newest (acc_sess[..., K]); phrase from items",
+    "capture": "e3_sens/e3_config.json metrics.capture",
+    "to_younger": "e3_sens/e3_config.json metrics.to_younger",
+    "age": "the Q1 form of the rule (e3_sens/e3_config.json statistics.q1_tests: S2 - Hs)",
+    "removal": "e3_sens/e3_config.json parts.S.rules (removal threshold)"
+   }
+  },
+  "definitions": "% FS = % of the full-scale weight, which is half the span of the converter (the weights run from -FS to +FS); 1 LSB = one step of the read = 2 / (2**b - 2) of the full-scale weight: 0.392 % at 9 bits, 0.196 % at 10 bits. A reader who takes FS as the span would halve every % FS number, so the paper states the definition with the first number",
+  "allowed": "for each data set and read, the sentence of the template that the driver names (statements.sentences.<family>.template), filled by the driver from the outputs; the clause {failed} names what failed at the next level (both signs), built from next_level_failures with wording.metric_names; with a non-monotone outcome the sentence non_monotone is added. The paper may join the sentences of the two data sets and give the definitions and the setting once, but it does not change a number, a clause or the template. The sign is named where it matters (a current read below the reference pushes toward the newest session under CL2N; the clause gives the sign of every failing level). 9 against 10 bits: per data set, the sentence comparison_same or comparison_differ that the driver names, quoted for each data set; \"about the same in % of the full-scale weight at 9 and 10 bits\" for both data sets only with overall_same of --combine (comparison_same in both comparisons on both data sets). The requirement: the sentence of --combine (requirement, requirement_one or requirement_none)",
+  "forbidden": "\"offsets up to 0.25 LSB tolerated at 9 bits\" (E8.2 failed at -0.25 on both data sets; the cap keeps the stated 9-bit tolerance at 0.2 step or below); a tolerance from the relaxed reading; a tolerance from a non-monotone level; \"the tolerance is independent of the resolution\" unless shown as above; \"the requirement holds for L2 or Hermes\" (CL2N + PCMLike only); \"CNd tolerates more\" as a statement; any level read off a single sign as the tolerance (the rule is two-sided); any statement on 8 bits from E8.4; a % FS number without the definition of FS; a sentence other than the template the driver names"
+ },
+ "known_before_freezing": {
+  "E8.2": {
+   "CIFAR-100": {
+    "shift dev_9_0.5": {
+     "levels": {
+      "-0.5": "NOT ADEQUATE, newest per device +1.39 (sd 0.61), widest newest interval [+0.95, +1.75], accuracy 22/28, age 28/28",
+      "-0.25": "NOT ADEQUATE, newest per device +0.80 (sd 0.41), widest newest interval [+0.56, +1.04], accuracy 27/28, age 28/28",
+      "+0.25": "ADEQUATE, newest per device -0.45 (sd 0.36), widest newest interval [-0.67, -0.31], accuracy 28/28, age 28/28",
+      "+0.5": "NOT ADEQUATE, newest per device -0.89 (sd 0.42), widest newest interval [-1.33, -0.82], accuracy 24/28, age 28/28",
+      "0 (plain read)": "ADEQUATE, newest per device +0.03 (sd 0.28), widest newest interval [+0.04, +0.25]"
+     },
+     "largest_adequate_level": {
+      "rule": 0.0,
+      "relaxed": 0.5,
+      "CNd": 0.5,
+      "CNd_relaxed": 0.5
+     }
+    },
+    "shift10 dev_10_0.5": {
+     "levels": {
+      "-1": "NOT ADEQUATE, newest per device +1.37 (sd 0.60), widest newest interval [+1.01, +1.74], accuracy 23/28, age 28/28",
+      "-0.5": "ADEQUATE, newest per device +0.70 (sd 0.34), widest newest interval [+0.50, +0.90], accuracy 28/28, age 28/28",
+      "+0.5": "ADEQUATE, newest per device -0.52 (sd 0.36), widest newest interval [-0.72, -0.31], accuracy 28/28, age 28/28",
+      "+1": "NOT ADEQUATE, newest per device -0.98 (sd 0.47), widest newest interval [-1.48, -0.88], accuracy 24/28, age 28/28",
+      "0 (plain read)": "ADEQUATE, newest per device +0.01 (sd 0.14), widest newest interval [-0.03, +0.18]"
+     },
+     "largest_adequate_level": {
+      "rule": 0.5,
+      "relaxed": 1.0,
+      "CNd": 1.0,
+      "CNd_relaxed": 1.0
+     }
+    }
+   },
+   "miniImageNet": {
+    "shift dev_9_0.5": {
+     "levels": {
+      "-0.5": "NOT ADEQUATE, newest per device +1.60 (sd 0.68), widest newest interval [+1.65, +2.64], accuracy 17/28, age 28/28",
+      "-0.25": "NOT ADEQUATE, newest per device +0.83 (sd 0.64), widest newest interval [+0.77, +1.34], accuracy 24/28, age 28/28",
+      "+0.25": "ADEQUATE, newest per device -0.07 (sd 0.14), widest newest interval [-0.49, -0.27], accuracy 28/28, age 28/28",
+      "+0.5": "NOT ADEQUATE, newest per device -0.32 (sd 0.20), widest newest interval [-1.12, -0.79], accuracy 27/28, age 28/28",
+      "0 (plain read)": "ADEQUATE, newest per device +0.29 (sd 0.24), widest newest interval [+0.26, +0.50]"
+     },
+     "largest_adequate_level": {
+      "rule": 0.0,
+      "relaxed": 0.25,
+      "CNd": 0.25,
+      "CNd_relaxed": 0.5
+     }
+    },
+    "shift10 dev_10_0.5": {
+     "levels": {
+      "-1": "NOT ADEQUATE, newest per device +1.50 (sd 0.64), widest newest interval [+1.62, +2.60], accuracy 19/28, age 28/28",
+      "-0.5": "NOT ADEQUATE, newest per device +0.74 (sd 0.62), widest newest interval [+0.69, +1.11], accuracy 25/28, age 28/28",
+      "+0.5": "ADEQUATE, newest per device -0.25 (sd 0.18), widest newest interval [-0.85, -0.53], accuracy 28/28, age 28/28",
+      "+1": "NOT ADEQUATE, newest per device -0.49 (sd 0.26), widest newest interval [-1.38, -0.97], accuracy 27/28, age 28/28",
+      "0 (plain read)": "ADEQUATE, newest per device +0.13 (sd 0.17), widest newest interval [+0.13, +0.29]"
+     },
+     "largest_adequate_level": {
+      "rule": 0.0,
+      "relaxed": 0.5,
+      "CNd": 0.5,
+      "CNd_relaxed": 1.0
+     }
+    }
+   }
+  },
+  "E8.2_source": "results/E82_K0_<dataset>.json (device seeds 240-249, plan e3330ff9...932d), statements.by_cell and statements.families",
+  "E8.1_8_bits": {
+   "CIFAR-100": {
+    "dev_8_0_5": "ADEQUATE (S2 accuracy 28/28, age 28/28, removal 97.3 %, newest per device +0.14 (sd 0.39))",
+    "smallest_adequate_bits_by_noise": {
+     "0": 8,
+     "0.5": 8,
+     "1": 9
+    }
+   },
+   "miniImageNet": {
+    "dev_8_0_5": "NOT ADEQUATE (S2 accuracy 26/28, age 28/28, removal 98.4 %, newest per device +0.98 (sd 0.43))",
+    "smallest_adequate_bits_by_noise": {
+     "0": 8,
+     "0.5": 9,
+     "1": 10
+    }
+   }
+  },
+  "E8.1_source": "results/E81_cells_<dataset>.json (device seeds 50-59), settings.CL2N_PCMLike.statements.T1; the reason why 8 bits are not in this plan",
+  "mechanism_E8.2": "E8.2 (plan known_before_freezing.unit_tests and the post-run review): a shift delta changes the measured mean |w| of a session by about delta * mean(sign w) / mean|w| to first order, through the sign balance of the weights of that session; under CL2N a negative shift raises the newest-session accuracy (recency direction). In units of the full scale the shifts of 0.25 step at 9 bits and 0.5 step at 10 bits are both about 0.098 % FS",
+  "wording_corrections": {
+   "sign_of_the_shift": "the draft paper wording of the post-run review of E8.2 (\"at 9 bits a 0.25 LSB (0.1 % FS) shift moved newest accuracy by +0.8 pp\") leaves out the sign. In results/E82_K0_<dataset>.json the shift of -0.25 step moved the newest-session accuracy (S2 with the read minus S2 with exact reads, mean over the devices at 1 h) by +0.80 pp (CIFAR-100, NOT ADEQUATE) and +0.83 pp (miniImageNet, NOT ADEQUATE); the shift of +0.25 step by -0.45 pp (ADEQUATE) and -0.07 pp (ADEQUATE). The text names the negative shift (current read below the reference)",
+   "unresolved_10_bit_level": "the review names the 9-bit tolerance as unresolved; at 10 bits the level on miniImageNet was unresolved as well (largest adequate level 0: the smallest level of the grid, -0.5 step = 0.098 % FS, already failed, newest widest interval [+0.69, +1.11], NOT ADEQUATE), while on CIFAR-100 it was 0.5 step. E8.4 resolves both"
+  },
+  "expected": "crude linear interpolation of the newest-session change of E8.2 (the limiting test there): on CIFAR-100 the upper 90 % limit of the newest interval at -0.25 step (9 bits) was 1.04, so the 9-bit level is expected at 0.2 step or just below; on miniImageNet it was 1.34 at -0.25 step, so 0.1 or 0.15 step; at 10 bits about twice these steps (the same % FS). The new devices can move each of these by one grid step",
+  "synthetic_code_test": "draft 1 (plan 2da019d09b3d..., synthetic features 9cf5ac52355e... = work/synthetic_inputs/e9syn/features_cifar100_cec.npz, 16 dimensions, 400 test queries (read from the file), cifar100 layout, device seeds 900-909): degenerate. 28 of the 28 shift cells were ADEQUATE, the newest-session change was +0.00 pp (largest |mean| over the levels; largest sd 0.00) at every level, so the run never exercised a boundary: rule 0.5 step at 9 bits and 1 step at 10 bits, both the top of the grid. It checked the code path only",
+  "synthetic_code_test_draft2": {
+   "degenerate": "features of make_syn84.py degenerate (16 dimensions, 400 test queries, cifar100 layout, well separated classes); device seeds 900-909, plan 224dd06b99c5... (the draft before this entry was written), features d89195429fec...; identity cells all IDENTICAL: shift (dev_9_0.5): rule 0.5 step (next None, top True), relaxed 0.5, one-sided {'negative': 0.5, 'positive': 0.5}, stated 0.2 (capped True, E8.2 smallest failing 0.25), non-monotone [], template capped_top | shift10 (dev_10_0.5): rule 1.0 step (next None, top True), relaxed 1.0, one-sided {'negative': 1.0, 'positive': 1.0}, stated 0.6 (capped True, E8.2 smallest failing 1.0), non-monotone [], template capped_top | 9 against 10 bits: rule grid indices 7 and 7, about the same True; stated grid indices 4 and 6, about the same False (comparison_capped)",
+   "nondegenerate": "features of make_syn84.py nondegenerate (48 dimensions, 3000 test queries, cifar100 layout, wider classes and a common offset of the novel class means, so that a fraction of a step moves the newest-session accuracy); device seeds 900-909, plan 224dd06b99c5... (the draft before this entry was written), features efd760a303c9...; identity cells all IDENTICAL: shift (dev_9_0.5): rule 0.25 step (next 0.3, top False), relaxed 0.5, one-sided {'negative': 0.25, 'positive': 0.3}, stated 0.2 (capped True, E8.2 smallest failing 0.25), non-monotone [], template capped; failing at the next level: -0.3: NOT ADEQUATE, newest -, removal 95.5 % | shift10 (dev_10_0.5): rule 0.5 step (next 0.6, top False), relaxed 1.0, one-sided {'negative': 0.5, 'positive': 0.6}, stated 0.5 (capped False, E8.2 smallest failing 1.0), non-monotone [], template uncapped; failing at the next level: -0.6: NOT ADEQUATE, newest -, removal 95.6 % | 9 against 10 bits: rule grid indices 5 and 5, about the same True; stated grid indices 4 and 5, about the same True (comparison_same)",
+   "note": "synthetic class vectors have other dimensions and score margins than the real ones, so these levels say nothing about the real tolerance; the runs check the code path, the templates and the next-level output. The degenerate run reaches capped_top (9 and 10 bits), the non-degenerate run capped (9 bits) and uncapped (10 bits); the templates none, zero, uncapped_top, capped_zero, non_monotone and the comparison and requirement templates are exercised on hand-made arrays in e84_selftest.py (check 3)"
+  },
+  "checks_draft2": {
+   "self_test": "PASS 1 cells of the plan; PASS 2 steps in % of the full-scale weight; PASS 3 the rule of T5 through E8.4 on hand-made arrays (cases A-K, the count check, the requirement); PASS 4 the cap with the published records of E8.2; PASS 5 the engine of E8.2 with the cells of E8.4 (random task, device seeds 900-901); PASS 6 the guards (refuse_draft on copies of the plan, check_results_dir); PASS 7 the driver end to end on synthetic features (device seeds 900-909, temporary folder) | all self-tests passed",
+   "mutants": "mutants caught (re-pinned): 42 of 42; control M0 passes; runs that changed the copy: 0 []; runs that changed E8.4 files of the tree: 0 []; other files that appeared in the tree meanwhile (reported only): 0; __pycache__ in the copy: 0",
+   "mutants_other_files_in_the_tree": "none (files of other experiments that appeared in results/ or logs/ while the mutants ran; reported only)",
+   "regression": {
+    "cifar100": [
+     "cifar100 regression against E8.2 (device seeds [240, 241], 12 cells): IDENTICAL",
+     "cifar100 regression against E8.1 (device seeds [50, 51], 3 cells): IDENTICAL"
+    ],
+    "mini_imagenet": [
+     "mini_imagenet regression against E8.2 (device seeds [240, 241], 12 cells): IDENTICAL",
+     "mini_imagenet regression against E8.1 (device seeds [50, 51], 3 cells): IDENTICAL"
+    ]
+   }
+  },
+  "pre_freeze_review_3": {
+   "source": "delta check of draft 3 by the reviewer of round 2 (2026-11-28, plan 9c846701): DO NOT FREEZE; every item adopted by the author and resolved in draft 4 as below",
+   "MUST_1_combine_not_in_runs": "resolved: runs.calls names the three calls with their outputs (cifar100, mini_imagenet, then combined = e84_simulation.py --combine, seconds), runs.order the order",
+   "SHOULD_a_combine_record_check_untested": "resolved: self-test check 7 runs --combine on copies of the two valid synthetic records with one field changed (config_sha256 of another plan, valid false, code_test false): each must stop with the record message and write no E84_combined file",
+   "SHOULD_b_timing_overwritten": "resolved: every timing_d2.json that check_reg_real_d2.py wrote is kept (the earlier ones in the backup folders of work/e84/) and runs.expected_wall_time lists every measurement and its file",
+   "OPTIONAL": "noted, no code change: when both data sets give the same requirement the sentence names the data set the template names; a second --combine writes the same file again (a run that wrote its outputs is not run again, technical_rerun); a missing record stops with a Python error before anything is written"
+  },
+  "pre_freeze_review_2": {
+   "source": "pre-freeze review round 2 of draft 2 (2026-11-28, plan 595d54bd...8838): DO NOT FREEZE; every item adopted by the author and resolved in draft 3 as below",
+   "MUST_1_comparison_with_capped_values": "resolved: compare_reads compares the E8.4 rule levels without the cap and the stated values and outputs both; comparison_same / comparison_differ when they agree, comparison_capped (both comparisons, the cap named) when they disagree, comparison_none for none or capped_zero; a 0 is quoted as \"not tolerated at N LSB\"; self-test cases A2 (9 b 0.3, 10 b 0.6), A3 (all adequate, published record) and J (zero against uncapped_top); \"about the same\" over both data sets needs both comparisons on both data sets (overall_same)",
+   "SHOULD_a_zero_wording": "resolved: template zero reads \"not tolerated at {N} LSB ..., the smallest level tested (only the read without offset is adequate)\"",
+   "SHOULD_b_requirement_with_none": "resolved: templates requirement, requirement_one (\"no requirement follows from <data set>; for <other> only\") and requirement_none, filled by --combine",
+   "SHOULD_c_mutants_R2_R3_R6": "resolved: self-test cases K (capped_zero premise false: the driver stops), H (an interval outside both margins: side both, clause \"higher and lower\"), I (reference not removed: the removal flag follows the relative reading) and a check that a missing failing test stops cell_failures (R1)",
+   "SHOULD_d_tree_snapshot": "resolved: self-test check 7 and the mutant harness compare the names and content hashes of every E84 file in results/ and logs/ of every experiment folder; other files that appear (E8.5 runs at the same time) are reported, not counted",
+   "SHOULD_e_stop_after_simulation": "resolved: the arrays are saved before the statements; technical_rerun says that such a stop writes no sentence and is not repeated; self-test check 7 tests it",
+   "OPTIONAL": "adopted: the note of synthetic_code_test_draft2 corrected (capped_top in the degenerate run, capped_zero listed); version v3; the E8.5 files seen by the reviewer belong to the frozen E8.5 run (02:16-02:18)"
+  },
+  "pre_freeze_review_1": {
+   "source": "pre-freeze review round 1 of draft 1 (2026-11-28, plan b5a3a599...f162): DO NOT FREEZE; every item decided by the author and resolved in draft 2 as below",
+   "MUST_1_self_test_called_the_real_run": "resolved: the guard is the function e84_simulation.refuse_draft(cfg, test), used by main; e84_selftest.py check 6 tests it on copies of the plan (frozen = DRAFT ...: a real run refused, a code test passes; frozen = a date: passes, on the function only) and never calls main without --synthetic. A run of the self-test on a scratch copy of the tree with frozen set to a date wrote nothing into the tree and loaded no real feature (work/e84/frozen_copy_check.py). Result: frozen copy (frozen = '2026-12-01'): self-test exit 0, all PASS; files of the copied tree changed or added: 0 []; np.load calls 4, of real or tree files 0; __pycache__ 0 -> OK",
+   "MUST_2_no_sentence_for_the_capped_case": "resolved: wording.templates.capped and capped_top state the E8.4 level, the cap, the E8.2 level that failed and the stated number, and why the cap applies; the driver names the template that applies (uncapped, uncapped_top, capped, capped_top, zero, none, and non_monotone as an added sentence) and fills it (statements.sentences)",
+   "MUST_3_failing_metric_hard-coded": "resolved: t9_summary outputs next_level_failures: for both signs of the next level the label, every failing test (kind, metric, offset, side of the interval) and the removal flag (removal >= 0.9); the clause {failed} of the templates is built from it (e84_simulation.failed_clause, wording.metric_names); no metric is written into a template",
+   "MUST_4_e82_failures_untested": "resolved: the hand-made E8.2 record of the self-test has several failing levels per read (9 bits -0.25, -0.5, +0.5; 10 bits -1, +0.5, +1), and check 4 tests e82_failures and e82_cap on results/E82_K0_<dataset>.json: 0.25 / 1.0 step (CIFAR-100), 0.25 / 0.5 step (miniImageNet), caps 0.2 / 0.6 and 0.2 / 0.4 step; mutant M2 (min -> max) is caught",
+   "MUST_5_one_grid_step_in_percent_FS_ambiguous": "resolved: the comparison of 9 and 10 bits is by grid index (statements.T9.comparison: the 10-bit grid is the 9-bit grid times two in steps; about the same if the indices of the two stated tolerances differ by at most 1), computed by the driver (comparison_9_10_bits) and used by the templates comparison_same / comparison_differ",
+   "SHOULD_a_outcomes_0_and_None": "resolved: templates zero (\"only below <smallest level> LSB\") and none (the read without offset is not adequate: no tolerance stated)",
+   "SHOULD_b_read_noise_and_setting": "resolved: every template states CL2N + PCMLike, the standard split and the read noise of 0.5 LSB rms",
+   "SHOULD_c_definition_of_percent_FS": "resolved: wording.definitions and every template: % of the full-scale weight, which is half the converter span; 1 LSB = one step of the read = 2 / (2**b - 2) of the full-scale weight",
+   "SHOULD_d_wall_time_typed_in": "resolved: runs.expected_wall_time is computed from work/e84/check_reg_real.out.txt and work/e84/timing_d2.json, the sources named",
+   "SHOULD_e_degenerate_synthetic_run": "resolved: known_before_freezing.synthetic_code_test says that the draft-1 run was degenerate (numbers from its record); synthetic_code_test_draft2 adds a degenerate and a non-degenerate run of the driver (own features, seeds 900-909) under draft 2",
+   "SHOULD_f_mutants_M1_M12": "resolved: self-test check 3 case C (non-monotone, -0.1 failing, -0.15 adequate) and case D (+1.5 pp: fails the rule, inside the relaxed margin)",
+   "SHOULD_g_identity_and_invalid_path": "resolved: self-test check 7 runs main on synthetic features once as is (valid) and once with a deliberately different identity pair (invalid, only the invalid record written); mutant M6 is caught",
+   "SHOULD_h_pin_the_self_test": "resolved: e8_periph/e84_selftest.py is pinned in depends_on.code_sha256_lf",
+   "SHOULD_i_non_monotone_sentence": "resolved: wording.templates.non_monotone (levels above the first failing level with both signs adequate: reported, never used for the tolerance)",
+   "OPTIONAL_adequate_in_T9_text": "adopted: statements.T9.text names what counts as adequate (ADEQUATE, or REFERENCE NOT REMOVED, INTERVALS INSIDE with a removal within 1 pp of the reference)",
+   "OPTIONAL_results_dir_of_code_tests": "adopted: with --synthetic the driver requires --results_dir outside results/ of the tree (e84_simulation.check_results_dir)"
+  },
+  "not_known": "no shift other than +-0.25 and +-0.5 step at 9 bits and +-0.5 and +-1 step at 10 bits (E8.2) was simulated on the real features; device seeds 320-329 were never used"
+ },
+ "runs": {
+  "calls": [
+   {
+    "tag": "cifar100",
+    "call": "python run_step.py --tag cifar100 e84_simulation.py --dataset cifar100",
+    "outputs": [
+     "results/e84_cifar100_runs.npz",
+     "results/E84_cifar100.json",
+     "results/E84_cifar100.txt",
+     "logs/e84_simulation_cifar100.log"
+    ]
+   },
+   {
+    "tag": "mini_imagenet",
+    "call": "python run_step.py --tag mini_imagenet e84_simulation.py --dataset mini_imagenet",
+    "outputs": [
+     "results/e84_mini_imagenet_runs.npz",
+     "results/E84_mini_imagenet.json",
+     "results/E84_mini_imagenet.txt",
+     "logs/e84_simulation_mini_imagenet.log"
+    ]
+   },
+   {
+    "tag": "combined",
+    "call": "python run_step.py --tag combined e84_simulation.py --combine (after both calls above)",
+    "outputs": [
+     "results/E84_combined.json",
+     "results/E84_combined.txt",
+     "logs/e84_simulation_combined.log"
+    ],
+    "expected_wall_time": "seconds: it checks the plan, the pins and the two records and fills the sentences of T9 (requirement, requirement_one or requirement_none) and overall_same; it runs no simulation"
+   }
+  ],
+  "order": "cifar100, then mini_imagenet, then combined; each call one background job",
+  "expected_wall_time": "measured on this machine with its 2 CPUs shared with other jobs (one thread; the spread is the load of the other jobs): CIFAR-100: one noisy cell, one device 0.72-1.97 s (7 measurements: 1.10, 1.60, 1.97, 0.74, 1.55, 0.72, 0.75), so 330 cell-devices take 4-11 min (x1.6: 17 min), plus the regression 18-53 s; miniImageNet: one noisy cell, one device 2.48-5.95 s (7 measurements: 3.60, 5.95, 5.59, 5.16, 4.66, 2.48, 2.89), so 330 cell-devices take 14-33 min (x1.6: 52 min), plus the regression 72-151 s. Sources: work/e84/check_reg_real.out.txt (draft 1) and work/e84/d2_backup/runs/timing_d2.json, work/e84/d2_runs_P1/timing_d2.json, work/e84/d2_runs_P1b/timing_d2.json, work/e84/d3_runs_first/timing_d2.json, work/e84/d3_runs_second/timing_d2.json, work/e84/timing_d2.json (check_reg_real_d2.py; the cell C shift dev_9_0.5 -0.25 of E8.2 on the regression device 240). One call per data set, each below 2 h, then --combine; no blocks and no merge"
+ },
+ "technical_rerun": "a run that stops for a technical reason (time limit, crash) before it wrote its outputs may be run again with the same plan, code, features and device seeds (the same hashes); a run that wrote its outputs is not run again. The arrays (e84_<dataset>_runs.npz) are saved before the statements: a stop after that (the count check of cell_failures, the capped_zero guard) writes no sentence, the arrays stay as the record, and the run is not repeated",
+ "not_allowed": [
+  "changing cells, levels, seeds, rules or margins after the first run on the real features with the device seeds of the plan",
+  "replacing a published number",
+  "dropping a level whose label does not fit"
+ ],
+ "not_included": {
+  "eight_bits": "the 8-bit read: in E8.1 the plain read dev_8_0.5 was not adequate on miniImageNet (known_before_freezing.E8.1_8_bits), so it is not a candidate",
+  "other_errors": "every other calibration error of E8.2 (column offset, event offset, trends, gains, transfer, static offsets) and the combined cells",
+  "other_settings": "CL2N + Hermes and L2 + PCMLike (E8.2 part K settings 1 and 2), the episodes, other noise levels of the read than 0.5 step, 11 and 12 bits",
+  "shift_by_column": "a shift that differs between columns or sessions (event and trend families of E8.2)",
+  "pooling": "the devices of E8.2 and E8.4 are not pooled",
+  "chip": "measured chips, temperature (E6), IR drop (E8.3)"
+ }
+}

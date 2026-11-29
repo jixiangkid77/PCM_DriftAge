@@ -1,0 +1,4317 @@
+{
+ "config_sha256": "4a65a9a843551ccc37a16dbdf61908ae9c3581d0af5ef05143b06f3b1050208a",
+ "author_confirmed": "2026-11-28 10:04 JST",
+ "pins_digest": "65b265ebd302cf7ed41fe7ef29ae4b3a950139364030c16d776de97c10e23583",
+ "time_limit_s": 7200,
+ "files_read": [
+  "E44_pre_T1+T2+T3+T4+T5+N1+N2.json: used (T1, T2, T3, T4, T5, N1, N2)",
+  "E44_pre_N3.json: used (N3)",
+  "E44_post_T1.json: used (T1)",
+  "E44_post_N1.json: used (N1)",
+  "E44_post_N2.json: not used (global checks failed)",
+  "E44_post_T2.json: used (T2)"
+ ],
+ "pre_ids": [
+  "N1",
+  "N2",
+  "N3",
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5"
+ ],
+ "post_ids": [
+  "N1",
+  "T1",
+  "T2"
+ ],
+ "status": {
+  "T1 pre-layout": "implementation-valid",
+  "T2 pre-layout": "implementation-valid",
+  "T3 pre-layout": "implementation-valid",
+  "T4 pre-layout": "implementation-valid",
+  "T5 pre-layout": "implementation-valid",
+  "N1 pre-layout": "implementation-valid",
+  "N2 pre-layout": "implementation-valid",
+  "N3 pre-layout": "implementation-valid",
+  "T1 post-layout": "implementation-valid",
+  "T2 post-layout": "implementation-valid",
+  "N1 post-layout": "implementation-valid",
+  "N2 post-layout": "no record (E44_post_N2.json not used: global checks failed)"
+ },
+ "derived": {
+  "T1_minus_B1_pre": {
+   "name": "T1_minus_B1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T1"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ],
+   "valid": true,
+   "value_um2": 6999.212800000008,
+   "relative": 0.08423049704124197,
+   "row_reads": {
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E41 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   }
+  },
+  "T2_minus_B2_pre": {
+   "name": "T2_minus_B2_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E41",
+    "B2"
+   ],
+   "valid": true,
+   "value_um2": 6857.827200000058,
+   "relative": 0.052019665160776496,
+   "row_reads": {
+    "E44 T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    },
+    "E41 B2": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ]
+     }
+    }
+   }
+  },
+  "T_per_lane_pre": {
+   "name": "T_per_lane_pre",
+   "stage": "pre",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "valid": true,
+   "value_um2": 6942.015085714295,
+   "relative": null,
+   "row_reads": {
+    "E44 T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   }
+  },
+  "B_per_lane_pre_published": {
+   "name": "B_per_lane_pre_published",
+   "stage": "pre",
+   "op": "per_lane",
+   "a": [
+    "E41",
+    "B2"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ],
+   "valid": true,
+   "value_um2": 6962.213028571431,
+   "relative": null,
+   "row_reads": {
+    "E41 B2": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ]
+     }
+    },
+    "E41 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   }
+  },
+  "T_per_lane_minus_B_per_lane_pre": {
+   "name": "T_per_lane_minus_B_per_lane_pre",
+   "stage": "pre",
+   "op": "per_lane_diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "c": [
+    "E41",
+    "B2"
+   ],
+   "d": [
+    "E41",
+    "B1"
+   ],
+   "valid": true,
+   "value_um2": -20.197942857135786,
+   "relative": null,
+   "row_reads": {
+    "E44 T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E41 B2": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ]
+     }
+    },
+    "E41 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   }
+  },
+  "T3_minus_T1_pre": {
+   "name": "T3_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T3"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "valid": true,
+   "value_um2": 102.59840000001714,
+   "relative": 0.0011387781743443792,
+   "row_reads": {
+    "E44 T3": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   }
+  },
+  "T4_minus_T1_pre": {
+   "name": "T4_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T4"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "valid": true,
+   "value_um2": 2268.4255999999878,
+   "relative": 0.025178107683974993,
+   "row_reads": {
+    "E44 T4": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   }
+  },
+  "T5_minus_T1_pre": {
+   "name": "T5_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T5"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "valid": true,
+   "value_um2": 2959.087999999989,
+   "relative": 0.03284402905273076,
+   "row_reads": {
+    "E44 T5": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   }
+  },
+  "N1_pre": {
+   "name": "N1_pre",
+   "stage": "pre",
+   "op": "value",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "valid": true,
+   "value_um2": 69904.54399999998,
+   "relative": null,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    }
+   }
+  },
+  "N_per_lane_pre": {
+   "name": "N_per_lane_pre",
+   "stage": "pre",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "N2"
+   ],
+   "b": [
+    "E44",
+    "N1"
+   ],
+   "valid": true,
+   "value_um2": 11556.44068571428,
+   "relative": null,
+   "row_reads": {
+    "E44 N2": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 64,
+      "row_reads": 832,
+      "streams": 13,
+      "beats_per_stream": 64,
+      "beats": 832
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 512,
+      "row_reads": 6656,
+      "streams": 13,
+      "beats_per_stream": 512,
+      "beats": 6656
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    }
+   }
+  },
+  "N3_pre": {
+   "name": "N3_pre",
+   "stage": "pre",
+   "op": "value",
+   "a": [
+    "E44",
+    "N3"
+   ],
+   "valid": true,
+   "value_um2": 550379.1071999999,
+   "relative": null,
+   "row_reads": {
+    "E44 N3": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": 102400,
+      "streams": 200,
+      "beats_per_stream": 512,
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": 512000,
+      "streams": 1000,
+      "beats_per_stream": 512,
+      "beats": 512000
+     }
+    }
+   }
+  },
+  "N1_minus_B1_pre": {
+   "name": "N1_minus_B1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ],
+   "valid": true,
+   "value_um2": -13191.401599999997,
+   "relative": -0.1587490400975713,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E41 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   },
+   "timing": {
+    "E44 N1": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+    "E41 B1": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout"
+   }
+  },
+  "N3_minus_B1_pre": {
+   "name": "N3_minus_B1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N3"
+   ],
+   "b": [
+    "E41",
+    "B1"
+   ],
+   "valid": true,
+   "value_um2": 467283.1615999999,
+   "relative": 5.62341710207339,
+   "row_reads": {
+    "E44 N3": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": 102400,
+      "streams": 200,
+      "beats_per_stream": 512,
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": 512000,
+      "streams": 1000,
+      "beats_per_stream": 512,
+      "beats": 512000
+     }
+    },
+    "E41 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   },
+   "timing": {
+    "E44 N3": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+    "E41 B1": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout"
+   }
+  },
+  "N1_minus_T1_pre": {
+   "name": "N1_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "valid": true,
+   "value_um2": -20190.614400000006,
+   "relative": -0.22410321218770413,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   },
+   "timing": {
+    "E44 N1": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+    "E44 T1": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout"
+   }
+  },
+  "N3_minus_T1_pre": {
+   "name": "N3_minus_T1_pre",
+   "stage": "pre",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N3"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "valid": true,
+   "value_um2": 460283.9487999999,
+   "relative": 5.108864415959559,
+   "row_reads": {
+    "E44 N3": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": 102400,
+      "streams": 200,
+      "beats_per_stream": 512,
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": 512000,
+      "streams": 1000,
+      "beats_per_stream": 512,
+      "beats": 512000
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   },
+   "timing": {
+    "E44 N3": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+    "E44 T1": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout"
+   }
+  },
+  "N_c_parallel_pre": {
+   "name": "N_c_parallel_pre",
+   "stage": "pre",
+   "op": "c_parallel",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "N2"
+   ],
+   "label": "derived from N1 and N2, not synthesized: a normalizer that reads every column in one stream of d row reads (C lanes), N1 + (C - 1) x (N2 - N1) / 7 for C of each data set of E4 Part C with C <= 100 (CIFAR-100, miniImageNet); CUB-200 and ImageNet: not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100)",
+   "valid": true,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E44 N2": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 64,
+      "row_reads": 832,
+      "streams": 13,
+      "beats_per_stream": 64,
+      "beats": 832
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 512,
+      "row_reads": 6656,
+      "streams": 13,
+      "beats_per_stream": 512,
+      "beats": 6656
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    }
+   },
+   "per_dataset": {
+    "cifar100": {
+     "C": 100,
+     "d": 64,
+     "area_um2": 1213992.1718857137,
+     "row_reads": 64,
+     "beats": 64
+    },
+    "mini_imagenet": {
+     "C": 100,
+     "d": 512,
+     "area_um2": 1213992.1718857137,
+     "row_reads": 512,
+     "beats": 512
+    },
+    "cub200": {
+     "C": 200,
+     "d": 512,
+     "not_derived": "not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100)"
+    },
+    "imagenet": {
+     "C": 1000,
+     "d": 512,
+     "not_derived": "not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100)"
+    }
+   }
+  },
+  "T1_minus_B1_post": {
+   "name": "T1_minus_B1_post",
+   "stage": "post",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T1"
+   ],
+   "b": [
+    "E43",
+    "B1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T1"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ]
+   ],
+   "valid": true,
+   "value_um2": 7558.497827631072,
+   "relative": 0.08100025219206075,
+   "row_reads": {
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E43 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   },
+   "levels": {
+    "E44 T1": [
+     30,
+     0.4
+    ],
+    "E43 B1": [
+     30,
+     0.4
+    ]
+   },
+   "levels_differ": false
+  },
+  "T2_minus_B2_post": {
+   "name": "T2_minus_B2_post",
+   "stage": "post",
+   "op": "diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E43",
+    "B2"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T2"
+     ],
+     [
+      "E43",
+      "B2"
+     ]
+    ]
+   ],
+   "valid": true,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    },
+    "E43 B2": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ]
+     }
+    }
+   },
+   "levels": {
+    "E44 T2": [
+     20,
+     0.3
+    ],
+    "E43 B2": [
+     30,
+     0.4
+    ]
+   },
+   "levels_differ": true
+  },
+  "T_per_lane_post": {
+   "name": "T_per_lane_post",
+   "stage": "post",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T1"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ],
+    [
+     [
+      "E44",
+      "T2"
+     ],
+     [
+      "E43",
+      "B2"
+     ]
+    ]
+   ],
+   "valid": true,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   },
+   "levels": {
+    "E44 T2": [
+     20,
+     0.3
+    ],
+    "E44 T1": [
+     30,
+     0.4
+    ]
+   },
+   "levels_differ": true
+  },
+  "B_per_lane_post_published": {
+   "name": "B_per_lane_post_published",
+   "stage": "post",
+   "op": "per_lane",
+   "a": [
+    "E43",
+    "B2"
+   ],
+   "b": [
+    "E43",
+    "B1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E43",
+      "B2"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ]
+   ],
+   "valid": true,
+   "value_um2": 7791.40155568062,
+   "relative": null,
+   "row_reads": {
+    "E43 B2": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ]
+     }
+    },
+    "E43 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   },
+   "levels": {
+    "E43 B2": [
+     30,
+     0.4
+    ],
+    "E43 B1": [
+     30,
+     0.4
+    ]
+   },
+   "levels_differ": false
+  },
+  "T_per_lane_minus_B_per_lane_post": {
+   "name": "T_per_lane_minus_B_per_lane_post",
+   "stage": "post",
+   "op": "per_lane_diff",
+   "a": [
+    "E44",
+    "T2"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "c": [
+    "E43",
+    "B2"
+   ],
+   "d": [
+    "E43",
+    "B1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "T1"
+     ],
+     [
+      "E43",
+      "B1"
+     ]
+    ],
+    [
+     [
+      "E44",
+      "T2"
+     ],
+     [
+      "E43",
+      "B2"
+     ]
+    ]
+   ],
+   "valid": true,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "E43 B2": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 8,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ]
+     }
+    },
+    "E43 B1": {
+     "cifar100": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 64,
+      "row_reads": 64,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ]
+     },
+     "mini_imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ]
+     },
+     "cub200": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ]
+     },
+     "imagenet": {
+      "per": "read of one session at its clock event",
+      "P": 1,
+      "d": 512,
+      "row_reads": 512,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ]
+     }
+    }
+   },
+   "levels": {
+    "E44 T2": [
+     20,
+     0.3
+    ],
+    "E44 T1": [
+     30,
+     0.4
+    ],
+    "E43 B2": [
+     30,
+     0.4
+    ],
+    "E43 B1": [
+     30,
+     0.4
+    ]
+   },
+   "levels_differ": true
+  },
+  "N1_post": {
+   "name": "N1_post",
+   "stage": "post",
+   "op": "value",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "valid": true,
+   "value_um2": 78616.65096697834,
+   "relative": null,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    }
+   },
+   "levels": {
+    "E44 N1": [
+     40,
+     0.5
+    ]
+   },
+   "levels_differ": false
+  },
+  "N_per_lane_post": {
+   "name": "N_per_lane_post",
+   "stage": "post",
+   "op": "per_lane",
+   "a": [
+    "E44",
+    "N2"
+   ],
+   "b": [
+    "E44",
+    "N1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "N2"
+     ],
+     [
+      "E44",
+      "N1"
+     ]
+    ]
+   ],
+   "valid": false,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 N2": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 64,
+      "row_reads": 832,
+      "streams": 13,
+      "beats_per_stream": 64,
+      "beats": 832
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 512,
+      "row_reads": 6656,
+      "streams": 13,
+      "beats_per_stream": 512,
+      "beats": 6656
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    }
+   },
+   "levels": {
+    "E44 N2": null,
+    "E44 N1": [
+     40,
+     0.5
+    ]
+   },
+   "levels_differ": false
+  },
+  "N1_minus_T1_post": {
+   "name": "N1_minus_T1_post",
+   "stage": "post",
+   "op": "diff",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "T1"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "N1"
+     ],
+     [
+      "E44",
+      "T1"
+     ]
+    ]
+   ],
+   "valid": true,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E44 T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    }
+   },
+   "timing": {
+    "E44 N1": "not met at 100 MHz at tt after layout: all-path f_max 104.8 MHz, register-to-register f_max 120.2 MHz, worst setup slack 0.463 ns, worst hold slack 0.062 ns, 110 max-slew, 13 max-capacitance and 0 max-fanout violations",
+    "E44 T1": "not met at 100 MHz at tt after layout: all-path f_max 106.5 MHz, register-to-register f_max 107.0 MHz, worst setup slack 0.607 ns, worst hold slack 0.051 ns, 161 max-slew, 18 max-capacitance and 0 max-fanout violations"
+   },
+   "levels": {
+    "E44 N1": [
+     40,
+     0.5
+    ],
+    "E44 T1": [
+     30,
+     0.4
+    ]
+   },
+   "levels_differ": true
+  },
+  "N_c_parallel_post": {
+   "name": "N_c_parallel_post",
+   "stage": "post",
+   "op": "c_parallel",
+   "a": [
+    "E44",
+    "N1"
+   ],
+   "b": [
+    "E44",
+    "N2"
+   ],
+   "levels_must_equal": [
+    [
+     [
+      "E44",
+      "N2"
+     ],
+     [
+      "E44",
+      "N1"
+     ]
+    ]
+   ],
+   "label": "derived from post-layout N1 and N2, not laid out: N1 + (C - 1) x (N2 - N1) / 7 with the post-layout cell areas, for the data sets with C <= 100 (CIFAR-100, miniImageNet); CUB-200 and ImageNet: not derived: the factor storage of N1 and N2 holds 100 columns (C_F = 100); \"levels differ\" and no value unless N1 and N2 used the same ladder level",
+   "valid": false,
+   "value_um2": null,
+   "relative": null,
+   "row_reads": {
+    "E44 N1": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 64,
+      "row_reads": 6400,
+      "streams": 100,
+      "beats_per_stream": 64,
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 1,
+      "d": 512,
+      "row_reads": 51200,
+      "streams": 100,
+      "beats_per_stream": 512,
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 1,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    },
+    "E44 N2": {
+     "cifar100": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 64,
+      "row_reads": 832,
+      "streams": 13,
+      "beats_per_stream": 64,
+      "beats": 832
+     },
+     "mini_imagenet": {
+      "per": "normalization",
+      "C": 100,
+      "P": 8,
+      "d": 512,
+      "row_reads": 6656,
+      "streams": 13,
+      "beats_per_stream": 512,
+      "beats": 6656
+     },
+     "cub200": {
+      "per": "normalization",
+      "C": 200,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     },
+     "imagenet": {
+      "per": "normalization",
+      "C": 1000,
+      "P": 8,
+      "d": 512,
+      "row_reads": null,
+      "streams": null,
+      "beats_per_stream": null,
+      "beats": null
+     }
+    }
+   },
+   "levels": {
+    "E44 N1": [
+     40,
+     0.5
+    ],
+    "E44 N2": null
+   },
+   "levels_differ": false
+  }
+ },
+ "sentences": {
+  "abstract_A": {
+   "case": "i",
+   "uses": "E4.4 (T1, T2)",
+   "X_um2_one_lane": 90095.15839999999,
+   "Y_um2_per_additional_lane": 6942.015085714295,
+   "timing_met_tt": {
+    "T1": true,
+    "T2": true
+   },
+   "f_max_mhz_tt": {
+    "T1": 109.02332458156816,
+    "T2": 100.4773365505007
+   },
+   "sentence": "90095.2 um2 for one lane plus 6942.0 um2 per additional lane, timing met at 100 MHz (pre-layout, typical corner)",
+   "row_reads": {
+    "T1": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       3840,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320,
+       320
+      ],
+      "beats": 6400
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       30720,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560,
+       2560
+      ],
+      "beats": 51200
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 1,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       51200,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120,
+       5120
+      ],
+      "beats": 102400
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 1,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       307200,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600,
+       25600
+      ],
+      "beats": 512000
+     }
+    },
+    "T2": {
+     "cifar100": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 64,
+      "row_reads": 576,
+      "beats_per_stream": [
+       512,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "beats": 1024
+     },
+     "mini_imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       4096,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512,
+       512
+      ],
+      "beats": 8192
+     },
+     "cub200": {
+      "per": "joint read",
+      "n_valid": 11,
+      "P": 8,
+      "d": 512,
+      "row_reads": 5632,
+      "beats_per_stream": [
+       6656,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024,
+       1024
+      ],
+      "beats": 16896
+     },
+     "imagenet": {
+      "per": "joint read",
+      "n_valid": 9,
+      "P": 8,
+      "d": 512,
+      "row_reads": 4608,
+      "beats_per_stream": [
+       38400,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584,
+       3584
+      ],
+      "beats": 67072
+     }
+    }
+   }
+  },
+  "timing_pre": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+  "ss_f_max_pre_mhz": {
+   "T1": 52.119038026454945,
+   "T2": 48.560332175293155
+  },
+  "timing_pre_cnd": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+  "timing_pre_cnd_1024": "timing met at 100 MHz at the typical corner (tt, 25 C, 1.80 V), pre-layout",
+  "table_pre": {
+   "T1": "area 90095.2 um2, tt f_max 109.0 MHz, ss f_max 52.1 MHz, timing at 100 MHz (tt) met | row reads cifar100 576 (6400 beats), mini_imagenet 4608 (51200 beats), cub200 5632 (102400 beats), imagenet 4608 (512000 beats) row reads per joint read",
+   "T2": "area 138689.3 um2, tt f_max 100.5 MHz, ss f_max 48.6 MHz, timing at 100 MHz (tt) met | row reads cifar100 576 (1024 beats), mini_imagenet 4608 (8192 beats), cub200 5632 (16896 beats), imagenet 4608 (67072 beats) row reads per joint read",
+   "T3": "area 90197.8 um2, tt f_max 108.3 MHz, ss f_max 53.2 MHz, timing at 100 MHz (tt) met | row reads cifar100 576 (6400 beats), mini_imagenet 4608 (51200 beats), cub200 5632 (102400 beats), imagenet 4608 (512000 beats) row reads per joint read",
+   "T4": "area 92363.6 um2, tt f_max 110.8 MHz, ss f_max 55.4 MHz, timing at 100 MHz (tt) met | row reads cifar100 576 (6400 beats), mini_imagenet 4608 (51200 beats), cub200 5632 (102400 beats), imagenet 4608 (512000 beats) row reads per joint read",
+   "T5": "area 93054.2 um2, tt f_max 100.1 MHz, ss f_max 47.6 MHz, timing at 100 MHz (tt) met | row reads cifar100 576 (6400 beats), mini_imagenet 4608 (51200 beats), cub200 5632 (102400 beats), imagenet 4608 (512000 beats) row reads per joint read",
+   "N1": "area 69904.5 um2, tt f_max 127.9 MHz, tt worst slack 2.183 ns, 0 max-slew, 0 max-capacitance and 0 max-fanout violations, ss f_max 64.8 MHz, timing at 100 MHz (tt) met | row reads cifar100 6400 (6400 beats), mini_imagenet 51200 (51200 beats), cub200 n/a (C > C_F), imagenet n/a (C > C_F) row reads per normalization",
+   "N2": "area 150799.6 um2, tt f_max 104.5 MHz, tt worst slack 0.435 ns, 0 max-slew, 0 max-capacitance and 0 max-fanout violations, ss f_max 54.4 MHz, timing at 100 MHz (tt) met | row reads cifar100 832 (832 beats), mini_imagenet 6656 (6656 beats), cub200 n/a (C > C_F), imagenet n/a (C > C_F) row reads per normalization",
+   "N3": "area 550379.1 um2, tt f_max 104.3 MHz, tt worst slack 0.414 ns, 0 max-slew, 0 max-capacitance and 0 max-fanout violations, ss f_max 54.0 MHz, timing at 100 MHz (tt) met | row reads cifar100 6400 (6400 beats), mini_imagenet 51200 (51200 beats), cub200 102400 (102400 beats), imagenet 512000 (512000 beats) row reads per normalization"
+  },
+  "timing_post": "register-to-register setup met at 100 MHz at the typical corner after detailed routing and parasitic extraction (sky130 tt; zero input and output delays at the clock port), but T1 has max slew, max capacitance or max fanout violations (161 max-slew, 18 max-capacitance, 0 max-fanout); T2 has max slew, max capacitance or max fanout violations (129 max-slew, 17 max-capacitance, 0 max-fanout)"
+ }
+}

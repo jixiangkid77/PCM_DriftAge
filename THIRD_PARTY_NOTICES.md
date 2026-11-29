@@ -63,6 +63,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+`experiments/e8_periph/e83_irdrop.py` is a NumPy port of the time-domain IR-drop computation of aihwkit 1.2.0
+(`AnalogMVMIRDropT`), under the same license.
+
 ### OpenROAD-flow-scripts, https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
 
 The wire RC values in `experiments/e4_hw/e41_config.json` (`flow.wire_rc`) and in
@@ -71,7 +74,8 @@ notes of that repository.
 
 ### Datasets
 
-The feature files in `experiments/e1_fscil/features/` are derived from CIFAR-100, miniImageNet (a subset of
+The feature files in `experiments/e1_fscil/features/`, `experiments/e35_backbone/features/` and
+`experiments/e9_sampling/features/` are derived from CIFAR-100, miniImageNet (a subset of
 ImageNet), CUB-200-2011 and the ImageNet-1K validation set. No image is included; the terms of each dataset apply.
 
 ## Not included
@@ -86,3 +90,4 @@ of each file.
 | sky130 SRAM macros (OpenRAM) | https://github.com/VLSIDA/sky130_sram_macros (`e5_cost/e5_config.json`) |
 | CEC base-session checkpoints | https://github.com/icoz69/CEC-CVPR2021 |
 | torchvision ResNet-18 weights | `ResNet18_Weights.IMAGENET1K_V1` |
+| C-FSCIL code (Hersche et al., CVPR 2022; Apache-2.0) and the checkpoint trained with it | https://github.com/IBM/constrained-FSCIL (`experiments/e35_backbone/e35_0_prepare_upstream.py`) |

@@ -1,0 +1,28 @@
+# runstamp: 2026-11-25 17:38:26 JST (started 2026-11-25 17:26:52)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e82_simulation.py --dataset cifar100 --part E2
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e82_config.json: PCM_DriftAge E8.2 frozen plan v1 | SHA-256 (canonical) e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+regression (cells of E8.1, device seeds [50, 51]): CL2N PCMLike (4 cells) IDENTICAL, CL2N Hermes (3 cells) IDENTICAL
+  episode 10: done
+  episode 20: done
+  episode 30: done
+  episode 40: done
+  episode 50: done
+
+E8.2 cifar100, part E2 | config e3330ff92d3afd3f9344a49a0cf6a49de86d28f473a2ff03b80fef379381932d
+
+Device seeds 240-249.
+
+
+
+[E2] CL2N + PCMLike, random episodes of E9, one noise stream, two-way intervals
+  S ideal                  bias +5.73 [+5.39, +6.08] | S2 removal 97.5 %, 28 of 28 inside, newest S2 - Hs -1.17 [-1.45, -0.89]
+  S B                      bias +6.23 [+5.91, +6.56] | S2 removal 98.3 %, 28 of 28 inside, newest S2 - Hs -0.85 [-1.09, -0.61]
+  C B dev_9_0.5            bias +6.23 [+5.91, +6.56] | S2 removal 98.4 %, 28 of 28 inside, newest S2 - Hs -0.86 [-1.11, -0.60] | S2 against its reference: accuracy 28/28, age effect 28/28, newest +0.07 [+0.00, +0.13], all-class +0.00 [-0.01, +0.01], bias +0.00 [+0.00, +0.00]
+  labels: T7 C B dev_9_0.5: ADEQUATE
+
+E8.2 part E2 finished (694 s).
+
+# exit status: 0 | wall time: 695 s

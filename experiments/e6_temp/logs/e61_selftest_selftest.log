@@ -1,0 +1,20 @@
+# runstamp: 2026-11-26 06:58:19 JST (started 2026-11-26 06:53:49)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e61_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  1 History.temp and History.relax equal e6_sim exactly (also at the changes)
+PASS  2 PCMLike: weights equal e6_sim.weights bit for bit; direct readout equals the read path  largest relative difference 4.4e-16
+PASS  2 Hermes: weights equal e6_sim.weights bit for bit; direct readout equals the read path  largest relative difference 4.4e-16
+PASS  3 sine and ramp histories  largest sine step 0.052 K (10 K, pieces of 72 s)
+PASS  4 the rule equals an event-by-event simulation (triggers, calibration in use, reads in a window, list of reads)  3711 triggers compared; triggers True, latest read True, reads True, list of reads True; 120 windows starting at a trigger
+PASS  5 hand cases  steps of 0.5 K, theta 2 K: triggers [40.0, 90.0] s after the first change; first delay 600 s: reads in use at [0.0, 0.0, 600.0, 600.0, 720.0]
+PASS  6 simulate_gains: constant temperature, placebo, direct readout, an evaluation at a read, reads  direct against read path 1.2e-10 %; error at the first restart read 0.0e+00 %; largest |e| after the step: joint 6.63 %, rule 0.76 %
+PASS  7 simulate_cells equals simulate_gains at given instants (e, own placebo, baseline, sums, reads, triggers)  largest differences: e 0.0e+00 %, baseline 0.0e+00 % (gains in float64), own placebo 3.0e-08 % (stored in float32 by simulate_gains); against the path of E6 inside simulate_cells 4.4e-14 % (36 evaluations)
+PASS  8 instants of a mode: before every read, none at a read, restriction; constant temperature: the rule is the joint clock  1825 instants before a read checked
+PASS  9a largest excess over the instants of the plan against a grid of ratio 1.01 (steps, ramps, an excursion)  plan minus fine grid: +0.0000 to +0.0808 % (largest excess 6.36 %; the plan is highest above the fine grid in ramp +20 in 2 h, mode th2)
+PASS  9b the same under a daily sine of 10 K against an evaluation every 60 s  plan minus fine grid: -0.0002 to +0.0046 % (largest excess 1.06 %); per mode [-0.0002, 0.0016, 0.0003, 0.0016, 0.0001]
+
+all self-tests passed
+
+# exit status: 0 | wall time: 271 s

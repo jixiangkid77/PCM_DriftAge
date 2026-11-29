@@ -1,0 +1,22 @@
+# started: 2026-11-27 12:10:33 JST
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e36r_selftest.py 
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+PASS  session sizes recovered from the accuracies (unequal sizes)
+PASS  a corrupted novel accuracy is refused by the identity check
+PASS  older novel, novel and all-class are query-weighted means of the sessions
+PASS  harmonic mean; Shapley parts add up exactly, a fixed factor gets 0, two factors = mean of the two orders, linear case
+PASS  older-novel queries into the newest session from old_to_new and capture equal the direct count
+PASS  relative difference, worst over the offsets (first smallest), Welch interval
+PASS  bilinear interpolation and its slope in h are exact on a plane
+PASS  st10 = e2_rules.paired, stn uses the t table of n - 1, tw = e9_sim.two_way
+PASS  per-write table: writes, offset and the 28 tests read from the right axes (known differences)
+PASS  CNdr_run engine: the 19 E3.6 policies equal e36_sim.simulate_last36; my Hs and HCNd equal those of e36_sim; equal write times: the simultaneous array is the staggered one (Hsr1.2_p0 = S2r1.2_p0, HCNdr1.2_p0 = CNdr1.2_p0); no drift, no read noise: a factor held on the clock equals the fresh one (Hsr1.2_p0 = Hs, HCNdr1.2_p0 = HCNd); one drift exponent (PCMLike), no read noise: the control holds a factor common to all columns, so Hsr1.2_p0 and HCNdr1.2_p0 give the predictions of Hs and HCNd (while the staggered CNdr1.2_p0 differs from CNd); one drift exponent (Hermes), no read noise: the control holds a factor common to all columns, so Hsr1.2_p0 and HCNdr1.2_p0 give the predictions of Hs and HCNd (while the staggered CNdr1.2_p0 differs from CNd)
+PASS  SW: software accuracy = acc_nodrift of e36_sim; margins, assignments, flip and newest gains, bands and quantiles known by construction
+PASS  CNdr_run statement rule: the four branches on counts known by construction
+PASS  R2C4: every row matches one reads / state / area rule of the plan, and its cell is of that rule
+13 of 13 checks passed
+
+# finished: 2026-11-27 12:10:35 JST
+# exit status: 0 | wall time: 1 s

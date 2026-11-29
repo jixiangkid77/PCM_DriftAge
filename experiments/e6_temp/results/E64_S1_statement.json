@@ -1,0 +1,748 @@
+{
+ "config_sha256": "0f94058b53bdefc3539f98b9c8e6dadc67344811e84e1b1fbd048eda4ce1ce99",
+ "frozen": "2026-11-29 15:20 JST, after the self-test (17 checks), the end-to-end code test on synthetic features, the mutation check of the driver (62 of 62 planted errors caught) and the recomputation of the known-before values by a second independent computation; the self-test was then changed in its checks 11 and 12 so that it also runs on the frozen plan, and the planted error that removes the DRAFT refusal was caught again; no separate blind pre-freeze review was made; before any run on the real features with the device seeds of the plan (460-489); on the real features only the regressions with the published E6.3 device seeds 360 and 380 were run",
+ "code_sha256_lf": {
+  "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+  "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+  "e1_fscil/e1_2_g0_simulation.py": "6b1a3758943b79692a8d4e9df13a856bd5314fb5f4fd4af3de244c7f97788045",
+  "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+  "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+  "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+  "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+  "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+  "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+  "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+  "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+  "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+  "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+  "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+  "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+  "e6_temp/e6_sim.py": "e62754caa2abb49f4741c5f197e2fa9d56bbd788979f9cecf67414bdfd3bf9c6",
+  "e6_temp/e6_simulation.py": "fa40c68dc11ed1c49cbd605723b4e4be8961a36a5d9bd8a84318e06ee552fa2e",
+  "e6_temp/e61_sim.py": "f9d04d8ede2876ddd3e74aeaaf048e03abf61e6edad5a6df3a6d5b77d1d43b6a",
+  "e6_temp/e61_simulation.py": "b9abd179a3cdfcfa048ae85ae7ef8faf4a2345477cc70219e5f24f5f23689ab2",
+  "e6_temp/e63_sim.py": "4960c312de52e9943c1a4176fe6daeb5f9aa5a3d32a3f84fe32bb18c0e470213",
+  "e6_temp/e63_simulation.py": "eac69823421a86b63e4462eb3277f97471f68b2dde2b3a7757a3c3a64336b3de",
+  "e6_temp/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd",
+  "e6_temp/e64_simulation.py": "a29106a427c44fbbb3205607ac05d134a3baffef7d47a15755062297c3b4fccb",
+  "e6_temp/e64_selftest.py": "17dcd1712a71dd213141c7654277e02e79e0a00218ffdce7620df9ac379d2911"
+ },
+ "setting": 1,
+ "representation": "CL2N",
+ "model": "Hermes",
+ "code_test": false,
+ "seeds": [
+  460,
+  461,
+  462,
+  463,
+  464,
+  465,
+  466,
+  467,
+  468,
+  469,
+  470,
+  471,
+  472,
+  473,
+  474,
+  475,
+  476,
+  477,
+  478,
+  479,
+  480,
+  481,
+  482,
+  483,
+  484,
+  485,
+  486,
+  487,
+  488,
+  489
+ ],
+ "inputs": {
+  "cifar100": {
+   "file": "E64_S1_cifar100.json",
+   "sha256": "8fd6ff8c23fabc3a0ef384e3a6c5a8a407a741f633cc371749231bd103c2d9e4"
+  },
+  "mini_imagenet": {
+   "file": "E64_S1_mini_imagenet.json",
+   "sha256": "a622ea58ca345fb6b2b82775bc3cccfec38c78f0500907efbe659a7d93602a9e"
+  }
+ },
+ "statement": {
+  "combined": {
+   "average": {
+    "th0.25_d10_r1.1": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 22,
+       "NOT EQUIVALENT ON AVERAGE": 0,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 22,
+       "NOT EQUIVALENT ON AVERAGE": 0,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     }
+    },
+    "th0.5_d10_r1.1": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 22,
+       "NOT EQUIVALENT ON AVERAGE": 0,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 22,
+       "NOT EQUIVALENT ON AVERAGE": 0,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     }
+    },
+    "th0.25_d0.5_r1.05": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 22,
+       "NOT EQUIVALENT ON AVERAGE": 0,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 22,
+       "NOT EQUIVALENT ON AVERAGE": 0,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     }
+    },
+    "joint": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE ON AVERAGE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE ON AVERAGE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 6,
+       "NOT EQUIVALENT ON AVERAGE": 14,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 2
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE ON AVERAGE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE ON AVERAGE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 6,
+       "NOT EQUIVALENT ON AVERAGE": 14,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 2
+      },
+      "of": 22
+     }
+    },
+    "clock": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "NOT EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 0,
+       "NOT EQUIVALENT ON AVERAGE": 22,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 flat0.21 -20": "NOT EQUIVALENT ON AVERAGE",
+       "S lg2018 ramp0.3-0.04 -20": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 flat0.21 +20 in 120 min": "NOT EQUIVALENT ON AVERAGE",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 flat0.21 5 phase 90": "NOT EQUIVALENT ON AVERAGE",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "NOT EQUIVALENT ON AVERAGE"
+      },
+      "counts": {
+       "EQUIVALENT ON AVERAGE": 0,
+       "NOT EQUIVALENT ON AVERAGE": 22,
+       "EQUIVALENCE ON AVERAGE NOT SHOWN": 0
+      },
+      "of": 22
+     }
+    }
+   },
+   "per_instant": {
+    "th0.25_d10_r1.1": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 -20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENCE NOT SHOWN"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 0,
+       "EQUIVALENCE NOT SHOWN": 22
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 -20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENCE NOT SHOWN"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 6,
+       "EQUIVALENCE NOT SHOWN": 16
+      },
+      "of": 22
+     }
+    },
+    "th0.5_d10_r1.1": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 -20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENCE NOT SHOWN"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 2,
+       "EQUIVALENCE NOT SHOWN": 20
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 -20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENCE NOT SHOWN"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 8,
+       "EQUIVALENCE NOT SHOWN": 14
+      },
+      "of": 22
+     }
+    },
+    "th0.25_d0.5_r1.05": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT",
+       "S lg2018 flat0.21 -20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENCE NOT SHOWN"
+      },
+      "counts": {
+       "EQUIVALENT": 1,
+       "NOT EQUIVALENT": 0,
+       "EQUIVALENCE NOT SHOWN": 21
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +40": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 flat0.21 +20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 +20": "EQUIVALENT",
+       "S lg2018 flat0.21 -20": "EQUIVALENCE NOT SHOWN",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 flat0.21 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 flat0.21 5 phase 90": "EQUIVALENCE NOT SHOWN",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "EQUIVALENCE NOT SHOWN"
+      },
+      "counts": {
+       "EQUIVALENT": 1,
+       "NOT EQUIVALENT": 0,
+       "EQUIVALENCE NOT SHOWN": 21
+      },
+      "of": 22
+     }
+    },
+    "joint": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 -20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 flat0.21 +20 in 120 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 5 phase 90": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "NOT EQUIVALENT"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 21,
+       "EQUIVALENCE NOT SHOWN": 1
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 -20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 -20": "EQUIVALENCE NOT SHOWN",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 flat0.21 +20 in 120 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 5 phase 90": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "NOT EQUIVALENT"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 21,
+       "EQUIVALENCE NOT SHOWN": 1
+      },
+      "of": 22
+     }
+    },
+    "clock": {
+     "after_60s": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 -20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 -20": "NOT EQUIVALENT",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 flat0.21 +20 in 120 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 5 phase 90": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "NOT EQUIVALENT"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 22,
+       "EQUIVALENCE NOT SHOWN": 0
+      },
+      "of": 22
+     },
+     "all": {
+      "per_scenario": {
+       "S lg2018 flat0.21 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40 onset 10 min": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +40": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +40": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 +20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 +20": "NOT EQUIVALENT",
+       "S lg2018 flat0.21 -20": "NOT EQUIVALENT",
+       "S lg2018 ramp0.3-0.04 -20": "NOT EQUIVALENT",
+       "R lg2018 flat0.21 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +40 in 10 min": "NOT EQUIVALENT",
+       "R lg2018 flat0.21 +20 in 120 min": "NOT EQUIVALENT",
+       "R lg2018 ramp0.3-0.04 +20 in 120 min": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 +40 1 h": "NOT EQUIVALENT",
+       "E lg2018 flat0.21 -20 1 day": "NOT EQUIVALENT",
+       "E lg2018 ramp0.3-0.04 -20 1 day": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 225": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 10 phase 0": "NOT EQUIVALENT",
+       "G lg2018 flat0.21 5 phase 90": "NOT EQUIVALENT",
+       "G lg2018 ramp0.3-0.04 5 phase 90": "NOT EQUIVALENT"
+      },
+      "counts": {
+       "EQUIVALENT": 0,
+       "NOT EQUIVALENT": 22,
+       "EQUIVALENCE NOT SHOWN": 0
+      },
+      "of": 22
+     }
+    }
+   }
+  },
+  "sentence": "In this model (the first-order temperature model of E6, built from published relations, not fitted to these devices), with an ideal temperature sensor and instantaneous reads, with the read noise of the device models and ideal peripherals, and at the evaluated instants of E6.3 part A (the 7 offsets of E3.6 and the E6.1 instants of the largest session-gain error of the two rule variants with a first delay of 10 s, 11-15 per scenario), for CL2N + Hermes, devices 460-489 (30 devices), CIFAR-100 and miniImageNet combined (statements.combination), the 22 scenarios of E6.3 part A (11 temperature histories, each with the E_a0 variants flat 0.21 eV and ramp 0.30-0.04 eV; relaxation form lg2018). D is the S2 accuracy of the mode minus the S2 accuracy of recalibration before every evaluation under the same history (the same devices and the same read noise of the score read). A is, per device, the mean of D over the evaluated instants of the scope and the four clock phases, every evaluated instant with the same weight (an average over the instant grid of E6.3 part A, not a time average; it can hide a short transient, which is reported below); 90 % intervals of the mean of A over the devices against +-1 pp, on base, novel, all-class and newest-session accuracy. Scenarios EQUIVALENT ON AVERAGE / NOT EQUIVALENT ON AVERAGE / EQUIVALENCE ON AVERAGE NOT SHOWN at the evaluated instants later than 60 s after every listed change (the statement scope; R and G have no listed change, so there it holds all instants): the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 22/0/0; the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 22/0/0; the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s 22/0/0; at all evaluated instants (reported beside it): the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 22/0/0; the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 22/0/0; the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s 22/0/0. Scenario averages A of the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s (lowest and highest of 22 scenarios), statement scope: CIFAR-100 newest session from -0.37 pp (95 % interval -0.47 to -0.27; a step of +40 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.13 pp (95 % interval -0.22 to -0.04; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.02 to -0.01; an excursion of -20 K for 1 day from 1 h after the last write (E_a0 flat 0.21 eV)) to -0.00 pp (95 % interval -0.01 to +0.01; a ramp of +20 K in 2 h from 1 h after the last write (E_a0 flat 0.21 eV)); miniImageNet newest session from -0.26 pp (95 % interval -0.32 to -0.20; a step of +40 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.09 pp (95 % interval -0.13 to -0.06; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.01 to -0.01; a ramp of +20 K in 2 h from 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.00 pp (95 % interval -0.00 to +0.00; a daily sine of 10 K at phase 0 degrees (E_a0 ramp 0.30-0.04 eV)); all evaluated instants: CIFAR-100 newest session from -0.73 pp (95 % interval -0.83 to -0.62; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.12 pp (95 % interval -0.19 to -0.04; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.02 pp (95 % interval -0.03 to -0.01; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.00 pp (95 % interval -0.01 to +0.01; a ramp of +20 K in 2 h from 1 h after the last write (E_a0 flat 0.21 eV)); miniImageNet newest session from -0.77 pp (95 % interval -0.83 to -0.71; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.08 pp (95 % interval -0.12 to -0.05; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.02 pp (95 % interval -0.02 to -0.01; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.00 pp (95 % interval -0.01 to +0.00; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)). Scenario averages A of the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s (lowest and highest of 22 scenarios), statement scope: CIFAR-100 newest session from -0.37 pp (95 % interval -0.47 to -0.27; a step of +40 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.13 pp (95 % interval -0.22 to -0.04; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.02 pp (95 % interval -0.02 to -0.01; a daily sine of 10 K at phase 0 degrees (E_a0 ramp 0.30-0.04 eV)) to -0.00 pp (95 % interval -0.01 to +0.00; a ramp of +40 K in 10 min from 1 h after the last write (E_a0 ramp 0.30-0.04 eV)); miniImageNet newest session from -0.30 pp (95 % interval -0.34 to -0.26; a daily sine of 10 K at phase 0 degrees (E_a0 ramp 0.30-0.04 eV)) to -0.09 pp (95 % interval -0.13 to -0.06; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.01 to -0.01; a daily sine of 10 K at phase 0 degrees (E_a0 flat 0.21 eV)) to -0.00 pp (95 % interval -0.01 to +0.00; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)); all evaluated instants: CIFAR-100 newest session from -0.73 pp (95 % interval -0.83 to -0.62; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.12 pp (95 % interval -0.19 to -0.04; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.02 pp (95 % interval -0.03 to -0.01; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.00 pp (95 % interval -0.01 to +0.00; a ramp of +40 K in 10 min from 1 h after the last write (E_a0 ramp 0.30-0.04 eV)); miniImageNet newest session from -0.77 pp (95 % interval -0.83 to -0.71; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.08 pp (95 % interval -0.12 to -0.05; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.02 pp (95 % interval -0.02 to -0.01; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.00 pp (95 % interval -0.01 to +0.00; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)). Scenario averages A of the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s (lowest and highest of 22 scenarios), statement scope: CIFAR-100 newest session from -0.24 pp (95 % interval -0.37 to -0.11; a step of +40 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.11 pp (95 % interval -0.20 to -0.01; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.02 to -0.00; a step of -20 K 1 h after the last write (E_a0 flat 0.21 eV)) to -0.00 pp (95 % interval -0.01 to +0.01; an excursion of +40 K for 1 h from 1 h after the last write (E_a0 ramp 0.30-0.04 eV)); miniImageNet newest session from -0.14 pp (95 % interval -0.18 to -0.09; a step of +20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.06 pp (95 % interval -0.10 to -0.03; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.01 to -0.00; a daily sine of 10 K at phase 0 degrees (E_a0 flat 0.21 eV)) to -0.00 pp (95 % interval -0.00 to +0.00; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)); all evaluated instants: CIFAR-100 newest session from -0.21 pp (95 % interval -0.33 to -0.10; a step of +40 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.09 pp (95 % interval -0.18 to -0.01; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.02 to -0.00; a step of -20 K 1 h after the last write (E_a0 flat 0.21 eV)) to -0.00 pp (95 % interval -0.01 to +0.00; a ramp of +40 K in 10 min from 1 h after the last write (E_a0 ramp 0.30-0.04 eV)); miniImageNet newest session from -0.13 pp (95 % interval -0.18 to -0.09; a step of +20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)) to -0.06 pp (95 % interval -0.09 to -0.02; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)), all classes from -0.01 pp (95 % interval -0.01 to -0.00; a daily sine of 10 K at phase 0 degrees (E_a0 flat 0.21 eV)) to -0.00 pp (95 % interval -0.00 to +0.00; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV)). Reported with it (not the statement): the per-instant label (every single interval of D, four clock phases x four metrics x the instants of the scope, inside +-1 pp; on the E6.3 devices the median 90 % half-width of a single newest-session interval was 0.61 / 0.35 pp on CIFAR-100 and 0.23 / 0.13 pp on miniImageNet with PCMLike / Hermes, so with 30 devices EQUIVALENCE NOT SHOWN is expected from the interval width alone), scenarios EQUIVALENT / NOT EQUIVALENT / EQUIVALENCE NOT SHOWN from 60 s: the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 0/0/22; the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 0/2/20; the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s 1/0/21; at all evaluated instants: the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 0/6/16; the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s 0/8/14; the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s 1/0/21. Single-instant newest-session D of the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s, statement scope: CIFAR-100 lowest -1.25 pp (95 % interval -1.62 to -0.89; a daily sine of 5 K at phase 90 degrees (E_a0 ramp 0.30-0.04 eV), clock phase 3, 3600 s after the base; of 1056 estimates, the interval does not account for the selection) and highest +0.53 pp (95 % interval +0.09 to +0.97; a ramp of +40 K in 10 min from 1 h after the last write (E_a0 flat 0.21 eV), clock phase 0, 259200 s after the base; of 1056 estimates, the interval does not account for the selection); miniImageNet lowest -0.99 pp (95 % interval -1.15 to -0.82; a daily sine of 5 K at phase 90 degrees (E_a0 flat 0.21 eV), clock phase 2, 3600 s after the base; of 1056 estimates, the interval does not account for the selection) and highest +0.21 pp (95 % interval -0.03 to +0.45; a step of +40 K 10 min after the last write (E_a0 flat 0.21 eV), clock phase 1, 604799 s after the base; of 1056 estimates, the interval does not account for the selection); all evaluated instants: CIFAR-100 lowest -4.83 pp (95 % interval -5.46 to -4.20; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), clock phase 0, 9.9 s after the base, newest session 609.9 s old; of 1132 estimates, the interval does not account for the selection) and highest +0.53 pp (95 % interval +0.09 to +0.97; a ramp of +40 K in 10 min from 1 h after the last write (E_a0 flat 0.21 eV), clock phase 0, 259200 s after the base; of 1132 estimates, the interval does not account for the selection); miniImageNet lowest -6.40 pp (95 % interval -6.77 to -6.03; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), clock phase 0, 9.9 s after the base, newest session 609.9 s old; of 1128 estimates, the interval does not account for the selection) and highest +0.21 pp (95 % interval -0.03 to +0.45; a step of +40 K 10 min after the last write (E_a0 flat 0.21 eV), clock phase 1, 604799 s after the base; of 1128 estimates, the interval does not account for the selection). Single-instant newest-session D of the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s, statement scope: CIFAR-100 lowest -1.57 pp (95 % interval -1.92 to -1.22; a daily sine of 10 K at phase 0 degrees (E_a0 flat 0.21 eV), clock phase 2, 5111.9 s after the base; of 1056 estimates, the interval does not account for the selection) and highest +0.48 pp (95 % interval -0.02 to +0.98; a step of +40 K 1 h after the last write (E_a0 flat 0.21 eV), clock phase 2, 21600 s after the base; of 1056 estimates, the interval does not account for the selection); miniImageNet lowest -1.33 pp (95 % interval -1.49 to -1.17; a daily sine of 10 K at phase 0 degrees (E_a0 ramp 0.30-0.04 eV), clock phase 3, 4535.9 s after the base; of 1056 estimates, the interval does not account for the selection) and highest +0.23 pp (95 % interval +0.11 to +0.35; a daily sine of 10 K at phase 225 degrees (E_a0 flat 0.21 eV), clock phase 0, 259200 s after the base; of 1056 estimates, the interval does not account for the selection); all evaluated instants: CIFAR-100 lowest -4.83 pp (95 % interval -5.46 to -4.20; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), clock phase 0, 9.9 s after the base, newest session 609.9 s old; of 1132 estimates, the interval does not account for the selection) and highest +0.48 pp (95 % interval -0.02 to +0.98; a step of +40 K 1 h after the last write (E_a0 flat 0.21 eV), clock phase 2, 21600 s after the base; of 1132 estimates, the interval does not account for the selection); miniImageNet lowest -6.40 pp (95 % interval -6.77 to -6.03; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), clock phase 0, 9.9 s after the base, newest session 609.9 s old; of 1128 estimates, the interval does not account for the selection) and highest +0.23 pp (95 % interval +0.11 to +0.35; a daily sine of 10 K at phase 225 degrees (E_a0 flat 0.21 eV), clock phase 0, 259200 s after the base; of 1128 estimates, the interval does not account for the selection). Single-instant newest-session D of the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s, statement scope: CIFAR-100 lowest -1.25 pp (95 % interval -1.62 to -0.89; a daily sine of 5 K at phase 90 degrees (E_a0 ramp 0.30-0.04 eV), clock phase 3, 3600 s after the base; of 1056 estimates, the interval does not account for the selection) and highest +0.71 pp (95 % interval +0.16 to +1.25; a step of +40 K 10 min after the last write (E_a0 flat 0.21 eV), clock phase 3, 21600 s after the base; of 1056 estimates, the interval does not account for the selection); miniImageNet lowest -0.99 pp (95 % interval -1.15 to -0.82; a daily sine of 5 K at phase 90 degrees (E_a0 flat 0.21 eV), clock phase 2, 3600 s after the base; of 1056 estimates, the interval does not account for the selection) and highest +0.25 pp (95 % interval +0.02 to +0.49; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), clock phase 2, 604799 s after the base; of 1056 estimates, the interval does not account for the selection); all evaluated instants: CIFAR-100 lowest -1.25 pp (95 % interval -1.62 to -0.89; a daily sine of 5 K at phase 90 degrees (E_a0 ramp 0.30-0.04 eV), clock phase 3, 3600 s after the base; of 1132 estimates, the interval does not account for the selection) and highest +0.71 pp (95 % interval +0.16 to +1.25; a step of +40 K 10 min after the last write (E_a0 flat 0.21 eV), clock phase 3, 21600 s after the base; of 1132 estimates, the interval does not account for the selection); miniImageNet lowest -0.99 pp (95 % interval -1.15 to -0.82; a daily sine of 5 K at phase 90 degrees (E_a0 flat 0.21 eV), clock phase 2, 3600 s after the base; of 1128 estimates, the interval does not account for the selection) and highest +0.25 pp (95 % interval +0.02 to +0.49; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), clock phase 2, 604799 s after the base; of 1128 estimates, the interval does not account for the selection). Newest-session D at the first evaluated instant after the step (the 8 step scenarios; per device the mean over the four clock phases): the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s: CIFAR-100 from -4.83 pp (95 % interval -5.46 to -4.20; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), 9.9 s after the step) to +0.13 pp (95 % interval -0.13 to +0.39; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV), 29.8 s after the step), miniImageNet from -6.40 pp (95 % interval -6.77 to -6.03; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), 9.9 s after the step) to +0.02 pp (95 % interval -0.09 to +0.14; a step of -20 K 1 h after the last write (E_a0 flat 0.21 eV), 60 s after the step); the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s: CIFAR-100 from -4.83 pp (95 % interval -5.46 to -4.20; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), 9.9 s after the step) to +0.13 pp (95 % interval -0.13 to +0.39; a step of -20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV), 29.8 s after the step), miniImageNet from -6.40 pp (95 % interval -6.77 to -6.03; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), 9.9 s after the step) to +0.02 pp (95 % interval -0.09 to +0.14; a step of -20 K 1 h after the last write (E_a0 flat 0.21 eV), 60 s after the step); the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s: CIFAR-100 from -0.08 pp (95 % interval -0.31 to +0.16; a step of +20 K 1 h after the last write (E_a0 ramp 0.30-0.04 eV), 60 s after the step) to +0.21 pp (95 % interval -0.09 to +0.51; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), 9.9 s after the step), miniImageNet from -0.13 pp (95 % interval -0.28 to +0.03; a step of +40 K 10 min after the last write (E_a0 ramp 0.30-0.04 eV), 9.9 s after the step) to +0.02 pp (95 % interval -0.08 to +0.12; a step of -20 K 1 h after the last write (E_a0 flat 0.21 eV), 60 s after the step). With the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s, the 90 % interval of the scenario average A lay inside +-1 pp on all four metrics in all 22 scenarios at the evaluated instants later than 60 s after every listed change (CL2N + Hermes, both data sets); A weights every evaluated instant equally and does not exclude a short transient (the per-instant label, the single-instant extremes and the step transient above). With the rule with theta = 0.5 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.1 and first delay 10 s, the 90 % interval of the scenario average A lay inside +-1 pp on all four metrics in all 22 scenarios at the evaluated instants later than 60 s after every listed change (CL2N + Hermes, both data sets); A weights every evaluated instant equally and does not exclude a short transient (the per-instant label, the single-instant extremes and the step transient above). With the rule with theta = 0.25 K (the trigger fires at up to theta plus one step of the history, as in E6.1), ratio 1.05 and first delay 0.5 s, the 90 % interval of the scenario average A lay inside +-1 pp on all four metrics in all 22 scenarios at the evaluated instants later than 60 s after every listed change (CL2N + Hermes, both data sets); A weights every evaluated instant equally and does not exclude a short transient (the per-instant label, the single-instant extremes and the step transient above).",
+  "label": "Pre-specified statement (filled from the records of both data sets)",
+  "counts_as_statement": true
+ },
+ "valid": true
+}

@@ -1,0 +1,86 @@
+[INFO ODB-0227] LEF file: /srv/pcm_e44/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /srv/pcm_e44/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+STA_JSON {"worst_slack_ns": -6.609780278665767, "tns_ns": -609.8525204834004, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}}
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _9218_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ input external delay
+   0.000    0.000 ^ rst_n (in)
+   0.000    0.000 ^ _9218_/SET_B (sky130_fd_sc_hd__dfstp_1)
+            0.000   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _9218_/CLK (sky130_fd_sc_hd__dfstp_1)
+   0.256   10.256   library recovery time
+           10.256   data required time
+-----------------------------------------------------------
+           10.256   data required time
+           -0.000   data arrival time
+-----------------------------------------------------------
+           10.256   slack (MET)
+
+
+Startpoint: _9733_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _9687_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _9733_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.593    0.593 ^ _9733_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.625    1.218 ^ _5498_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.889    2.107 ^ _5499_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.940    3.047 ^ _5500_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.975    4.022 ^ _5501_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.879    4.901 ^ _5509_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.752    5.653 ^ _5519_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.804    6.457 ^ _5548_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.915    7.372 ^ _5602_/X (sky130_fd_sc_hd__buf_1)
+   1.307    8.680 v _5621_/X (sky130_fd_sc_hd__mux4_2)
+   0.445    9.125 ^ _5625_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.379    9.504 ^ _5626_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.378    9.881 ^ _5817_/X (sky130_fd_sc_hd__o21a_1)
+   0.227   10.108 v _5830_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.842   10.950 v _5831_/X (sky130_fd_sc_hd__maj3_1)
+   0.493   11.443 ^ _6261_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.382   11.825 ^ _6268_/X (sky130_fd_sc_hd__o21a_1)
+   0.198   12.023 v _6293_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.845   12.868 v _6297_/X (sky130_fd_sc_hd__maj3_1)
+   0.798   13.666 v _6309_/X (sky130_fd_sc_hd__maj3_1)
+   0.330   13.996 ^ _6321_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.154   14.150 v _6322_/Y (sky130_fd_sc_hd__nand2_1)
+   0.128   14.278 ^ _6323_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.369   14.647 ^ _6333_/X (sky130_fd_sc_hd__o211a_1)
+   0.315   14.962 ^ _6342_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.517   15.479 v _7669_/Y (sky130_fd_sc_hd__nand3_1)
+   0.505   15.984 v _7681_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.177   16.161 ^ _7714_/Y (sky130_fd_sc_hd__nand2_1)
+   0.127   16.288 v _7715_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.000   16.288 v _9687_/D (sky130_fd_sc_hd__dfrtp_1)
+           16.288   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _9687_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.322    9.678   library setup time
+            9.678   data required time
+-----------------------------------------------------------
+            9.678   data required time
+          -16.288   data arrival time
+-----------------------------------------------------------
+           -6.610   slack (VIOLATED)
+
+
+Design area 49609 u^2 100% utilization.

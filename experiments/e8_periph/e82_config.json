@@ -1,0 +1,425 @@
+{
+ "name": "PCM_DriftAge E8.2 frozen plan",
+ "version": "v1",
+ "frozen": "2026-11-25 JST, before any simulation on the real features with device seeds 240-249 and before any simulation of the new calibration errors on the real features (they were tested on random arrays and on synthetic features only; the synthetic code tests use seeds 240-249)",
+ "purpose": "E8 and E8.1 left these gaps (post-run review of E8.1, section 4): errors of the calibration read other than a static offset that is the same in every read (a column offset, a gain mismatch, an offset or gain that changes between the reference read at the write and the current read, a non-ideal transfer of the converter); the envelope of the tolerable static offset (10 bits at +-0.25 and +-0.5 steps, 11 and 12 bits); one cell that combines the score-path converter, its column mismatch and a calibration read with several errors; the read dev_9_0.5 that the paper describes, on the random episodes and with converter B; the parts R, M and C of E8.1 and the converters on the episodes with the Hermes model. The device models themselves were compared with aihwkit 1.2.0 function by function on identical random draws (followup/e8_f4_device_model_check.py): all equal (largest relative difference 5.6e-12). The data-dependent IR drop is not part of E8.2 (it needs a port of the aihwkit time-domain model; planned separately).",
+ "depends_on": {
+  "e3_config_sha256": "696945a70a89821e986463079c28dd9170774bc86c9536f0a1243fdeac65c141",
+  "e36_config_sha256": "13dba3594fdc396ad681278b9a9c2479a8b153f5d6cdc476477114a7460bce56",
+  "e8_config_sha256": "f016a174235225fdf1f3953ca36ae43259d3d4a9f70505bcb5fc5fd7e6b60477",
+  "e81_config_sha256": "f8c7c5c341769013ce7b8575680720dead63bb9499632c02aad1e7052d24cc4f",
+  "e9_config_sha256": "5388afeff9758ac5cb8d4d9835492e612b670cf0a3f885640b728bf9f62218ca",
+  "code_sha256_lf": {
+   "e1_fscil/pcm_model.py": "594b6008b58d21b200c6694422d60dd428a00246669b9de926b5b49cdfb56236",
+   "e1_fscil/fscil_sim.py": "2700f1dfd64e730c185153dc4070dd78e058f55b25b6ef9d3975173649d53cdf",
+   "e2_comp/e2_sim.py": "071bf52b1b9f947948c8cb8ba419f426f49d9e08e3d0ba2e28c6813f857a8c60",
+   "e2_comp/e2_rules.py": "53af99278f927ab6513d61feee9a1791e5dfbab6fd9782ac10aa6f271701154c",
+   "e3_sens/e3_sim.py": "e86bcaf7ebbc1586a704f95bb90f0400a1da4a5aa7f2d603ce050de6439354a0",
+   "e3_sens/e3_rules.py": "5effef4f956ee7390fc82895b56e68d42f1ec38fec562c3f3e029a3b8a2073d3",
+   "e3_sens/e3_simulation.py": "0dd054a3c9b532768770cda32adc10d0574434586a2ab07d9836bae2339ea640",
+   "e3_sens/e33_sim.py": "073d7941103158c7470296440c0eb17e0deefa9a2f55698e72f0a4c18d63961f",
+   "e3_sens/e33_simulation.py": "f0780a9257728f2bc0c7f3747ea5fd7b21c47b29f98c3744d4dba1dc9b08325e",
+   "e9_sampling/e9_sim.py": "4f7a721e9862ddc8c94a845b2601fbe9a65d12cfa126db60a0620910e1b3e443",
+   "e8_periph/e8_sim.py": "cefc7eefb9e3a2675a64e91ab286a7ec8f60f9028fe6a0cf0defac984bcb8a34",
+   "e8_periph/e8_simulation.py": "57931ec0fcdd009af50742ee933f814cfd77b6ba795e1bb6cdc6c369ac982b72",
+   "e8_periph/e81_sim.py": "64a781f8e25a41dbb10b7cc34b8b6449f0ce0eab5b3c4652527baee45c8f7d96",
+   "e8_periph/e81_simulation.py": "643d7add39ded3e971b250e4deee6f1eb3e3d25c617655b0d3f3df023d09b27c",
+   "e8_periph/e82_sim.py": "2cf30268c788191d3eac2f4e6676e2464a87222e00f8160c9bec440ccaa63d77",
+   "e8_periph/e82_simulation.py": "1aaffdbf94f880cbf783ca31283c025db79590416cc6f871de97fcc24a094068",
+   "e8_periph/run_step.py": "683616d52cff408fa8afccdace1138577180f8d57548bf9dd79b58a7c87be9fd"
+  },
+  "from_e81": "score paths, column mismatch of the score path, the dev_ reads, the rules T1-T4, the cells of parts R, M, C (make_cells) and n_streams",
+  "rules": "e3_config.json: removal threshold 0.9, margin 1 pp, t quantiles of 9 degrees of freedom; e9_sim.two_way for episodes"
+ },
+ "common": {
+  "seeds": [
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249
+  ],
+  "seeds_note": "device seeds 240-249 were never used before (0-199 by E1-E8.1, including the 200-seed gain checks of E2 and E3; 140-239 by E7.1)",
+  "seeds_regression": [
+   50,
+   51
+  ],
+  "regression_cells": [
+   "S ideal",
+   "S A",
+   "C ideal dev_9_0.5",
+   "M A off 1"
+  ],
+  "n_streams": 4
+ },
+ "parts": {
+  "K": {
+   "settings": [
+    [
+     "CL2N",
+     "PCMLike"
+    ],
+    [
+     "CL2N",
+     "Hermes"
+    ],
+    [
+     "L2",
+     "PCMLike"
+    ]
+   ],
+   "base_reads": [
+    "dev_9_0.5",
+    "dev_10_0.5",
+    "dev_11_0.5",
+    "dev_12_0.5"
+   ],
+   "families": {
+    "col_offset": {
+     "key": "cal_col_off",
+     "reads": [
+      "dev_9_0.5",
+      "dev_10_0.5"
+     ],
+     "levels": [
+      0.5,
+      1,
+      2,
+      4
+     ]
+    },
+    "shift": {
+     "key": "cal_shift",
+     "reads": [
+      "dev_9_0.5"
+     ],
+     "levels": [
+      -0.5,
+      -0.25,
+      0.25,
+      0.5
+     ]
+    },
+    "shift10": {
+     "key": "cal_shift",
+     "reads": [
+      "dev_10_0.5"
+     ],
+     "levels": [
+      -1,
+      -0.5,
+      0.5,
+      1
+     ]
+    },
+    "event_offset": {
+     "key": "cal_event_off",
+     "reads": [
+      "dev_9_0.5",
+      "dev_10_0.5"
+     ],
+     "levels": [
+      0.25,
+      0.5,
+      1
+     ]
+    },
+    "col_gain": {
+     "key": "cal_col_gain",
+     "reads": [
+      "dev_10_0.5"
+     ],
+     "levels": [
+      0.01,
+      0.05
+     ]
+    },
+    "event_gain": {
+     "key": "cal_event_gain",
+     "reads": [
+      "dev_10_0.5"
+     ],
+     "levels": [
+      0.0025,
+      0.005,
+      0.01,
+      0.02
+     ]
+    },
+    "trend_offset": {
+     "key": "cal_trend_off",
+     "reads": [
+      "dev_9_0.5",
+      "dev_10_0.5"
+     ],
+     "levels": [
+      -1,
+      -0.5,
+      0.5,
+      1
+     ]
+    },
+    "trend_gain": {
+     "key": "cal_trend_gain",
+     "reads": [
+      "dev_10_0.5"
+     ],
+     "levels": [
+      -0.01,
+      -0.005,
+      0.005,
+      0.01
+     ]
+    },
+    "static_offset10": {
+     "key": "offset",
+     "reads": [
+      "dev_10_0.5"
+     ],
+     "levels": [
+      -0.5,
+      -0.25,
+      0.25,
+      0.5
+     ]
+    },
+    "static_offset11": {
+     "key": "offset",
+     "reads": [
+      "dev_11_0.5"
+     ],
+     "levels": [
+      -1,
+      -0.5,
+      0.5,
+      1
+     ]
+    },
+    "static_offset12": {
+     "key": "offset",
+     "reads": [
+      "dev_12_0.5"
+     ],
+     "levels": [
+      -2,
+      -1,
+      1,
+      2
+     ]
+    },
+    "dnl": {
+     "key": "dnl",
+     "reads": [
+      "dev_9_0.5",
+      "dev_10_0.5"
+     ],
+     "levels": [
+      0.25,
+      0.5
+     ]
+    },
+    "inl": {
+     "key": "inl",
+     "reads": [
+      "dev_9_0.5",
+      "dev_10_0.5"
+     ],
+     "levels": [
+      -2,
+      -1,
+      1,
+      2
+     ]
+    }
+   },
+   "combined": {
+    "combA": {
+     "score": "A",
+     "col_off": 1.0,
+     "col_gain": 0.01,
+     "cal": "dev_9_0.5",
+     "cal_col_off": 0.5,
+     "cal_col_gain": 0.01,
+     "cal_event_off": 0.25,
+     "cal_event_gain": 0.0025,
+     "dnl": 0.25,
+     "inl": 1.0,
+     "ref": "M A off 1 gain 0.01"
+    },
+    "combB": {
+     "score": "B",
+     "col_off": 1.0,
+     "col_gain": 0.01,
+     "cal": "dev_9_0.5",
+     "cal_col_off": 0.5,
+     "cal_col_gain": 0.01,
+     "cal_event_off": 0.25,
+     "cal_event_gain": 0.0025,
+     "dnl": 0.25,
+     "inl": 1.0,
+     "ref": "M B off 1 gain 0.01"
+    }
+   },
+   "score_references": {
+    "M A off 1 gain 0.01": {
+     "score": "A",
+     "col_off": 1.0,
+     "col_gain": 0.01
+    },
+    "M B off 1 gain 0.01": {
+     "score": "B",
+     "col_off": 1.0,
+     "col_gain": 0.01
+    }
+   },
+   "identity_cell": {
+    "label": "C dev_9_0.5 extended path",
+    "cal": "dev_9_0.5",
+    "note": "dev_9_0.5 through the extended code path with every new error 0: it must equal C dev_9_0.5 bit for bit, otherwise the run is invalid"
+   },
+   "note": "standard split, ideal score path for every calibration cell (reference: exact reads on the ideal path); the combined cells against the same converter with exact reads. Steps are steps of the calibration read (2 / (2**bits - 2) of the full scale). col_offset and col_gain are static per column and the same in every read; shift is an offset of every current read relative to the references (one value); event_offset / event_gain are random per read event (one reference event per session at its write, H one for all, one per evaluation); trend_offset / trend_gain drift linearly in time (a positive level means that the reference reads higher than the current read: older sessions get a larger S2 gain, +level * (t_K - t_k) / (t_K - t_0) relative, verified on random arrays, so fewer predictions go to younger sessions), so the reference of a session written at t_k carries level * (t_K - t_k) / (t_K - t_0) relative to the current read (ordered by write time, the same on every device: it acts directly as a recency error of either sign; F, whose reference is taken just before the evaluation, carries none; cal_shift is also applied to F, which is only reported); static_offset is the E8.1 kind (the same in every read) at 10-12 bits; dnl moves every code threshold by dnl / sqrt(2) N(0, 1) steps (dnl is a standard deviation: a datasheet maximum of 0.5 LSB is an sd of about 0.15, so the levels are conservative; at 0.5 some thresholds cross, which gives missing codes); inl is a bow with peak inl steps (positive compresses, negative expands); the transfer is drawn once per device and resolution, the same draw scaled over the levels. The combined cells combine the score-path converter with its column mismatch (offset 1 step, gain sd 1 %) and a 9-bit calibration read with column offset 0.5 step, column gain 1 %, event offset 0.25 step, event gain 0.25 %, dnl 0.25 and inl 1 step; they are judged against the same converter with the same column mismatch and exact reads (cells M A / M B off 1 gain 0.01). The calibration read senses the differential weight of a pair with one converter per column. The CL2N + Hermes and L2 + PCMLike settings are reported with the same rule"
+  },
+  "H": {
+   "setting": [
+    "CL2N",
+    "Hermes"
+   ],
+   "note": "all cells of E8.1 (parts R, M, C, the cell list of its primary setting) with the Hermes model; the rules T1-T3 of E8.1 reported, no statement. E8.1 found the Hermes removal on the CIFAR-100 standard split at 89.9 / 88.8 / 89.1 % (ideal / A / B, exact reads), so those labels are expected to fail by the reference itself; a second reading, also reported, replaces the removal condition by: removal within 1 pp of the removal of the reference cell, with the interval conditions unchanged, for the C and M cells (M cells here get the T1 rule, not the T3 rule of E8.1); the R cells (converter B over the input range, reference S ideal) are given by their removal against S B only, as T2 of E8.1 judged them without intervals. On miniImageNet the Hermes removals were 96.9 / 95.9 / 97.3 %"
+  },
+  "E": {
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "n_streams": 1,
+   "threshold_pp": 2.0,
+   "note": "common to E1, E2 and EH: the 50 random episodes of E9, devices crossed, two-way intervals; every cell against its reference in the same call"
+  },
+  "E1": {
+   "setting": [
+    "CL2N",
+    "PCMLike"
+   ],
+   "cells": [
+    "S ideal",
+    "C dev_9_0.5",
+    "S A",
+    "M A off 1 gain 0.01",
+    "X combA"
+   ],
+   "note": "C dev_9_0.5 against S ideal, X combA against M A off 1 gain 0.01"
+  },
+  "E2": {
+   "setting": [
+    "CL2N",
+    "PCMLike"
+   ],
+   "cells": [
+    "S ideal",
+    "S B",
+    "C B dev_9_0.5"
+   ],
+   "note": "C B dev_9_0.5 against S B (S ideal for the bias of the converter)"
+  },
+  "EH": {
+   "setting": [
+    "CL2N",
+    "Hermes"
+   ],
+   "cells": [
+    "S ideal",
+    "S A",
+    "S B"
+   ],
+   "note": "converters on the episodes with the Hermes model; the T4 rule of E8.1 (including NOT EVALUATED, DOES NOT PERSIST, INCONCLUSIVE) reported, with the removal relative to the ideal path"
+  }
+ },
+ "statements": {
+  "T5": {
+   "text": "For each calibration cell of part K on the primary setting: ADEQUATE by the rule of T1 of E8.1 (two-sided): the 28 paired 90 % intervals of S2 with the read minus S2 with exact reads on the same path (base, novel, all-class and newest-session accuracy at 7 offsets) inside +-1 pp; the 28 paired 90 % intervals of (S2 - Hs with the read) - (S2 - Hs with exact reads on the same path) for the Q1 tests inside +-1 pp; and the removal of S2 with the read >= 0.9. If the reference cell itself has a removal below 0.9 the label is REFERENCE NOT REMOVED (with INTERVALS INSIDE or NOT INSIDE) and the read is judged by the interval conditions alone. Per family and read: the largest level such that it and every smaller level (both signs) are adequate; 0 means only the error-free read is adequate, None that the error-free read itself is not adequate. The statement is this rule. Reported with it and never quoted as adequate without the qualifier: the relaxed reading (newest-session accuracy inside +-2 pp; E8.1 review: the newest session has 500 test images and the device-to-device sd of its accuracy is 3.9 / 1.7 pp), and the same labels for CNd (policy CNd with control HCNd and the removal of CNd; CNd uses only the current read, 1 / L2, so its labels for the trend families equal those of the base read by construction and for the event families only the current event enters). If the reference is not removed, a cell counts as adequate in the family summary when its intervals are inside and its removal is within 1 pp of the removal of the reference, and the family level is marked (reference not removed). A level at the top of the grid means at least that level",
+   "relaxed_newest_margin_pp": 2.0
+  },
+  "T6": {
+   "text": "The combined cell combA on the 50 episodes (part E1): PERSISTS AND IS REMOVED if the bias H - S1 at 1 h has its 95 % two-way interval above 2 pp and the removal of S2 is >= 0.9; PERSISTS, NOT REMOVED; BELOW 2 PP otherwise. Reported with it: its accuracy and age effect against converter A with the same column mismatch and exact reads (removal on the episodes averages out zero-mean errors of single devices, so the age effect against the reference is given next to it). The bias H - S1 uses one global gain and does not depend on the calibration read, so PERSISTS is a property of the score path (the same as for its reference); only the removal part tests the combined calibration read",
+   "cell": "X combA"
+  },
+  "T7": {
+   "text": "dev_9_0.5 on the 50 episodes, with the ideal path (E1) and with converter B (E2): ADEQUATE if the 28 two-way accuracy intervals of S2 against exact reads on the same path are inside +-1 pp, the 28 two-way intervals of (S2 - Hs with the read) - (S2 - Hs with exact reads on the same path) are inside +-1 pp, and the removal of S2 with the read is >= 0.9 (the rule of T1 of E8.1 on episodes); REFERENCE NOT REMOVED as in T5 if the reference cell has a removal below 0.9",
+   "cells": [
+    "C dev_9_0.5",
+    "C B dev_9_0.5"
+   ]
+  },
+  "reported": "part K on the other settings, parts H and EH, the combined cells on the standard split, everything else"
+ },
+ "known_before_freezing": {
+  "E8_E81": "all results of E8 and E8.1 (seeds 40-59): smallest adequate bits 8 / 8 / 9 (CIFAR-100, noise 0 / 0.5 / 1 step) and 8 / 9 / 10 (miniImageNet); dev_9_0.5 adequate on both data sets on the standard split; static offsets of +-1 and +-2 steps at 10 bits not adequate (newest session -0.87 / +1.07 pp on CIFAR-100 at +-1 step); dev_10_0.5 adequate on 10 episodes; converters A and B PERSISTS AND IS REMOVED on the episodes; Hermes removal 89.9 / 88.8 / 89.1 % (ideal / A / B, CIFAR-100 standard split)",
+  "model_check": "the device models equal aihwkit (followup/e8_f4_device_model_check.py)",
+  "unit_tests": "random arrays (100 classes, d = 32, dev_10_0.5, 2 devices, mean over devices of the S2 gain error of the newest session at 1 h): without the new keys and with zero errors the engine equals E8.1 bit for bit; column offset 1 step 0.14 %, shift 1 step 0.52 %, event offset 0.5 step 0.12 %, column gain 5 % 0.08 %, event gain 1 % 0.15 %, dnl 0.5 0.01 %, inl 2 0.07 %. Pre-freeze review on random arrays (12 bits, no noise, 12 devices, 1 h): shift +1 step +0.04 to +0.14 % by session (through the sign imbalance of each session; the first-order term delta * mean(sign w) / mean|w| matches to 0.01 %); event offset 1 step sd 0.08 %; column offset 1 step <= 0.02 %; column gain 5 % at most 0.25 % (cancels to first order); event gain 1 % sd 1.1 % across sessions; inl 2 +0.04 % uniform. Synthetic features, 16 devices, dev_9_0.5: a reference gain error ramped by write time (1 %) moves to_younger by -0.64 pp (sd 0.37) while a random one of the same size moves it by +0.02 (sd 1.35): the trend families were added for this reason",
+  "shift_equivalence": "in full-scale units a shift of 0.5 step at 9 bits is as large as the static offset of 1 step at 10 bits that failed in E8.1 (different errors: the static one is in both reads)",
+  "not_known": "no new calibration error was simulated on real features; dev_9_0.5 was never run on episodes or with converter B; no Hermes episode was run with a converter; parts R and M were never run with Hermes"
+ },
+ "not_allowed": [
+  "changing cells, levels, seeds, rules or margins after the first run on the real features",
+  "replacing a published number",
+  "dropping a cell whose label does not fit"
+ ],
+ "not_included": {
+  "ir_drop": "data-dependent IR drop: needs the aihwkit time-domain model ported and checked; a separate plan",
+  "temperature": "E6",
+  "chip": "measured chips"
+ }
+}

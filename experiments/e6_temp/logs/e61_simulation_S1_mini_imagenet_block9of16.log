@@ -1,0 +1,29 @@
+# runstamp: 2026-11-26 17:36:12 JST (started 2026-11-26 16:55:36)
+# env: python 3.13.18 | Linux x86_64 | numpy 2.5.3 | matplotlib 3.11.2 | torch 2.15.0+cu132 | torchvision 0.29.2+cu132 | BLAS scipy-openblas 0.3.34.106.0
+# script: e61_simulation.py --dataset mini_imagenet --setting 1 --block 9/16
+# threads: OPENBLAS/OMP/MKL_NUM_THREADS=1
+
+e61_config.json: PCM_DriftAge E6.1 frozen plan v1 | SHA-256 (canonical) 3483b3cc3efa473a54a552ac18d51bb00e354511eb7c5c9b7529c9c5a7776f1d
+regression (noise-free gains of 37 cells of E6, CL2N + Hermes, device seeds [260, 261]): IDENTICAL
+block 9 of 16: 16 scenarios of 4 temperature histories
+  S lg2018 flat0.21 +5: done (57 s)
+  S lg2018 ramp0.3-0.04 +5: done (90 s)
+  S kim flat0.21 +5: done (123 s)
+  S kim ramp0.3-0.04 +5: done (156 s)
+  E lg2018 flat0.21 +40 1 h: done (233 s)
+  E lg2018 ramp0.3-0.04 +40 1 h: done (280 s)
+  E kim flat0.21 +40 1 h: done (325 s)
+  E kim ramp0.3-0.04 +40 1 h: done (371 s)
+  G lg2018 flat0.21 5 phase 337.5: done (695 s)
+  G lg2018 ramp0.3-0.04 5 phase 337.5: done (870 s)
+  G kim flat0.21 5 phase 337.5: done (1040 s)
+  G kim ramp0.3-0.04 5 phase 337.5: done (1216 s)
+  G lg2018 flat0.21 10 phase 337.5: done (1670 s)
+  G lg2018 ramp0.3-0.04 10 phase 337.5: done (1919 s)
+  G kim flat0.21 10 phase 337.5: done (2178 s)
+  G kim ramp0.3-0.04 10 phase 337.5: done (2429 s)
+block 9 of 16 written; identity checks passed
+
+total wall time 2436 s
+
+# exit status: 0 | wall time: 2436 s

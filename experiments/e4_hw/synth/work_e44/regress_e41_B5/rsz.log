@@ -1,0 +1,17 @@
+[INFO ODB-0227] LEF file: /srv/pcm_e44/pdk/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /srv/pcm_e44/pdk/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      5669
+     1000 |     +0.0% |       0 |       0 |             0 |      4669
+     2000 |     +0.0% |       0 |       0 |             0 |      3669
+     3000 |     +0.0% |       0 |       0 |             0 |      2669
+     4000 |     +0.0% |       0 |       0 |             0 |      1669
+     5000 |     +0.0% |       0 |       0 |             0 |       669
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+RSZ_JSON {"before": {"worst_slack_ns": 1.4476961851528358, "tns_ns": 0.0, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 49608.82904470054}, "after_repair_design": {"worst_slack_ns": 1.4476961851528358, "tns_ns": 0.0, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 49608.82904470054}, "after_repair_timing": {"worst_slack_ns": 1.4476961851528358, "tns_ns": 0.0, "drv_violations": {"max_slew": 0, "max_capacitance": 0, "max_fanout": 0}, "area_um2": 49608.82904470054}, "versions": {"opensta": "2.7.0", "openroad_version": "HDL-HEAD", "openroad_git_describe": "bazel-build", "openroad_pip": "0.0.1"}}
