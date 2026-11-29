@@ -111,6 +111,28 @@ which the plan was fixed and, in the later ones, the reviews made before that an
 E3.6 and E5.1 state no decision; their plans fix what is reported. Long steps ran in blocks (`--block i/n`): every
 block has its own log and array file, and a merge step checks the blocks and writes the result files.
 
+In the later steps, every log that prints the digest of its plan prints that of the plan file in this repository, with
+one kind of exception: 14 logs of self-tests, regressions and toy runs that were made before the plan was frozen
+(E3.5.1, E3.6R, E3.8, E4.4, E8.6) print the digest of the draft of that time and the word DRAFT in the same line.
+
+Departures from the plans or their records that a reader meets in the files (Appendix B of the paper lists all of
+them):
+
+- The headers of the result files of E1.2 to E3.3 call their rules registered; the plans were fixed and hashed, not
+  registered.
+- The frozen plan of E6.1 contains three wrong entries (one on a setting that was run, two on outcomes known before
+  freezing); they are left as they are.
+- The frozen plan of E3.8 still carries the version field of its fourth draft.
+- The freeze time typed into the plan of E3.9 (17:40) is later than that of the frozen file (17:30:48), which
+  precedes the first run (17:31:07).
+- For converter A, the trimming level computed by the frozen code of E8.6 differs from the level defined in the text
+  of its plan; both are reported.
+- The RTL self-test of E4.4 first stopped at its pin check, before any test, because the run copy lacked pinned files;
+  it was run once more on the completed copy (`logs/e44_selftest_rtl_final_attempt1.log` and
+  `logs/e44_selftest_rtl_final.log`).
+- A draft-stage test of E8.6 touched the real features with device seeds 430 to 439, in a block deleted unread; these
+  seeds were retired.
+
 ## Data
 
 The four feature files are the inputs of every simulation from E1.2 on. Each manifest `e1_1_manifest_<dataset>.json`
@@ -159,6 +181,34 @@ Not included, because they belong to others; the manifests and plans record each
 | sky130 cell libraries and LEF files | E4 to E4.4, E5 | `e4_hw/e4_config.json`, `part_b.pdk_sources` and `part_b.pdk_sha256` |
 | OpenRCX rules file | E4.2 to E4.4 | `e4_hw/e42_config.json`, `flow.extraction` (URL and SHA-256) |
 | sky130 SRAM macros | E5 | `python e5_cost.py --fetch_sram sram_macros` (URLs and SHA-256 in `e5_config.json`) |
+
+## Tables and figures of the paper
+
+The numbering is that of the current version of the paper. A plan is named in the paper by its file: e2 is
+`e2_config.json`, e351 is `e351_config.json`.
+
+| In the paper | Steps | Where |
+|---|---|---|
+| Fig. 1, Fig. 2 | none (schematic) | `paper_figs/fig1_concept_v7.py`, `paper_figs/fig_workflow_v7.py` |
+| Fig. 3 (time course), Fig. 4 (redistribution), Fig. 6 (policies) | E2 | `e2_comp/results_linux/e2_*_CL2N_PCMLike.npz`; `make_figures.py` (`fig2`, `fig3`, `fig5`) |
+| Fig. 5 (gain-ratio law), Fig. 7 (granularity and clock) | E2 | `e2_comp/results_linux/E2_decision_cifar100.json`, `E2_replication_mini_imagenet.json`; `make_figures.py` (`fig4`, `fig6`) |
+| Fig. 8 (residual) | E3 | `e3_sens/results/E3_decision_*.json`; `make_figures.py` (`fig7`) |
+| Fig. 9 (measured against open-loop gains) | E3, E3.2 | `e3_sens/results/E3_decision_cifar100.json`, `E32_decision_mini_imagenet.json`, `e3_cifar100_S.npz`, `e32_mini_imagenet_O.npz`; `make_figures.py` (`fig8`) |
+| Fig. 10 (robustness) | E3.2, E3.4 | `e3_sens/results/E32_decision_*.json`, `E34_decision_*.json`; `make_figures.py` (`fig9`) |
+| Fig. 11 (recalibration unit) | E4.1, E4.3, E4.4 | `e4_hw/results/E41_results.json`, `E43_results.json`, `E44_*`; `paper_figs/fig10_hw_e44_v7.py` |
+| Fig. 12 (cost of full reprogramming) | E5 | `e5_cost/results/E5_results.json`; `make_figures.py` (`fig11`) |
+| Table 4 (benchmarks) | E1.1 | `e1_fscil/features/` |
+| Table 6 and the means over random episodes in the text | E9 | `e9_sampling/results/` |
+| Table 7 (all policies) | E3.6 (rows on device seeds 10 to 19, the seeds of E3.3), E3.6R (software row), E5.1 (refresh rows), E6.3 part J (rule row), E9 (episode rows), E4.1 and E4.4 (digital cost), E2 (device seeds 0 to 9 in the note) | `e3_sens/results/E36_*`, `E36R_*`; `e5_cost/results/E51_*`; `e6_temp/results/E63_J*`; `e9_sampling/results/`; `e4_hw/results/` |
+| Table 8 (read-out statistic and remedies) | E7, E7.1 | `e7_readout/results/` |
+| Table 9 (second backbone) | E3.5, E3.5.1, E8.6; E8.1 for the column on the first backbone | `e35_backbone/results/`, `e8_periph/results/E86_*`, `E81_*` |
+| Table 10 (peripheral circuits) | E8, E8.1 to E8.5 | `e8_periph/results/`, `e8_periph/followup/` |
+| Table 11 (calibration schedules under temperature) | E6, E6.1, E6.2 (gain error), E6.3 part A and E6.4 (accuracy) | `e6_temp/results/` |
+| Table 12 | E6.4 | `e6_temp/results/E64_*_statement.txt` (the statement in full), `E64_*` |
+| Tables 14 and 15 (decisions) | every step with a plan | the decision and summary files in each `results/` |
+| Text: what the uncompensated bias gains | E3.7 to E3.7.2 | `e37_frontier/results/` |
+| Text: session slots | E3.9 | `e3_sens/results/E39_*` |
+| Text: sessions one hour apart, smaller drift exponents, mapping headroom | E3.6, E3.8 | `e3_sens/results/E36_*`, `E38_*` |
 
 ## Platforms
 
@@ -219,7 +269,8 @@ python fig10_hw_e44_v7.py
 ```
 
 `gen_numbers.py`, `out/`, `fig1_concept.py` and `fig10_hw.py` belong to the first submitted version of the manuscript. For
-the revised manuscript, `make_figures.py` was changed in two panels (`fig3_redistribution`, `fig8_open_loop`), and the
+the revised manuscript, `make_figures.py` was changed in three figures (`fig3_redistribution`, `fig5_compensation`,
+`fig8_open_loop`), and the
 scripts with the suffix `_v7` draw the concept figure, the new workflow figure and the hardware figure with the units of
 E4.4; the scripts without a suffix or with `_v6` next to them are their earlier versions, which the docstrings refer
 to. The revised manuscript numbers its figures 1 to 12: the workflow figure is Fig. 2, so `fig2_sawtooth` to

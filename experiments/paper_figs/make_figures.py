@@ -172,14 +172,14 @@ def fig5():
                        for pk, rf in (('S1', 'H'), ('S2', 'Hs'), ('S3', 'Hs'))}
                 up, down = cur['S1'].min() - cur['S2'].max(), cur['S2'].min() - cur['S3'].max()
                 ylab = (cur['S1'].min() + cur['S2'].max()) / 2 if up >= down else (cur['S2'].min() + cur['S3'].max()) / 2
-                ax.annotate(f'{v:.1f} pp at 1 h'.replace('-', '\u2212'), xy=(3600, v), xytext=(3600 * 1.6, ylab),
+                ax.annotate(f'{v:.2f} pp at 1 h'.replace('-', '\u2212'), xy=(3600, v), xytext=(3600 * 1.6, ylab),
                             textcoords='data', ha='left', va='center',
                             arrowprops=dict(arrowstyle='-', color=INK2, lw=0.6, shrinkA=1, shrinkB=2.5))
             if c == 0:
                 ax.set_ylabel('Accuracy change (pp)')
     labs = [f'({chr(97 + 3 * r + c)}) {DSNAME[ds]}, {names[c]}' for r, ds in enumerate(DS) for c in range(3)]
     fig.legend(handles=[handle('S1', 'S1 vs. H'), handle('S3', 'S3 vs. Hs'), handle('S2', 'S2 vs. Hs'),
-                        handle('S2r', 'S2r ($r$ = 1.2, phase 0) vs. Hs')],
+                        handle('S2r', 'S2r ($r$ = 1.2, $\\varphi$ = 0) vs. Hs')],
                loc='upper center', ncol=4, bbox_to_anchor=(0.53, 1.0))
     sublabels(fig, [a for row in axes for a in row], labs)
     return save(fig, 'fig5_compensation')
