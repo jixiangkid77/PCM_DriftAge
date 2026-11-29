@@ -201,7 +201,7 @@ The numbering is that of the current version of the paper. A plan is named in th
 | Table 6 and the means over random episodes in the text | E9 | `e9_sampling/results/` |
 | Table 7 (all policies) | E3.6 (rows on device seeds 10 to 19, the seeds of E3.3), E3.6R (software row), E5.1 (refresh rows), E6.3 part J (rule row), E9 (episode rows), E4.1 and E4.4 (digital cost), E2 (device seeds 0 to 9 in the note) | `e3_sens/results/E36_*`, `E36R_*`; `e5_cost/results/E51_*`; `e6_temp/results/E63_J*`; `e9_sampling/results/`; `e4_hw/results/` |
 | Table 8 (read-out statistic and remedies) | E7, E7.1 | `e7_readout/results/` |
-| Table 9 (second backbone) | E3.5, E3.5.1, E8.6; E8.1 for the column on the first backbone | `e35_backbone/results/`, `e8_periph/results/E86_*`, `E81_*` |
+| Table 9 (second backbone) | E3.5, E3.5.1, E8.6; E3.6R for the all-class and HM change on device seeds 30 to 39 (item E35 of its summary); E8.1 for the column on the first backbone | `e35_backbone/results/`, `e3_sens/results/E36R_summary.*`, `e8_periph/results/E86_*`, `E81_*` |
 | Table 10 (peripheral circuits) | E8, E8.1 to E8.5 | `e8_periph/results/`, `e8_periph/followup/` |
 | Table 11 (calibration schedules under temperature) | E6, E6.1, E6.2 (gain error), E6.3 part A and E6.4 (accuracy) | `e6_temp/results/` |
 | Table 12 | E6.4 | `e6_temp/results/E64_*_statement.txt` (the statement in full), `E64_*` |
