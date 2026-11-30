@@ -99,7 +99,8 @@ sets the settings, the seeds and the decision rules; the scripts apply the rules
 `json.dumps(plan, sort_keys=True, ensure_ascii=False, separators=(',', ':'))` in UTF-8, is printed in every log of the
 step, and later steps check the SHA-256 of the plans, code files and results they depend on. The plans of E1.2 to E3.3
 call themselves a pre-registration; like the later ones, they were fixed and hashed before the runs, not registered on
-a public platform.
+a public platform. [`PRESPECIFIED_DECISIONS.md`](PRESPECIFIED_DECISIONS.md) lists every decision of these plans with its
+outcome, and every point in which the runs or the paper depart from a plan.
 
 For the same reason the plans, code, logs and results are kept exactly as they were run. The real runs of E4 (parts A
 and B), E4.1 to E4.3 and E5 do not start without the time at which the plan was confirmed
